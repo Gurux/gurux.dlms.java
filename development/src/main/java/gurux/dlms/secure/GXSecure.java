@@ -561,10 +561,10 @@ public final class GXSecure {
         return c;
     }
 
-    private static byte[] countTag(final Cipher c, final AesGcmParameter p, final byte[] data)
+    private static byte[] countTag(final Cipher c, final AesGcmParameter p, final int tag, final byte[] data)
             throws IllegalBlockSizeException, BadPaddingException {
         GXByteBuffer data2 = new GXByteBuffer();
-        data2.setUInt8(p.getSecurity().getValue() | p.getSecuritySuite().getValue());
+        data2.setUInt8(tag);
         data2.set(p.getAuthenticationKey());
         if (data != null) {
             data2.set(data);
@@ -572,9 +572,7 @@ public final class GXSecure {
         c.updateAAD(data2.array());
         byte[] tmp = c.doFinal();
         // DLMS Tag is only 12 bytes.
-        byte[] tag = new byte[12];
-        System.arraycopy(tmp, 0, tag, 0, 12);
-        return tag;
+        return java.util.Arrays.copyOf(tmp, 12);
     }
 
     private static byte[] encrypt(final Cipher c, final byte[] data)
@@ -626,7 +624,7 @@ public final class GXSecure {
                 bb.setUInt32(p.getInvocationCounter());
             }
             if (p.getSecurity() == Security.AUTHENTICATION) {
-                byte[] tmp = countTag(c, p, data);
+                byte[] tmp = countTag(c, p, tag, data);
                 if (p.getType() == CountType.PACKET) {
                     bb.set(data);
                 }
@@ -678,7 +676,7 @@ public final class GXSecure {
             GXByteBuffer data2 = new GXByteBuffer();
             data2.set(data);
             data2.size(data2.size() - 12);
-            byte[] counted = countTag(c, p, data2.array());
+            byte[] counted = countTag(c, p, tag, data2.array());
             if (!GXCommon.compare(counted, received)) {
                 throw new javax.crypto.AEADBadTagException();
             }
@@ -950,9 +948,9 @@ public final class GXSecure {
             short sc = data.getUInt8();
             p.setSecuritySuite(SecuritySuite.forValue(sc & 0x3));
             p.setSecurity(Security.forValue(sc & 0x30));
-            if ((sc & 0x80) != 0) {
+            p.setCompression((sc & 0x80) != 0);
+            if (p.isCompression()) {
                 LOGGER.log(Level.FINEST, "Compression is used.");
-                p.setCompression(true);
             }
             if ((sc & 0x40) != 0) {
                 LOGGER.log(Level.FINEST, "Broadcast is used.");
@@ -1020,17 +1018,8 @@ public final class GXSecure {
             if (p.getSecurity() != Security.NONE) {
                 invocationCounter = data.getUInt32();
             }
-            if (p.getSettings().getInvocationCounter() != null
-                    && p.getSettings().getInvocationCounter().getValue() instanceof Number) {
-                {
-                    if (invocationCounter < ((Number) p.getSettings().getInvocationCounter().getValue()).longValue()) {
-                        throw new GXDLMSExceptionResponse(ExceptionStateError.SERVICE_NOT_ALLOWED,
-                                ExceptionServiceError.INVOCATION_COUNTER_ERROR,
-                                p.getSettings().getInvocationCounter().getValue());
-                    }
-                    // Update IC value.
-                    p.getSettings().getInvocationCounter().setValue(invocationCounter);
-                }
+            if (p.getXml()==null && p.getSettings().isServer() && invocationCounter<p.getSettings().getExpectedInvocationCounter()) {
+                throw new GXDLMSExceptionResponse(ExceptionStateError.SERVICE_NOT_ALLOWED,ExceptionServiceError.INVOCATION_COUNTER_ERROR,p.getSettings().getExpectedInvocationCounter());
             }
             p.setInvocationCounter(invocationCounter);
             if (p.getAuthenticationKey() == null || p.getBlockCipherKey() == null) {
@@ -1085,6 +1074,7 @@ public final class GXSecure {
                         p.getXml().appendComment("Decrypt failed. Invalid authentication tag.");
                     }
                 }
+                if(p.getXml()==null && encryptedData!=null && p.getSettings().isServer())p.getSettings().setExpectedInvocationCounter(invocationCounter+1);
                 return encryptedData;
             }
             byte[] ciphertext = null;
@@ -1140,7 +1130,9 @@ public final class GXSecure {
                     }
                 }
             }
+            if(p.getXml()==null && p.getSettings().isServer() && p.getSecurity()!=Security.NONE)p.getSettings().setExpectedInvocationCounter(invocationCounter+1);
             return decrypted;
+        } catch (GXDLMSExceptionResponse ex) {throw ex;
         } catch (AEADBadTagException ex) {
             throw ex;
         } catch (Exception ex) {

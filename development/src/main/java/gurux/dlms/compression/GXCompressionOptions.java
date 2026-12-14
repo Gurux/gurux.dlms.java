@@ -34,146 +34,73 @@
 package gurux.dlms.compression;
 
 import gurux.dlms.compression.enums.MaximumStringLength;
+import gurux.dlms.enums.Compression;
 
-/**
- * V.44 compression options.
- */
+/** Compression is disabled until an algorithm is selected. */
 public class GXCompressionOptions {
-    /**
-     * Default codeword size.
-     */
-    private int defaultCodewordSize = 6;
+    private Compression algorithm = Compression.NONE;
+    private final GXV44CompressionOptions v44 = new GXV44CompressionOptions();
 
-    /**
-     * Default ordinal size.
-     */
-    private int defaultOrdinalSize = 7;
+    public final Compression getAlgorithm() {
+        return algorithm;
+    }
 
-    /**
-     * Is V.44 compression enabled.
-     */
-    private boolean enableCompression;
+    public final void setAlgorithm(final Compression value) {
+        if (value == null) {
+            throw new IllegalArgumentException("Invalid compression algorithm.");
+        }
+        algorithm = value;
+    }
 
-    /**
-     * Maximum number of codewords that can be processed. N2.
-     */
-    private int maxCodewords = 1024;
+    public final GXV44CompressionOptions getV44() {
+        return v44;
+    }
 
-    /**
-     * The maximum string length. N7T is counted from this.
-     */
-    private MaximumStringLength maximumStringLength =
-            MaximumStringLength.VALUE_255;
-
-    /**
-     * Max dictionary size.
-     */
-    private long maxDictionarySize = 3072;
-
-    /**
-     * @return Is V.44 compression enabled.
-     */
     public final boolean getEnableCompression() {
-        return enableCompression;
+        return algorithm != Compression.NONE;
     }
 
-    /**
-     * @param value
-     *            Is V.44 compression enabled.
-     */
     public final void setEnableCompression(final boolean value) {
-        enableCompression = value;
+        algorithm = value ? Compression.V44 : Compression.NONE;
     }
 
-    /**
-     * @return Default codeword size.
-     */
     public final int getDefaultCodewordSize() {
-        return defaultCodewordSize;
+        return v44.getDefaultCodewordSize();
     }
 
-    /**
-     * @param value
-     *            Default codeword size.
-     */
     public final void setDefaultCodewordSize(final int value) {
-        if (value < 6 || value > 120) {
-            throw new IllegalArgumentException(
-                    "The minimum allowed codeword size is 6 bytes.");
-        }
-        defaultCodewordSize = value;
+        v44.setDefaultCodewordSize(value);
     }
 
-    /**
-     * @return Default ordinal size.
-     */
     public final int getDefaultOrdinalSize() {
-        return defaultOrdinalSize;
+        return v44.getDefaultOrdinalSize();
     }
 
-    /**
-     * @param value
-     *            Default ordinal size.
-     */
     public final void setDefaultOrdinalSize(final int value) {
-        if (value < 7 || value > 8) {
-            throw new IllegalArgumentException(
-                    "The orginal size ranges from 7 to 8 bytes.");
-        }
-        defaultOrdinalSize = value;
+        v44.setDefaultOrdinalSize(value);
     }
 
-    /**
-     * @return Maximum number of codewords that can be processed.
-     */
     public final int getMaxCodewords() {
-        return maxCodewords;
+        return v44.getMaxCodewords();
     }
 
-    /**
-     * @param value
-     *            Maximum number of codewords that can be processed.
-     */
     public final void setMaxCodewords(final int value) {
-        if (value < 0 || value > 0xFFFF) {
-            throw new IllegalArgumentException(
-                    "The maximum codewords value must be between 0 and 65535.");
-        }
-        maxCodewords = value;
+        v44.setMaxCodewords(value);
     }
 
-    /**
-     * @return The maximum string length.
-     */
     public final MaximumStringLength getMaximumStringLength() {
-        return maximumStringLength;
+        return v44.getMaximumStringLength();
     }
 
-    /**
-     * @param value
-     *            The maximum string length.
-     */
-    public final void setMaximumStringLength(
-            final MaximumStringLength value) {
-        maximumStringLength = value;
+    public final void setMaximumStringLength(final MaximumStringLength value) {
+        v44.setMaximumStringLength(value);
     }
 
-    /**
-     * @return Max dictionary size.
-     */
     public final long getMaxDictionarySize() {
-        return maxDictionarySize;
+        return v44.getMaxDictionarySize();
     }
 
-    /**
-     * @param value
-     *            Max dictionary size.
-     */
     public final void setMaxDictionarySize(final long value) {
-        if (value < 0 || value > 0xFFFFFFFFL) {
-            throw new IllegalArgumentException(
-                    "The maximum dictionary size must be between 0 and 4294967295.");
-        }
-        maxDictionarySize = value;
+        v44.setMaxDictionarySize(value);
     }
 }

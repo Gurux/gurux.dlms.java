@@ -37,13 +37,13 @@ package gurux.dlms.push.listener.example;
 import java.util.List;
 import java.util.Map.Entry;
 
-import gurux.common.GXCommon;
-import gurux.common.IGXMediaListener;
-import gurux.common.MediaStateEventArgs;
-import gurux.common.PropertyChangedEventArgs;
-import gurux.common.ReceiveEventArgs;
-import gurux.common.TraceEventArgs;
-import gurux.common.enums.TraceLevel;
+import gurux.compression.GXCommon;
+import gurux.compression.IGXMediaListener;
+import gurux.compression.MediaStateEventArgs;
+import gurux.compression.PropertyChangedEventArgs;
+import gurux.compression.ReceiveEventArgs;
+import gurux.compression.TraceEventArgs;
+import gurux.compression.enums.TraceLevel;
 import gurux.dlms.GXByteBuffer;
 import gurux.dlms.GXDLMSTranslator;
 import gurux.dlms.GXReplyData;
@@ -158,7 +158,7 @@ public class GXDLMSPushListener implements IGXMediaListener, gurux.net.IGXNetLis
         try {
             synchronized (this) {
                 if (trace) {
-                    System.out.println("<- " + gurux.common.GXCommon.bytesToHex((byte[]) e.getData()));
+                    System.out.println("<- " + gurux.compression.GXCommon.bytesToHex((byte[]) e.getData()));
                 }
                 reply.set((byte[]) e.getData());
                 // Example handles only notify messages.

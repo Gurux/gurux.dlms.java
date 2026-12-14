@@ -341,7 +341,7 @@ public class GXDLMSCharge extends GXDLMSObject implements IGXDLMSBase {
      * @return Last collection time.
      */
     public final GXDateTime getLastCollectionTime() {
-        return lastCollectionTime;
+        return lastCollectionTime==null ? new GXDateTime(new java.util.Date(0)):lastCollectionTime;
     }
 
     /**
@@ -612,7 +612,7 @@ public class GXDLMSCharge extends GXDLMSObject implements IGXDLMSBase {
         case 9:
             return new GXBitString(ChargeConfiguration.toInteger(chargeConfiguration), 2);
         case 10:
-            return lastCollectionTime;
+            return lastCollectionTime==null ? new GXDateTime(new java.util.Date(0)):lastCollectionTime;
         case 11:
             return lastCollectionAmount;
         case 12:

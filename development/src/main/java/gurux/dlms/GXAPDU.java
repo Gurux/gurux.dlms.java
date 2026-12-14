@@ -362,7 +362,7 @@ final class GXAPDU {
         short len = data.getUInt8();
         if (data.size() - data.position() < len) {
             if (xml == null) {
-                throw new IllegalArgumentException("Not enough data.");
+                throw new GXDLMSInsufficientDataException(len, data.available());
             }
             xml.appendComment("Error: Invalid data size.");
         }
@@ -374,7 +374,7 @@ final class GXAPDU {
         len = data.getUInt8();
         if (data.size() - data.position() < len) {
             if (xml == null) {
-                throw new IllegalArgumentException("Not enough data.");
+                throw new GXDLMSInsufficientDataException(len, data.available());
             }
             xml.appendComment("Error: Invalid data size.");
         }
@@ -421,11 +421,13 @@ final class GXAPDU {
             if (tag != 0) {
                 // Return error if ciphering is not used.
                 if (xml == null && (cipher == null || cipher.getSecurity() != Security.AUTHENTICATION_ENCRYPTION)) {
-                    return SourceDiagnostic.APPLICATION_CONTEXT_NAME_NOT_SUPPORTED;
+                    throw new GXDLMSConfirmedServiceError(ConfirmedServiceError.INITIATE_ERROR,ServiceError.INITIATE,gurux.dlms.enums.Initiate.OTHER.getValue());
                 }
                 len = data.getUInt8();
                 byte[] tmp = new byte[len];
                 data.get(tmp);
+                if(settings.isServer() && xml==null && (settings.getCipher()==null || settings.getCipher().getSecurity()!=Security.AUTHENTICATION_ENCRYPTION || tmp.length!=(settings.getCipher().getSecuritySuite()==gurux.dlms.objects.enums.SecuritySuite.SUITE_2 ? 32:16)))
+                    throw new GXDLMSConfirmedServiceError(ConfirmedServiceError.INITIATE_ERROR,ServiceError.INITIATE,gurux.dlms.enums.Initiate.OTHER.getValue());
                 if (settings.getCipher() != null) {
                     settings.getCipher().setDedicatedKey(tmp);
                 }
@@ -716,7 +718,7 @@ final class GXAPDU {
         // Get length.
         int len = buff.getUInt8();
         if (buff.size() - buff.position() < len) {
-            throw new IllegalArgumentException("Encoding failed. Not enough data.");
+            throw new GXDLMSInsufficientDataException(len, buff.available());
         }
         if (buff.getUInt8() != 0x6) {
             throw new IllegalArgumentException("Encoding failed. Not an Object ID.");
@@ -733,7 +735,7 @@ final class GXAPDU {
                 xml.appendLine(TranslatorGeneralTags.APPLICATION_CONTEXT_NAME, "Value", "UNKNOWN");
                 return null;
             }
-            throw new IllegalArgumentException("Encoding failed. Invalid Application context name.");
+            throw new GXDLMSException(AssociationResult.PERMANENT_REJECTED,SourceDiagnostic.APPLICATION_CONTEXT_NAME_NOT_SUPPORTED);
         }
         byte name = tmp[6];
         if (xml != null) {
@@ -823,7 +825,7 @@ final class GXAPDU {
         int size = buff.size() - buff.position();
         if (len > size) {
             if (xml == null) {
-                throw new IllegalArgumentException("Not enough data.");
+                throw new GXDLMSInsufficientDataException(len, buff.available());
             }
             xml.appendComment("Error: Invalid data size.");
         }
@@ -862,9 +864,10 @@ final class GXAPDU {
         if (xml != null) {
             xml.appendLine(TranslatorTags.PROTOCOL_VERSION, "Value", settings.getProtocolVersion());
         } else {
-            if (!settings.getProtocolVersion().equals("100001")) {
+            if (settings.getProtocolVersion().isEmpty() || settings.getProtocolVersion().charAt(0)!='1') {
                 return AcseServiceProvider.NO_COMMON_ACSE_VERSION;
             }
+            settings.setProtocolVersion("1");
         }
         if (xml != null) {
             xml.appendLine(TranslatorTags.PROTOCOL_VERSION, "Value", settings.getProtocolVersion());
@@ -886,6 +889,10 @@ final class GXAPDU {
         byte[] tmp;
         while (buff.position() < buff.size()) {
             tag = buff.getUInt8();
+            if(settings.isServer() && xml==null && (tag==0xA2 || tag==0xA3 || tag==0xA4 || tag==0xA5 || tag==0xA8 ||
+                (tag==0xA9 && (settings.getAssignedAssociation()==null || settings.getAssignedAssociation().getUserList().isEmpty())))) {
+                int ignored=GXCommon.getObjectCount(buff);if(ignored>buff.available())throw new IllegalArgumentException("Invalid ACSE length.");buff.position(buff.position()+ignored);continue;
+            }
             switch (tag) {
             case BerType.CONTEXT | BerType.CONSTRUCTED | PduType.APPLICATION_CONTEXT_NAME:
                 if ((name = parseApplicationContextName(settings, buff, xml)) != null) {
@@ -977,6 +984,8 @@ final class GXAPDU {
                         throw ex;
                     }
                 }
+                if(settings.isServer() && xml==null && settings.getExpectedClientSystemTitle()!=null && !java.security.MessageDigest.isEqual(settings.getExpectedClientSystemTitle(),tmp))
+                    throw new GXDLMSException(AssociationResult.PERMANENT_REJECTED,SourceDiagnostic.CALLING_AP_TITLE_NOT_RECOGNIZED);
                 appendClientSystemTitleToXml(settings, xml);
                 break;
             // Server system title.
@@ -1163,6 +1172,7 @@ final class GXAPDU {
                     return e.getExceptionServiceError();
                 } catch (AEADBadTagException e) {
                     return ExceptionServiceError.DECIPHERING_ERROR;
+                } catch (GXDLMSConfirmedServiceError e) {throw e;
                 } catch (Exception e) {
                     if (xml == null) {
                         // Check result component. Some meters are returning
@@ -1573,3 +1583,4 @@ final class GXAPDU {
         GXCommon.insertObjectCount(data.size() - offset - 1, data, offset + 1);
     }
 }
+

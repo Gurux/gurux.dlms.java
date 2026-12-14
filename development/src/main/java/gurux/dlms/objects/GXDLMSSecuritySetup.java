@@ -1150,33 +1150,27 @@ public class GXDLMSSecuritySetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     private void keyTransfer(final GXDLMSSettings settings, final ValueEventArgs e) {
-        // if settings.Cipher is null non secure server is used.
-        // Keys are take in action after reply is generated.
+        java.util.Map<GlobalKeyType,byte[]> staged=new java.util.LinkedHashMap<GlobalKeyType,byte[]>();
         try {
-            for (Object tmp : (List<?>) e.getParameters()) {
-                List<?> item = (List<?>) tmp;
-                GlobalKeyType type = GlobalKeyType.values()[((Number) item.get(0)).intValue()];
-                byte[] data = (byte[]) item.get(1);
-                switch (type) {
-                case BROADCAST_ENCRYPTION:
-                    gbek = GXDLMSSecureClient.decrypt(settings.getKek(), data);
-                    break;
-                case UNICAST_ENCRYPTION:
-                    guek = GXDLMSSecureClient.decrypt(settings.getKek(), data);
-                    break;
-                case AUTHENTICATION:
-                    gak = GXDLMSSecureClient.decrypt(settings.getKek(), data);
-                    break;
-                case KEK:
-                    kek = GXDLMSSecureClient.decrypt(settings.getKek(), data);
-                    break;
-                default:
-                    e.setError(ErrorCode.INCONSISTENT_CLASS);
-                }
+            if(!(e.getParameters() instanceof List<?>) || ((List<?>)e.getParameters()).isEmpty())throw new IllegalArgumentException("Empty key batch.");
+            for(Object value:(List<?>)e.getParameters()) {
+                if(!(value instanceof List<?>) || ((List<?>)value).size()!=2)throw new IllegalArgumentException("Invalid key structure.");
+                List<?> item=(List<?>)value;int id=((Number)item.get(0)).intValue();
+                if(id<0 || id>3 || !(item.get(1) instanceof byte[]))throw new IllegalArgumentException("Invalid key identifier.");
+                GlobalKeyType type=GlobalKeyType.values()[id];if(staged.containsKey(type))throw new IllegalArgumentException("Duplicate key identifier.");
+                byte[] key=GXDLMSSecureClient.decrypt(settings.getKek(),(byte[])item.get(1));
+                if(key.length!=(getSecuritySuite()==SecuritySuite.SUITE_2 ? 32:16))throw new IllegalArgumentException("Invalid key length.");
+                staged.put(type,key);
             }
-        } catch (Exception ex) {
-            e.setError(ErrorCode.INCONSISTENT_CLASS);
+        }catch(Exception ex){e.setError(ErrorCode.INCONSISTENT_CLASS);return;}
+        for(java.util.Map.Entry<GlobalKeyType,byte[]> item:staged.entrySet())switch(item.getKey()) {
+            case UNICAST_ENCRYPTION:guek=item.getValue();break;
+            case BROADCAST_ENCRYPTION:gbek=item.getValue();break;
+            case AUTHENTICATION:gak=item.getValue();break;
+            case KEK:kek=item.getValue();break;
+            default:throw new IllegalStateException();
         }
+
     }
 
     private boolean isAssigned(final GXDLMSSettings settings) {
@@ -1219,6 +1213,7 @@ public class GXDLMSSecuritySetup extends GXDLMSObject implements IGXDLMSBase {
      * Server uses this method to apply new keys.
      */
     public final void applyKeys(final GXDLMSSettings settings, final ValueEventArgs e) {
+        if(e.getError()!=ErrorCode.OK)return;
         try {
             if (isAssigned(settings)) {
                 for (Object tmp : (List<?>) e.getParameters()) {
@@ -1228,6 +1223,7 @@ public class GXDLMSSecuritySetup extends GXDLMSObject implements IGXDLMSBase {
                     case UNICAST_ENCRYPTION:
                         if (e.getIndex() == 2) {
                             settings.getCipher().setBlockCipherKey(guek);
+                            settings.setEphemeralBlockCipherKey(guek);
 
                         } else {
                             settings.setEphemeralBlockCipherKey(guek);
@@ -1236,6 +1232,7 @@ public class GXDLMSSecuritySetup extends GXDLMSObject implements IGXDLMSBase {
                     case BROADCAST_ENCRYPTION:
                         if (e.getIndex() == 2) {
                             settings.getCipher().setBroadcastBlockCipherKey(gbek);
+                            settings.setEphemeralBroadcastBlockCipherKey(gbek);
                         } else {
                             settings.setEphemeralBroadcastBlockCipherKey(gbek);
                         }
@@ -1244,6 +1241,7 @@ public class GXDLMSSecuritySetup extends GXDLMSObject implements IGXDLMSBase {
                         // if settings.Cipher is null non secure server is used.
                         if (e.getIndex() == 2) {
                             settings.getCipher().setAuthenticationKey(gak);
+                            settings.setEphemeralAuthenticationKey(gak);
                         } else {
                             settings.setEphemeralAuthenticationKey(gak);
                         }

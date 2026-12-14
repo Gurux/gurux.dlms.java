@@ -595,8 +595,8 @@ public class GXDLMSPushSetup extends GXDLMSObject implements IGXDLMSBase {
             break;
         case 10:
             buff.setUInt8(DataType.ARRAY);
-            GXCommon.setObjectCount(pushProtectionParameters.length, buff);
-            for (GXPushProtectionParameters it : pushProtectionParameters) {
+            GXCommon.setObjectCount(pushProtectionParameters==null ? 0:pushProtectionParameters.length,buff);
+            for (GXPushProtectionParameters it : pushProtectionParameters==null ? new GXPushProtectionParameters[0]:pushProtectionParameters) {
                 buff.setUInt8(DataType.STRUCTURE);
                 buff.setUInt8(2);
                 GXCommon.setData(settings, buff, DataType.ENUM, it.getProtectionType().getValue());
@@ -634,12 +634,12 @@ public class GXDLMSPushSetup extends GXDLMSObject implements IGXDLMSBase {
         case 12:
             buff.setUInt8(DataType.STRUCTURE);
             GXCommon.setObjectCount(2, buff);
-            GXCommon.setData(settings, buff, DataType.DATETIME, confirmationParameters.getStartDate());
+            GXCommon.setData(settings, buff, DataType.DATETIME, confirmationParameters.getStartDate()==null ? new GXDateTime(new java.util.Date(0)):confirmationParameters.getStartDate());
             GXCommon.setData(settings, buff, DataType.UINT32, confirmationParameters.getInterval());
             ret = buff.array();
             break;
         case 13:
-            ret = lastConfirmationDateTime;
+            ret = lastConfirmationDateTime==null ? new GXDateTime(new java.util.Date(0)):lastConfirmationDateTime;
             break;
         default:
             ret = null;
@@ -951,7 +951,7 @@ public class GXDLMSPushSetup extends GXDLMSObject implements IGXDLMSBase {
             writer.writeElementString("PushClientSAP", pushClientSAP);
             if (pushProtectionParameters != null) {
                 writer.writeStartElement("PushProtectionParameters");
-                for (GXPushProtectionParameters it : pushProtectionParameters) {
+                for (GXPushProtectionParameters it : pushProtectionParameters==null ? new GXPushProtectionParameters[0]:pushProtectionParameters) {
                     writer.writeStartElement("Item");
                     writer.writeElementString("ProtectionType", it.getProtectionType().getValue());
                     writer.writeElementString("TransactionId", GXCommon.toHex(it.getTransactionId(), false));
@@ -978,7 +978,7 @@ public class GXDLMSPushSetup extends GXDLMSObject implements IGXDLMSBase {
             }
             if (version > 1) {
                 writer.writeElementString("PushOperationMethod", pushOperationMethod.getValue());
-                writer.writeElementString("ConfirmationParametersStartDate", confirmationParameters.getStartDate());
+                writer.writeElementString("ConfirmationParametersStartDate", confirmationParameters.getStartDate()==null ? new GXDateTime(new java.util.Date(0)):confirmationParameters.getStartDate());
                 writer.writeElementString("ConfirmationParametersInterval", confirmationParameters.getInterval());
                 writer.writeElementString("LastConfirmationDateTime", lastConfirmationDateTime);
             }

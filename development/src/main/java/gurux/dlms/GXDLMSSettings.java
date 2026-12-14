@@ -640,7 +640,21 @@ public class GXDLMSSettings {
         }
     }
 
+    int hdlcSequenceError;
+
     final boolean checkFrame(final short frame) {
+        if(server) {
+            hdlcSequenceError=0;
+            if(skipFrameCheck){receiverFrame=frame;if(frame==gurux.dlms.enums.Command.SNRM)resetFrameSequence();return true;}
+            if((frame&3)==3){if(frame==gurux.dlms.enums.Command.SNRM)resetFrameSequence();return true;}
+            int nextReceive=(((receiverFrame>>1)&7)+1)&7,nextSend=(((senderFrame>>1)&7)+1)&7;
+            if((frame&1)==0 && ((frame>>1)&7)==((receiverFrame>>1)&7))hdlcSequenceError=3;
+            else if(((frame>>5)&7)!=nextSend)hdlcSequenceError=2;
+            else if((frame&1)==0 && ((frame>>1)&7)!=nextReceive)hdlcSequenceError=1;
+            else if((frame&1)==0)receiverFrame=frame;
+            return true;
+        }
+
         // If notify
         if (frame == 0x13) {
             return true;
@@ -1047,6 +1061,7 @@ public class GXDLMSSettings {
 
     private void updateSecurity(byte[] systemTitle, GXDLMSSecuritySetup ss) {
         if (ss != null) {
+            expectedClientSystemTitle=ss.getClientSystemTitle()==null || ss.getClientSystemTitle().length==0 ? null:ss.getClientSystemTitle().clone();
             getCipher().setSecuritySuite(ss.getSecuritySuite());
             getCipher().setSecurityPolicy(ss.getSecurityPolicy());
             getCipher().setBlockCipherKey(ss.getGuek());
@@ -1125,6 +1140,7 @@ public class GXDLMSSettings {
         }
 
         assignedAssociation = value;
+        expectedClientSystemTitle=null;
         if (assignedAssociation != null) {
             proposedConformance = assignedAssociation.getXDLMSContextInfo().getConformance();
             maxServerPDUSize = assignedAssociation.getXDLMSContextInfo().getMaxReceivePduSize();
@@ -1343,6 +1359,8 @@ public class GXDLMSSettings {
     /*
      * @param value Frame check is skipped for some unit tests.
      */
+    final boolean isFrameCheckSkipped(){return skipFrameCheck;}
+
     final void setSkipFrameCheck(final boolean value) {
         skipFrameCheck = value;
     }
@@ -1639,6 +1657,21 @@ public class GXDLMSSettings {
         keys = value;
     }
 
+    private byte[] expectedClientSystemTitle;
+    /** Configured peer title, independent of the title received in AARQ. */
+    public byte[] getExpectedClientSystemTitle(){return expectedClientSystemTitle;}
+    private long expectedInvocationCounter;
+    /** Returns the next acceptable receive counter. */
+    public long getExpectedInvocationCounter() {
+        return invocationCounter!=null && invocationCounter.getValue() instanceof Number ? ((Number)invocationCounter.getValue()).longValue() : expectedInvocationCounter;
+    }
+    /** Updates the receive floor, including a linked COSEM counter when present. */
+    public void setExpectedInvocationCounter(long value) {
+        if(value<0 || value>0x100000000L)throw new IllegalArgumentException("Invalid invocation counter floor.");
+        expectedInvocationCounter=value;
+        if(invocationCounter!=null)invocationCounter.setValue(value);
+    }
+
     public GXDLMSData getInvocationCounter() {
         return invocationCounter;
     }
@@ -1813,3 +1846,4 @@ public class GXDLMSSettings {
         return compressionNotifier;
     }
 }
+

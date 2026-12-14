@@ -60,7 +60,7 @@ public class GXDLMSCoAPSetup extends GXDLMSObject implements IGXDLMSBase {
     /**
      * CoAP transport mode.
      */
-    private TransportMode transportMode;
+    private TransportMode transportMode = TransportMode.RELIABLE_UNRELIABLE;
 
     /**
      * The version of the DLMS/COSEM CoAP wrapper.
@@ -432,7 +432,7 @@ public class GXDLMSCoAPSetup extends GXDLMSObject implements IGXDLMSBase {
             ret = getProbingRate();
             break;
         case 10:
-            ret = getCoAPUriPath().getBytes();
+            ret = getCoAPUriPath() == null ? new byte[0] : getCoAPUriPath().getBytes(java.nio.charset.StandardCharsets.UTF_8);
             break;
         case 11:
             ret = transportMode.getValue();
@@ -567,3 +567,5 @@ public class GXDLMSCoAPSetup extends GXDLMSObject implements IGXDLMSBase {
         }
     }
 }
+
+

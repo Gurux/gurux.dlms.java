@@ -453,8 +453,8 @@ public class GXDLMSLimiter extends GXDLMSObject implements IGXDLMSBase {
         } else if (e.getIndex() == 9) {
             GXByteBuffer data = new GXByteBuffer();
             data.setUInt8((byte) DataType.ARRAY.getValue());
-            data.setUInt8((byte) emergencyProfileGroupIDs.length);
-            for (Object it : emergencyProfileGroupIDs) {
+            GXCommon.setObjectCount(emergencyProfileGroupIDs==null ? 0:emergencyProfileGroupIDs.length,data);
+            for (Object it : emergencyProfileGroupIDs==null ? new int[0]:emergencyProfileGroupIDs) {
                 GXCommon.setData(settings, data, DataType.UINT16, it);
             }
             return data.array();

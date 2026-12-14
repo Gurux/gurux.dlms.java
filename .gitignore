@@ -244,3 +244,4 @@ gurux.dlms.simulator.java/dependency-reduced-pom.xml
 *.pem
 /development/.vscode
 /.vscode
+/gurux.dlms.client.example.java/.vscode

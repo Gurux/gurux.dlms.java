@@ -1,0 +1,318 @@
+# --------------------------------------------------------------------------
+# Gurux Ltd
+#
+# Copyright (c) Gurux Ltd.
+#
+# This file is part of Gurux Device Framework.
+#
+# Commit: $Format:%H$
+# Date:   $Format:%cI$
+#
+# This software is available under either of the following licenses:
+#
+# 1. GNU General Public License, version 2 only (GPL-2.0-only).
+#    See the LICENSE file included with this distribution.
+#
+# 2. A commercial license granted by Gurux Ltd under a separate written
+#    agreement. Use under this option requires a valid commercial license
+#    and is governed by the terms of that agreement.
+#
+# If you have not obtained a commercial license from Gurux Ltd,
+# use of this software is governed by GPL-2.0-only.
+#
+# Commercial licensing: https://www.gurux.fi/
+#
+# SPDX-License-Identifier: GPL-2.0-only OR LicenseRef-Gurux-Commercial
+# --------------------------------------------------------------------------
+
+<#
+.SYNOPSIS
+Atomically reserves a Maven version and an annotated tag for an exact push SHA.
+.DESCRIPTION
+Run in an isolated CI checkout of SourceSha. A separate worktree updates the
+branch POM without replacing newer source files. The tag targets a child of the
+original source commit whose only changed file is the release POM. Both refs
+are pushed atomically. Reruns verify and reuse that recorded release.
+.PARAMETER Branch
+Publication branch, for example master or main.
+.PARAMETER SourceSha
+Exact commit from the push event. The initial checkout must match this SHA.
+.PARAMETER RepositoryPath
+Isolated checkout to operate on; defaults to the current directory.
+.PARAMETER PomPath
+Repository-relative library POM, using forward slashes; defaults to development/pom.xml.
+The path must stay inside the checkout. Examples are not part of the release.
+.PARAMETER CentralProbe
+Optional test seam returning an HTTP status for a URI. Production uses an HTTPS
+HEAD request; only 200 and 404 are accepted. No publishing is performed here.
+.PARAMETER Build
+Builds and signs with Maven before pushing new refs, or when resuming an upload.
+Tests are skipped; publishing is performed by a separate workflow step.
+.PARAMETER TempRoot
+Parent for the script's private temporary state directory.
+.OUTPUTS
+Version, Tag, Commit, Source and RepositoryPath for the verified release.
+#>
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory)] [string] $Branch,
+    [Parameter(Mandatory)] [ValidatePattern('^[0-9a-f]{40,64}$')] [string] $SourceSha,
+    [string] $RepositoryPath = (Get-Location).Path,
+    [ValidatePattern('^(?:[A-Za-z0-9_.-]+/)*pom\.xml$')]
+    [string] $PomPath = 'development/pom.xml',
+    [scriptblock] $CentralProbe,
+    [switch] $Build,
+    [string] $TempRoot = [IO.Path]::GetTempPath()
+)
+$ErrorActionPreference = 'Stop'
+$repository = (Resolve-Path -LiteralPath $RepositoryPath).ProviderPath
+if (($PomPath -split '/') -contains '..' -or ($PomPath -split '/') -contains '.') {
+    throw 'The library POM must be a repository-relative path without traversal.'
+}
+$versionScript = Join-Path $PSScriptRoot 'bump-pom-version.ps1'
+$state = Join-Path ([IO.Path]::GetFullPath($TempRoot)) ('gurux-release-' + [guid]::NewGuid().ToString('N'))
+$counter = Join-Path $state 'counter'
+$worktreeAdded = $false
+$prepared = $false
+$ownedCheckout = $false
+$createdTag = $null
+$marker = "Maven-Release-For: $Branch@$SourceSha"
+
+function Invoke-ReleaseGit {
+    <# Executes Git without a shell, returning output and the native exit status. #>
+    param([string[]] $Arguments, [string] $At = $repository, [switch] $AllowFailure)
+    $PSNativeCommandUseErrorActionPreference = $false
+    $output = & git -C $At @Arguments 2>&1
+    $code = $LASTEXITCODE
+    $text = ($output | Out-String).Trim().Replace("`r`n", "`n")
+    if ($code -ne 0 -and -not $AllowFailure) {
+        throw "Git $($Arguments[0]) failed: $text"
+    }
+    return [pscustomobject]@{ Code = $code; Text = $text }
+}
+
+function Get-ReleasePom {
+    <# Reads explicit project coordinates, version and a literal or property SCM tag. #>
+    param([string] $Path)
+    $settings = [Xml.XmlReaderSettings]::new()
+    $settings.DtdProcessing = [Xml.DtdProcessing]::Prohibit
+    $settings.XmlResolver = $null
+    $reader = [Xml.XmlReader]::Create($Path, $settings)
+    $doc = [Xml.XmlDocument]::new()
+    $doc.XmlResolver = $null
+    try {
+        $doc.Load($reader)
+    } finally {
+        $reader.Dispose()
+    }
+    $ns = [Xml.XmlNamespaceManager]::new($doc.NameTable)
+    $prefix = ''
+    if ($doc.DocumentElement.NamespaceURI) {
+        $ns.AddNamespace('m', $doc.DocumentElement.NamespaceURI)
+        $prefix = 'm:'
+    }
+    $root = '/' + $prefix + 'project/'
+    $version = $doc.SelectSingleNode($root + $prefix + 'version', $ns)
+    $group = $doc.SelectSingleNode($root + $prefix + 'groupId', $ns)
+    $artifact = $doc.SelectSingleNode($root + $prefix + 'artifactId', $ns)
+    $scm = $doc.SelectSingleNode($root + $prefix + 'scm/' + $prefix + 'tag', $ns)
+    if (-not $version -or -not $group -or -not $artifact -or -not $scm) {
+        throw 'Explicit project version, coordinates and scm/tag are required.'
+    }
+    $value = $version.InnerText.Trim()
+    if ($value -notmatch '^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-SNAPSHOT)?$') {
+        throw 'A numeric Maven version with optional -SNAPSHOT is required.'
+    }
+    $scmTag = $scm.InnerText.Trim()
+    if ($scmTag -match '^\$\{(?<name>[A-Za-z0-9_.-]+)\}$') {
+        $property = $doc.SelectSingleNode($root + $prefix + 'properties/' + $prefix + $Matches['name'], $ns)
+        if (-not $property) {
+            throw 'The scm/tag property must be defined in this POM.'
+        }
+        $scmTag = $property.InnerText.Trim()
+    }
+    $groupId = $group.InnerText.Trim()
+    $artifactId = $artifact.InnerText.Trim()
+    if ($groupId -notmatch '^[A-Za-z0-9_.-]+$' -or $artifactId -notmatch '^[A-Za-z0-9_.-]+$') {
+        throw 'Unsupported Maven coordinates.'
+    }
+    $developmentSuffix = '-SNAPSHOT'
+    return [pscustomobject]@{ Version = $value; DevelopmentSuffix = $developmentSuffix;
+        Group = $groupId; Artifact = $artifactId;
+        ScmTag = $scmTag; Line = (($value -split '\.')[0..1] -join '.') }
+}
+
+function Get-CentralReleaseStatus {
+    <# Probes Central, never treating a network error as an absent version. #>
+    param($Pom, [string] $Version)
+    $path = "$($Pom.Group.Replace('.', '/'))/$($Pom.Artifact)/$Version/$($Pom.Artifact)-$Version.pom"
+    $uri = "https://repo.maven.apache.org/maven2/$path"
+    if ($CentralProbe) {
+        $status = [int] (& $CentralProbe $uri)
+    } else {
+        $status = [int] (Invoke-WebRequest -Method Head -Uri $uri -SkipHttpErrorCheck -TimeoutSec 30).StatusCode
+    }
+    if ($status -notin @(200, 404)) {
+        throw "Unable to check Maven Central (HTTP $status)."
+    }
+    return $status
+}
+
+function Invoke-ReleaseBuild {
+    <# Builds and signs the exact release commit, without compiling or running tests or deploying. #>
+    if (-not $Build) {
+        return
+    }
+    Push-Location $repository
+    try {
+        $PSNativeCommandUseErrorActionPreference = $false
+        & mvn -f $PomPath --batch-mode --no-transfer-progress -Preleases clean verify '-Dmaven.test.skip=true' '-Dgpg.signer=bc' '-Dgpg.bestPractices=true' 2>&1 | ForEach-Object { Write-Host $_ }
+        if ($LASTEXITCODE -ne 0) {
+            throw 'The release build or signing failed; no new refs were pushed.'
+        }
+        if ((Invoke-ReleaseGit -Arguments @('status','--porcelain','--untracked-files=no')).Text) {
+            throw 'The build modified tracked source files.'
+        }
+    } finally {
+        Pop-Location
+    }
+}
+function Get-PreparedRelease {
+    <# Verifies tag identity, original parent, POM-only changes and SCM metadata. #>
+    param([string] $Commit, [string] $Version, $SourcePom)
+    if ($Version -notmatch '^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$') {
+        throw 'The recorded release version must not be a SNAPSHOT.'
+    }
+    $tag = "v$Version"
+    $type = (Invoke-ReleaseGit -Arguments @('cat-file','-t',"refs/tags/$tag")).Text
+    $target = (Invoke-ReleaseGit -Arguments @('rev-parse',"refs/tags/$tag^{commit}")).Text
+    if ($type -ne 'tag' -or $target -cne $Commit) {
+        throw 'The annotated release tag does not match the recorded commit.'
+    }
+    $annotation = (Invoke-ReleaseGit -Arguments @('for-each-ref','--format=%(contents)',"refs/tags/$tag")).Text
+    if (($annotation -split '\r?\n') -cnotcontains $marker) {
+        throw 'The release tag does not identify this source push.'
+    }
+    $parents = (Invoke-ReleaseGit -Arguments @('rev-list','--parents','-n','1',$Commit)).Text -split ' '
+    $changes = (Invoke-ReleaseGit -Arguments @('diff-tree','--no-commit-id','--name-only','-r',$SourceSha,$Commit)).Text
+    if ($parents.Count -ne 2 -or $parents[1] -cne $SourceSha -or $changes -cne $PomPath) {
+        throw 'The release commit must change only the POM of the original push.'
+    }
+    Invoke-ReleaseGit -Arguments @('checkout','--detach',$Commit) | Out-Null
+    $pom = Get-ReleasePom (Join-Path $repository $PomPath)
+    if ($pom.Version -cne $Version -or $pom.ScmTag -cne $tag -or
+            $pom.Group -cne $SourcePom.Group -or $pom.Artifact -cne $SourcePom.Artifact) {
+        throw 'The release POM does not match its tag, version or coordinates.'
+    }
+    return [pscustomobject]@{ Version = $Version; Tag = $tag; Commit = $Commit; Source = $SourceSha;
+        Published = ((Get-CentralReleaseStatus $pom $Version) -eq 200);
+        RepositoryPath = "$($pom.Group.Replace('.', '/'))/$($pom.Artifact)/$Version/$($pom.Artifact)-$Version.pom" }
+}
+
+try {
+    Invoke-ReleaseGit -Arguments @('check-ref-format',"refs/heads/$Branch") | Out-Null
+    if ((Invoke-ReleaseGit -Arguments @('rev-parse','HEAD')).Text -cne $SourceSha -or
+            (Invoke-ReleaseGit -Arguments @('status','--porcelain','--untracked-files=no')).Text) {
+        throw 'Start from a clean checkout of the exact source SHA.'
+    }
+    $ownedCheckout = $true
+    $sourcePom = Get-ReleasePom (Join-Path $repository $PomPath)
+    Invoke-ReleaseGit -Arguments @('config','user.name','github-actions[bot]') | Out-Null
+    Invoke-ReleaseGit -Arguments @('config','user.email','41898282+github-actions[bot]@users.noreply.github.com') | Out-Null
+    New-Item -ItemType Directory -Path $state | Out-Null
+    Invoke-ReleaseGit -Arguments @('fetch','--tags','origin',"refs/heads/$Branch") | Out-Null
+    Invoke-ReleaseGit -Arguments @('worktree','add','--detach',$counter,'FETCH_HEAD') | Out-Null
+    $worktreeAdded = $true
+    for ($attempt = 1; $attempt -le 5; $attempt++) {
+        Invoke-ReleaseGit -Arguments @('fetch','--tags','origin',"refs/heads/$Branch") | Out-Null
+        $tip = (Invoke-ReleaseGit -Arguments @('rev-parse','FETCH_HEAD')).Text
+        Invoke-ReleaseGit -Arguments @('checkout','--detach',$tip) -At $counter | Out-Null
+        $record = (Invoke-ReleaseGit -Arguments @('log',$tip,'--format=%H','--fixed-strings',"--grep=$marker",'-1')).Text
+        if ($record) {
+            $message = (Invoke-ReleaseGit -Arguments @('show','-s','--format=%B',$record)).Text
+            $commit = [regex]::Match($message,'(?m)^Maven-Release-Commit: ([0-9a-f]{40,64})$')
+            $version = [regex]::Match($message,'(?m)^Maven-Release-Version: ([0-9.]+)$')
+            if (-not $commit.Success -or -not $version.Success) {
+                throw 'An older reservation exists without a verified tag mapping; reconcile it manually.'
+            }
+            $result = Get-PreparedRelease $commit.Groups[1].Value $version.Groups[1].Value $sourcePom
+            if (-not $result.Published) {
+                Invoke-ReleaseBuild
+            }
+            $prepared = $true
+            return $result
+        }
+        $counterPom = Get-ReleasePom (Join-Path $counter $PomPath)
+        if ($counterPom.Line -cne $sourcePom.Line -or $counterPom.Group -cne $sourcePom.Group -or
+                $counterPom.Artifact -cne $sourcePom.Artifact) {
+            throw 'The source and publication branch must have the same release line and coordinates.'
+        }
+        $tags = (Invoke-ReleaseGit -Arguments @('tag','--list','v*')).Text -split '\r?\n'
+        $versions = @($sourcePom.Version) + @($tags | Where-Object { $_ -match '^v\d+\.\d+\.\d+$' } | ForEach-Object { $_.Substring(1) })
+        $version = $null
+        for ($candidate = 0; $candidate -lt 100; $candidate++) {
+            $version = & $versionScript -PomPath (Join-Path $counter $PomPath) -Release -ExistingVersions $versions
+            if ((Get-CentralReleaseStatus $sourcePom $version) -eq 404) {
+                break
+            }
+            $version = $null
+        }
+        if (-not $version) {
+            throw 'No unused release found within 100 patch increments.'
+        }
+        $tag = "v$version"
+        $next = & $versionScript -PomPath (Join-Path $counter $PomPath) -DryRun
+        & $versionScript -PomPath (Join-Path $counter $PomPath) -SetVersion "$next$($counterPom.DevelopmentSuffix)" -ScmTag HEAD | Out-Null
+        & $versionScript -PomPath (Join-Path $repository $PomPath) -SetVersion $version -ScmTag $tag | Out-Null
+        Invoke-ReleaseGit -Arguments @('add','--',$PomPath) | Out-Null
+        Invoke-ReleaseGit -Arguments @('commit','-m',"chore(release): $version",'-m',$marker,'--',$PomPath) | Out-Null
+        $releaseCommit = (Invoke-ReleaseGit -Arguments @('rev-parse','HEAD')).Text
+        Invoke-ReleaseGit -Arguments @('tag','-a',$tag,'-m',"Release $version",'-m',$marker) | Out-Null
+        $createdTag = $tag
+        $result = Get-PreparedRelease $releaseCommit $version $sourcePom
+        if ($result.Published) {
+            throw 'The version became published during preparation; retry this run.'
+        }
+        Invoke-ReleaseBuild
+        Invoke-ReleaseGit -Arguments @('add','--',$PomPath) -At $counter | Out-Null
+        $recordMessage = "$marker`nMaven-Release-Commit: $releaseCommit`nMaven-Release-Version: $version"
+        Invoke-ReleaseGit -Arguments @('commit','-m',"chore: reserve Maven release $version",'-m',$recordMessage,'--',$PomPath) -At $counter | Out-Null
+        $counterCommit = (Invoke-ReleaseGit -Arguments @('rev-parse','HEAD') -At $counter).Text
+        $push = Invoke-ReleaseGit -Arguments @('push','--atomic','origin',"${counterCommit}:refs/heads/$Branch","refs/tags/$tag") -AllowFailure
+        if ($push.Code -eq 0) {
+            $createdTag = $null
+            $prepared = $true
+            return $result
+        }
+        Write-Host "Atomic reservation attempt $attempt failed; retrying the latest branch."
+        Invoke-ReleaseGit -Arguments @('tag','-d',$tag) | Out-Null
+        $createdTag = $null
+        Invoke-ReleaseGit -Arguments @('checkout','--detach',$SourceSha) | Out-Null
+    }
+    throw 'Unable to push the atomic release reservation. Check branch/tag rules and retry.'
+} finally {
+    if (-not $prepared -and $ownedCheckout) {
+        if ($createdTag) {
+            Invoke-ReleaseGit -Arguments @('tag','-d',$createdTag) -AllowFailure | Out-Null
+        }
+        Invoke-ReleaseGit -Arguments @('restore','--source=HEAD','--staged','--worktree','--',$PomPath) -AllowFailure | Out-Null
+        Invoke-ReleaseGit -Arguments @('checkout','--detach',$SourceSha) -AllowFailure | Out-Null
+    }
+
+    $resolvedState = [IO.Path]::GetFullPath($state)
+    $resolvedTemp = [IO.Path]::GetFullPath($TempRoot).TrimEnd([IO.Path]::DirectorySeparatorChar) + [IO.Path]::DirectorySeparatorChar
+    if (-not $resolvedState.StartsWith($resolvedTemp,[StringComparison]::OrdinalIgnoreCase) -or
+            [IO.Path]::GetFileName($resolvedState) -notlike 'gurux-release-*') {
+        throw 'Refusing cleanup outside the owned release temporary directory.'
+    }
+    if ($worktreeAdded) {
+        $resolvedCounter = [IO.Path]::GetFullPath($counter)
+        if ($resolvedCounter -cne (Join-Path $resolvedState 'counter')) {
+            throw 'Refusing worktree cleanup outside the owned release state.'
+        }
+        Invoke-ReleaseGit -Arguments @('worktree','remove','--force',$resolvedCounter) -AllowFailure | Out-Null
+    }
+    if (Test-Path -LiteralPath $resolvedState) {
+        Remove-Item -LiteralPath $resolvedState -Recurse -Force
+    }
+}

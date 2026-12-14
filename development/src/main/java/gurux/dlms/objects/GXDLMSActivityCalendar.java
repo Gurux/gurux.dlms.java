@@ -431,7 +431,7 @@ public class GXDLMSActivityCalendar extends GXDLMSObject implements IGXDLMSBase 
         case 9:
             return getDayProfileTable(settings, dayProfileTablePassive);
         case 10:
-            return getTime();
+            return getTime()==null ? new GXDateTime(new java.util.Date(0)):getTime();
         default:
             e.setError(ErrorCode.READ_WRITE_DENIED);
             return null;

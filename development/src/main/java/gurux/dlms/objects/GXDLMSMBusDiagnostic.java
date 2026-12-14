@@ -307,7 +307,7 @@ public class GXDLMSMBusDiagnostic extends GXDLMSObject implements IGXDLMSBase {
             setTransmissions(0);
             setReceivedFrames(0);
             setFailedReceivedFrames(0);
-            setCaptureTime(null);
+            setCaptureTime(new GXCaptureTime());
         } else {
             e.setError(ErrorCode.READ_WRITE_DENIED);
         }
@@ -443,7 +443,7 @@ public class GXDLMSMBusDiagnostic extends GXDLMSObject implements IGXDLMSBase {
             // Add count
             GXCommon.setObjectCount(2, data);
             GXCommon.setData(settings, data, DataType.UINT8, getCaptureTime().getAttributeId());
-            GXCommon.setData(settings, data, DataType.DATETIME, getCaptureTime().getTimeStamp());
+            GXCommon.setData(settings, data, DataType.DATETIME, getCaptureTime().getTimeStamp() == null ? new GXDateTime(new java.util.Date(0)) : getCaptureTime().getTimeStamp());
             return data.array();
         }
         default:
@@ -581,7 +581,7 @@ public class GXDLMSMBusDiagnostic extends GXDLMSObject implements IGXDLMSBase {
         writer.writeElementString("FailedReceivedFrames", getFailedReceivedFrames());
         writer.writeStartElement("CaptureTime");
         writer.writeElementString("AttributeId", getCaptureTime().getAttributeId());
-        writer.writeElementString("TimeStamp", getCaptureTime().getTimeStamp());
+        writer.writeElementString("TimeStamp", getCaptureTime().getTimeStamp() == null ? new GXDateTime(new java.util.Date(0)) : getCaptureTime().getTimeStamp());
         writer.writeEndElement();
     }
 
@@ -589,3 +589,4 @@ public class GXDLMSMBusDiagnostic extends GXDLMSObject implements IGXDLMSBase {
     public final void postLoad(GXXmlReader reader) {
     }
 }
+

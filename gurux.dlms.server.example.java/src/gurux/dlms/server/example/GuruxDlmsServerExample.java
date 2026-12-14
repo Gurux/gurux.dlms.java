@@ -36,9 +36,9 @@ package gurux.dlms.server.example;
 
 import java.io.IOException;
 
-import gurux.common.GXCmdParameter;
-import gurux.common.GXCommon;
-import gurux.common.enums.TraceLevel;
+import gurux.compression.GXCmdParameter;
+import gurux.compression.GXCommon;
+import gurux.compression.enums.TraceLevel;
 import gurux.dlms.GXDLMSTranslator;
 import gurux.serial.GXSerial;
 

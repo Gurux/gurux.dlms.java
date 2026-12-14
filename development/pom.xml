@@ -5,30 +5,30 @@
   <version>4.0.98-SNAPSHOT</version>
   <packaging>jar</packaging>
   <name>gurux.dlms.java</name>
-  <url>http://www.gurux.fi</url>
+  <url>https://www.gurux.fi</url>
   <description>gurux.dlms.java package is used to communicate with DLMS devices.</description>
   <developers>
     <developer>
       <id>Gurux</id>
       <name>Gurux Ltd.</name>
       <email>gurux@gurux.fi</email>
-      <url>http://www.gurux.fi</url>
+      <url>https://www.gurux.fi</url>
       <organization>Gurux Ltd.</organization>
-      <organizationUrl>http://www.gurux.fi</organizationUrl>
+      <organizationUrl>https://www.gurux.fi</organizationUrl>
       <roles>
         <role>architect</role>
         <role>developer</role>
       </roles>
       <timezone>Europe/Helsinki</timezone>
       <properties>
-        <picUrl>http://www.gurux.fi/images/gurux-avatar.png</picUrl>
+        <picUrl>https://www.gurux.fi/images/gurux-avatar.png</picUrl>
       </properties>
     </developer>
   </developers>
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <maven.compiler.source>8</maven.compiler.source>
-    <maven.compiler.target>1.8</maven.compiler.target>
+    <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+    <maven.compiler.release>8</maven.compiler.release>
   </properties>
   <scm>
     <connection>scm:git:https://github.com/gurux/gurux.dlms.java.git</connection>
@@ -49,6 +49,19 @@
   </distributionManagement>
 
   <build>
+    <resources>
+      <resource>
+        <directory>src/main/resources</directory>
+      </resource>
+      <resource>
+        <directory>${project.basedir}/..</directory>
+        <targetPath>META-INF</targetPath>
+        <includes>
+          <include>LICENSE</include>
+          <include>LICENSES/LicenseRef-Gurux-Commercial</include>
+        </includes>
+      </resource>
+    </resources>
     <plugins>
       <!-- Generate javadoc. -->
       <plugin>
@@ -71,7 +84,7 @@
           <execution>
             <id>attach-sources</id>
             <goals>
-              <goal>jar</goal>
+              <goal>jar-no-fork</goal>
             </goals>
           </execution>
         </executions>
@@ -123,16 +136,16 @@
           </plugin>
           <!-- Deployment and release -->
           <plugin>
-          <groupId>org.sonatype.central</groupId>
-          <artifactId>central-publishing-maven-plugin</artifactId>
-          <version>0.9.0</version>
-          <extensions>true</extensions>
-          <configuration>
-            <publishingServerId>central</publishingServerId>
-            <autoPublish>true</autoPublish>
-            <waitUntil>published</waitUntil>
-          </configuration>
-        </plugin>
+            <groupId>org.sonatype.central</groupId>
+            <artifactId>central-publishing-maven-plugin</artifactId>
+            <version>0.9.0</version>
+            <extensions>true</extensions>
+            <configuration>
+              <publishingServerId>central</publishingServerId>
+              <autoPublish>true</autoPublish>
+              <waitUntil>published</waitUntil>
+            </configuration>
+          </plugin>
         </plugins>
       </build>
     </profile>
@@ -140,29 +153,25 @@
   <dependencies>
     <dependency>
       <groupId>org.gurux</groupId>
-      <artifactId>gurux.common</artifactId>
-      <version>1.0.17</version>
+      <artifactId>gurux.compression</artifactId>
+      <version>1.0.3</version>
+      <scope>test</scope>
     </dependency>
     <dependency>
       <groupId>junit</groupId>
       <artifactId>junit</artifactId>
-      <version>4.13.1</version>
+      <version>4.13.2</version>
       <scope>test</scope>
     </dependency>
-    <dependency>
-  <groupId>com.google.code.gson</groupId>
-  <artifactId>gson</artifactId>
-  <version>2.9.0</version>
-</dependency>
   </dependencies>
   <licenses>
     <license>
       <name>GNU General Public License, version 2</name>
-      <url>http://www.gnu.org/licenses/gpl-2.0.txt</url>
+      <url>https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt</url>
     </license>
   </licenses>
   <organization>
-    <url>http://www.gurux.fi</url>
+    <url>https://www.gurux.fi</url>
     <name>Gurux Ltd.</name>
   </organization>
 </project>

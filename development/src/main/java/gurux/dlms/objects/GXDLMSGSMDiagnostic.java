@@ -206,7 +206,7 @@ public class GXDLMSGSMDiagnostic extends GXDLMSObject implements IGXDLMSBase {
      * @return Date and time when the data have been last captured.
      */
     public final GXDateTime getCaptureTime() {
-        return captureTime;
+        return captureTime==null ? new GXDateTime(new java.util.Date(0)):captureTime;
     }
 
     /**
@@ -364,7 +364,7 @@ public class GXDLMSGSMDiagnostic extends GXDLMSObject implements IGXDLMSBase {
             }
             return bb.array();
         case 8:
-            return captureTime;
+            return captureTime==null ? new GXDateTime(new java.util.Date(0)):captureTime;
         default:
             e.setError(ErrorCode.READ_WRITE_DENIED);
         }

@@ -1,36 +1,29 @@
-//
 // --------------------------------------------------------------------------
-//  Gurux Ltd
-// 
+// Gurux Ltd
 //
+// Copyright (c) Gurux Ltd.
 //
-// Filename:        $HeadURL$
+// This file is part of Gurux Device Framework.
 //
-// Version:         $Revision$,
-//                  $Date$
-//                  $Author$
+// Commit: $Format:%H$
+// Date:   $Format:%cI$
 //
-// Copyright (c) Gurux Ltd
+// This software is available under either of the following licenses:
 //
-//---------------------------------------------------------------------------
+// 1. GNU General Public License, version 2 only (GPL-2.0-only).
+//    See the LICENSE file included with this distribution.
 //
-//  DESCRIPTION
+// 2. A commercial license granted by Gurux Ltd under a separate written
+//    agreement. Use under this option requires a valid commercial license
+//    and is governed by the terms of that agreement.
 //
-// This file is a part of Gurux Device Framework.
+// If you have not obtained a commercial license from Gurux Ltd,
+// use of this software is governed by GPL-2.0-only.
 //
-// Gurux Device Framework is Open Source software; you can redistribute it
-// and/or modify it under the terms of the GNU General Public License 
-// as published by the Free Software Foundation; version 2 of the License.
-// Gurux Device Framework is distributed in the hope that it will be useful,
-// but WITHOUT ANY WARRANTY; without even the implied warranty of 
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. 
-// See the GNU General Public License for more details.
+// Commercial licensing: https://www.gurux.fi/
 //
-// More information of Gurux products: https://www.gurux.org
-//
-// This code is licensed under the GNU General Public License v2. 
-// Full text may be retrieved at http://www.gnu.org/licenses/gpl-2.0.txt
-//---------------------------------------------------------------------------
+// SPDX-License-Identifier: GPL-2.0-only OR LicenseRef-Gurux-Commercial
+// --------------------------------------------------------------------------
 
 package gurux.dlms;
 
@@ -59,6 +52,7 @@ import javax.crypto.BadPaddingException;
 import javax.crypto.IllegalBlockSizeException;
 import javax.crypto.NoSuchPaddingException;
 
+import gurux.dlms.compression.GXCompressionOptions;
 import gurux.dlms.compression.IGXCompressionNotifier;
 import gurux.dlms.enums.AccessMode;
 import gurux.dlms.enums.AccessMode3;
@@ -1069,6 +1063,13 @@ public class GXDLMSClient {
         return method(0xFA00, ObjectType.ASSOCIATION_SHORT_NAME, 8, challenge, DataType.OCTET_STRING);
     }
 
+    /**
+     * Converts a P1363 signature into a DER sequence of positive integers.
+     *
+     * @param sig Signature engine associated with the signature.
+     * @param signature Concatenated fixed-width r and s values.
+     * @return Newly allocated DER representation.
+     */
     private static byte[] p1363ToDer(final Signature sig, final byte[] signature) {
         int partLength = signature.length / 2;
 
@@ -1083,10 +1084,10 @@ public class GXDLMSClient {
         out.write(sequenceLength);
         out.write(0x02);
         out.write(r.length);
-        out.writeBytes(r);
+        out.write(r, 0, r.length);
         out.write(0x02);
         out.write(s.length);
-        out.writeBytes(s);
+        out.write(s, 0, s.length);
         return out.toByteArray();
     }
 
@@ -1787,9 +1788,10 @@ public class GXDLMSClient {
         }
         GXDataInfo info = new GXDataInfo();
         info.setType(type);
-        Object ret = GXCommon.getData(settings, new GXByteBuffer(value), info);
+        GXByteBuffer data = new GXByteBuffer(value);
+        Object ret = GXCommon.getData(settings, data, info);
         if (!info.isComplete()) {
-            throw new IllegalArgumentException("Change type failed. Not enought data.");
+            throw new GXDLMSInsufficientDataException(GXCommon.getObjectCount(data), data.available());
         }
         return ret;
     }
@@ -2954,8 +2956,8 @@ public class GXDLMSClient {
         if (sort == null) {
             sort = pg.getCaptureObjects().get(0).getKey();
         }
-        String ln = "0.0.1.0.0.255";
-        ObjectType type = ObjectType.CLOCK;
+        String ln = sort.getLogicalName();
+        ObjectType type = sort.getObjectType();
         ClockType clockType = ClockType.CLOCK;
         // If Unix time is used.
         if (sort instanceof GXDLMSData) {
@@ -3883,5 +3885,15 @@ public class GXDLMSClient {
      */
     public boolean isPreEstablishedConnection() {
         return settings.getPreEstablishedSystemTitle() != null;
+    }
+
+    /** @return Compression settings for protected messages. */
+    public GXCompressionOptions getCompressionOptions() {
+        return getSettings().getCompressionOptions();
+    }
+
+    /** Sets the compression settings for protected messages. */
+    public void setCompressionOptions(final GXCompressionOptions value) {
+        getSettings().setCompressionOptions(value);
     }
 }

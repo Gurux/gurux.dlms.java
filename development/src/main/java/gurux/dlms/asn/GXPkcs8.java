@@ -1,9 +1,35 @@
-//
 // --------------------------------------------------------------------------
-//  Gurux Ltd
+// Gurux Ltd
+//
+// Copyright (c) Gurux Ltd.
+//
+// This file is part of Gurux Device Framework.
+//
+// Commit: $Format:%H$
+// Date:   $Format:%cI$
+//
+// This software is available under either of the following licenses:
+//
+// 1. GNU General Public License, version 2 only (GPL-2.0-only).
+//    See the LICENSE file included with this distribution.
+//
+// 2. A commercial license granted by Gurux Ltd under a separate written
+//    agreement. Use under this option requires a valid commercial license
+//    and is governed by the terms of that agreement.
+//
+// If you have not obtained a commercial license from Gurux Ltd,
+// use of this software is governed by GPL-2.0-only.
+//
+// Commercial licensing: https://www.gurux.fi/
+//
+// SPDX-License-Identifier: GPL-2.0-only OR LicenseRef-Gurux-Commercial
+// --------------------------------------------------------------------------
+
 package gurux.dlms.asn;
 
 import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
@@ -154,6 +180,13 @@ public class GXPkcs8 {
         return cert;
     }
 
+    /**
+     * Parses the encoded key and initializes this instance.
+     *
+     * @param data DER-encoded PKCS #8 private key.
+     * @throws IllegalArgumentException If the key encoding cannot be parsed.
+     * @throws IllegalStateException If the key algorithm is unsupported.
+     */
     private void init(final byte[] data) {
         rawData = data;
         GXAsn1Sequence seq = (GXAsn1Sequence) GXAsn1Converter.fromByteArray(data);
@@ -196,7 +229,7 @@ public class GXPkcs8 {
                     algorithm.toString().substring(0, 2) + "key factory not present in runtime");
         }
         try {
-            PKCS8EncodedKeySpec ecpks = new PKCS8EncodedKeySpec(data, tmp.get(0).toString());
+            PKCS8EncodedKeySpec ecpks = new PKCS8EncodedKeySpec(data);
             privateKey = eckf.generatePrivate(ecpks);
             tmp = (List<?>) seq.get(2);
             privateKey = GXAsn1Converter.getPrivateKey((byte[]) tmp.get(1));
@@ -272,7 +305,7 @@ public class GXPkcs8 {
     }
 
     /**
-     * Load private key from the PEM file.
+     * Loads a private key from a UTF-8 PEM file. Malformed UTF-8 is rejected.
      * 
      * @param path
      *            File path.
@@ -281,7 +314,8 @@ public class GXPkcs8 {
      *             IO exception.
      */
     public static GXPkcs8 load(final Path path) throws IOException {
-        return GXPkcs8.fromPem(Files.readString(path));
+        return GXPkcs8.fromPem(StandardCharsets.UTF_8.newDecoder()
+                .decode(ByteBuffer.wrap(Files.readAllBytes(path))).toString());
     }
 
     /**

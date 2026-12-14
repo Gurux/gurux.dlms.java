@@ -349,7 +349,7 @@ public class GXDLMSParameterMonitor extends GXDLMSObject implements IGXDLMSBase 
             GXByteBuffer data = new GXByteBuffer();
             data.setUInt8(DataType.STRUCTURE.getValue());
             data.setUInt8(4);
-            if (changedParameter == null) {
+            if (changedParameter == null || changedParameter.getTarget()==null) {
                 GXCommon.setData(settings, data, DataType.UINT16, 0);
                 GXCommon.setData(settings, data, DataType.OCTET_STRING,
                         new byte[] { 0, 0, 0, 0, 0, 0 });

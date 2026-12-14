@@ -1,0 +1,20 @@
+# Keep the COSEM regression tests visible despite the parent test/ exclusion.
+!/src/test/
+/src/test/*
+!/src/test/java/
+/src/test/java/*
+!/src/test/java/gurux/
+/src/test/java/gurux/*
+!/src/test/java/gurux/dlms/
+/src/test/java/gurux/dlms/*
+!/src/test/java/gurux/dlms/CosemObjectCoverageTest.java
+!/src/test/java/gurux/dlms/CompressionTest.java
+!/src/test/java/gurux/dlms/DataInterfaceObjectsTest.java
+!/src/test/java/gurux/dlms/NamingCompatibilityTest.java
+!/src/test/java/gurux/dlms/PlcObjectsTest.java
+!/src/test/java/gurux/dlms/objects/
+/src/test/java/gurux/dlms/objects/*
+!/src/test/java/gurux/dlms/objects/WirelessObjectsTest.java
+!/src/test/java/gurux/dlms/Java8CompatibilityTest.java
+!/src/test/java/gurux/dlms/MeterSuite0ParityTest.java
+!/src/test/java/gurux/dlms/MeterStorageParityTest.java

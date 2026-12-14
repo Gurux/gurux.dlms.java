@@ -467,7 +467,7 @@ public class GXByteBuffer {
      */
     public final short getUInt8(final int index) {
         if (index >= size) {
-            throw new IllegalArgumentException("getUInt8");
+            throw new GXDLMSInsufficientDataException(1, size - index);
         }
         return (short) (data[index] & 0xFF);
     }
@@ -497,7 +497,7 @@ public class GXByteBuffer {
      */
     public final int getUInt16(final int index) {
         if (index + 2 > size) {
-            throw new IllegalArgumentException("getUInt16");
+            throw new GXDLMSInsufficientDataException(2, size - index);
         }
         return ((data[index] & 0xFF) << 8) | (data[index + 1] & 0xFF);
     }
@@ -545,7 +545,7 @@ public class GXByteBuffer {
 
     public final int getInt32(final int index) {
         if (index + 4 > size) {
-            throw new IllegalArgumentException("getUInt32");
+            throw new GXDLMSInsufficientDataException(4, size - index);
         }
         return (data[index] & 0xFF) << 24 | (data[index + 1] & 0xFF) << 16 | (data[index + 2] & 0xFF) << 8
                 | (data[index + 3] & 0xFF);
@@ -560,7 +560,7 @@ public class GXByteBuffer {
      */
     public final int getUInt24(final int index) {
         if (index + 3 > size) {
-            throw new IllegalArgumentException("getUInt24");
+            throw new GXDLMSInsufficientDataException(3, size - index);
         }
         return (data[index] & 0xFF) << 16 | (data[index + 1] & 0xFF) << 8 | (data[index + 2] & 0xFF);
     }
@@ -574,7 +574,7 @@ public class GXByteBuffer {
      */
     public final long getUInt32(final int index) {
         if (index + 4 > size) {
-            throw new IllegalArgumentException("getUInt32");
+            throw new GXDLMSInsufficientDataException(4, size - index);
         }
         long value = data[index] & 0xFF;
         value = value << 24;
@@ -615,6 +615,9 @@ public class GXByteBuffer {
      * @return Int64 value.
      */
     public final long getInt64(final int index) {
+        if (index + 8 > size) {
+            throw new GXDLMSInsufficientDataException(8, size - index);
+        }
         long value = (long) (data[index] & 0xFF) << 56;
         value |= (long) (data[index + 1] & 0xFF) << 48;
         value |= (long) (data[index + 2] & 0xFF) << 40;
@@ -737,7 +740,7 @@ public class GXByteBuffer {
      */
     public final String getString(final int index, final int count, final String charsetName) {
         if (index + count > size) {
-            throw new IllegalArgumentException("getString");
+            throw new GXDLMSInsufficientDataException(count, size - index);
         }
         try {
             byte[] tmp = subArray(index, count);
@@ -882,7 +885,7 @@ public class GXByteBuffer {
      */
     public final void get(final byte[] target) {
         if (size - position < target.length) {
-            throw new IllegalArgumentException("get");
+            throw new GXDLMSInsufficientDataException(target.length, size - position);
         }
         System.arraycopy(getData(), position, target, 0, target.length);
         position += target.length;

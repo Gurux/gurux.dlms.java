@@ -43,6 +43,7 @@ import javax.crypto.BadPaddingException;
 import javax.crypto.IllegalBlockSizeException;
 import javax.crypto.NoSuchPaddingException;
 
+import gurux.dlms.compression.GXCompressionOptions;
 import gurux.dlms.enums.Authentication;
 import gurux.dlms.enums.Conformance;
 import gurux.dlms.enums.InterfaceType;
@@ -496,4 +497,14 @@ public abstract class GXDLMSServer {
      */
     protected abstract void action(ValueEventArgs[] args);
 
+
+    /** @return Compression settings for protected messages. */
+    public GXCompressionOptions getCompressionOptions() {
+        return getSettings().getCompressionOptions();
+    }
+
+    /** Sets the compression settings for protected messages. */
+    public void setCompressionOptions(final GXCompressionOptions value) {
+        getSettings().setCompressionOptions(value);
+    }
 }

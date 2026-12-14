@@ -42,13 +42,13 @@ import java.util.Set;
 
 import javax.xml.stream.XMLStreamException;
 
-import gurux.common.IGXMedia;
-import gurux.common.IGXMediaListener;
-import gurux.common.MediaStateEventArgs;
-import gurux.common.PropertyChangedEventArgs;
-import gurux.common.ReceiveEventArgs;
-import gurux.common.TraceEventArgs;
-import gurux.common.enums.TraceLevel;
+import gurux.compression.IGXMedia;
+import gurux.compression.IGXMediaListener;
+import gurux.compression.MediaStateEventArgs;
+import gurux.compression.PropertyChangedEventArgs;
+import gurux.compression.ReceiveEventArgs;
+import gurux.compression.TraceEventArgs;
+import gurux.compression.enums.TraceLevel;
 import gurux.dlms.GXCryptoKeyParameter;
 import gurux.dlms.GXDLMSConnectionEventArgs;
 import gurux.dlms.GXDLMSTranslator;
@@ -320,7 +320,7 @@ public class GXDLMSMeter extends GXDLMSSecureServer3 implements IGXMediaListener
         try {
             synchronized (this) {
                 if (Trace == TraceLevel.VERBOSE && this.getConnectionState() != ConnectionState.NONE) {
-                    System.out.println("RX:\t" + gurux.common.GXCommon.bytesToHex((byte[]) e.getData()));
+                    System.out.println("RX:\t" + gurux.compression.GXCommon.bytesToHex((byte[]) e.getData()));
                 }
                 GXServerReply sr = new GXServerReply((byte[]) e.getData());
                 do {
@@ -331,7 +331,7 @@ public class GXDLMSMeter extends GXDLMSSecureServer3 implements IGXMediaListener
                     // server or client address.
                     if (sr.getReply() != null) {
                         if (Trace == TraceLevel.VERBOSE) {
-                            System.out.println("TX:\t" + gurux.common.GXCommon.bytesToHex(sr.getReply()));
+                            System.out.println("TX:\t" + gurux.compression.GXCommon.bytesToHex(sr.getReply()));
                         }
                         Media.send(sr.getReply(), e.getSenderInfo());
                         sr.setData(null);

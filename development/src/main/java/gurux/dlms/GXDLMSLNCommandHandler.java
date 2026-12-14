@@ -1,4 +1,32 @@
+// --------------------------------------------------------------------------
+// Gurux Ltd
+//
+// Copyright (c) Gurux Ltd.
+//
+// This file is part of Gurux Device Framework.
+//
+// Commit: $Format:%H$
+// Date:   $Format:%cI$
+//
+// This software is available under either of the following licenses:
+//
+// 1. GNU General Public License, version 2 only (GPL-2.0-only).
+//    See the LICENSE file included with this distribution.
+//
+// 2. A commercial license granted by Gurux Ltd under a separate written
+//    agreement. Use under this option requires a valid commercial license
+//    and is governed by the terms of that agreement.
+//
+// If you have not obtained a commercial license from Gurux Ltd,
+// use of this software is governed by GPL-2.0-only.
+//
+// Commercial licensing: https://www.gurux.fi/
+//
+// SPDX-License-Identifier: GPL-2.0-only OR LicenseRef-Gurux-Commercial
+// --------------------------------------------------------------------------
 package gurux.dlms;
+import gurux.dlms.enums.ExceptionStateError;
+import gurux.dlms.enums.ExceptionServiceError;
 
 import java.security.InvalidAlgorithmParameterException;
 import java.security.InvalidKeyException;
@@ -15,6 +43,8 @@ import javax.crypto.IllegalBlockSizeException;
 import javax.crypto.NoSuchPaddingException;
 
 import gurux.dlms.enums.AccessMode;
+import gurux.dlms.enums.Authentication;
+import gurux.dlms.enums.Conformance;
 import gurux.dlms.enums.AccessMode3;
 import gurux.dlms.enums.AccessServiceCommandType;
 import gurux.dlms.enums.Command;
@@ -51,9 +81,9 @@ final class GXDLMSLNCommandHandler {
             throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,
             InvalidAlgorithmParameterException, IllegalBlockSizeException, BadPaddingException, SignatureException {
         // Return error if connection is not established.
-        if (xml == null && (settings.getConnected() & ConnectionState.DLMS) == 0 && cipheredCommand == Command.NONE) {
-            replyData.set(GXDLMSServerBase.generateConfirmedServiceError(ConfirmedServiceError.INITIATE_ERROR,
-                    ServiceError.SERVICE, Service.UNSUPPORTED.getValue()));
+        if (xml == null && (settings.getConnected() & ConnectionState.DLMS) == 0 && (cipheredCommand == Command.NONE || settings.getAssignedAssociation()!=null && settings.getAssignedAssociation().getAssociationStatus()!=gurux.dlms.objects.enums.AssociationStatus.ASSOCIATED)) {
+            if(GXDLMS.useHdlc(settings.getInterfaceType())) replyData.set(GXCommon.LLC_REPLY_BYTES);
+            replyData.setUInt8(Command.EXCEPTION_RESPONSE);replyData.setUInt8(ExceptionStateError.SERVICE_NOT_ALLOWED.getValue());replyData.setUInt8(ExceptionServiceError.SERVICE_NOT_SUPPORTED.getValue());
             return;
         }
         // Get type.
@@ -104,9 +134,9 @@ final class GXDLMSLNCommandHandler {
             final GXByteBuffer data, final GXByteBuffer replyData, final GXDLMSTranslatorStructure xml,
             final int cipheredCommand) throws Exception {
         // Return error if connection is not established.
-        if (xml == null && (settings.getConnected() & ConnectionState.DLMS) == 0 && cipheredCommand == Command.NONE) {
-            replyData.set(GXDLMSServerBase.generateConfirmedServiceError(ConfirmedServiceError.INITIATE_ERROR,
-                    ServiceError.SERVICE, Service.UNSUPPORTED.getValue()));
+        if (xml == null && (settings.getConnected() & ConnectionState.DLMS) == 0 && (cipheredCommand == Command.NONE || settings.getAssignedAssociation()!=null && settings.getAssignedAssociation().getAssociationStatus()!=gurux.dlms.objects.enums.AssociationStatus.ASSOCIATED)) {
+            if(GXDLMS.useHdlc(settings.getInterfaceType())) replyData.set(GXCommon.LLC_REPLY_BYTES);
+            replyData.setUInt8(Command.EXCEPTION_RESPONSE);replyData.setUInt8(ExceptionStateError.SERVICE_NOT_ALLOWED.getValue());replyData.setUInt8(ExceptionServiceError.SERVICE_NOT_SUPPORTED.getValue());
             return;
         }
         // Get type.
@@ -145,6 +175,7 @@ final class GXDLMSLNCommandHandler {
             }
             GXDLMS.getLNPdu(p, replyData);
         } catch (Exception ex) {
+            if (xml!=null) {throw new IllegalArgumentException(ex.getMessage(),ex);}
             LOGGER.log(Level.SEVERE, ex.getMessage());
             GXDLMS.getLNPdu(new GXDLMSLNParameters(settings, invoke, Command.SET_RESPONSE, type, null, null,
                     ErrorCode.READ_WRITE_DENIED.getValue(), cipheredCommand), replyData);
@@ -253,7 +284,7 @@ final class GXDLMSLNCommandHandler {
                     // Handle default Association LN read as a special case.
                     if ((obj instanceof GXDLMSAssociationLogicalName || obj instanceof GXDLMSAssociationShortName)
                             && attributeIndex == 1) {
-                        GXDLMS.appendData(obj, attributeIndex, bb, new byte[] { 0, 0, 40, 0, 0, (byte) 255 });
+                        GXDLMS.appendData(obj, attributeIndex, bb, ln);
                     } else {
                         if (obj instanceof GXDLMSProfileGeneric && attributeIndex == 2) {
                             DataType dt;
@@ -676,6 +707,7 @@ final class GXDLMSLNCommandHandler {
                 short attributeIndex = data.getUInt8();
                 // AccessSelection
                 int selection = data.getUInt8();
+                if (selection>1) {throw new IllegalArgumentException("Invalid access selection presence.");}
                 int selector = 0;
                 Object parameters = null;
                 if (selection != 0) {
@@ -716,7 +748,9 @@ final class GXDLMSLNCommandHandler {
                     }
                 }
             }
+            int descriptorCount=cnt;
             cnt = GXCommon.getObjectCount(data);
+            if (cnt!=descriptorCount) {throw new IllegalArgumentException("SET descriptor and value counts differ.");}
             if (xml != null) {
                 xml.appendEndTag(TranslatorTags.ATTRIBUTE_DESCRIPTOR_LIST);
                 xml.appendStartTag(TranslatorTags.VALUE_LIST, "Qty", xml.integerToHex(cnt, 2));
@@ -741,9 +775,7 @@ final class GXDLMSLNCommandHandler {
                 xml.appendEndTag(TranslatorTags.VALUE_LIST);
             }
         } catch (Exception ex) {
-            if (xml == null) {
-                throw ex;
-            }
+            throw ex;
         }
     }
 
@@ -768,7 +800,7 @@ final class GXDLMSLNCommandHandler {
         if (type == ActionRequestType.NORMAL) {
             byte selection = (byte) data.getUInt8();
             if (xml != null) {
-                xml.appendStartTag(Command.METHOD_REQUEST);
+                
                 appendMethodDescriptor(xml, ci, ln, id);
                 if (selection != 0) {
                     // MethodInvocationParameters
@@ -821,10 +853,10 @@ final class GXDLMSLNCommandHandler {
         }
 
         GXDLMSObject obj = settings.getObjects().findByLN(ot, GXCommon.toLogicalName(ln));
-        if ((settings.getConnected() & ConnectionState.DLMS) == 0 && cipheredCommand == Command.NONE
+        if ((settings.getConnected() & ConnectionState.DLMS) == 0 && (cipheredCommand == Command.NONE || settings.getAssignedAssociation()!=null && settings.getAssignedAssociation().getAssociationStatus()!=gurux.dlms.objects.enums.AssociationStatus.ASSOCIATED)
                 && (ci != ObjectType.ASSOCIATION_LOGICAL_NAME.getValue() || id != 1)) {
-            replyData.set(GXDLMSServerBase.generateConfirmedServiceError(ConfirmedServiceError.INITIATE_ERROR,
-                    ServiceError.SERVICE, Service.UNSUPPORTED.getValue()));
+            if(GXDLMS.useHdlc(settings.getInterfaceType())) replyData.set(GXCommon.LLC_REPLY_BYTES);
+            replyData.setUInt8(Command.EXCEPTION_RESPONSE);replyData.setUInt8(ExceptionStateError.SERVICE_NOT_ALLOWED.getValue());replyData.setUInt8(ExceptionServiceError.SERVICE_NOT_SUPPORTED.getValue());
             return;
         }
         if (obj == null) {
@@ -839,7 +871,7 @@ final class GXDLMSLNCommandHandler {
             }
             e = new ValueEventArgs(server, obj, id, 0, parameters);
             e.setInvokeId(invokeId);
-            if (server.notifyGetMethodAccess(e) == 0) {
+            if (server.notifyGetMethodAccess(e) == 0 || (!settings.getNegotiatedConformance().contains(Conformance.ACTION) && !(ot==ObjectType.ASSOCIATION_LOGICAL_NAME && id==1 && settings.getAuthentication().getValue()>Authentication.LOW.getValue()))) {
                 error = ErrorCode.READ_WRITE_DENIED;
             } else {
                 try {
@@ -849,7 +881,8 @@ final class GXDLMSLNCommandHandler {
                     } else {
                         server.notifyAction(new ValueEventArgs[] { e });
                         byte[] actionReply;
-                        if (e.getHandled()) {
+                        if(e.getError()!=ErrorCode.OK) { actionReply=null; }
+                        else if (e.getHandled()) {
                             actionReply = (byte[]) e.getValue();
                         } else {
                             actionReply = obj.invoke(settings, e);
@@ -1018,12 +1051,12 @@ final class GXDLMSLNCommandHandler {
             methodRequest(settings, type, invokeId, server, data, connectionInfo, replyData, xml, cipheredCommand);
             break;
         case ActionRequestType.NEXT_BLOCK:
-            methodRequestNextDataBlock(settings, invokeId, server, data, replyData, xml, false, cipheredCommand);
+            if (xml!=null) {xml.appendLine(TranslatorTags.BLOCK_NUMBER,null,xml.integerToHex(data.getUInt32(),8));}else {methodRequestNextDataBlock(settings, invokeId, server, data, replyData, xml, false, cipheredCommand);}
             break;
         case ActionRequestType.WITH_LIST:
             throw new IllegalArgumentException("Invalid Command.");
         case ActionRequestType.WITH_BLOCK:
-            throw new IllegalArgumentException("Invalid Command.");
+if (xml==null) {throw new IllegalArgumentException("Invalid Command.");}xml.appendStartTag(TranslatorTags.DATA_BLOCK);xml.appendLine(TranslatorTags.LAST_BLOCK,null,xml.integerToHex(data.getUInt8(),2));xml.appendLine(TranslatorTags.BLOCK_NUMBER,null,xml.integerToHex(data.getUInt32(),8));int length=GXCommon.getObjectCount(data);if (length!=data.available()) {throw new IllegalArgumentException("Invalid ACTION block length.");}byte[] raw=new byte[length];data.get(raw);xml.appendLine(TranslatorTags.RAW_DATA,null,GXDLMSTranslator.toHex(raw,false));xml.appendEndTag(TranslatorTags.DATA_BLOCK);break;
         default:
             if (xml == null) {
                 Logger.getLogger(GXDLMS.class.getName()).log(Level.WARNING,
@@ -1036,7 +1069,7 @@ final class GXDLMSLNCommandHandler {
             }
         }
         if (xml != null) {
-            if (type <= ActionRequestType.WITH_LIST) {
+            if (type <= ActionRequestType.WITH_LIST || type==ActionRequestType.WITH_BLOCK || type==ActionRequestType.WITH_FIRST_BLOCK) {
                 xml.appendEndTag(Command.METHOD_REQUEST, type);
             }
             xml.appendEndTag(Command.METHOD_REQUEST);
@@ -1056,9 +1089,9 @@ final class GXDLMSLNCommandHandler {
             final int cipheredCommand) throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,
             InvalidAlgorithmParameterException, IllegalBlockSizeException, BadPaddingException, SignatureException {
         // Return error if connection is not established.
-        if (xml == null && (settings.getConnected() & ConnectionState.DLMS) == 0 && cipheredCommand == Command.NONE) {
-            reply.set(GXDLMSServerBase.generateConfirmedServiceError(ConfirmedServiceError.INITIATE_ERROR,
-                    ServiceError.SERVICE, Service.UNSUPPORTED.getValue()));
+        if (xml == null && (settings.getConnected() & ConnectionState.DLMS) == 0 && (cipheredCommand == Command.NONE || settings.getAssignedAssociation()!=null && settings.getAssignedAssociation().getAssociationStatus()!=gurux.dlms.objects.enums.AssociationStatus.ASSOCIATED)) {
+            if(GXDLMS.useHdlc(settings.getInterfaceType())) reply.set(GXCommon.LLC_REPLY_BYTES);
+            reply.setUInt8(Command.EXCEPTION_RESPONSE);reply.setUInt8(ExceptionStateError.SERVICE_NOT_ALLOWED.getValue());reply.setUInt8(ExceptionServiceError.SERVICE_NOT_SUPPORTED.getValue());
             return;
         }
         // Get long invoke id and priority.
@@ -1268,3 +1301,5 @@ final class GXDLMSLNCommandHandler {
         }
     }
 }
+
+

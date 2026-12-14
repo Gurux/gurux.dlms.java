@@ -1,36 +1,29 @@
-//
 // --------------------------------------------------------------------------
-//  Gurux Ltd
-// 
+// Gurux Ltd
 //
+// Copyright (c) Gurux Ltd.
 //
-// Filename:        $HeadURL$
+// This file is part of Gurux Device Framework.
 //
-// Version:         $Revision$,
-//                  $Date$
-//                  $Author$
+// Commit: $Format:%H$
+// Date:   $Format:%cI$
 //
-// Copyright (c) Gurux Ltd
+// This software is available under either of the following licenses:
 //
-//---------------------------------------------------------------------------
+// 1. GNU General Public License, version 2 only (GPL-2.0-only).
+//    See the LICENSE file included with this distribution.
 //
-//  DESCRIPTION
+// 2. A commercial license granted by Gurux Ltd under a separate written
+//    agreement. Use under this option requires a valid commercial license
+//    and is governed by the terms of that agreement.
 //
-// This file is a part of Gurux Device Framework.
+// If you have not obtained a commercial license from Gurux Ltd,
+// use of this software is governed by GPL-2.0-only.
 //
-// Gurux Device Framework is Open Source software; you can redistribute it
-// and/or modify it under the terms of the GNU General Public License 
-// as published by the Free Software Foundation; version 2 of the License.
-// Gurux Device Framework is distributed in the hope that it will be useful,
-// but WITHOUT ANY WARRANTY; without even the implied warranty of 
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. 
-// See the GNU General Public License for more details.
+// Commercial licensing: https://www.gurux.fi/
 //
-// More information of Gurux products: https://www.gurux.org
-//
-// This code is licensed under the GNU General Public License v2. 
-// Full text may be retrieved at http://www.gnu.org/licenses/gpl-2.0.txt
-//---------------------------------------------------------------------------
+// SPDX-License-Identifier: GPL-2.0-only OR LicenseRef-Gurux-Commercial
+// --------------------------------------------------------------------------
 
 package gurux.dlms.objects;
 
@@ -333,8 +326,9 @@ public class GXDLMSArrayManager extends GXDLMSObject implements IGXDLMSBase {
      *             Illegal block size exception.
      * @throws SignatureException
      *             Signature exception.
+     * @return Encoded action request frames.
      */
-    public final byte[][] RemoveEntries(GXDLMSClient client, short id, int from, int to)
+    public final byte[][] removeEntries(GXDLMSClient client, short id, int from, int to)
             throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,
             InvalidAlgorithmParameterException, IllegalBlockSizeException, BadPaddingException, SignatureException {
         GXByteBuffer reply = new GXByteBuffer();
@@ -346,6 +340,28 @@ public class GXDLMSArrayManager extends GXDLMSObject implements IGXDLMSBase {
         GXCommon.setData(null, reply, DataType.UINT16, from);
         GXCommon.setData(null, reply, DataType.UINT16, to);
         return client.method(this, 5, reply.array(), DataType.STRUCTURE);
+    }
+
+    /** Removes entries using the legacy method name.
+     * @param client DLMS client that builds the request frames.
+     * @param id Array identifier.
+     * @param from First entry index, inclusive.
+     * @param to Last entry index, inclusive.
+     * @return Encoded action request frames.
+     * @throws InvalidKeyException If a security key is invalid.
+     * @throws NoSuchAlgorithmException If a security algorithm is unavailable.
+     * @throws NoSuchPaddingException If the padding algorithm is unavailable.
+     * @throws InvalidAlgorithmParameterException If security parameters are invalid.
+     * @throws IllegalBlockSizeException If a cipher block is invalid.
+     * @throws BadPaddingException If cipher padding is invalid.
+     * @throws SignatureException If signing fails.
+     * @deprecated Use {@link #removeEntries(GXDLMSClient, short, int, int)} instead.
+     */
+    @Deprecated
+    public final byte[][] RemoveEntries(final GXDLMSClient client, final short id, final int from, final int to)
+            throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,
+            InvalidAlgorithmParameterException, IllegalBlockSizeException, BadPaddingException, SignatureException {
+        return removeEntries(client, id, from, to);
     }
 
     private GXByteBuffer getData(GXDLMSSettings settings, GXDLMSObject target, int attributeIndex) {

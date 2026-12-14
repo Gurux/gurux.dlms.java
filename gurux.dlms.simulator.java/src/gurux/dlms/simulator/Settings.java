@@ -37,10 +37,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import gurux.common.GXCmdParameter;
-import gurux.common.GXCommon;
-import gurux.common.IGXMedia;
-import gurux.common.enums.TraceLevel;
+import gurux.compression.GXCmdParameter;
+import gurux.compression.GXCommon;
+import gurux.compression.IGXMedia;
+import gurux.compression.enums.TraceLevel;
 import gurux.dlms.GXDLMSClient;
 import gurux.dlms.GXSimpleEntry;
 import gurux.dlms.enums.Authentication;

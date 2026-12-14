@@ -1,37 +1,29 @@
-//
 // --------------------------------------------------------------------------
-//  Gurux Ltd
-// 
+// Gurux Ltd
 //
+// Copyright (c) Gurux Ltd.
 //
-// Filename:        $HeadURL$
+// This file is part of Gurux Device Framework.
 //
-// Version:         $Revision$,
-//                  $Date$
-//                  $Author$
+// Commit: $Format:%H$
+// Date:   $Format:%cI$
 //
-// Copyright (c) Gurux Ltd
+// This software is available under either of the following licenses:
 //
-//---------------------------------------------------------------------------
+// 1. GNU General Public License, version 2 only (GPL-2.0-only).
+//    See the LICENSE file included with this distribution.
 //
-//  DESCRIPTION
+// 2. A commercial license granted by Gurux Ltd under a separate written
+//    agreement. Use under this option requires a valid commercial license
+//    and is governed by the terms of that agreement.
 //
-// This file is a part of Gurux Device Framework.
+// If you have not obtained a commercial license from Gurux Ltd,
+// use of this software is governed by GPL-2.0-only.
 //
-// Gurux Device Framework is Open Source software; you can redistribute it
-// and/or modify it under the terms of the GNU General Public License 
-// as published by the Free Software Foundation; version 2 of the License.
-// Gurux Device Framework is distributed in the hope that it will be useful,
-// but WITHOUT ANY WARRANTY; without even the implied warranty of 
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. 
-// See the GNU General Public License for more details.
+// Commercial licensing: https://www.gurux.fi/
 //
-// More information of Gurux products: https://www.gurux.org
-//
-// This code is licensed under the GNU General Public License v2. 
-// Full text may be retrieved at http://www.gnu.org/licenses/gpl-2.0.txt
-//---------------------------------------------------------------------------
-
+// SPDX-License-Identifier: GPL-2.0-only OR LicenseRef-Gurux-Commercial
+// --------------------------------------------------------------------------
 package gurux.dlms;
 
 import java.math.BigInteger;
@@ -138,6 +130,39 @@ import gurux.dlms.objects.GXDLMSMBusSlavePortSetup;
 import gurux.dlms.objects.GXDLMSMacAddressSetup;
 import gurux.dlms.objects.GXDLMSModemConfiguration;
 import gurux.dlms.objects.GXDLMSNtpSetup;
+import gurux.dlms.objects.GXDLMSSmtpSetup;
+import gurux.dlms.objects.GXDLMSMeasurementDataMonitoring;
+import gurux.dlms.objects.GXDLMSSensorManager;
+import gurux.dlms.objects.GXDLMSWiSunSetup;
+import gurux.dlms.objects.GXDLMSWiSunDiagnostic;
+import gurux.dlms.objects.GXDLMSRplDiagnostic;
+import gurux.dlms.objects.GXDLMSMplDiagnostic;
+import gurux.dlms.objects.GXDLMSZigBeeTunnelSetup;
+import gurux.dlms.objects.GXDLMSSchcLpwanSetup;
+import gurux.dlms.objects.GXDLMSSchcLpwanDiagnostic;
+import gurux.dlms.objects.GXDLMSLoRaWanSetup;
+import gurux.dlms.objects.GXDLMSLoRaWanDiagnostic;
+import gurux.dlms.objects.GXDLMSIsoIec14908Identification;
+import gurux.dlms.objects.GXDLMSIsoIec14908ProtocolSetup;
+import gurux.dlms.objects.GXDLMSIsoIec14908Status;
+import gurux.dlms.objects.GXDLMSIsoIec14908Diagnostic;
+import gurux.dlms.objects.GXDLMSHsplcMacSetup;
+import gurux.dlms.objects.GXDLMSHsplcCpasSetup;
+import gurux.dlms.objects.GXDLMSHsplcIpSsasSetup;
+import gurux.dlms.objects.GXDLMSHsplcHdlcSsasSetup;
+import gurux.dlms.objects.GXDLMSAttestation;
+import gurux.dlms.objects.GXDLMSDataProtection;
+import gurux.dlms.objects.GXDLMSRegisterTable;
+import gurux.dlms.objects.GXDLMSStatusMapping;
+import gurux.dlms.objects.GXDLMSWirelessModeQchannel;
+import gurux.dlms.objects.GXDLMSIec61334432LlcSetup;
+import gurux.dlms.objects.GXDLMSG3PlcHybridRfMacLayerCounters;
+import gurux.dlms.objects.GXDLMSG3PlcHybridRfMacSetup;
+import gurux.dlms.objects.GXDLMSG3PlcHybrid6LoWPANAdaptationLayerSetup;
+import gurux.dlms.objects.GXDLMSZigBeeSasStartup;
+import gurux.dlms.objects.GXDLMSZigBeeSasJoin;
+import gurux.dlms.objects.GXDLMSZigBeeSasApsFragmentation;
+import gurux.dlms.objects.GXDLMSZigBeeNetworkControl;
 import gurux.dlms.objects.GXDLMSObject;
 import gurux.dlms.objects.GXDLMSParameterMonitor;
 import gurux.dlms.objects.GXDLMSPppSetup;
@@ -164,6 +189,7 @@ import gurux.dlms.objects.GXDLMSSecuritySetup;
 import gurux.dlms.objects.GXDLMSSpecialDaysTable;
 import gurux.dlms.objects.GXDLMSTcpUdpSetup;
 import gurux.dlms.objects.GXDLMSTokenGateway;
+import gurux.dlms.objects.italy.GXDLMSTariffPlan;
 import gurux.dlms.objects.GXDLMSUtilityTables;
 import gurux.dlms.objects.enums.CertificateType;
 import gurux.dlms.objects.enums.SecuritySuite;
@@ -234,6 +260,15 @@ abstract class GXDLMS {
         return value;
     }
 
+    /**
+     * Creates the concrete COSEM implementation for an interface class.
+     * Unknown and manufacturer-specific types use the configured notifier or a generic object.
+     * @param settings Session settings, or {@code null} without a custom notifier.
+     * @param type Interface class type, or {@code null} for an unknown class.
+     * @param classID Numeric class identifier for a custom object.
+     * @param version Advertised version supplied to the custom notifier.
+     * @return New object instance.
+     */
     static GXDLMSObject createObject(final GXDLMSSettings settings, final ObjectType type, final int classID,
             final int version) {
         // If IC is manufacturer specific or unknown.
@@ -307,11 +342,11 @@ abstract class GXDLMS {
         case REGISTER_MONITOR:
             return new GXDLMSRegisterMonitor();
         case REGISTER_TABLE:
-            return new GXDLMSObject();
+            return new GXDLMSRegisterTable();
         case ZIG_BEE_SAS_STARTUP:
-            return new GXDLMSObject();
+            return new GXDLMSZigBeeSasStartup();
         case ZIG_BEE_SAS_JOIN:
-            return new GXDLMSObject();
+            return new GXDLMSZigBeeSasJoin();
         case SAP_ASSIGNMENT:
             return new GXDLMSSapAssignment();
         case SCHEDULE:
@@ -321,11 +356,11 @@ abstract class GXDLMS {
         case SPECIAL_DAYS_TABLE:
             return new GXDLMSSpecialDaysTable();
         case STATUS_MAPPING:
-            return new GXDLMSObject();
+            return new GXDLMSStatusMapping();
         case TCP_UDP_SETUP:
             return new GXDLMSTcpUdpSetup();
         case ZIG_BEE_SAS_APS_FRAGMENTATION:
-            return new GXDLMSObject();
+            return new GXDLMSZigBeeSasApsFragmentation();
         case UTILITY_TABLES:
             return new GXDLMSUtilityTables();
         case PUSH_SETUP:
@@ -342,6 +377,8 @@ abstract class GXDLMS {
             return new GXDLMSCharge();
         case TOKEN_GATEWAY:
             return new GXDLMSTokenGateway();
+        case TARIFF_PLAN:
+            return new GXDLMSTariffPlan();
         case PARAMETER_MONITOR:
             return new GXDLMSParameterMonitor();
         case COMPACT_DATA:
@@ -404,6 +441,62 @@ abstract class GXDLMS {
             return new GXDLMSMBusDiagnostic();
         case IEC_6205541_ATTRIBUTES:
             return new GXDLMSIec6205541Attributes();
+        case SMTP_SETUP:
+            return new GXDLMSSmtpSetup();
+        case MEASUREMENT_DATA_MONITORING:
+            return new GXDLMSMeasurementDataMonitoring();
+        case SENSOR_MANAGER:
+            return new GXDLMSSensorManager();
+        case WI_SUN_SETUP:
+            return new GXDLMSWiSunSetup();
+        case WI_SUN_DIAGNOSTIC:
+            return new GXDLMSWiSunDiagnostic();
+        case RPL_DIAGNOSTIC:
+            return new GXDLMSRplDiagnostic();
+        case MPL_DIAGNOSTIC:
+            return new GXDLMSMplDiagnostic();
+        case ZIG_BEE_TUNNEL_SETUP:
+            return new GXDLMSZigBeeTunnelSetup();
+        case SCHC_LPWAN_SETUP:
+            return new GXDLMSSchcLpwanSetup();
+        case SCHC_LPWAN_DIAGNOSTIC:
+            return new GXDLMSSchcLpwanDiagnostic();
+        case LORA_WAN_SETUP:
+            return new GXDLMSLoRaWanSetup();
+        case LORA_WAN_DIAGNOSTIC:
+            return new GXDLMSLoRaWanDiagnostic();
+        case ISO_IEC_14908_IDENTIFICATION:
+            return new GXDLMSIsoIec14908Identification();
+        case ISO_IEC_14908_PROTOCOL_SETUP:
+            return new GXDLMSIsoIec14908ProtocolSetup();
+        case ISO_IEC_14908_STATUS:
+            return new GXDLMSIsoIec14908Status();
+        case ISO_IEC_14908_DIAGNOSTIC:
+            return new GXDLMSIsoIec14908Diagnostic();
+        case HSPLC_MAC_SETUP:
+            return new GXDLMSHsplcMacSetup();
+        case HSPLC_CPAS_SETUP:
+            return new GXDLMSHsplcCpasSetup();
+        case HSPLC_IP_SSAS_SETUP:
+            return new GXDLMSHsplcIpSsasSetup();
+        case HSPLC_HDLC_SSAS_SETUP:
+            return new GXDLMSHsplcHdlcSsasSetup();
+        case ATTESTATION:
+            return new GXDLMSAttestation();
+        case DATA_PROTECTION:
+            return new GXDLMSDataProtection();
+        case WIRELESS_MODE_Q_CHANNEL:
+            return new GXDLMSWirelessModeQchannel();
+        case IEC_61334_4_32_LLC_SETUP:
+            return new GXDLMSIec61334432LlcSetup();
+        case G3_PLC_HYBRID_RF_MAC_LAYER_COUNTERS:
+            return new GXDLMSG3PlcHybridRfMacLayerCounters();
+        case G3_PLC_HYBRID_RF_MAC_SETUP:
+            return new GXDLMSG3PlcHybridRfMacSetup();
+        case G3_PLC_HYBRID_6LO_WPAN_ADAPTATION_LAYER_SETUP:
+            return new GXDLMSG3PlcHybrid6LoWPANAdaptationLayerSetup();
+        case ZIG_BEE_NETWORK_CONTROL:
+            return new GXDLMSZigBeeNetworkControl();
         default:
             return new GXDLMSObject();
         }
@@ -1188,7 +1281,7 @@ abstract class GXDLMS {
      *            Data to encrypt.
      * @throws SignatureException
      */
-    private static byte[] cipher1(final GXDLMSLNParameters p, final byte[] data, boolean sign)
+    private static byte[] cipher1(final GXDLMSLNParameters p, byte[] data, boolean sign)
             throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,
             InvalidAlgorithmParameterException, IllegalBlockSizeException, BadPaddingException, SignatureException {
         if (!sign && p.getSettings().getCipher().getSigning() == Signing.GENERAL_SIGNING) {
@@ -1251,6 +1344,14 @@ abstract class GXDLMS {
             break;
         default:
             throw new IllegalArgumentException("Invalid security suite.");
+        }
+        if (security != Security.NONE && p.getSettings().getCompressionOptions().getEnableCompression()
+                && p.getSettings().getCompressionNotifier() != null) {
+            byte[] compressed = compress(p.getSettings(), data);
+            if (compressed != null) {
+                data = compressed;
+                sc |= 0x80;
+            }
         }
         GXByteBuffer tmp2 = new GXByteBuffer();
         byte[] z = null;
@@ -1418,6 +1519,7 @@ abstract class GXDLMS {
             reply.setUInt8(0);
         }
         // ciphered-content
+        s.setCompression((sc & 0x80) != 0);
         s.setType(CountType.DATA | CountType.TAG);
         byte[] tmp = GXCiphering.encrypt(s, data);
         // Content length is not add for the signed data.
@@ -1508,7 +1610,7 @@ abstract class GXDLMS {
             GXCompressionArgs args =
                     new GXCompressionArgs(CompressionOperation.DECOMPRESS, settings.getCompressionOptions(), tmp);
             settings.getCompressionNotifier().onCompression(args);
-            if (args.getOperation() != CompressionOperation.DECOMPRESS) {
+            if (args.getOperation() != CompressionOperation.DECOMPRESS || args.getOutputData() == null) {
                 throw new RuntimeException("Decompression was not successful.");
             }
             return args.getOutputData();
@@ -1527,7 +1629,7 @@ abstract class GXDLMS {
                     new GXCompressionArgs(CompressionOperation.COMPRESS, settings.getCompressionOptions(), tmp);
             settings.getCompressionNotifier().onCompression(args);
             if (args.getOperation() != CompressionOperation.COMPRESS) {
-                // Id data is not compressed.
+                // The handler declined compression.
                 return null;
             }
             return args.getOutputData();
@@ -2474,11 +2576,22 @@ abstract class GXDLMS {
             return getHdlcData(server, settings, reply, data, notify);
         }
 
+        // A bad frame must not change addressing or sequence state.
+        if(server && data.getXml()==null && (frameLen<7 || GXFCS16.countFCS16(reply.getData(),packetStartID+1,frameLen-2)!=reply.getUInt16(packetStartID+frameLen-1))) {
+            reply.position(eopPos+1);data.setComplete(false);return getHdlcData(server,settings,reply,data,notify);
+        }
+        if(server && data.getXml()==null) {
+            int header=packetStartID+3;
+            for(int address=0;address<2;++address){int octets=0;while(true){if(header>=eopPos || ++octets>4){reply.position(eopPos+1);data.setComplete(false);return 0;}if((reply.getUInt8(header++)&1)!=0)break;}}
+            if(header+2>=eopPos || GXFCS16.countFCS16(reply.getData(),packetStartID+1,header-packetStartID)!=reply.getUInt16(header+1)){
+                reply.position(eopPos+1);data.setComplete(false);return getHdlcData(server,settings,reply,data,notify);
+            }
+        }
         // Check addresses.
         int[] addresses = new int[2];
         boolean ret;
         try {
-            ret = checkHdlcAddress(server, settings, reply, eopPos, addresses);
+            ret = checkHdlcAddress(server, settings, reply, eopPos, addresses, data.getXml()==null);
         } catch (Exception ex) {
             ret = false;
         }
@@ -2523,6 +2636,7 @@ abstract class GXDLMS {
             reply.position(eopPos + 1);
             return getHdlcData(server, settings, reply, data, notify);
         }
+        if(server && data.getXml()==null && (frame&1)==0 && eopPos-reply.position()-4>settings.getHdlcSettings().getMaxInfoRX())settings.hdlcSequenceError=4;
         // Check that header CRC is correct.
         crc = GXFCS16.countFCS16(reply.getData(), packetStartID + 1, reply.position() - packetStartID - 1);
         crcRead = reply.getUInt16();
@@ -2679,11 +2793,13 @@ abstract class GXDLMS {
      * @return True, if client and server address match.
      */
     private static boolean checkHdlcAddress(final boolean server, final GXDLMSSettings settings,
-            final GXByteBuffer reply, final int index, final int[] addresses) {
+            final GXByteBuffer reply, final int index, final int[] addresses, final boolean strict) {
         int source, target;
         // Get destination and source addresses.
         target = GXCommon.getHDLCAddress(reply);
+        int sourceStart=reply.position();
         source = GXCommon.getHDLCAddress(reply);
+        if(server && strict && reply.position()-sourceStart!=1)return false;
         addresses[0] = source;
         addresses[1] = target;
         if (server) {
@@ -2965,9 +3081,28 @@ abstract class GXDLMS {
      * @throws InvalidKeyException
      * @throws Exception
      */
+    /** Reads one RFC 7252 option extension.
+     * @param data Datagram cursor.
+     * @param value Four-bit header value.
+     * @return Decoded delta or length.
+     */
+    private static int coapExtension(final GXByteBuffer data,final int value) {if (value==15) {throw new IllegalArgumentException("Reserved CoAP option nibble.");}return value==13?13+data.getUInt8():value==14?269+data.getUInt16():value;}
+    /** Parses bounded CoAP options for offline XML conversion.
+     * @param settings Destination transport metadata.
+     * @param data Datagram cursor, left at the payload.
+     * @param reply Frame completion and fragmentation state.
+     * @return True when the complete datagram is available.
+     */
+    private static boolean coapXml(final GXDLMSSettings settings,final GXByteBuffer data,final GXReplyData reply) {
+        if (data.available()<4) {return false;}int first=data.getUInt8();if (first>>>6!=1 || (first&15)>8) {throw new IllegalArgumentException("Invalid CoAP header.");}int code=data.getUInt8(),message=data.getUInt16(),length=first&15;if (data.available()<length) {return false;}byte[] token=new byte[length];data.get(token);GXCoAPSettings coap=settings.getCoap();coap.reset();coap.setVersion((byte)1);coap.setType(CoAPType.forValue((first>>>4)&3));coap.setClassCode(CoAPClass.forValue(code>>>5));coap.setMessageId(message);coap.setToken(length==0?BigInteger.ZERO:new BigInteger(1,token));
+        switch (coap.getClassCode()) {case METHOD:coap.setMethod(CoAPMethod.forValue(code&31));break;case SUCCESS:coap.setSuccess(CoAPSuccess.forValue(code&31));break;case CLIENT_ERROR:coap.setClientError(CoAPClientError.forValue(code&31));break;case SERVER_ERROR:coap.setServerError(CoAPServerError.forValue(code&31));break;case SIGNALING:coap.setSignaling(CoAPSignaling.forValue(code&31));break;default:throw new IllegalArgumentException("Invalid CoAP class.");}
+        int number=0;while (data.available()!=0) {int header=data.getUInt8();if (header==255) {if (data.available()==0) {throw new IllegalArgumentException("Empty CoAP payload marker.");}break;}number+=coapExtension(data,header>>>4);int width=coapExtension(data,header&15);if (number>65535 || width>data.available()) {throw new IllegalArgumentException("Truncated CoAP option.");}byte[] value=new byte[width];data.get(value);int numeric=0;for (byte b:value) {numeric=(numeric<<8)|(b&255);}switch (number) {case 3:coap.setHost(new String(value,java.nio.charset.StandardCharsets.UTF_8));break;case 5:coap.setIfNoneMatch(CoAPContentType.forValue(numeric));break;case 7:coap.setPort(numeric);break;case 11:coap.setPath((coap.getPath()==null?"":coap.getPath()+"/")+new String(value,java.nio.charset.StandardCharsets.UTF_8));break;case 12:if (numeric==0 || numeric==10001) {coap.setContentFormat(CoAPContentType.forValue(numeric));}else {coap.getOptions().put(12,numeric);}break;case 14:coap.setMaxAge(numeric);break;case 23:case 27:if (width>3 || (numeric&7)==7) {throw new IllegalArgumentException("Invalid CoAP block option.");}coap.setBlockNumber(numeric>>>4);if ((numeric&8)!=0) {reply.getMoreData().add(RequestTypes.FRAME);}break;default:coap.getOptions().put(number,value);break;}}
+        reply.setPacketLength(data.size());reply.setComplete(true);return true;
+    }
     private static boolean getCoAPData(GXDLMSSettings settings, GXByteBuffer buff, GXReplyData data, GXReplyData notify)
             throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,
             InvalidAlgorithmParameterException, IllegalBlockSizeException, BadPaddingException, SignatureException {
+        if (data != null && data.getXml()!=null) {return coapXml(settings,buff,data);}
         if (data != null) {
             data.setComplete(false);
         }
@@ -3432,7 +3567,7 @@ abstract class GXDLMS {
      *            Received data.
      * @return S-FSK frame size in bytes.
      */
-    static short getPlcSfskFrameSize(final GXByteBuffer buff) {
+    public static short getPlcSfskFrameSize(final GXByteBuffer buff) {
         short ret;
         if (buff.available() < 2) {
             ret = 0;
@@ -3693,47 +3828,15 @@ abstract class GXDLMS {
         }
     }
 
-    /**
-     * Check is this PLC S-FSK message.
-     * 
-     * @param buff
-     *            Received data.
-     * @return S-FSK frame size in bytes.
+    /** Returns the PLC S-FSK frame length using the legacy method name.
+     * @param buff Receive buffer; its position is preserved.
+     * @return Frame length in bytes, or zero when the prefix is incomplete or unknown.
+     * @throws NullPointerException If the buffer is null.
+     * @deprecated Use {@link #getPlcSfskFrameSize(GXByteBuffer)} instead.
      */
+    @Deprecated
     public static int GetPlcSfskFrameSize(final GXByteBuffer buff) {
-        int ret;
-        if (buff.available() < 2) {
-            ret = 0;
-        } else {
-            int len = buff.getUInt16(buff.position());
-            switch (len) {
-            case (int) PlcMacSubframes.ONE:
-                ret = 36;
-                break;
-            case (int) PlcMacSubframes.TWO:
-                ret = 2 * 36;
-                break;
-            case (int) PlcMacSubframes.THREE:
-                ret = 3 * 36;
-                break;
-            case (int) PlcMacSubframes.FOUR:
-                ret = 4 * 36;
-                break;
-            case (int) PlcMacSubframes.FIVE:
-                ret = 5 * 36;
-                break;
-            case (int) PlcMacSubframes.SIX:
-                ret = 6 * 36;
-                break;
-            case (int) PlcMacSubframes.SEVEN:
-                ret = 7 * 36;
-                break;
-            default:
-                ret = 0;
-                break;
-            }
-        }
-        return ret;
+        return getPlcSfskFrameSize(buff);
     }
 
     private static boolean checkWrapperAddress(final GXDLMSSettings settings, final GXByteBuffer buff,
@@ -4023,11 +4126,10 @@ abstract class GXDLMS {
                     data.getXml().appendEndTag(Command.READ_RESPONSE, SingleReadResponse.DATA);
                 }
                 data.getXml().appendEndTag(TranslatorTags.RETURN_PARAMETERS);
-                if (standardXml) {
-                    data.getXml().appendEndTag(TranslatorTags.SINGLE_RESPONSE);
-                }
+                
             }
         }
+if (standardXml) {data.getXml().appendEndTag(TranslatorTags.SINGLE_RESPONSE);}
     }
 
     private static boolean handleActionResponseFirstBlock(GXDLMSSettings settings, GXReplyData reply, int index) {
@@ -4089,7 +4191,7 @@ abstract class GXDLMS {
             if (!(reply.getMoreData().contains(RequestTypes.FRAME))) {
                 // Check Block length.
                 if (blockLength > reply.getData().size() - reply.getData().position()) {
-                    throw new IllegalArgumentException("Invalid block length.");
+                    throw new GXDLMSInsufficientDataException(blockLength, reply.getData().available());
                 }
                 // Keep command if this is last block for XML Client.
                 if (reply.getMoreData().contains(RequestTypes.DATABLOCK)) {
@@ -4387,9 +4489,7 @@ abstract class GXDLMS {
             }
             if (ret == SingleWriteResponse.SUCCESS) {
                 if (data.getXml() != null) {
-                    data.getXml().appendLine("<"
-                            + GXDLMSTranslator.errorCodeToString(data.getXml().getOutputType(), ErrorCode.forValue(ret))
-                            + " />");
+                    data.getXml().appendLine(data.getXml().getOutputType()==TranslatorOutputType.SIMPLE_XML?"<Success />":"<x:null />");
                 }
             } else if (ret == SingleWriteResponse.DATA_ACCESS_ERROR) {
                 ret = data.getData().getUInt8();
@@ -4568,7 +4668,7 @@ abstract class GXDLMS {
             if (!(reply.getMoreData().contains(RequestTypes.FRAME))) {
                 // Check Block length.
                 if (blockLength > data.size() - data.position()) {
-                    throw new IllegalArgumentException("Invalid block length.");
+                    throw new GXDLMSInsufficientDataException(blockLength, data.available());
                 }
                 reply.setCommand(Command.NONE);
             }
@@ -5063,6 +5163,9 @@ abstract class GXDLMS {
                             getAuthenticationKey(settings));
                 }
                 byte[] tmp = GXCiphering.decrypt(settings.getCipher(), p, data.getData());
+                if (p.isCompression()) {
+                    tmp = decompress(settings, tmp);
+                }
                 cipher.setSecuritySuite(p.getSecuritySuite());
                 cipher.setSecurity(p.getSecurity());
                 if (settings.getCryptoNotifier() != null && data.isComplete()
@@ -5157,6 +5260,9 @@ abstract class GXDLMS {
             p.setXml(data.getXml());
             try {
                 byte[] tmp = GXCiphering.decrypt(settings.getCipher(), p, data.getData());
+                if (p.isCompression()) {
+                    tmp = decompress(settings, tmp);
+                }
                 data.getData().clear();
                 data.getData().set(tmp);
                 data.setCipheredCommand(Command.GENERAL_CIPHERING);

@@ -146,7 +146,7 @@ public class GXDLMSMBusMasterPortSetup extends GXDLMSObject implements IGXDLMSBa
 	@Override
 	public final Object getValue(final GXDLMSSettings settings, final ValueEventArgs e) {
 		if (e.getIndex() == 1) {
-			return getLogicalName();
+			return GXCommon.logicalNameToBytes(getLogicalName());
 		}
 		if (e.getIndex() == 2) {
 			return commSpeed.ordinal();

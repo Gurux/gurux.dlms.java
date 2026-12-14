@@ -48,10 +48,10 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map.Entry;
 
-import gurux.common.GXCommon;
-import gurux.common.IGXMedia;
-import gurux.common.ReceiveParameters;
-import gurux.common.enums.TraceLevel;
+import gurux.compression.GXCommon;
+import gurux.compression.IGXMedia;
+import gurux.compression.ReceiveParameters;
+import gurux.compression.enums.TraceLevel;
 import gurux.dlms.GXByteBuffer;
 import gurux.dlms.GXDLMSConverter;
 import gurux.dlms.GXDLMSException;

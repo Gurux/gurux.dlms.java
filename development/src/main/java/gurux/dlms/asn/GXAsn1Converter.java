@@ -1,6 +1,29 @@
-//
 // --------------------------------------------------------------------------
-//  Gurux Ltd
+// Gurux Ltd
+//
+// Copyright (c) Gurux Ltd.
+//
+// This file is part of Gurux Device Framework.
+//
+// Commit: $Format:%H$
+// Date:   $Format:%cI$
+//
+// This software is available under either of the following licenses:
+//
+// 1. GNU General Public License, version 2 only (GPL-2.0-only).
+//    See the LICENSE file included with this distribution.
+//
+// 2. A commercial license granted by Gurux Ltd under a separate written
+//    agreement. Use under this option requires a valid commercial license
+//    and is governed by the terms of that agreement.
+//
+// If you have not obtained a commercial license from Gurux Ltd,
+// use of this software is governed by GPL-2.0-only.
+//
+// Commercial licensing: https://www.gurux.fi/
+//
+// SPDX-License-Identifier: GPL-2.0-only OR LicenseRef-Gurux-Commercial
+// --------------------------------------------------------------------------
 
 package gurux.dlms.asn;
 
@@ -38,6 +61,7 @@ import org.xml.sax.InputSource;
 
 import gurux.dlms.GXBitString;
 import gurux.dlms.GXByteBuffer;
+import gurux.dlms.GXDLMSInsufficientDataException;
 import gurux.dlms.GXDLMSTranslator;
 import gurux.dlms.GXSimpleEntry;
 import gurux.dlms.asn.enums.Ecc;
@@ -268,7 +292,7 @@ public final class GXAsn1Converter {
         type = bb.getUInt8();
         len = GXCommon.getObjectCount(bb);
         if (len > bb.size() - bb.position()) {
-            throw new IllegalArgumentException("Not enought memory.");
+            throw new GXDLMSInsufficientDataException(len, bb.available());
         }
         int connectPos = 0;
         if (s != null) {
@@ -1056,13 +1080,26 @@ public final class GXAsn1Converter {
     }
 
     /**
-     * Get certificate type from DER string.
+     * Identifies a certificate from a Base64-encoded DER string.
      * 
      * @param der
-     *            DER string
-     * @return certificate type.
+     *            Base64-encoded DER certificate.
+     * @return Detected certificate type, or {@code NONE} when no format matches.
+     * @throws IllegalArgumentException If the Base64 or ASN.1 data is malformed.
+     * @throws NullPointerException If the DER string is null.
      */
-    public static PkcsType GetCertificateType(final String der) {
+    public static PkcsType getCertificateType(final String der) {
         return getCertificateType(GXCommon.fromBase64(der));
+    }
+
+    /** Identifies a DER certificate using the legacy method name.
+     * @param der Base64-encoded DER certificate.
+     * @return Detected certificate type, or {@code NONE} when no format matches.
+     * @throws IllegalArgumentException If the Base64 or ASN.1 data is malformed.
+     * @deprecated Use {@link #getCertificateType(String)} instead.
+     */
+    @Deprecated
+    public static PkcsType GetCertificateType(final String der) {
+        return getCertificateType(der);
     }
 }

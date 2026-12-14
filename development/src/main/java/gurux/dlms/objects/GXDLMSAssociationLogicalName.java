@@ -471,6 +471,7 @@ public class GXDLMSAssociationLogicalName extends GXDLMSObject implements IGXDLM
             if (settings.getAuthentication() == Authentication.HIGH_GMAC) {
                 readSecret = settings.getCipher().getSystemTitle();
                 ic = settings.getCipher().getInvocationCounter();
+                settings.getCipher().setInvocationCounter(ic+1);
             } else {
                 readSecret = secret;
             }

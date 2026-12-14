@@ -35,9 +35,9 @@ package gurux.dlms.push.listener.example;
 
 import java.util.List;
 
-import gurux.common.GXCmdParameter;
-import gurux.common.GXCommon;
-import gurux.common.enums.TraceLevel;
+import gurux.compression.GXCmdParameter;
+import gurux.compression.GXCommon;
+import gurux.compression.enums.TraceLevel;
 import gurux.dlms.enums.InterfaceType;
 
 public class Settings {

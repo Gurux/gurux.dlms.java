@@ -566,24 +566,11 @@ public class GXDLMSProfileGeneric extends GXDLMSObject implements IGXDLMSBase {
             return getColumns((List<?>) ((List<?>) parameters).get(3));
         } else if (selector == 2) {
             List<?> arr = (List<?>) parameters;
-            int colStart = 1;
-            int colCount = 0;
-            if (arr.size() > 2) {
-                colStart = ((Number) arr.get(2)).intValue();
-            }
-            if (arr.size() > 3) {
-                colCount = ((Number) arr.get(3)).intValue();
-            } else if (colStart != 1) {
-                colCount = captureObjects.size();
-            }
-            if (colStart != 1 || colCount != 0) {
-                return captureObjects.subList(colStart - 1, colStart + colCount - 1);
-            }
-            // Return all rows.
-            List<Entry<GXDLMSObject, GXDLMSCaptureObject>> colums =
-                    new ArrayList<Entry<GXDLMSObject, GXDLMSCaptureObject>>();
-            colums.addAll(captureObjects);
-            return colums;
+            int first=arr.size()>2 ? ((Number)arr.get(2)).intValue():1;
+            int last=arr.size()>3 ? ((Number)arr.get(3)).intValue():0;
+            if(first==0)first=1;if(last==0)last=captureObjects.size();
+            if(first<1 || last<first || last>captureObjects.size())throw new IllegalArgumentException("Invalid column range.");
+            return new ArrayList<Entry<GXDLMSObject,GXDLMSCaptureObject>>(captureObjects.subList(first-1,last));
         } else {
             throw new IllegalArgumentException("Invalid selector.");
         }
@@ -609,9 +596,15 @@ public class GXDLMSProfileGeneric extends GXDLMSObject implements IGXDLMSBase {
             info.setType(DataType.DATETIME);
             java.util.Date end = ((GXDateTime) GXCommon.getData(settings, new GXByteBuffer((byte[]) arr.get(2)), info))
                     .getMeterCalendar().getTime();
+            List<?> restricting=(List<?>)arr.get(0);int column=-1;
+            for(int index=0;index<captureObjects.size();++index) {
+                Entry<GXDLMSObject,GXDLMSCaptureObject> c=captureObjects.get(index);
+                if(c.getKey().getObjectType().getValue()==((Number)restricting.get(0)).intValue() && c.getKey().getLogicalName().equals(GXCommon.toLogicalName(restricting.get(1))) && c.getValue().getAttributeIndex()==((Number)restricting.get(2)).intValue() && c.getValue().getDataIndex()==((Number)restricting.get(3)).intValue())column=index;
+            }
+            if(column<0)throw new IllegalArgumentException("Unknown restricting object.");
             for (Object row : getBuffer()) {
                 java.util.Date tm;
-                Object tmp = ((Object[]) row)[getSortObjectDataIndex()];
+                Object tmp = ((Object[]) row)[column];
                 if (tmp instanceof GXDateTime) {
                     tm = ((GXDateTime) tmp).getMeterCalendar().getTime();
                 } else {
@@ -627,13 +620,8 @@ public class GXDLMSProfileGeneric extends GXDLMSObject implements IGXDLMSBase {
             if (start == 0) {
                 start = 1;
             }
-            int count = ((Number) arr.get(1)).intValue();
-            if (count == 0) {
-                count = getBuffer().length;
-            }
-            if (start + count > getBuffer().length + 1) {
-                count = getBuffer().length;
-            }
+            int end=((Number)arr.get(1)).intValue();if(end==0)end=getBuffer().length;
+            int count=Math.max(0,Math.min(end,getBuffer().length)-start+1);
             // Starting index is 1.
             for (int pos = 0; pos < count; ++pos) {
                 if (pos + start - 1 == getBuffer().length) {
@@ -740,7 +728,7 @@ public class GXDLMSProfileGeneric extends GXDLMSObject implements IGXDLMSBase {
         if (e.getIndex() == 1) {
             setLogicalName(GXCommon.toLogicalName(e.getValue()));
         } else if (e.getIndex() == 2) {
-            setBuffer(e);
+            setBuffer(settings,e);
         } else if (e.getIndex() == 3) {
             captureObjects.clear();
             buffer.clear();
@@ -841,18 +829,13 @@ public class GXDLMSProfileGeneric extends GXDLMSObject implements IGXDLMSBase {
                 entriesInUse = ((Number) e.getValue()).intValue();
             }
         } else if (e.getIndex() == 8) {
-            // Any write access to one of the attributes will automatically call
-            // a reset and this call will propagate to all other profiles
-            // capturing this profile.
-            if (settings != null && settings.isServer()) {
-                reset();
-            }
-
             if (e.getValue() == null) {
                 profileEntries = 0;
             } else {
                 profileEntries = ((Number) e.getValue()).intValue();
             }
+            while(profileEntries>0 && buffer.size()>profileEntries)buffer.remove(0);
+            entriesInUse=buffer.size();
         } else {
             e.setError(ErrorCode.READ_WRITE_DENIED);
         }
@@ -865,7 +848,7 @@ public class GXDLMSProfileGeneric extends GXDLMSObject implements IGXDLMSBase {
      *            Received data.
      */
     @SuppressWarnings("unchecked")
-    private void setBuffer(final ValueEventArgs e) {
+    private void setBuffer(final GXDLMSSettings settings, final ValueEventArgs e) {
         List<Entry<GXDLMSObject, GXDLMSCaptureObject>> cols =
                 (List<Entry<GXDLMSObject, GXDLMSCaptureObject>>) e.getParameters();
         if (cols == null) {
@@ -956,7 +939,7 @@ public class GXDLMSProfileGeneric extends GXDLMSObject implements IGXDLMSBase {
                 buffer.add(row.toArray(new Object[0]));
                 lastRow = row;
             }
-            if (e.getSettings().isServer()) {
+            if (settings!=null && settings.isServer()) {
                 entriesInUse = buffer.size();
             }
         }

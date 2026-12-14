@@ -66,6 +66,72 @@ import gurux.dlms.objects.enums.ImageTransferStatus;
 public class GXDLMSImageTransfer extends GXDLMSObject implements IGXDLMSBase {
     private long imageSize;
     private Hashtable<Long, Object> imageData = new Hashtable<Long, Object>();
+    private java.nio.file.Path storageDirectory;
+    private long maximumImageSize;
+    private byte[] transferIdentifier;
+    private java.util.function.BiPredicate<java.io.File,Long> verifyImage,activateImage;
+    private java.nio.file.Path imagePath(){return storageDirectory.resolve("image.bin");}
+    /** Configures bounded durable staging and application-owned verification and activation hooks. */
+    public void configureStorage(java.io.File directory,long maximumSize,java.util.function.BiPredicate<java.io.File,Long> verify,java.util.function.BiPredicate<java.io.File,Long> activate)throws java.io.IOException {
+        if(directory==null || maximumSize<1 || maximumSize>Integer.MAX_VALUE || imageBlockSize<1)throw new IllegalArgumentException("Invalid image storage bounds.");
+        storageDirectory=directory.toPath().toAbsolutePath();maximumImageSize=maximumSize;verifyImage=verify;activateImage=activate;java.nio.file.Files.createDirectories(storageDirectory);
+        java.nio.file.Path path=storageDirectory.resolve("transfer.bin");if(!java.nio.file.Files.exists(path))return;
+        try(java.io.DataInputStream input=new java.io.DataInputStream(java.nio.file.Files.newInputStream(path))) {
+            if(input.readInt()!=0x47584954)throw new java.io.IOException("Invalid checkpoint magic.");
+            long size=input.readLong(),block=input.readLong();int length=input.readInt();
+            if(size<1 || size>maximumSize || block!=imageBlockSize || length<1 || length>255)throw new java.io.IOException("Invalid checkpoint bounds.");
+            byte[] id=new byte[length];input.readFully(id);int count=input.readInt();
+            if(count!=(size+block-1)/block)throw new java.io.IOException("Invalid bitmap length.");
+            byte[] bits=new byte[count];input.readFully(bits);String bitmap=new String(bits,java.nio.charset.StandardCharsets.US_ASCII);int status=input.readUnsignedByte();
+            if(!bitmap.matches("[01]*") || status>=ImageTransferStatus.values().length || !java.nio.file.Files.exists(imagePath()) || java.nio.file.Files.size(imagePath())!=size)throw new java.io.IOException("Invalid checkpoint data.");
+            imageSize=size;transferIdentifier=id;imageTransferredBlocksStatus=bitmap;imageTransferStatus=ImageTransferStatus.values()[status];updateFirstHole();updateActivateInfo();
+        }
+    }
+    private void updateFirstHole(){int first=imageTransferredBlocksStatus.indexOf('0');imageFirstNotTransferredBlockNumber=first<0 ? imageTransferredBlocksStatus.length():first;}
+    private void updateActivateInfo(){GXDLMSImageActivateInfo info=new GXDLMSImageActivateInfo();info.setIdentification(transferIdentifier.clone());info.setSize(imageSize);imageActivateInfo=new GXDLMSImageActivateInfo[]{info};}
+    private void saveTransfer()throws java.io.IOException {
+        java.nio.file.Path path=storageDirectory.resolve("transfer.bin"),temporary=storageDirectory.resolve("transfer.bin.tmp");
+        try(java.io.FileOutputStream file=new java.io.FileOutputStream(temporary.toFile());java.io.DataOutputStream output=new java.io.DataOutputStream(file)) {
+            output.writeInt(0x47584954);output.writeLong(imageSize);output.writeLong(imageBlockSize);output.writeInt(transferIdentifier.length);output.write(transferIdentifier);
+            output.writeInt(imageTransferredBlocksStatus.length());output.write(imageTransferredBlocksStatus.getBytes(java.nio.charset.StandardCharsets.US_ASCII));output.writeByte(imageTransferStatus.ordinal());output.flush();file.getFD().sync();
+        }
+        java.nio.file.Files.move(temporary,path,java.nio.file.StandardCopyOption.REPLACE_EXISTING,java.nio.file.StandardCopyOption.ATOMIC_MOVE);
+    }
+    private byte[] invokeStoredImage(ValueEventArgs e) {
+        if(!imageTransferEnabled || storageDirectory==null){e.setError(ErrorCode.READ_WRITE_DENIED);return null;}
+        try {
+            List<?> value=e.getParameters() instanceof List<?> ? (List<?>)e.getParameters():null;
+            if(e.getIndex()==1) {
+                if(value==null || value.size()!=2 || !(value.get(0) instanceof byte[]) || !(value.get(1) instanceof Number))throw new IllegalArgumentException();
+                byte[] id=(byte[])value.get(0);long size=((Number)value.get(1)).longValue();
+                if(id.length<1 || id.length>255 || size<1 || size>maximumImageSize || imageBlockSize<1)throw new IllegalArgumentException();
+                if(Arrays.equals(id,transferIdentifier) && size==imageSize && imageTransferStatus==ImageTransferStatus.IMAGE_TRANSFER_INITIATED)return null;
+                try(java.io.RandomAccessFile file=new java.io.RandomAccessFile(imagePath().toFile(),"rw")){file.setLength(size);file.getFD().sync();}
+                transferIdentifier=id.clone();imageSize=size;char[] bits=new char[(int)((size+imageBlockSize-1)/imageBlockSize)];Arrays.fill(bits,'0');imageTransferredBlocksStatus=new String(bits);imageFirstNotTransferredBlockNumber=0;
+                imageTransferStatus=ImageTransferStatus.IMAGE_TRANSFER_INITIATED;updateActivateInfo();saveTransfer();
+            }else if(e.getIndex()==2) {
+                if(imageTransferStatus!=ImageTransferStatus.IMAGE_TRANSFER_INITIATED || value==null || value.size()!=2 || !(value.get(0) instanceof Number) || !(value.get(1) instanceof byte[]))throw new IllegalArgumentException();
+                long index=((Number)value.get(0)).longValue();byte[] block=(byte[])value.get(1);
+                if(index<0 || index>=imageTransferredBlocksStatus.length() || block.length!=Math.min(imageBlockSize,imageSize-index*imageBlockSize))throw new IllegalArgumentException();
+                try(java.io.RandomAccessFile file=new java.io.RandomAccessFile(imagePath().toFile(),"rw")) {
+                    file.seek(index*imageBlockSize);
+                    if(imageTransferredBlocksStatus.charAt((int)index)=='1'){byte[] previous=new byte[block.length];file.readFully(previous);if(!Arrays.equals(previous,block))throw new IllegalArgumentException();}
+                    else {file.write(block);file.getFD().sync();}
+                }
+                char[] bits=imageTransferredBlocksStatus.toCharArray();bits[(int)index]='1';imageTransferredBlocksStatus=new String(bits);updateFirstHole();saveTransfer();
+            }else if(e.getIndex()==3) {
+                if(transferIdentifier==null || imageTransferredBlocksStatus.indexOf('0')>=0 || verifyImage==null)throw new IllegalArgumentException();
+                imageTransferStatus=ImageTransferStatus.IMAGE_VERIFICATION_INITIATED;saveTransfer();boolean ok=verifyImage.test(imagePath().toFile(),imageSize);
+                imageTransferStatus=ok ? ImageTransferStatus.IMAGE_VERIFICATION_SUCCESSFUL:ImageTransferStatus.IMAGE_VERIFICATION_FAILED;saveTransfer();if(!ok)e.setError(ErrorCode.READ_WRITE_DENIED);
+            }else if(e.getIndex()==4) {
+                if(imageTransferStatus!=ImageTransferStatus.IMAGE_VERIFICATION_SUCCESSFUL || activateImage==null)throw new IllegalArgumentException();
+                imageTransferStatus=ImageTransferStatus.IMAGE_ACTIVATION_INITIATED;saveTransfer();boolean ok=activateImage.test(imagePath().toFile(),imageSize);
+                imageTransferStatus=ok ? ImageTransferStatus.IMAGE_ACTIVATION_SUCCESSFUL:ImageTransferStatus.IMAGE_ACTIVATION_FAILED;saveTransfer();if(!ok)e.setError(ErrorCode.READ_WRITE_DENIED);
+            }else e.setError(ErrorCode.READ_WRITE_DENIED);
+        }catch(Exception ex){e.setError(ErrorCode.READ_WRITE_DENIED);}
+        return null;
+    }
+
     private long imageBlockSize;
     private String imageTransferredBlocksStatus;
     private long imageFirstNotTransferredBlockNumber;
@@ -265,60 +331,7 @@ public class GXDLMSImageTransfer extends GXDLMSObject implements IGXDLMSBase {
 
     @Override
     public final byte[] invoke(final GXDLMSSettings settings, final ValueEventArgs e) {
-        // Image transfer initiate
-        if (e.getIndex() == 1) {
-            imageFirstNotTransferredBlockNumber = 0;
-            imageTransferredBlocksStatus = "";
-            List<?> value = (List<?>) e.getParameters();
-            byte[] imageIdentifier = (byte[]) value.get(0);
-            imageSize = ((Number) value.get(1)).longValue();
-            imageTransferStatus = ImageTransferStatus.IMAGE_TRANSFER_INITIATED;
-            List<GXDLMSImageActivateInfo> list = new ArrayList<GXDLMSImageActivateInfo>();
-            list.addAll(Arrays.asList(imageActivateInfo));
-            GXDLMSImageActivateInfo item = null;
-            for (GXDLMSImageActivateInfo it : imageActivateInfo) {
-                if (it.getIdentification().equals(imageIdentifier)) {
-                    item = it;
-                    break;
-                }
-            }
-            if (item == null) {
-                item = new GXDLMSImageActivateInfo();
-                list.add(item);
-            }
-            item.setSize(imageSize);
-            item.setIdentification(imageIdentifier);
-            imageActivateInfo = list.toArray(new GXDLMSImageActivateInfo[list.size()]);
-            int cnt = (int) (imageSize / imageBlockSize);
-            if (imageSize % imageBlockSize != 0) {
-                ++cnt;
-            }
-            StringBuilder sb = new StringBuilder(cnt);
-            for (long pos = 0; pos < cnt; ++pos) {
-                sb.append('0');
-            }
-            imageTransferredBlocksStatus = sb.toString();
-            return null;
-        } else if (e.getIndex() == 2) {
-            // Image block transfer
-            List<?> value = (List<?>) e.getParameters();
-            long imageIndex = ((Number) value.get(0)).longValue();
-            byte[] tmp = imageTransferredBlocksStatus.getBytes();
-            tmp[(int) imageIndex] = '1';
-            imageTransferredBlocksStatus = new String(tmp);
-            imageFirstNotTransferredBlockNumber = imageIndex + 1;
-            imageData.put(imageIndex, (byte[]) value.get(1));
-            imageTransferStatus = ImageTransferStatus.IMAGE_TRANSFER_INITIATED;
-            return null;
-        } else if (e.getIndex() == 3) {
-            // Image verify.
-            return null;
-        } else if (e.getIndex() == 4) {
-            return null;
-        } else {
-            e.setError(ErrorCode.READ_WRITE_DENIED);
-            return null;
-        }
+        return invokeStoredImage(e);
     }
 
     @Override

@@ -1,37 +1,29 @@
-//
 // --------------------------------------------------------------------------
-//  Gurux Ltd
-// 
+// Gurux Ltd
 //
+// Copyright (c) Gurux Ltd.
 //
-// Filename:        $HeadURL$
+// This file is part of Gurux Device Framework.
 //
-// Version:         $Revision$,
-//                  $Date$
-//                  $Author$
+// Commit: $Format:%H$
+// Date:   $Format:%cI$
 //
-// Copyright (c) Gurux Ltd
+// This software is available under either of the following licenses:
 //
-//---------------------------------------------------------------------------
+// 1. GNU General Public License, version 2 only (GPL-2.0-only).
+//    See the LICENSE file included with this distribution.
 //
-//  DESCRIPTION
+// 2. A commercial license granted by Gurux Ltd under a separate written
+//    agreement. Use under this option requires a valid commercial license
+//    and is governed by the terms of that agreement.
 //
-// This file is a part of Gurux Device Framework.
+// If you have not obtained a commercial license from Gurux Ltd,
+// use of this software is governed by GPL-2.0-only.
 //
-// Gurux Device Framework is Open Source software; you can redistribute it
-// and/or modify it under the terms of the GNU General Public License 
-// as published by the Free Software Foundation; version 2 of the License.
-// Gurux Device Framework is distributed in the hope that it will be useful,
-// but WITHOUT ANY WARRANTY; without even the implied warranty of 
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. 
-// See the GNU General Public License for more details.
+// Commercial licensing: https://www.gurux.fi/
 //
-// More information of Gurux products: https://www.gurux.org
-//
-// This code is licensed under the GNU General Public License v2. 
-// Full text may be retrieved at http://www.gnu.org/licenses/gpl-2.0.txt
-//---------------------------------------------------------------------------
-
+// SPDX-License-Identifier: GPL-2.0-only OR LicenseRef-Gurux-Commercial
+// --------------------------------------------------------------------------
 package gurux.dlms.internal;
 
 import java.math.BigInteger;
@@ -698,33 +690,13 @@ public final class GXCommon {
      * @return
      */
     public static String integerToHex(final Object value, final int desimals) {
-        long tmp;
-        if (value instanceof Byte) {
-            tmp = ((Byte) value).byteValue() & 0xFF;
-        } else if (value instanceof Short) {
-            tmp = ((Short) value).shortValue() & 0xFFFF;
-        } else if (value instanceof Long) {
-            tmp = ((Long) value).longValue() & 0xFFFFFFFF;
-        } else if (value instanceof GXUInt8) {
-            tmp = ((GXUInt8) value).byteValue() & 0xFF;
-        } else if (value instanceof GXUInt16) {
-            tmp = ((GXUInt16) value).shortValue() & 0xFFFF;
-        } else if (value instanceof GXUInt32) {
-            tmp = ((GXUInt32) value).longValue() & 0xFFFFFFFF;
-        } else {
-            tmp = ((Number) value).longValue();
-        }
-        String str = Long.toString(tmp, 16).toUpperCase();
-        if (desimals == 0 || str.length() >= desimals || str.length() == zeroes.length()) {
-            return str;
-        }
-        if (tmp < 0) {
-            // Remove negative sign.
-            return max.substring(0, 1 + desimals - str.length()) + str.substring(1);
-        }
-        return zeroes.substring(0, desimals - str.length()) + str;
+        long number=((Number)value).longValue();
+        String text=Long.toHexString(number).toUpperCase(java.util.Locale.ROOT);
+        if (desimals>0 && desimals<text.length() && number<0) {text=text.substring(text.length()-desimals);}
+        StringBuilder result=new StringBuilder();
+        while (result.length()+text.length()<desimals) {result.append('0');}
+        return result.append(text).toString();
     }
-
     /*
      * Convert value to hex string.
      * @param value value to convert.
@@ -1911,8 +1883,12 @@ public final class GXCommon {
             buff.setUInt32(((Number) value).intValue());
             break;
         case INT64:
-        case UINT64:
             buff.setUInt64(((Number) value).longValue());
+            break;
+        case UINT64:
+            // Preserve all 64 unsigned bits without narrowing through longValueExact.
+            buff.setUInt64(value instanceof GXUInt64 ? ((GXUInt64) value).bigIntegerValue().longValue()
+                    : ((Number) value).longValue());
             break;
         case FLOAT32:
             buff.setFloat(((Number) value).floatValue());
@@ -2415,7 +2391,7 @@ public final class GXCommon {
     }
 
     /**
-     * Convert Bit string to DLMS bytes.
+     * Converts a bit string to DLMS bytes, preserving the exact bit count of {@link GXBitString}.
      * 
      * @param buff
      *            Byte buffer where data is write.
@@ -2427,7 +2403,7 @@ public final class GXCommon {
     public static void setBitString(final GXByteBuffer buff, final Object val1, final boolean addCount) {
         Object value = val1;
         if (value instanceof GXBitString) {
-            value = ((GXBitString) value).getValue();
+            value = ((GXBitString) value).toString();
         }
 
         if (value instanceof String) {

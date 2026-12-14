@@ -168,6 +168,7 @@ public class GXDLMSServerBase {
      * When data was received last time.
      */
     private long dataReceived = 0;
+    private long lastHdlcOctet;
 
     /*
      * @param value Cipher interface that is used to cipher PDU.
@@ -299,7 +300,7 @@ public class GXDLMSServerBase {
         IGXCustomObjectNotifier notifier2 =
                 this instanceof IGXCustomObjectNotifier ? (IGXCustomObjectNotifier) this : null;
         IGXCompressionNotifier notifier3 =
-                this instanceof IGXCompressionNotifier ? (IGXCompressionNotifier) this : null;
+                forOwner instanceof IGXCompressionNotifier ? (IGXCompressionNotifier) forOwner : null;
         settings = new GXDLMSSettings(true, notifier1, notifier2, notifier3);
         owner = forOwner;
         settings.setUseLogicalNameReferencing(logicalNameReferencing);
@@ -525,16 +526,17 @@ public class GXDLMSServerBase {
         int name = 0;
         try {
             ret = GXAPDU.parsePDU(settings, settings.getCipher(), data, null);
+            if(settings.getDLMSVersion()>6)settings.setDLMSVersion(6);
             if (ret instanceof ExceptionServiceError) {
                 ExceptionServiceError e = (ExceptionServiceError) ret;
                 if (GXDLMS.useHdlc(settings.getInterfaceType())) {
                     replyData.set(GXCommon.LLC_REPLY_BYTES);
                 }
                 replyData.setUInt8(Command.EXCEPTION_RESPONSE);
-                replyData.setUInt8(ExceptionStateError.SERVICE_UNKNOWN.getValue());
+                replyData.setUInt8(ExceptionStateError.SERVICE_NOT_ALLOWED.getValue());
                 replyData.setUInt8(e.getValue());
                 if (e == ExceptionServiceError.INVOCATION_COUNTER_ERROR) {
-                    replyData.setUInt32(((Number) settings.getInvocationCounter().getValue()).longValue());
+                    replyData.setUInt32(settings.getExpectedInvocationCounter());
                 }
                 return;
             }
@@ -561,7 +563,7 @@ public class GXDLMSServerBase {
                     error.setUInt8(ConfirmedServiceError.INITIATE_ERROR.getValue());
                     error.setUInt8(ServiceError.INITIATE.getValue());
                     error.setUInt8(Initiate.PDU_SIZE_TOO_SHORT.getValue());
-                } else if (settings.getDLMSVersion() != 6) {
+                } else if (settings.getDLMSVersion() < 6) {
                     settings.setDLMSVersion(6);
                     result = AssociationResult.PERMANENT_REJECTED;
                     ret = SourceDiagnostic.NO_REASON_GIVEN;
@@ -578,7 +580,7 @@ public class GXDLMSServerBase {
                     if (owner instanceof GXDLMSServer) {
                         if (getAssignedAssociation() != null && getAssignedAssociation()
                                 .getAuthenticationMechanismName().getMechanismId() != settings.getAuthentication()) {
-                            ret = SourceDiagnostic.APPLICATION_CONTEXT_NAME_NOT_SUPPORTED;
+                            ret = SourceDiagnostic.AUTHENTICATION_FAILURE;
                         } else {
                             GXDLMSServer b = (GXDLMSServer) owner;
                             ret = b.validateAuthentication(settings.getAuthentication(), settings.getPassword());
@@ -586,7 +588,7 @@ public class GXDLMSServerBase {
                     } else {
                         if (getAssignedAssociation() != null && getAssignedAssociation()
                                 .getAuthenticationMechanismName().getMechanismId() != settings.getAuthentication()) {
-                            ret = SourceDiagnostic.APPLICATION_CONTEXT_NAME_NOT_SUPPORTED;
+                            ret = SourceDiagnostic.AUTHENTICATION_FAILURE;
                         } else {
                             GXDLMSServer2 b = (GXDLMSServer2) owner;
                             ret = b.onValidateAuthentication(settings.getAuthentication(), settings.getPassword());
@@ -645,7 +647,7 @@ public class GXDLMSServerBase {
             ret = SourceDiagnostic.NO_REASON_GIVEN;
         } catch (GXDLMSException e) {
             result = e.getResult();
-            ret = e.getDiagnostic();
+            ret = SourceDiagnostic.forValue(e.getDiagnostic());
         }
         if (GXDLMS.useHdlc(settings.getInterfaceType())) {
             replyData.set(GXCommon.LLC_REPLY_BYTES);
@@ -681,17 +683,20 @@ public class GXDLMSServerBase {
             replyData.set(0, GXCommon.LLC_REPLY_BYTES);
         }
         byte[] tmp = GXAPDU.getUserInformation(settings, settings.getCipher());
+        GXByteBuffer userInformation = new GXByteBuffer();
+        userInformation.setUInt8(4);
+        GXCommon.setObjectCount(tmp.length, userInformation);
+        userInformation.set(tmp);
+        GXByteBuffer content = new GXByteBuffer();
+        content.setUInt8(0x80);
+        content.setUInt8(1);
+        content.setUInt8(0);
+        content.setUInt8(0xBE);
+        GXCommon.setObjectCount(userInformation.size(), content);
+        content.set(userInformation);
         replyData.setUInt8(0x63);
-        // Len.
-        replyData.setUInt8((byte) (tmp.length + 3));
-        replyData.setUInt8(0x80);
-        replyData.setUInt8(0x01);
-        replyData.setUInt8(0x00);
-        replyData.setUInt8(0xBE);
-        replyData.setUInt8((byte) (tmp.length + 1));
-        replyData.setUInt8(4);
-        replyData.setUInt8((byte) (tmp.length));
-        replyData.set(tmp);
+        GXCommon.setObjectCount(content.size(), replyData);
+        replyData.set(content);
     }
 
     /*
@@ -893,6 +898,8 @@ public class GXDLMSServerBase {
         }
         try {
             if (!sr.isStreaming()) {
+                if(GXDLMS.useHdlc(settings.getInterfaceType()) && receivedData.size()!=0 && System.currentTimeMillis()-lastHdlcOctet>=(settings.getHdlc()==null ? 500:settings.getHdlc().getInterCharachterTimeout()))receivedData.clear();
+                lastHdlcOctet=System.currentTimeMillis();
                 receivedData.set(sr.getData());
                 boolean first = settings.getServerAddress() == 0 && settings.getClientAddress() == 0;
                 // If using optical probe.
@@ -979,6 +986,7 @@ public class GXDLMSServerBase {
                     return;
                 }
                 receivedData.clear();
+                if(GXDLMS.useHdlc(settings.getInterfaceType()) && settings.getHdlc()!=null && settings.getHdlc().getInactivityTimeout()>0 && dataReceived!=0 && System.currentTimeMillis()-dataReceived>=settings.getHdlc().getInactivityTimeout()*1000L){reset(true);settings.resetFrameSequence();}
                 if (info.getCommand() == Command.DISCONNECT_REQUEST
                         && (settings.getConnected() == ConnectionState.NONE)) {
                     if (owner instanceof GXDLMSServer) {
@@ -1024,6 +1032,11 @@ public class GXDLMSServerBase {
                     }
                 }
 
+                if(GXDLMS.useHdlc(settings.getInterfaceType()) && info.getCommand()!=Command.SNRM && info.getCommand()!=Command.DISCONNECT_REQUEST) {
+                    if(!settings.isFrameCheckSkipped() && (settings.getConnected()&ConnectionState.HDLC)==0){sr.setReply(GXDLMS.getHdlcFrame(settings,Command.DISCONNECT_MODE,new GXByteBuffer()));info.clear();return;}
+                    if(settings.hdlcSequenceError!=0){int control=(settings.hdlcSequenceError==2 || settings.hdlcSequenceError==4) ? Command.UNACCEPTABLE_FRAME:(((((settings.receiverFrame>>1)&7)+1)&7)<<5)|0x11;sr.setReply(GXDLMS.getHdlcFrame(settings,control,new GXByteBuffer()));info.clear();dataReceived=System.currentTimeMillis();return;}
+                }
+                if(GXDLMS.useHdlc(settings.getInterfaceType()) && (info.getFrameId()&3)==3 && info.getCommand()!=Command.SNRM && info.getCommand()!=Command.DISCONNECT_REQUEST){sr.setReply(GXDLMS.getHdlcFrame(settings,Command.UNACCEPTABLE_FRAME,new GXByteBuffer()));info.clear();return;}
                 // If client want next frame.
                 if (info.getMoreData().contains(RequestTypes.FRAME)) {
                     dataReceived = Calendar.getInstance().getTimeInMillis();
@@ -1035,8 +1048,8 @@ public class GXDLMSServerBase {
                     if (transaction != null) {
                         info.setCommand(transaction.getCommand());
                     } else if (replyData.size() == 0) {
-                        sr.setReply(GXDLMS.getHdlcFrame(settings, settings.getReceiverReady(), replyData));
-                        return;
+                        sr.setReply(GXDLMS.getHdlcFrame(settings, settings.getKeepAlive(), replyData));
+                        info.clear();dataReceived=System.currentTimeMillis();return;
                     }
                 }
                 // Check inactivity time out.
@@ -1144,6 +1157,11 @@ public class GXDLMSServerBase {
     private byte[] reportError(final int command, final ErrorCode error)
             throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,
             InvalidAlgorithmParameterException, IllegalBlockSizeException, BadPaddingException, SignatureException {
+        if(command==Command.GLO_GET_REQUEST || command==Command.GLO_SET_REQUEST || command==Command.GLO_METHOD_REQUEST || command==Command.DED_GET_REQUEST || command==Command.DED_SET_REQUEST || command==Command.DED_METHOD_REQUEST) {
+            replyData.clear();if(GXDLMS.useHdlc(settings.getInterfaceType()))replyData.set(GXCommon.LLC_REPLY_BYTES);
+            replyData.setUInt8(Command.EXCEPTION_RESPONSE);replyData.setUInt8(ExceptionStateError.SERVICE_NOT_ALLOWED.getValue());replyData.setUInt8(ExceptionServiceError.DECIPHERING_ERROR.getValue());
+            info.clear();return settings.getInterfaceType()==InterfaceType.WRAPPER ? GXDLMS.getWrapperFrame(settings,Command.EXCEPTION_RESPONSE,replyData):GXDLMS.getHdlcFrame(settings,(byte)0,replyData);
+        }
         short cmd;
         switch (command) {
         case Command.READ_REQUEST:
@@ -1208,8 +1226,9 @@ public class GXDLMSServerBase {
                 && cmd != Command.DISCONNECT_REQUEST && (settings.getConnected() & ConnectionState.DLMS) == 0
                 && cipheredCommand == 0) {
             replyData.clear();
+            if(GXDLMS.useHdlc(settings.getInterfaceType()))replyData.set(GXCommon.LLC_REPLY_BYTES);
             replyData.setUInt8(Command.EXCEPTION_RESPONSE);
-            replyData.setUInt8(ExceptionStateError.SERVICE_UNKNOWN.getValue());
+            replyData.setUInt8(ExceptionStateError.SERVICE_NOT_ALLOWED.getValue());
             replyData.setUInt8(ExceptionServiceError.SERVICE_NOT_SUPPORTED.getValue());
         } else {
             switch (cmd) {
@@ -1251,12 +1270,7 @@ public class GXDLMSServerBase {
                 }
                 break;
             case Command.METHOD_REQUEST:
-                if (!settings.getNegotiatedConformance().contains(Conformance.ACTION)) {
-                    invalidCommand = true;
-                } else {
-                    GXDLMSLNCommandHandler.handleMethodRequest(settings, this, data, sr.getConnectionInfo(), replyData,
-                            null, cipheredCommand);
-                }
+                GXDLMSLNCommandHandler.handleMethodRequest(settings,this,data,sr.getConnectionInfo(),replyData,null,cipheredCommand);
                 break;
             case Command.SNRM:
                 handleSnrmRequest(data);
@@ -1320,8 +1334,9 @@ public class GXDLMSServerBase {
             }
             if (invalidCommand) {
                 replyData.clear();
+                if(GXDLMS.useHdlc(settings.getInterfaceType()))replyData.set(GXCommon.LLC_REPLY_BYTES);
                 replyData.setUInt8(Command.EXCEPTION_RESPONSE);
-                replyData.setUInt8(ExceptionStateError.SERVICE_UNKNOWN.getValue());
+                replyData.setUInt8(ExceptionStateError.SERVICE_NOT_ALLOWED.getValue());
                 replyData.setUInt8(ExceptionServiceError.SERVICE_NOT_SUPPORTED.getValue());
             }
         }

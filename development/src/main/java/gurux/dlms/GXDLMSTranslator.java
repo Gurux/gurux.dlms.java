@@ -1,44 +1,40 @@
-//
 // --------------------------------------------------------------------------
-//  Gurux Ltd
-// 
+// Gurux Ltd
 //
+// Copyright (c) Gurux Ltd.
 //
-// Filename:        $HeadURL$
+// This file is part of Gurux Device Framework.
 //
-// Version:         $Revision$,
-//                  $Date$
-//                  $Author$
+// Commit: $Format:%H$
+// Date:   $Format:%cI$
 //
-// Copyright (c) Gurux Ltd
+// This software is available under either of the following licenses:
 //
-//---------------------------------------------------------------------------
+// 1. GNU General Public License, version 2 only (GPL-2.0-only).
+//    See the LICENSE file included with this distribution.
 //
-//  DESCRIPTION
+// 2. A commercial license granted by Gurux Ltd under a separate written
+//    agreement. Use under this option requires a valid commercial license
+//    and is governed by the terms of that agreement.
 //
-// This file is a part of Gurux Device Framework.
+// If you have not obtained a commercial license from Gurux Ltd,
+// use of this software is governed by GPL-2.0-only.
 //
-// Gurux Device Framework is Open Source software; you can redistribute it
-// and/or modify it under the terms of the GNU General Public License 
-// as published by the Free Software Foundation; version 2 of the License.
-// Gurux Device Framework is distributed in the hope that it will be useful,
-// but WITHOUT ANY WARRANTY; without even the implied warranty of 
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. 
-// See the GNU General Public License for more details.
+// Commercial licensing: https://www.gurux.fi/
 //
-// More information of Gurux products: https://www.gurux.org
-//
-// This code is licensed under the GNU General Public License v2. 
-// Full text may be retrieved at http://www.gnu.org/licenses/gpl-2.0.txt
-//---------------------------------------------------------------------------
-
+// SPDX-License-Identifier: GPL-2.0-only OR LicenseRef-Gurux-Commercial
+// --------------------------------------------------------------------------
 package gurux.dlms;
 
 import java.io.StringReader;
 import java.security.InvalidAlgorithmParameterException;
 import java.security.InvalidKeyException;
+import java.security.GeneralSecurityException;
 import java.security.NoSuchAlgorithmException;
 import java.security.SignatureException;
+import java.security.KeyPair;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.HashMap;
 import java.util.Map.Entry;
 import java.util.Set;
@@ -73,6 +69,9 @@ import gurux.dlms.enums.Service;
 import gurux.dlms.enums.ServiceClass;
 import gurux.dlms.enums.SourceDiagnostic;
 import gurux.dlms.enums.TranslatorOutputType;
+import gurux.dlms.enums.Standard;
+import gurux.dlms.asn.GXPkcs8;
+import gurux.dlms.asn.GXx509Certificate;
 import gurux.dlms.internal.CoAPContentType;
 import gurux.dlms.internal.GXCommon;
 import gurux.dlms.internal.GXDataInfo;
@@ -176,6 +175,52 @@ public class GXDLMSTranslator {
      * Is General Protection used.
      */
     private boolean useGeneralProtection;
+
+    /** National protocol conventions applied when interpreting a message. */
+    private Standard standard = Standard.DLMS;
+    /** Optional external key lookup and cryptographic-operation callbacks. */
+    private IGXCryptoNotifier cryptoNotifier;
+    /** Offline private keys and corresponding peer certificates. */
+    private List<Entry<GXPkcs8, GXx509Certificate>> keys = new ArrayList<Entry<GXPkcs8, GXx509Certificate>>();
+    /** Local private and peer public digital-signature keys. */
+    private KeyPair signingKeyPair;
+    /** Local private and peer public TLS keys. */
+    private KeyPair tlsKeyPair;
+    /** Ephemeral key-agreement keys for the current exchange. */
+    private KeyPair ephemeralKeyPair;
+    /** Local private and peer public key-agreement keys. */
+    private KeyPair keyAgreementKeyPair;
+
+    /** @return National protocol conventions used for subsequent translations. */
+    public final Standard getStandard() { return standard; }
+    /** @param value National protocol conventions for subsequent translations. */
+    public final void setStandard(final Standard value) { standard = value; }
+    /** @return Optional external key lookup and crypto callback implementation. */
+    public final IGXCryptoNotifier getCryptoNotifier() {
+        return cryptoNotifier != null ? cryptoNotifier : this instanceof IGXCryptoNotifier ? (IGXCryptoNotifier) this : null;
+    }
+    /** @param value Optional callbacks; null retains subclass notifier compatibility. */
+    public final void setCryptoNotifier(final IGXCryptoNotifier value) { cryptoNotifier = value; }
+    /** @return Mutable offline key and peer certificate collection owned by this translator. */
+    public final List<Entry<GXPkcs8, GXx509Certificate>> getKeys() { return keys; }
+    /** @param value Offline keys and certificates to use for subsequent translations. */
+    public final void setKeys(final List<Entry<GXPkcs8, GXx509Certificate>> value) { keys = value; }
+    /** @return Local private and peer public signing keys, or null. */
+    public final KeyPair getSigningKeyPair() { return signingKeyPair; }
+    /** @param value Local private and peer public signing keys, or null. */
+    public final void setSigningKeyPair(final KeyPair value) { signingKeyPair = value; }
+    /** @return Local private and peer public TLS keys, or null. */
+    public final KeyPair getTlsKeyPair() { return tlsKeyPair; }
+    /** @param value Local private and peer public TLS keys, or null. */
+    public final void setTlsKeyPair(final KeyPair value) { tlsKeyPair = value; }
+    /** @return Ephemeral key-agreement keys, or null. */
+    public final KeyPair getEphemeralKeyPair() { return ephemeralKeyPair; }
+    /** @param value Ephemeral key-agreement keys, or null. */
+    public final void setEphemeralKeyPair(final KeyPair value) { ephemeralKeyPair = value; }
+    /** @return Local private and peer public key-agreement keys, or null. */
+    public final KeyPair getKeyAgreementKeyPair() { return keyAgreementKeyPair; }
+    /** @param value Local private and peer public key-agreement keys, or null. */
+    public final void setKeyAgreementKeyPair(final KeyPair value) { keyAgreementKeyPair = value; }
 
     /**
      * Constructor.
@@ -335,6 +380,23 @@ public class GXDLMSTranslator {
      */
     public final void setInvocationCounter(final int value) {
         invocationCounter = value;
+    }
+
+    /** @return Unsigned 32-bit invocation counter as a nonnegative Java long. */
+    public final long getInvocationCounterValue() {
+        return Integer.toUnsignedLong(invocationCounter);
+    }
+
+    /**
+     * Configures the entire unsigned 32-bit invocation-counter range.
+     * @param value Counter in the inclusive range zero through 4294967295.
+     * @throws IllegalArgumentException If the counter is outside its wire range.
+     */
+    public final void setInvocationCounter(final long value) {
+        if (value < 0 || value > 0xFFFFFFFFL) {
+            throw new IllegalArgumentException("Invocation counter exceeds 32 bits.");
+        }
+        invocationCounter = (int) value;
     }
 
     /**
@@ -574,7 +636,11 @@ public class GXDLMSTranslator {
             TranslatorStandardTags.getDataTypeTags(list);
             TranslatorStandardTags.getPlcTags(list);
         }
-        // Simple is not case sensitive.
+        list.put(Command.GENERAL_SIGNING,type==TranslatorOutputType.SIMPLE_XML?"GeneralSigning":"general-signing");
+list.put(GXTranslatorProtection.CONTENT,type==TranslatorOutputType.SIMPLE_XML?"Content":"content");list.put(GXTranslatorProtection.SIGNATURE,type==TranslatorOutputType.SIMPLE_XML?"Signature":"signature");
+String[] deltaNames=type==TranslatorOutputType.SIMPLE_XML?new String[]{"Delta-Int8","Delta-Int16","Delta-Int32","Delta-UInt8","Delta-UInt16","Delta-UInt32"}:new String[]{"integer-delta","long-integer-delta","double-long-integer-delta","unsigned-delta","long-unsigned-delta","double-long-unsigned-delta"};for (int index=0;index<deltaNames.length;++index) {list.put(GXDLMS.DATA_TYPE_OFFSET+28+index,deltaNames[index]);}
+list.put(16,type==TranslatorOutputType.SIMPLE_XML?"DataNotificationConfirm":"data-notification-confirm");
+// Simple is not case sensitive.
         boolean lowercase = type == TranslatorOutputType.SIMPLE_XML;
         for (Entry<Integer, String> it : list.entrySet()) {
             String str = it.getValue();
@@ -585,9 +651,11 @@ public class GXDLMSTranslator {
                 tagsByName.put(str, it.getKey());
             }
         }
+        tagsByName.put(type == TranslatorOutputType.SIMPLE_XML ? "ok" : "Ok", TranslatorTags.SUCCESS);
+        tagsByName.put(type == TranslatorOutputType.SIMPLE_XML ? "reason" : "Reason", TranslatorTags.REASON);
     }
 
-    final byte[] getPdu(final byte[] value)
+    public final byte[] getPdu(final byte[] value)
             throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,
             InvalidAlgorithmParameterException, IllegalBlockSizeException, BadPaddingException, SignatureException {
         return getPdu(new GXByteBuffer(value));
@@ -637,7 +705,7 @@ public class GXDLMSTranslator {
         throw new IllegalArgumentException("Invalid DLMS framing.");
     }
 
-    final byte[] getPdu(final GXByteBuffer value)
+    public final byte[] getPdu(final GXByteBuffer value)
             throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,
             InvalidAlgorithmParameterException, IllegalBlockSizeException, BadPaddingException, SignatureException {
         InterfaceType framing = getDlmsFraming(value);
@@ -646,13 +714,14 @@ public class GXDLMSTranslator {
         data.setXml(
                 new GXDLMSTranslatorStructure(outputType, omitXmlNameSpace, hex, getShowStringAsHex(), comments, tags));
         GXDLMSSettings settings = new GXDLMSSettings(true,
-                this instanceof IGXCryptoNotifier ? (IGXCryptoNotifier) this : null, null, null);
+                getCryptoNotifier(), null, null);
         settings.setInterfaceType(framing);
         GXDLMS.getData(settings, value, data, null);
         return data.getData().array();
     }
 
     private void getCiphering(final GXDLMSSettings settings, final boolean force) {
+        settings.setStandard(standard);
         if (force || security != Security.NONE) {
             GXCiphering c = new GXCiphering(systemTitle);
             c.setSecurity(security);
@@ -660,7 +729,7 @@ public class GXDLMSTranslator {
             c.setSystemTitle(systemTitle);
             c.setBlockCipherKey(blockCipherKey);
             c.setAuthenticationKey(authenticationKey);
-            c.setInvocationCounter(invocationCounter);
+            c.setInvocationCounter(getInvocationCounterValue());
             if (dedicatedKey != null && dedicatedKey.length != 0) {
                 c.setDedicatedKey(dedicatedKey);
             }
@@ -675,6 +744,11 @@ public class GXDLMSTranslator {
                 settings.getNegotiatedConformance().remove(Conformance.GENERAL_PROTECTION);
             }
             settings.setCipher(c);
+            settings.setKeys(keys);
+            c.setSigningKeyPair(signingKeyPair);
+            c.setTlsKeyPair(tlsKeyPair);
+            c.setEphemeralKeyPair(ephemeralKeyPair);
+            c.setKeyAgreementKeyPair(keyAgreementKeyPair);
         } else {
             settings.setCipher(null);
         }
@@ -884,6 +958,7 @@ public class GXDLMSTranslator {
         if (msg.getMessage() == null || msg.getMessage().size() == 0) {
             throw new IllegalArgumentException("value");
         }
+        msg.setSystemTitle(null);
         try {
             GXDLMSTranslatorStructure xml = new GXDLMSTranslatorStructure(outputType, omitXmlNameSpace, hex,
                     getShowStringAsHex(), comments, tags);
@@ -892,23 +967,25 @@ public class GXDLMSTranslator {
             GXByteBuffer value = msg.getMessage();
             int offset = value.position();
             GXDLMSSettings settings = new GXDLMSSettings(true,
-                    this instanceof IGXCryptoNotifier ? (IGXCryptoNotifier) this : null, null, null);
+                    getCryptoNotifier(), null, null);
             getCiphering(settings, true);
             // If HDLC framing.
             if (value.getUInt8(value.position()) == 0x7e) {
                 settings.setInterfaceType(InterfaceType.HDLC);
+                int[] frameTarget=new int[1],frameSource=new int[1];
+                getAddressInfo(InterfaceType.HDLC,value,frameTarget,frameSource);
                 if (GXDLMS.getData(settings, value, data, null)) {
                     msg.setMoreData(data.getMoreData());
-                    msg.setSourceAddress(data.getSourceAddress());
-                    msg.setTargetAddress(data.getTargetAddress());
+                    msg.setSourceAddress(frameSource[0]);
+                    msg.setTargetAddress(frameTarget[0]);
 
                     if (!getPduOnly()) {
                         xml.appendLine(
-                                "<HDLC len=\"" + xml.integerToHex((long) data.getPacketLength() - offset, 0) + "\" >");
+                                "<HDLC len=\"" + xml.integerToHex((long) data.getPacketLength() - offset, 0, true) + "\" >");
                         xml.appendLine(
-                                "<TargetAddress Value=\"" + xml.integerToHex(settings.getServerAddress(), 0) + "\" />");
+                                "<TargetAddress Value=\"" + xml.integerToHex(settings.getServerAddress(), 0,true) + "\" />");
                         xml.appendLine(
-                                "<SourceAddress Value=\"" + xml.integerToHex(settings.getClientAddress(), 0) + "\" />");
+                                "<SourceAddress Value=\"" + xml.integerToHex(settings.getClientAddress(), 0,true) + "\" />");
                         // Check frame.
                         if (comments) {
                             checkFrame(data.getFrameId(), xml);
@@ -982,14 +1059,15 @@ public class GXDLMSTranslator {
                     msg.setSystemTitle(settings.getCipher().getSystemTitle());
                 } else if (msg.getCommand() == Command.AARE) {
                     msg.setSystemTitle(settings.getSourceSystemTitle());
+                    byte[] title=GXTranslatorServices.associationTitle(value.array());if (title!=null) {msg.setSystemTitle(title);}
                 }
                 if (!getPduOnly()) {
                     xml.appendLine(
-                            "<WRAPPER len=\"" + xml.integerToHex((long) data.getPacketLength() - offset, 0) + "\" >");
+                            "<WRAPPER len=\"" + xml.integerToHex((long) data.getPacketLength() - offset, 0, true) + "\" >");
                     xml.appendLine(
-                            "<TargetAddress Value=\"" + xml.integerToHex(settings.getClientAddress(), 0) + "\" />");
+                            "<SourceAddress Value=\"" + xml.integerToHex(settings.getClientAddress(), 0,true) + "\" />");
                     xml.appendLine(
-                            "<SourceAddress Value=\"" + xml.integerToHex(settings.getServerAddress(), 0) + "\" />");
+                            "<TargetAddress Value=\"" + xml.integerToHex(settings.getServerAddress(), 0,true) + "\" />");
                 }
                 if (data.getData().size() == 0) {
                     xml.appendLine("<Command Value=\"" + Command.toString(data.getCommand()) + "\" />");
@@ -1019,10 +1097,11 @@ public class GXDLMSTranslator {
                     msg.setSystemTitle(settings.getCipher().getSystemTitle());
                 } else if (msg.getCommand() == Command.AARE) {
                     msg.setSystemTitle(settings.getSourceSystemTitle());
+                    byte[] title=GXTranslatorServices.associationTitle(value.array());if (title!=null) {msg.setSystemTitle(title);}
                 }
                 if (!pduOnly) {
                     xml.appendLine(
-                            "<Plc len=\"" + xml.integerToHex((long) data.getPacketLength() - offset, 0) + "\" >");
+                            "<Plc len=\"" + xml.integerToHex((long) data.getPacketLength() - offset, 0, true) + "\" >");
                     if (comments) {
                         if (data.getClientAddress() == PlcSourceAddress.INITIATOR.getValue()) {
                             xml.appendComment("Initiator");
@@ -1065,10 +1144,11 @@ public class GXDLMSTranslator {
                     msg.setSystemTitle(settings.getCipher().getSystemTitle());
                 } else if (msg.getCommand() == Command.AARE) {
                     msg.setSystemTitle(settings.getSourceSystemTitle());
+                    byte[] title=GXTranslatorServices.associationTitle(value.array());if (title!=null) {msg.setSystemTitle(title);}
                 }
                 if (!pduOnly) {
                     xml.appendLine(
-                            "<PlcSFsk len=\"" + xml.integerToHex((long) data.getPacketLength() - offset, 0) + "\" >");
+                            "<PlcSFsk len=\"" + xml.integerToHex((long) data.getPacketLength() - offset, 0, true) + "\" >");
                     if (comments) {
                         if (data.getClientAddress() == PlcSourceAddress.INITIATOR.getValue()) {
                             xml.appendComment("Initiator");
@@ -1113,16 +1193,17 @@ public class GXDLMSTranslator {
                     msg.setSystemTitle(settings.getCipher().getSystemTitle());
                 } else if (msg.getCommand() == Command.AARE) {
                     msg.setSystemTitle(settings.getSourceSystemTitle());
+                    byte[] title=GXTranslatorServices.associationTitle(value.array());if (title!=null) {msg.setSystemTitle(title);}
                 }
                 String tmp = xml.toString().substring(len);
                 xml.setXmlLength(len);
                 if (!getPduOnly()) {
                     xml.appendLine(
-                            "<WiredMBus len=\"" + xml.integerToHex((long) data.getPacketLength() - offset, 0) + "\" >");
+                            "<WiredMBus len=\"" + xml.integerToHex((long) data.getPacketLength() - offset, 0, true) + "\" >");
                     xml.appendLine(
-                            "<TargetAddress Value=\"" + xml.integerToHex(settings.getServerAddress(), 0) + "\" />");
+                            "<TargetAddress Value=\"" + xml.integerToHex(settings.getServerAddress(), 0,true) + "\" />");
                     xml.appendLine(
-                            "<SourceAddress Value=\"" + xml.integerToHex(settings.getClientAddress(), 0) + "\" />");
+                            "<SourceAddress Value=\"" + xml.integerToHex(settings.getClientAddress(), 0,true) + "\" />");
                     xml.append(tmp);
                 }
                 if (data.getData().size() == 0) {
@@ -1198,16 +1279,17 @@ public class GXDLMSTranslator {
                         break;
                     }
                     xml.appendLine("<MessageId Value=\"" + settings.getCoap().getMessageId() + "\" />");
-                    xml.appendLine("<Token Value=\"" + settings.getCoap().getToken() + "\" />");
+                    xml.appendLine("<Token Value=\"" + settings.getCoap().getToken().toString(16).toUpperCase(java.util.Locale.ROOT) + "\" />");
                     if (settings.getCoap().getHost() != null) {
-                        xml.appendLine("<Host Value=\"" + settings.getCoap().getHost() + "\" />");
+                        xml.appendLine("<Host Value=\"" + GXTranslatorServices.xmlAttribute(settings.getCoap().getHost()) + "\" />");
                     }
                     if (settings.getCoap().getPort() != 0) {
                         xml.appendLine("<Port Value=\"" + settings.getCoap().getPort() + "\" />");
                     }
                     if (settings.getCoap().getPath() != null) {
-                        xml.appendLine("<Path Value=\"" + settings.getCoap().getPath() + "\" />");
+                        xml.appendLine("<Path Value=\"" + GXTranslatorServices.xmlAttribute(settings.getCoap().getPath()) + "\" />");
                     }
+                    if (settings.getCoap().getOptions().get(12)!=null) {xml.appendLine("<ContentType Value=\""+settings.getCoap().getOptions().get(12)+"\" />");}
                     if (settings.getCoap().getContentFormat() != CoAPContentType.NONE) {
                         xml.appendLine("<ContentType Value=\"" + settings.getCoap().getContentFormat() + "\" />");
                     }
@@ -1218,14 +1300,15 @@ public class GXDLMSTranslator {
                         xml.appendLine("<MaxAge Value=\"" + settings.getCoap().getMaxAge() + "\" />");
                     }
                     if (data.getMoreData().contains(RequestTypes.FRAME)) {
-                        xml.appendLine("<MoreData BlockNumber=\"" + settings.getCoap().getBlockNumber() + "\" />");
+                        xml.appendLine("<MoreData BlockNumber=\"" + (settings.getCoap().getBlockNumber()+1) + "\" />");
                     }
                     for (int it : settings.getCoap().getOptions().keySet()) {
+                        if (it==12) {continue;}
                         Object tmp = settings.getCoap().getOptions().get(it);
                         if (tmp instanceof byte[]) {
-                            xml.appendLine("<Unknown " + it + " Value=\"0x" + toHex((byte[]) tmp) + "\" />");
+                            xml.appendLine("<Unknown Option=\"" + it + "\" Value=\"0x" + toHex((byte[]) tmp) + "\" />");
                         } else {
-                            xml.appendLine("<Unknown " + it + " Value=\"" + tmp + "\" />");
+                            xml.appendLine("<Unknown Option=\"" + it + "\" Value=\"" + tmp + "\" />");
                         }
                     }
                 }
@@ -1523,15 +1606,20 @@ public class GXDLMSTranslator {
         }
         try {
             GXDLMSSettings settings = new GXDLMSSettings(true,
-                    this instanceof IGXCryptoNotifier ? (IGXCryptoNotifier) this : null, null, null);
+                    getCryptoNotifier(), null, null);
             short cmd = value.getUInt8();
             if (msg != null) {
                 msg.setCommand(cmd);
             }
             getCiphering(settings, GXCommon.isCiphered(cmd));
+            if (comments && getCryptoNotifier()!=null && GXCommon.isCiphered(cmd) && cmd!=Command.GENERAL_SIGNING && cmd!=Command.GENERAL_CIPHERING) {
+                GXCryptoKeyParameter external=new GXCryptoKeyParameter();external.setEncrypted(value.array().clone());external.setEncrypt(false);external.setCommand(cmd);external.setSecuritySuite(securitySuite);getCryptoNotifier().onCrypto(this,external);
+                if (external.getPlainText()!=null) {xml.appendComment("Decrypt data: "+GXDLMSTranslator.toHex(external.getPlainText(),true)+"\r\n"+pduToXml(external.getPlainText()).replace("--","- -"));}
+            }
             GXReplyData data = new GXReplyData();
             String str;
             switch (cmd) {
+case 16:GXTranslatorServices.renderConfirmation(value,xml);break;
             case Command.AARQ:
                 value.position(0);
                 GXAPDU.parsePDU(settings, settings.getCipher(), value, xml);
@@ -1541,19 +1629,20 @@ public class GXDLMSTranslator {
                 }
                 if (msg != null) {
                     msg.setSystemTitle(settings.getSourceSystemTitle());
+                    byte[] title=GXTranslatorServices.associationTitle(value.array());if (title!=null) {msg.setSystemTitle(title);}
                     msg.setDedicatedKey(settings.getCipher().getDedicatedKey());
                 }
                 break;
             case Command.INITIATE_REQUEST:
                 value.position(0);
-                settings = new GXDLMSSettings(true, this instanceof IGXCryptoNotifier ? (IGXCryptoNotifier) this : null,
+                settings = new GXDLMSSettings(true, getCryptoNotifier(),
                         null, null);
                 GXAPDU.parseInitiate(true, settings, settings.getCipher(), value, xml);
                 break;
             case Command.INITIATE_RESPONSE:
                 value.position(0);
                 settings = new GXDLMSSettings(false,
-                        this instanceof IGXCryptoNotifier ? (IGXCryptoNotifier) this : null, null, null);
+                        getCryptoNotifier(), null, null);
                 getCiphering(settings, true);
                 GXAPDU.parseInitiate(true, settings, settings.getCipher(), value, xml);
                 break;
@@ -1567,11 +1656,12 @@ public class GXDLMSTranslator {
             case Command.AARE:
                 value.position(0);
                 settings = new GXDLMSSettings(false,
-                        this instanceof IGXCryptoNotifier ? (IGXCryptoNotifier) this : null, null, null);
+                        getCryptoNotifier(), null, null);
                 getCiphering(settings, true);
                 GXAPDU.parsePDU(settings, settings.getCipher(), value, xml);
                 if (msg != null) {
                     msg.setSystemTitle(settings.getSourceSystemTitle());
+                    byte[] title=GXTranslatorServices.associationTitle(value.array());if (title!=null) {msg.setSystemTitle(title);}
                 }
                 break;
             case Command.GET_REQUEST:
@@ -1579,6 +1669,7 @@ public class GXDLMSTranslator {
                 break;
             case Command.SET_REQUEST:
                 GXDLMSLNCommandHandler.handleSetRequest(settings, null, value, null, xml, Command.NONE);
+                if (value.getUInt8(1)==4 && value.available()!=0) {throw new IllegalArgumentException("Trailing SET request data.");}
                 break;
             case Command.READ_REQUEST:
                 GXDLMSSNCommandHandler.handleReadRequest(settings, null, value, null, xml, Command.NONE);
@@ -1608,12 +1699,14 @@ public class GXDLMSTranslator {
                 data.setData(value);
                 GXDLMSLNCommandHandler.handleEventNotification(settings, data, null);
                 break;
+            case Command.ACCESS_RESPONSE:
+                GXTranslatorServices.renderAccessResponse(value, xml, settings);
+                break;
             case Command.READ_RESPONSE:
             case Command.WRITE_RESPONSE:
             case Command.GET_RESPONSE:
             case Command.SET_RESPONSE:
             case Command.METHOD_RESPONSE:
-            case Command.ACCESS_RESPONSE:
             case Command.GENERAL_BLOCK_TRANSFER:
                 data.setXml(xml);
                 data.setData(value);
@@ -1621,12 +1714,9 @@ public class GXDLMSTranslator {
                 GXDLMS.getPdu(settings, data);
                 break;
             case Command.GENERAL_CIPHERING:
-                data.setXml(xml);
-                data.setData(value);
-                value.position(0);
-                GXDLMS.getPdu(settings, data);
-                break;
-            case Command.RELEASE_REQUEST:
+case Command.GENERAL_SIGNING:
+GXTranslatorProtection.render(this,value.array(),xml);value.position(value.size());break;
+case Command.RELEASE_REQUEST:
                 xml.appendStartTag(cmd);
                 value.getUInt8();
                 // Len.
@@ -1803,13 +1893,13 @@ public class GXDLMSTranslator {
                 int len = GXCommon.getObjectCount(value);
                 byte[] tmp = new byte[len];
                 value.get(tmp);
-                xml.appendStartTag(Command.GENERAL_GLO_CIPHERING);
+                xml.appendStartTag(cmd);
                 xml.appendLine(TranslatorTags.SYSTEM_TITLE, null, GXCommon.toHex(tmp, false, 0, len));
                 len = GXCommon.getObjectCount(value);
                 tmp = new byte[len];
                 value.get(tmp);
                 xml.appendLine(TranslatorTags.CIPHERED_SERVICE, null, GXCommon.toHex(tmp, false, 0, len));
-                xml.appendEndTag(Command.GENERAL_GLO_CIPHERING);
+                xml.appendEndTag(cmd);
                 break;
             case Command.CONFIRMED_SERVICE_ERROR:
                 data.setXml(xml);
@@ -1955,7 +2045,7 @@ public class GXDLMSTranslator {
             s.getSettings().setServer(false);
             s.setCommand(tag);
             tmp = GXCommon.hexToBytes(getValue(node, s));
-            s.getSettings().getCipher().setSecurity(gurux.dlms.enums.Security.forValue(tmp[0]));
+            s.getSettings().getCipher().setSecurity(gurux.dlms.enums.Security.forValue(tmp[0] & 0x30));
             s.getData().set(tmp);
             break;
         case Command.UA:
@@ -1987,13 +2077,15 @@ public class GXDLMSTranslator {
         case Command.DED_EVENT_NOTIFICATION:
             s.setCommand(tag);
             tmp = GXCommon.hexToBytes(getValue(node, s));
-            s.getSettings().getCipher().setSecurity(gurux.dlms.enums.Security.forValue(tmp[0]));
+            s.getSettings().getCipher().setSecurity(gurux.dlms.enums.Security.forValue(tmp[0] & 0x30));
             s.getData().set(tmp);
             break;
-        case Command.GENERAL_GLO_CIPHERING:
+        case Command.GENERAL_DED_CIPHERING:
+case Command.GENERAL_GLO_CIPHERING:
             s.setCommand(tag);
             break;
-        case Command.GENERAL_CIPHERING:
+        case Command.GENERAL_SIGNING:
+case Command.GENERAL_CIPHERING:
             s.setCommand(tag);
             break;
         case TranslatorTags.FRAME_TYPE:
@@ -2104,13 +2196,13 @@ public class GXDLMSTranslator {
             s.getSettings().setServer(false);
             s.setCommand(tag);
             tmp = GXCommon.hexToBytes(getValue(node, s));
-            s.getSettings().getCipher().setSecurity(gurux.dlms.enums.Security.forValue(tmp[0]));
+            s.getSettings().getCipher().setSecurity(gurux.dlms.enums.Security.forValue(tmp[0] & 0x30));
             s.getData().set(tmp);
             break;
         case Command.GLO_INITIATE_RESPONSE:
             s.setCommand(tag);
             tmp = GXCommon.hexToBytes(getValue(node, s));
-            s.getSettings().getCipher().setSecurity(gurux.dlms.enums.Security.forValue(tmp[0]));
+            s.getSettings().getCipher().setSecurity(gurux.dlms.enums.Security.forValue(tmp[0] & 0x30));
             s.getData().set(tmp);
             break;
         case Command.GENERAL_GLO_CIPHERING:
@@ -2427,14 +2519,10 @@ public class GXDLMSTranslator {
             if (tag == DataType.DATETIME.getValue() + GXDLMS.DATA_TYPE_OFFSET
                     || (s.getCommand() == Command.EVENT_NOTIFICATION && s.getAttributeDescriptor().size() == 0)) {
                 preData = updateDateTime(node, s, preData);
-                if (preData == null && s.getCommand() == Command.GENERAL_CIPHERING) {
+                if (preData == null && (s.getCommand() == Command.GENERAL_CIPHERING || s.getCommand()==Command.GENERAL_SIGNING)) {
                     s.getData().setUInt8(0);
                 }
             } else {
-                if (s.getCommand() == Command.METHOD_RESPONSE) {
-                    // Add Data-Access-Result.
-                    s.getAttributeDescriptor().setUInt8(0);
-                }
                 preData = updateDataType(node, s, tag);
             }
         } else if (s.getCommand() == Command.CONFIRMED_SERVICE_ERROR) {
@@ -2543,7 +2631,7 @@ public class GXDLMSTranslator {
                 break;
             case TranslatorTags.DATE_TIME:
                 preData = updateDateTime(node, s, preData);
-                if (preData == null && s.getCommand() == Command.GENERAL_CIPHERING) {
+                if (preData == null && (s.getCommand() == Command.GENERAL_CIPHERING || s.getCommand()==Command.GENERAL_SIGNING)) {
                     s.getData().setUInt8(0);
                 }
                 break;
@@ -2775,7 +2863,7 @@ public class GXDLMSTranslator {
             case TranslatorTags.CIPHERED_SERVICE:
             case Command.GLO_INITIATE_REQUEST:
                 tmp = GXCommon.hexToBytes(getValue(node, s));
-                if (s.getCommand() == Command.GENERAL_CIPHERING) {
+                if ((s.getCommand() == Command.GENERAL_CIPHERING || s.getCommand()==Command.GENERAL_SIGNING)) {
                     GXCommon.setObjectCount(tmp.length, s.getData());
                 } else if (s.getCommand() == Command.RELEASE_REQUEST) {
                     s.getData().setUInt8(0xBE);
@@ -2805,7 +2893,9 @@ public class GXDLMSTranslator {
                 GXCommon.setObjectCount(tmp.length, s.getData());
                 s.getData().set(tmp);
                 break;
-            case TranslatorTags.ORIGINATOR_SYSTEM_TITLE:
+            case GXTranslatorProtection.CONTENT:
+case GXTranslatorProtection.SIGNATURE:
+case TranslatorTags.ORIGINATOR_SYSTEM_TITLE:
             case TranslatorTags.RECIPIENT_SYSTEM_TITLE:
             case TranslatorTags.OTHER_INFORMATION:
             case TranslatorTags.KEY_CIPHERED_DATA:
@@ -3041,6 +3131,7 @@ public class GXDLMSTranslator {
             return preData;
         }
         DataType dt = DataType.forValue(tag - GXDLMS.DATA_TYPE_OFFSET);
+if (dt.getValue()>=28 && dt.getValue()<=33) {int[] widths={1,2,4,1,2,4};int width=widths[dt.getValue()-28];long number=s.parseLong(v);s.getData().setUInt8(dt.getValue());for (int index=width-1;index>=0;--index) {s.getData().setUInt8((int)(number >>> (index*8))&255);}return null;}
         switch (dt) {
         case ARRAY:
             s.getData().setUInt8(DataType.ARRAY.getValue());
@@ -3054,7 +3145,10 @@ public class GXDLMSTranslator {
             GXCommon.setData(null, s.getData(), DataType.BITSTRING, getValue(node, s));
             break;
         case BOOLEAN:
-            GXCommon.setData(null, s.getData(), DataType.BOOLEAN, s.parseShort(getValue(node, s)));
+            String booleanText = getValue(node, s);
+            GXCommon.setData(null, s.getData(), DataType.BOOLEAN,
+                    "true".equalsIgnoreCase(booleanText) || (!"false".equalsIgnoreCase(booleanText)
+                            && s.parseShort(booleanText) != 0));
             break;
         case DATE:
             GXCommon.setData(null, s.getData(), DataType.DATE,
@@ -3121,14 +3215,12 @@ public class GXDLMSTranslator {
             s.getData().size(0);
             break;
         case TIME:
-            if (s.getSettings() != null) {
-                useUtc = s.getSettings().getUseUtc2NormalTime();
-            } else {
-                useUtc = false;
+            byte[] rawTime = GXCommon.hexToBytes(getValue(node, s));
+            if (rawTime.length != 4) {
+                throw new IllegalArgumentException("Invalid time length.");
             }
-
-            GXCommon.setData(null, s.getData(), DataType.TIME,
-                    GXDLMSClient.changeType(GXCommon.hexToBytes(getValue(node, s)), DataType.TIME, useUtc));
+            s.getData().setUInt8(DataType.TIME.getValue());
+            s.getData().set(rawTime);
             break;
         case UINT16:
             GXCommon.setData(null, s.getData(), DataType.UINT16, s.parseShort(getValue(node, s)));
@@ -3289,7 +3381,8 @@ public class GXDLMSTranslator {
         } catch (Exception e) {
             throw new RuntimeException(e.getMessage());
         }
-        GXDLMSXmlSettings s = settings;
+        try {byte[] specialized=GXTranslatorServices.encode(this,doc.getDocumentElement());if (specialized!=null) {if (settings!=null) {settings.setCommand(specialized[0]&255);}return specialized;}}catch (Exception ex) {throw new IllegalArgumentException(ex.getMessage(),ex);}
+GXDLMSXmlSettings s = settings;
         if (s == null) {
             s = new GXDLMSXmlSettings(outputType, hex, getShowStringAsHex(), tagsByName);
         }
@@ -3318,6 +3411,10 @@ public class GXDLMSTranslator {
         case Command.SET_RESPONSE:
         case Command.METHOD_REQUEST:
         case Command.METHOD_RESPONSE:
+            if (s.getCommand() == Command.METHOD_RESPONSE && s.getRequestType() == ActionResponseType.NORMAL
+                    && s.getAttributeDescriptor().size() == 1) {
+                s.getAttributeDescriptor().setUInt8(0);
+            }
             ln = new GXDLMSLNParameters(s.getSettings(), 0, s.getCommand(), s.getRequestType(),
                     s.getAttributeDescriptor(), s.getData(), 0xff, Command.NONE);
             GXDLMS.getLNPdu(ln, bb);
@@ -3424,14 +3521,16 @@ public class GXDLMSTranslator {
             ln.setTime(s.getTime());
             GXDLMS.getLNPdu(ln, bb);
             break;
-        case Command.GENERAL_GLO_CIPHERING:
+        case Command.GENERAL_DED_CIPHERING:
+case Command.GENERAL_GLO_CIPHERING:
             bb.setUInt8(s.getCommand());
             GXCommon.setObjectCount(s.getSettings().getSourceSystemTitle().length, bb);
             bb.set(s.getSettings().getSourceSystemTitle());
             GXCommon.setObjectCount(s.getData().size(), bb);
             bb.set(s.getData());
             break;
-        case Command.GENERAL_CIPHERING:
+        case Command.GENERAL_SIGNING:
+case Command.GENERAL_CIPHERING:
             bb.setUInt8(s.getCommand());
             bb.set(s.getData());
             break;
@@ -3530,28 +3629,160 @@ public class GXDLMSTranslator {
         return xml.toString();
     }
 
+    /**
+     * Converts a Simple XML value using decimal numeric values to its native type.
+     * Arrays and structures retain their distinct GXArray and GXStructure types.
+     * @param xml A single value element, normally returned by valueToXml.
+     * @return Decoded native value, or null for a None element.
+     * @throws IllegalArgumentException If a data element or scalar is invalid.
+     */
+    public static Object xmlToValue(final String xml) {
+        GXDLMSTranslator translator = new GXDLMSTranslator();
+        translator.setHex(false);
+        return GXCommon.getData(null, new GXByteBuffer(translator.xmlToData(xml)), new GXDataInfo());
+    }
+
+    /**
+     * Decodes one A-XDR value without requiring a caller-owned buffer.
+     * @param data Encoded value bytes.
+     * @return XML using this translator's formatting options.
+     */
+    public final String dataToXml(final byte[] data) {
+        return dataToXml(new GXByteBuffer(data));
+    }
+
+    /**
+     * Decodes one A-XDR value from hexadecimal text.
+     * @param data Encoded value as hexadecimal text.
+     * @return XML using this translator's formatting options.
+     */
+    public final String dataToXml(final String data) {
+        return dataToXml(new GXByteBuffer(GXCommon.hexToBytes(data)));
+    }
+
+    /**
+     * Reads HDLC addresses and control without changing the buffer position.
+     * @param reply Buffer containing an HDLC frame.
+     * @param target Single-element destination address output.
+     * @param source Single-element source address output.
+     * @param type Single-element frame-control output.
+     */
+    public static void getHdlcAddressInfo(final GXByteBuffer reply, final int[] target,
+            final int[] source, final short[] type) {
+        GXDLMS.getHdlcAddressInfo(reply, target, source, type);
+    }
+
+    /**
+     * Reads HDLC addresses without consuming the frame.
+     * @param reply Buffer containing an HDLC frame.
+     * @param target Single-element destination address output.
+     * @param source Single-element source address output.
+     */
+    public static void getHdlcAddressInfo(final GXByteBuffer reply, final int[] target, final int[] source) {
+        getHdlcAddressInfo(reply, target, source, new short[1]);
+    }
+
+    /**
+     * Reads wrapper addresses without changing the buffer position.
+     * @param reply Buffer containing a version-one wrapper header.
+     * @param target Single-element destination address output.
+     * @param source Single-element source address output.
+     * @throws IllegalArgumentException If the header is incomplete or invalid.
+     */
+    public static void getWrapperAddressInfo(final GXByteBuffer reply, final int[] target, final int[] source) {
+        int position = reply.position();
+        try {
+            if (reply.available() < 8 || reply.getUInt16() != 1) {
+                throw new IllegalArgumentException("Invalid wrapper header.");
+            }
+            source[0] = reply.getUInt16();
+            target[0] = reply.getUInt16();
+        } finally {
+            reply.position(position);
+        }
+    }
+
+    /**
+     * Reads transport addresses without consuming the frame.
+     * @param type HDLC or wrapper framing.
+     * @param reply Frame buffer.
+     * @param target Single-element destination address output.
+     * @param source Single-element source address output.
+     * @throws IllegalArgumentException If framing or the frame header is invalid.
+     */
+    public static void getAddressInfo(final InterfaceType type, final GXByteBuffer reply,
+            final int[] target, final int[] source) {
+        if (type == InterfaceType.HDLC) {
+            getHdlcAddressInfo(reply, target, source);
+        } else if (type == InterfaceType.WRAPPER) {
+            getWrapperAddressInfo(reply, target, source);
+        } else {
+            throw new IllegalArgumentException("Invalid interface type.");
+        }
+    }
+
+    /**
+     * Splits a two- or four-octet encoded HDLC server address.
+     * @param value Combined logical and physical server address.
+     * @param logical Single-element logical address output.
+     * @param physical Single-element physical address output.
+     */
+    public static void getLogicalAndPhysicalAddress(final int value, final int[] logical, final int[] physical) {
+        int bits = value > 0x3FFF ? 14 : 7;
+        logical[0] = value >> bits;
+        physical[0] = value & ((1 << bits) - 1);
+    }
+
+    /**
+     * Appends A-XDR values in document order without counting whitespace nodes.
+     * @param nodes Immediate sibling nodes to encode.
+     * @param s Destination buffer and XML formatting policy.
+     * @throws IllegalArgumentException If a data element is unknown.
+     */
     private void getAllDataNodes(final NodeList nodes, final GXDLMSXmlSettings s) {
-        GXByteBuffer preData;
-        int tag;
         for (int pos = 0; pos != nodes.getLength(); ++pos) {
             Node it = nodes.item(pos);
             if (it.getNodeType() == Node.ELEMENT_NODE) {
-                if (s.getOutputType() == TranslatorOutputType.SIMPLE_XML) {
-                    tag = s.getTags().get(it.getNodeName().toLowerCase());
-                } else {
-                    tag = s.getTags().get(it.getNodeName());
-                }
-                if (tag == TranslatorTags.RAW_DATA) {
-                    s.getData().setHexString(it.getNodeValue());
-                } else {
-                    preData = updateDataType(it, s, tag);
-                    if (preData != null) {
-                        GXCommon.setObjectCount(it.getChildNodes().getLength(), preData);
-                        preData.set(s.getData());
-                        s.getData().size(0);
-                        s.getData().set(preData);
-                        getAllDataNodes(it.getChildNodes(), s);
+                String name = it.getLocalName();
+                if (name == null) {
+                    name = it.getNodeName();
+                    int prefix = name.indexOf(':');
+                    if (prefix >= 0) {
+                        name = name.substring(prefix + 1);
                     }
+                }
+                Integer tag = null;
+                for (Entry<Integer, String> candidate : tags.entrySet()) {
+                    if (candidate.getKey() >= GXDLMS.DATA_TYPE_OFFSET
+                            && (s.getOutputType() == TranslatorOutputType.SIMPLE_XML
+                                ? candidate.getValue().equalsIgnoreCase(name) : candidate.getValue().equals(name))) {
+                        tag = candidate.getKey();
+                        break;
+                    }
+                }
+                if (tag == null) {
+                    Integer raw = s.getTags().get(s.getOutputType() == TranslatorOutputType.SIMPLE_XML
+                            ? name.toLowerCase(java.util.Locale.ROOT) : name);
+                    if (raw != null && raw == TranslatorTags.RAW_DATA) {
+                        s.getData().setHexString(getValue(it, s));
+                        continue;
+                    }
+                    throw new IllegalArgumentException("Invalid data node: " + name);
+                }
+                int type = tag - GXDLMS.DATA_TYPE_OFFSET;
+                if (type == DataType.ARRAY.getValue() || type == DataType.STRUCTURE.getValue()) {
+                    s.getData().setUInt8(type);
+                    int count = 0;
+                    NodeList children = it.getChildNodes();
+                    for (int index = 0; index < children.getLength(); ++index) {
+                        if (children.item(index).getNodeType() == Node.ELEMENT_NODE) {
+                            ++count;
+                        }
+                    }
+                    GXCommon.setObjectCount(count, s.getData());
+                    getAllDataNodes(children, s);
+                } else {
+                    updateDataType(it, s, tag);
                 }
             }
         }
@@ -3578,7 +3809,7 @@ public class GXDLMSTranslator {
         }
         GXDLMSXmlSettings s = new GXDLMSXmlSettings(outputType, hex, getShowStringAsHex(), tagsByName);
 
-        getAllDataNodes(doc.getDocumentElement().getChildNodes(), s);
+        getAllDataNodes(doc.getChildNodes(), s);
         return s.getData().array();
     }
 
@@ -3596,4 +3827,10 @@ public class GXDLMSTranslator {
     public void setUseGeneralProtection(final boolean value) {
         useGeneralProtection = value;
     }
+/** Authenticates and decrypts one protected PDU without updating connection counters.
+ * @param packet Complete encoded protected PDU.
+ * @return Verified plaintext.
+ * @throws GeneralSecurityException If keys or authentication are invalid.
+ */
+public final byte[] decryptPdu(final byte[] packet) throws GeneralSecurityException {return GXTranslatorProtection.decrypt(this,packet);}
 }

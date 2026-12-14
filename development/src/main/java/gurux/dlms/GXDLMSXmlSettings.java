@@ -229,32 +229,51 @@ class GXDLMSXmlSettings {
         return showStringAsHex;
     }
 
+    /**
+     * Parses a signed decimal value or the complete unsigned 32-bit hex pattern.
+     * @param value Numeric XML text; null and empty text represent zero.
+     * @return Numeric value with the original 32-bit wire representation.
+     * @throws NumberFormatException If the value exceeds the encoded width.
+     */
     public final int parseInt(final String value) {
         if (value == null || "".equals(value)) {
             return 0;
         }
         if (showNumericsAsHex) {
-            return Integer.parseInt(value, 16);
+            return value.startsWith("-") ? Integer.parseInt(value, 16) : Integer.parseUnsignedInt(value, 16);
         }
         return Integer.parseInt(value);
     }
 
+    /**
+     * Parses a signed value or a complete unsigned 16-bit wire pattern.
+     * @param value Numeric XML text; null and empty text represent zero.
+     * @return The lower 16 bits interpreted as a Java short.
+     * @throws NumberFormatException If the value exceeds the encoded width.
+     */
     public final short parseShort(final String value) {
         if (value == null || "".equals(value)) {
             return 0;
         }
-        if (showNumericsAsHex) {
-            return Short.parseShort(value, 16);
+        int parsed = Integer.parseInt(value, showNumericsAsHex ? 16 : 10);
+        if (parsed < Short.MIN_VALUE || parsed > 0xFFFF) {
+            throw new NumberFormatException("Value exceeds 16 bits: " + value);
         }
-        return Short.parseShort(value);
+        return (short) parsed;
     }
 
+    /**
+     * Parses a signed decimal value or a complete unsigned 64-bit hex pattern.
+     * @param value Numeric XML text; null and empty text represent zero.
+     * @return Numeric value with the original 64-bit wire representation.
+     * @throws NumberFormatException If the value exceeds the encoded width.
+     */
     public final long parseLong(final String value) {
         if (value == null || "".equals(value)) {
             return 0;
         }
         if (showNumericsAsHex) {
-            return Long.parseLong(value, 16);
+            return value.startsWith("-") ? Long.parseLong(value, 16) : Long.parseUnsignedLong(value, 16);
         }
         return Long.parseLong(value);
     }

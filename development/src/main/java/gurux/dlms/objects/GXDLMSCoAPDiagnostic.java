@@ -281,7 +281,7 @@ public class GXDLMSCoAPDiagnostic extends GXDLMSObject implements IGXDLMSBase {
             buff.setUInt8(DataType.STRUCTURE);
             GXCommon.setObjectCount(2, buff);
             GXCommon.setData(settings, buff, DataType.UINT8, captureTime.getAttributeId());
-            GXCommon.setData(settings, buff, DataType.DATETIME, captureTime.getTimeStamp());
+            GXCommon.setData(settings, buff, DataType.DATETIME, captureTime.getTimeStamp() == null ? new GXDateTime(new java.util.Date(0)) : captureTime.getTimeStamp());
             ret = buff.array();
             break;
         default:
@@ -401,3 +401,4 @@ public class GXDLMSCoAPDiagnostic extends GXDLMSObject implements IGXDLMSBase {
     public final void postLoad(GXXmlReader reader) {
     }
 }
+

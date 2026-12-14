@@ -40,12 +40,12 @@ public class GXDLMSMeterPrimaryAccountNumber {
     /**
      * The isuer identification number.
      */
-    private BigInteger issuerId;
+    private BigInteger issuerId = BigInteger.ZERO;
 
     /**
      * Decoder reference number.
      */
-    private BigInteger decoderReferenceNumber;
+    private BigInteger decoderReferenceNumber = BigInteger.ZERO;
 
     /**
      * Pan check digit.
@@ -94,3 +94,4 @@ public class GXDLMSMeterPrimaryAccountNumber {
         panCheckDigit = value;
     }
 }
+
