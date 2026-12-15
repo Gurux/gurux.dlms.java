@@ -90,20 +90,20 @@ public class GXTariffPlan {
         summerSeason = value;
     }
 
-    /** Seven-bit weekly activation pattern. */
-    private String weeklyActivation = "0000000";
+    /** 16-bit recurring holiday mask. */
+    private String weeklyActivation = "0000000000000000";
 
     /**
-     * Gets seven-bit weekly activation pattern.
-     * @return Seven-bit weekly activation pattern.
+     * Gets the 16-bit recurring holiday mask.
+     * @return 16-bit recurring holiday mask.
      */
     public final String getWeeklyActivation() {
         return weeklyActivation;
     }
 
     /**
-     * Sets seven-bit weekly activation pattern.
-     * @param value Seven-bit weekly activation pattern.
+     * Sets the 16-bit recurring holiday mask.
+     * @param value 16-bit recurring holiday mask.
      */
     public final void setWeeklyActivation(final String value) {
         weeklyActivation = value;
