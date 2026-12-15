@@ -77,6 +77,7 @@ public class GXCompressionArgs {
     }
 
     /**
+     * Returns the operation.
      * @return Compression operation to perform.
      */
     public final CompressionOperation getOperation() {
@@ -92,6 +93,7 @@ public class GXCompressionArgs {
     }
 
     /**
+     * Returns the options.
      * @return Compression options for the V.44 compression.
      */
     public final GXCompressionOptions getOptions() {
@@ -107,6 +109,7 @@ public class GXCompressionArgs {
     }
 
     /**
+     * Returns the input data.
      * @return Input data that is being compressed or decompressed.
      */
     public final byte[] getInputData() {
@@ -122,6 +125,7 @@ public class GXCompressionArgs {
     }
 
     /**
+     * Returns the output data.
      * @return Output data produced by the compression or decompression
      *         operation.
      */
@@ -130,6 +134,7 @@ public class GXCompressionArgs {
     }
 
     /**
+     * Sets the output data.
      * @param value
      *            Output data produced by the compression or decompression
      *            operation.

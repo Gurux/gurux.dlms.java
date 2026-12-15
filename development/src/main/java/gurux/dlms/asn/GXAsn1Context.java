@@ -34,6 +34,9 @@
 
 package gurux.dlms.asn;
 
+/**
+ * Represents ASN.1 context data.
+ */
 public class GXAsn1Context extends java.util.ArrayList<Object> {
 
     /**
@@ -59,6 +62,7 @@ public class GXAsn1Context extends java.util.ArrayList<Object> {
     private boolean constructed;
 
     /**
+     * Returns the index.
      * @return Context index.
      */
     public int getIndex() {
@@ -66,6 +70,7 @@ public class GXAsn1Context extends java.util.ArrayList<Object> {
     }
 
     /**
+     * Sets the index.
      * @param value
      *            Context index.
      */
@@ -74,6 +79,7 @@ public class GXAsn1Context extends java.util.ArrayList<Object> {
     }
 
     /**
+     * Checks whether the constructed flag is set.
      * @return Is constructed.
      */
     public boolean isConstructed() {
@@ -81,6 +87,7 @@ public class GXAsn1Context extends java.util.ArrayList<Object> {
     }
 
     /**
+     * Sets the constructed.
      * @param value
      *            Is constructed.
      */

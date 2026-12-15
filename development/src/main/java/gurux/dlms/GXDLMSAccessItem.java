@@ -35,6 +35,7 @@ public class GXDLMSAccessItem {
     private Object value;
 
     /**
+     * Returns the target.
      * @return COSEM target object.
      */
     public final GXDLMSObject getTarget() {
@@ -42,6 +43,7 @@ public class GXDLMSAccessItem {
     }
 
     /**
+     * Sets the target.
      * @param value
      *            COSEM target object.
      */
@@ -50,6 +52,7 @@ public class GXDLMSAccessItem {
     }
 
     /**
+     * Returns the command.
      * @return Executed command type.
      */
     public final int getCommand() {
@@ -57,6 +60,7 @@ public class GXDLMSAccessItem {
     }
 
     /**
+     * Returns the index.
      * @return Attribute index.
      */
     public final int getIndex() {
@@ -64,6 +68,7 @@ public class GXDLMSAccessItem {
     }
 
     /**
+     * Sets the index.
      * @param value
      *            Attribute index.
      */
@@ -95,6 +100,7 @@ public class GXDLMSAccessItem {
     }
 
     /**
+     * Returns the error.
      * @return Reply error code.
      */
     public ErrorCode getError() {
@@ -102,6 +108,7 @@ public class GXDLMSAccessItem {
     }
 
     /**
+     * Sets the error.
      * @param error
      *            Reply error code.
      */
@@ -110,6 +117,7 @@ public class GXDLMSAccessItem {
     }
 
     /**
+     * Returns the value.
      * @return Reply value.
      */
     public Object getValue() {
@@ -117,6 +125,7 @@ public class GXDLMSAccessItem {
     }
 
     /**
+     * Sets the value.
      * @param val
      *            Reply value
      */

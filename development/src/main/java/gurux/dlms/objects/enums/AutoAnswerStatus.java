@@ -34,8 +34,18 @@
 
 package gurux.dlms.objects.enums;
 
+/**
+ * Defines the auto answer status constants.
+ */
 public enum AutoAnswerStatus {
-    INACTIVE(0), ACTIVE(1), LOCKED(2);
+    /**
+     * Inactive.
+     */
+    INACTIVE(0),
+    /** Active. */
+    ACTIVE(1),
+    /** Locked. */
+    LOCKED(2);
 
     private int intValue;
     private static java.util.HashMap<Integer, AutoAnswerStatus> mappings;
@@ -54,15 +64,18 @@ public enum AutoAnswerStatus {
         getMappings().put(value, this);
     }
 
-    /*
-     * Get integer value for enum.
+    /**
+     * Returns the numeric code.
+     * @return Encoded value.
      */
     public int getValue() {
         return intValue;
     }
 
-    /*
-     * Convert integer for enum value.
+    /**
+     * Looks up the auto answer status constant by its encoded value.
+     * @param value Encoded value to look up.
+     * @return Matching auto answer status constant.
      */
     public static AutoAnswerStatus forValue(final int value) {
         AutoAnswerStatus ret = getMappings().get(value);

@@ -202,15 +202,18 @@ public enum DataType {
         getMappings().put(value, this);
     }
 
-    /*
-     * Get integer value for enumeration.
+    /**
+     * Returns the numeric code.
+     * @return Encoded value.
      */
     public int getValue() {
         return intValue;
     }
 
-    /*
-     * Convert integer for enum value.
+    /**
+     * Looks up the data type constant by its encoded value.
+     * @param value Encoded value to look up.
+     * @return Matching data type constant.
      */
     public static DataType forValue(final int value) {
         DataType type = getMappings().get(value);

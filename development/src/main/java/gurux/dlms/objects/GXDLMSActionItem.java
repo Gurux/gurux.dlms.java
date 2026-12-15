@@ -34,22 +34,47 @@
 
 package gurux.dlms.objects;
 
+/**
+ * References a script table and the script to execute
+ */
 public class GXDLMSActionItem {
+    /**
+     * Creates a {@code GXDLMSActionItem} with default values.
+     */
+    public GXDLMSActionItem() {
+    }
+
     private String logicalName;
     private int scriptSelector;
 
+    /**
+     * Returns the logical name.
+     * @return Logical name.
+     */
     public final String getLogicalName() {
         return logicalName;
     }
 
+    /**
+     * Sets the logical name.
+     * @param value New logical name.
+     */
     public final void setLogicalName(final String value) {
         logicalName = value;
     }
 
+    /**
+     * Returns the script selector.
+     * @return Script selector.
+     */
     public final int getScriptSelector() {
         return scriptSelector;
     }
 
+    /**
+     * Sets the script selector.
+     * @param value New script selector.
+     */
     public final void setScriptSelector(final int value) {
         scriptSelector = value;
     }

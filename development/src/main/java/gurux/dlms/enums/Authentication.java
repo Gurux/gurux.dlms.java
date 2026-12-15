@@ -81,6 +81,7 @@ public enum Authentication {
     HIGH_ECDSA;
 
     /**
+     * Returns the numeric code.
      * @return Get integer value for enumeration.
      */
     public int getValue() {
@@ -134,6 +135,11 @@ public enum Authentication {
         return str;
     }
 
+    /**
+     * Parses the symbolic name.
+     * @param value Value to process.
+     * @return Constant corresponding to the name.
+     */
     public static Authentication valueOfString(final String value) {
         Authentication v;
         if ("None".equalsIgnoreCase(value)) {

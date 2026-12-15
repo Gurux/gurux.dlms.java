@@ -24,11 +24,20 @@ public enum PkcsType
 	*/
 	x509_CERTIFICATE;
 
+	/**
+	 * Returns the numeric code.
+	 * @return Encoded value.
+	 */
 	public int getValue()
 	{
 		return this.ordinal();
 	}
 
+	/**
+	 * Looks up the pkcs type constant by its encoded value.
+	 * @param value Encoded value to look up.
+	 * @return Matching pkcs type constant.
+	 */
 	public static PkcsType forValue(int value)
 	{
 		return values()[value];

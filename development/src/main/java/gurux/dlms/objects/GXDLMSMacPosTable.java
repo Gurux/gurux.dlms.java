@@ -1,6 +1,15 @@
 package gurux.dlms.objects;
 
+/**
+ * Describes a device in the MAC personal operating space table
+ */
 public class GXDLMSMacPosTable {
+    /**
+     * Creates a {@code GXDLMSMacPosTable} with default values.
+     */
+    public GXDLMSMacPosTable() {
+    }
+
     /**
      * The 16-bit address the device is using to communicate through the PAN.
      * PIB attribute 0x53.
@@ -17,6 +26,7 @@ public class GXDLMSMacPosTable {
     private int validTime;
 
     /**
+     * Returns the short address.
      * @return The 16-bit address the device is using to communicate through the
      *         PAN. PIB attribute 0x53.
      */
@@ -25,6 +35,7 @@ public class GXDLMSMacPosTable {
     }
 
     /**
+     * Sets the short address.
      * @param value
      *            The 16-bit address the device is using to communicate through
      *            the PAN. PIB attribute 0x53.
@@ -34,6 +45,7 @@ public class GXDLMSMacPosTable {
     }
 
     /**
+     * Returns the LQI.
      * @return Link Quality Indicator.
      */
     public final short getLQI() {
@@ -41,6 +53,7 @@ public class GXDLMSMacPosTable {
     }
 
     /**
+     * Sets the LQI.
      * @param value
      *            Link Quality Indicator.
      */
@@ -49,6 +62,7 @@ public class GXDLMSMacPosTable {
     }
 
     /**
+     * Returns the valid time.
      * @return Valid time.
      */
     public final int getValidTime() {
@@ -56,6 +70,7 @@ public class GXDLMSMacPosTable {
     }
 
     /**
+     * Sets the valid time.
      * @param value
      *            Valid time.
      */

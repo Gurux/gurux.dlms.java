@@ -5,6 +5,12 @@ package gurux.dlms.objects;
  */
 public class GXCoapBtCounter {
     /**
+     * Creates a {@code GXCoapBtCounter} with default values.
+     */
+    public GXCoapBtCounter() {
+    }
+
+    /**
      * CoAP Block-Wise Transfers started.
      */
     private long blockWiseTransferStarted;
@@ -20,6 +26,7 @@ public class GXCoapBtCounter {
     private long blockWiseTransferTimeout;
 
     /**
+     * Returns the block wise transfer started.
      * @return CoAP Block-Wise Transfers started.
      */
     public final long getBlockWiseTransferStarted() {
@@ -27,6 +34,7 @@ public class GXCoapBtCounter {
     }
 
     /**
+     * Sets the block wise transfer started.
      * @param value
      *            CoAP Block-Wise Transfers started.
      */
@@ -35,6 +43,7 @@ public class GXCoapBtCounter {
     }
 
     /**
+     * Returns the block wise transfer completed.
      * @return CoAP Block-Wise Transfers completed.
      */
     public final long getBlockWiseTransferCompleted() {
@@ -42,6 +51,7 @@ public class GXCoapBtCounter {
     }
 
     /**
+     * Sets the block wise transfer completed.
      * @param value
      *            CoAP Block-Wise Transfers completed.
      */
@@ -50,6 +60,7 @@ public class GXCoapBtCounter {
     }
 
     /**
+     * Returns the block wise transfer timeout.
      * @return CoAP Block-Wise Transfers timeouts.
      */
     public final long getBlockWiseTransferTimeout() {
@@ -57,6 +68,7 @@ public class GXCoapBtCounter {
     }
 
     /**
+     * Sets the block wise transfer timeout.
      * @param value
      *            CoAP Block-Wise Transfers timeouts.
      */

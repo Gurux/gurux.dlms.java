@@ -37,11 +37,17 @@ package gurux.dlms;
 import java.lang.annotation.Native;
 import java.math.BigInteger;
 
+/**
+ * Represents an unsigned 64-bit DLMS integer.
+ */
 public class GXUInt64 extends Number implements Comparable<GXUInt64> {
     /**
      * 
      */
     private static final long serialVersionUID = 1L;
+    /**
+     * Value.
+     */
     private BigInteger value;
 
     /**
@@ -89,6 +95,7 @@ public class GXUInt64 extends Number implements Comparable<GXUInt64> {
     }
 
     /**
+     * Big integer value.
      * @return Big integer value.
      */
     public BigInteger bigIntegerValue() {

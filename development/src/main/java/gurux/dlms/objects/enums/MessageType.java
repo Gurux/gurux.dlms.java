@@ -34,8 +34,18 @@
 
 package gurux.dlms.objects.enums;
 
+/**
+ * Defines the message type constants.
+ */
 public enum MessageType {
-    COSEM_APDU(0), COSEM_APDU_XML(1), MANUFACTURER_SPESIFIC(128);
+    /**
+     * COSEM APDU.
+     */
+    COSEM_APDU(0),
+    /** COSEM APDU XML. */
+    COSEM_APDU_XML(1),
+    /** Manufacturer spesific. */
+    MANUFACTURER_SPESIFIC(128);
     // (128...255) manufacturer specific
 
     private int intValue;
@@ -57,10 +67,19 @@ public enum MessageType {
         getMappings().put(value, this);
     }
 
+    /**
+     * Returns the numeric code.
+     * @return Encoded value.
+     */
     public int getValue() {
         return intValue;
     }
 
+    /**
+     * Looks up the message type constant by its encoded value.
+     * @param value Encoded value to look up.
+     * @return Matching message type constant.
+     */
     public static MessageType forValue(final int value) {
         MessageType ret = getMappings().get(value);
         if (ret == null) {

@@ -34,7 +34,16 @@
 
 package gurux.dlms.objects;
 
+/**
+ * Represents adjacent cell data.
+ */
 public class GXAdjacentCell {
+    /**
+     * Creates a {@code GXAdjacentCell} with default values.
+     */
+    public GXAdjacentCell() {
+    }
+
     /**
      * Four-byte cell ID.
      */
@@ -46,6 +55,7 @@ public class GXAdjacentCell {
     private short signalQuality;
 
     /**
+     * Returns the cell ID.
      * @return Four-byte cell ID.
      */
     public final long getCellId() {
@@ -53,6 +63,7 @@ public class GXAdjacentCell {
     }
 
     /**
+     * Sets the cell ID.
      * @param value
      *            Four-byte cell ID.
      */
@@ -61,6 +72,7 @@ public class GXAdjacentCell {
     }
 
     /**
+     * Returns the signal quality.
      * @return Signal quality.
      */
     public final short getSignalQuality() {
@@ -68,6 +80,7 @@ public class GXAdjacentCell {
     }
 
     /**
+     * Sets the signal quality.
      * @param value
      *            Signal quality.
      */

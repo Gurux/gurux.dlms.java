@@ -39,6 +39,12 @@ package gurux.dlms.objects;
  */
 public class GXMBusClientData {
     /**
+     * Creates a {@code GXMBusClientData} with default values.
+     */
+    public GXMBusClientData() {
+    }
+
+    /**
      * Data information block.
      */
     private byte[] dataInformation;
@@ -53,6 +59,7 @@ public class GXMBusClientData {
     private Object data;
 
     /**
+     * Returns the data information.
      * @return Data information block.
      */
     public final byte[] getDataInformation() {
@@ -60,6 +67,7 @@ public class GXMBusClientData {
     }
 
     /**
+     * Sets the data information.
      * @param value
      *            Data information block.
      */
@@ -68,6 +76,7 @@ public class GXMBusClientData {
     }
 
     /**
+     * Returns the value information.
      * @return Value information block.
      */
     public final byte[] getValueInformation() {
@@ -75,6 +84,7 @@ public class GXMBusClientData {
     }
 
     /**
+     * Sets the value information.
      * @param value
      *            Value information block.
      */
@@ -83,6 +93,7 @@ public class GXMBusClientData {
     }
 
     /**
+     * Returns the data.
      * @return Data.
      */
     public final Object getData() {
@@ -90,6 +101,7 @@ public class GXMBusClientData {
     }
 
     /**
+     * Sets the data.
      * @param value
      *            Data.
      */

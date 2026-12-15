@@ -77,10 +77,19 @@ public enum Security {
         getMappings().put(value, this);
     }
 
+    /**
+     * Returns the numeric code.
+     * @return Encoded value.
+     */
     public int getValue() {
         return intValue;
     }
 
+    /**
+     * Looks up the security constant by its encoded value.
+     * @param value Encoded value to look up.
+     * @return Matching security constant.
+     */
     public static Security forValue(final int value) {
         Security tmp = getMappings().get(value);
         if (tmp == null) {
@@ -112,6 +121,11 @@ public enum Security {
         return str;
     }
 
+    /**
+     * Parses the symbolic name.
+     * @param value Value to process.
+     * @return Constant corresponding to the name.
+     */
     public static Security valueOfString(final String value) {
         Security v;
         if ("NONE".equalsIgnoreCase(value)) {

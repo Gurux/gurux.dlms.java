@@ -59,15 +59,18 @@ public enum PlcDataLinkData {
         getMappings().put(mode, this);
     }
 
-    /*
-     * Get integer value for enum.
+    /**
+     * Returns the numeric code.
+     * @return Encoded value.
      */
     public final int getValue() {
         return value;
     }
 
-    /*
-     * Convert integer for enum value.
+    /**
+     * Looks up the PLC data link data constant by its encoded value.
+     * @param value Encoded value to look up.
+     * @return Matching PLC data link data constant.
      */
     public static PlcDataLinkData forValue(final int value) {
         return getMappings().get(value);

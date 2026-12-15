@@ -64,15 +64,24 @@ public class GXDLMSPppSetup extends GXDLMSObject implements IGXDLMSBase {
 	private byte[] password;
 	private PppAuthenticationType authentication;
 
+	/**
+	 * Returns the authentication.
+	 * @return Authentication.
+	 */
 	public final PppAuthenticationType getAuthentication() {
 		return authentication;
 	}
 
+	/**
+	 * Sets the authentication.
+	 * @param value New authentication.
+	 */
 	public final void setAuthentication(final PppAuthenticationType value) {
 		authentication = value;
 	}
 
 	/**
+	 * Returns the user name.
 	 * @return PPP authentication procedure user name.
 	 */
 	public final byte[] getUserName() {
@@ -80,6 +89,7 @@ public class GXDLMSPppSetup extends GXDLMSObject implements IGXDLMSBase {
 	}
 
 	/**
+	 * Sets the user name.
 	 * @param value PPP authentication procedure user name.
 	 */
 	public final void setUserName(final byte[] value) {
@@ -87,6 +97,7 @@ public class GXDLMSPppSetup extends GXDLMSObject implements IGXDLMSBase {
 	}
 
 	/**
+	 * Returns the password.
 	 * @return PPP authentication procedure password.
 	 */
 	public final byte[] getPassword() {
@@ -94,6 +105,7 @@ public class GXDLMSPppSetup extends GXDLMSObject implements IGXDLMSBase {
 	}
 
 	/**
+	 * Sets the password.
 	 * @param value PPP authentication procedure password.
 	 */
 	public final void setPassword(final byte[] value) {
@@ -126,26 +138,50 @@ public class GXDLMSPppSetup extends GXDLMSObject implements IGXDLMSBase {
 		super(ObjectType.PPP_SETUP, ln, sn);
 	}
 
+	/**
+	 * Returns the phy reference.
+	 * @return Phy reference.
+	 */
 	public final String getPHYReference() {
 		return phyReference;
 	}
 
+	/**
+	 * Sets the phy reference.
+	 * @param value New phy reference.
+	 */
 	public final void setPHYReference(final String value) {
 		phyReference = value;
 	}
 
+	/**
+	 * Returns the LCP options.
+	 * @return LCP options.
+	 */
 	public final GXDLMSPppSetupLcpOption[] getLCPOptions() {
 		return lcpOptions;
 	}
 
+	/**
+	 * Sets the LCP options.
+	 * @param value New LCP options.
+	 */
 	public final void setLCPOptions(final GXDLMSPppSetupLcpOption[] value) {
 		lcpOptions = value;
 	}
 
+	/**
+	 * Returns the IPCP options.
+	 * @return IPCP options.
+	 */
 	public final GXDLMSPppSetupIPCPOption[] getIPCPOptions() {
 		return ipcpOptions;
 	}
 
+	/**
+	 * Sets the IPCP options.
+	 * @param value New IPCP options.
+	 */
 	public final void setIPCPOptions(final GXDLMSPppSetupIPCPOption[] value) {
 		ipcpOptions = value;
 	}

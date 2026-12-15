@@ -5,6 +5,12 @@ package gurux.dlms.objects;
  */
 public class GXDLMSRoutingTable {
     /**
+     * Creates a {@code GXDLMSRoutingTable} with default values.
+     */
+    public GXDLMSRoutingTable() {
+    }
+
+    /**
      * Address of the destination.
      */
     private int destinationAddress;
@@ -36,6 +42,7 @@ public class GXDLMSRoutingTable {
     private int validTime;
 
     /**
+     * Returns the destination address.
      * @return Address of the destination.
      */
     public final int getDestinationAddress() {
@@ -43,6 +50,7 @@ public class GXDLMSRoutingTable {
     }
 
     /**
+     * Sets the destination address.
      * @param value
      *            Address of the destination.
      */
@@ -51,6 +59,7 @@ public class GXDLMSRoutingTable {
     }
 
     /**
+     * Returns the next hop address.
      * @return Address of the next hop on the route towards the destination.
      */
     public final int getNextHopAddress() {
@@ -58,6 +67,7 @@ public class GXDLMSRoutingTable {
     }
 
     /**
+     * Sets the next hop address.
      * @param value
      *            Address of the next hop on the route towards the destination.
      */
@@ -66,6 +76,7 @@ public class GXDLMSRoutingTable {
     }
 
     /**
+     * Returns the route cost.
      * @return Cumulative link cost along the route towards the destination.
      */
     public final int getRouteCost() {
@@ -73,6 +84,7 @@ public class GXDLMSRoutingTable {
     }
 
     /**
+     * Sets the route cost.
      * @param value
      *            Cumulative link cost along the route towards the destination.
      */
@@ -81,6 +93,7 @@ public class GXDLMSRoutingTable {
     }
 
     /**
+     * Returns the hop count.
      * @return Number of hops of the selected route to the destination.
      */
     public final short getHopCount() {
@@ -88,6 +101,7 @@ public class GXDLMSRoutingTable {
     }
 
     /**
+     * Sets the hop count.
      * @param value
      *            Number of hops of the selected route to the destination.
      */
@@ -96,6 +110,7 @@ public class GXDLMSRoutingTable {
     }
 
     /**
+     * Returns the weak link count.
      * @return Number of weak links to destination.
      */
     public final short getWeakLinkCount() {
@@ -103,6 +118,7 @@ public class GXDLMSRoutingTable {
     }
 
     /**
+     * Sets the weak link count.
      * @param value
      *            Number of weak links to destination.
      */
@@ -111,6 +127,7 @@ public class GXDLMSRoutingTable {
     }
 
     /**
+     * Returns the valid time.
      * @return Remaining time in minutes until when this entry in the routing
      *         table is considered valid.
      */
@@ -119,6 +136,7 @@ public class GXDLMSRoutingTable {
     }
 
     /**
+     * Sets the valid time.
      * @param value
      *            Remaining time in minutes until when this entry in the routing
      *            table is considered valid.

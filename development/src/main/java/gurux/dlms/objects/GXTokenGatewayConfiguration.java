@@ -40,6 +40,12 @@ package gurux.dlms.objects;
  */
 public class GXTokenGatewayConfiguration {
     /**
+     * Creates a {@code GXTokenGatewayConfiguration} with default values.
+     */
+    public GXTokenGatewayConfiguration() {
+    }
+
+    /**
      * Credit reference.<br>
      * Online help:<br>
      * https://www.gurux.fi/Gurux.DLMS.Objects.GXDLMSAccount

@@ -99,6 +99,7 @@ public class GXDLMSActionSchedule extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the target.
      * @return Script to execute.
      */
     public final GXDLMSScriptTable getTarget() {
@@ -106,6 +107,7 @@ public class GXDLMSActionSchedule extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the target.
      * @param value
      *            Script to execute.
      */
@@ -113,18 +115,34 @@ public class GXDLMSActionSchedule extends GXDLMSObject implements IGXDLMSBase {
         target = value;
     }
 
+    /**
+     * Returns the executed script selector.
+     * @return Executed script selector.
+     */
     public final int getExecutedScriptSelector() {
         return executedScriptSelector;
     }
 
+    /**
+     * Sets the executed script selector.
+     * @param value New executed script selector.
+     */
     public final void setExecutedScriptSelector(final int value) {
         executedScriptSelector = value;
     }
 
+    /**
+     * Returns the type.
+     * @return Type.
+     */
     public final SingleActionScheduleType getType() {
         return type;
     }
 
+    /**
+     * Sets the type.
+     * @param value New type.
+     */
     public final void setType(final SingleActionScheduleType value) {
         if (value == null) {
             throw new IllegalArgumentException("Invalid SingleActionScheduleType");
@@ -132,10 +150,18 @@ public class GXDLMSActionSchedule extends GXDLMSObject implements IGXDLMSBase {
         type = value;
     }
 
+    /**
+     * Returns the execution time.
+     * @return Execution time.
+     */
     public final GXDateTime[] getExecutionTime() {
         return executionTime;
     }
 
+    /**
+     * Sets the execution time.
+     * @param value New execution time.
+     */
     public final void setExecutionTime(final GXDateTime[] value) {
         executionTime = value;
     }

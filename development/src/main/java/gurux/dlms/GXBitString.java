@@ -52,6 +52,7 @@ public class GXBitString {
     private byte[] _value;
 
     /**
+     * Returns the pad bits.
      * @return Number of extra bits at the end of the string.
      */
     public final int getPadBits() {
@@ -59,6 +60,7 @@ public class GXBitString {
     }
 
     /**
+     * Returns the value.
      * @return Bit string.
      */
     public final byte[] getValue() {
@@ -66,6 +68,7 @@ public class GXBitString {
     }
 
     /**
+     * Length.
      * @return Number of extra bits at the end of the string.
      */
     public final int length() {
@@ -196,6 +199,7 @@ public class GXBitString {
     }
 
     /**
+     * To integer.
      * @return Bit-string value as integer.
      */
     public int toInteger() {

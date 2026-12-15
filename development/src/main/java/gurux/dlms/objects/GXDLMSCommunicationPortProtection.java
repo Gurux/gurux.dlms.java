@@ -131,6 +131,7 @@ public class GXDLMSCommunicationPortProtection extends GXDLMSObject implements I
     }
 
     /**
+     * Returns the protection mode.
      * @return Controls the protection mode.
      */
     public final ProtectionMode getProtectionMode() {
@@ -138,6 +139,7 @@ public class GXDLMSCommunicationPortProtection extends GXDLMSObject implements I
     }
 
     /**
+     * Sets the protection mode.
      * @param value
      *            Controls the protection mode.
      */
@@ -146,6 +148,7 @@ public class GXDLMSCommunicationPortProtection extends GXDLMSObject implements I
     }
 
     /**
+     * Returns the allowed failed attempts.
      * @return Number of allowed failed communication attempts before port is
      *         disabled.
      */
@@ -154,6 +157,7 @@ public class GXDLMSCommunicationPortProtection extends GXDLMSObject implements I
     }
 
     /**
+     * Sets the allowed failed attempts.
      * @param value
      *            Number of allowed failed communication attempts before port is
      *            disabled.
@@ -163,6 +167,7 @@ public class GXDLMSCommunicationPortProtection extends GXDLMSObject implements I
     }
 
     /**
+     * Returns the initial lockout time.
      * @return The lockout time.
      */
     public final long getInitialLockoutTime() {
@@ -170,6 +175,7 @@ public class GXDLMSCommunicationPortProtection extends GXDLMSObject implements I
     }
 
     /**
+     * Sets the initial lockout time.
      * @param value
      *            The lockout time.
      */
@@ -178,6 +184,7 @@ public class GXDLMSCommunicationPortProtection extends GXDLMSObject implements I
     }
 
     /**
+     * Returns the steepness factor.
      * @return Holds a factor that controls how the lockout time is increased
      *         with each failed attempt.
      */
@@ -186,6 +193,7 @@ public class GXDLMSCommunicationPortProtection extends GXDLMSObject implements I
     }
 
     /**
+     * Sets the steepness factor.
      * @param value
      *            Holds a factor that controls how the lockout time is increased
      *            with each failed attempt.
@@ -195,6 +203,7 @@ public class GXDLMSCommunicationPortProtection extends GXDLMSObject implements I
     }
 
     /**
+     * Returns the max lockout time.
      * @return The lockout time.
      */
     public final long getMaxLockoutTime() {
@@ -202,6 +211,7 @@ public class GXDLMSCommunicationPortProtection extends GXDLMSObject implements I
     }
 
     /**
+     * Sets the max lockout time.
      * @param value
      *            The lockout time.
      */
@@ -210,6 +220,7 @@ public class GXDLMSCommunicationPortProtection extends GXDLMSObject implements I
     }
 
     /**
+     * Returns the port.
      * @return The communication port being protected
      */
     public final GXDLMSObject getPort() {
@@ -217,6 +228,7 @@ public class GXDLMSCommunicationPortProtection extends GXDLMSObject implements I
     }
 
     /**
+     * Sets the port.
      * @param value
      *            The communication port being protected
      */
@@ -225,6 +237,7 @@ public class GXDLMSCommunicationPortProtection extends GXDLMSObject implements I
     }
 
     /**
+     * Returns the protection status.
      * @return Current protection status.
      */
     public final ProtectionStatus getProtectionStatus() {
@@ -232,6 +245,7 @@ public class GXDLMSCommunicationPortProtection extends GXDLMSObject implements I
     }
 
     /**
+     * Sets the protection status.
      * @param value
      *            Current protection status.
      */
@@ -240,6 +254,7 @@ public class GXDLMSCommunicationPortProtection extends GXDLMSObject implements I
     }
 
     /**
+     * Returns the failed attempts.
      * @return Failed attempts.
      */
     public final long getFailedAttempts() {
@@ -247,6 +262,7 @@ public class GXDLMSCommunicationPortProtection extends GXDLMSObject implements I
     }
 
     /**
+     * Sets the failed attempts.
      * @param value
      *            Failed attempts.
      */
@@ -255,6 +271,7 @@ public class GXDLMSCommunicationPortProtection extends GXDLMSObject implements I
     }
 
     /**
+     * Returns the cumulative failed attempts.
      * @return Total failed attempts.
      */
     public final long getCumulativeFailedAttempts() {
@@ -262,6 +279,7 @@ public class GXDLMSCommunicationPortProtection extends GXDLMSObject implements I
     }
 
     /**
+     * Sets the cumulative failed attempts.
      * @param value
      *            Total failed attempts.
      */

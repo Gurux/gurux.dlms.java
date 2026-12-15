@@ -124,15 +124,18 @@ public enum AutoConnectMode {
         getMappings().put(this.value, this);
     }
 
-    /*
-     * Get integer value for enumeration.
+    /**
+     * Returns the numeric code.
+     * @return Encoded value.
      */
     public int getValue() {
         return value;
     }
 
-    /*
-     * Convert integer for enumeration value.
+    /**
+     * Looks up the auto connect mode constant by its encoded value.
+     * @param value Encoded value to look up.
+     * @return Matching auto connect mode constant.
      */
     public static AutoConnectMode forValue(final int value) {
         if (value > 200 && value < 255) {

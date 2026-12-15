@@ -97,56 +97,98 @@ public class GXDLMSAutoAnswer extends GXDLMSObject implements IGXDLMSBase {
         status = AutoAnswerStatus.INACTIVE;
     }
 
+    /**
+     * Returns the mode.
+     * @return Mode.
+     */
     public final AutoAnswerMode getMode() {
         return mode;
     }
 
+    /**
+     * Sets the mode.
+     * @param value New mode.
+     */
     public final void setMode(final AutoAnswerMode value) {
         mode = value;
     }
 
+    /**
+     * Returns the listening window.
+     * @return Listening window.
+     */
     public final List<Entry<GXDateTime, GXDateTime>> getListeningWindow() {
         return listeningWindow;
     }
 
+    /**
+     * Sets the listening window.
+     * @param value New listening window.
+     */
     public final void setListeningWindow(final List<Entry<GXDateTime, GXDateTime>> value) {
         listeningWindow = value;
     }
 
+    /**
+     * Returns the status.
+     * @return Status.
+     */
     public final AutoAnswerStatus getStatus() {
         return status;
     }
 
+    /**
+     * Sets the status.
+     * @param value New status.
+     */
     public final void setStatus(final AutoAnswerStatus value) {
         status = value;
     }
 
+    /**
+     * Returns the number of calls.
+     * @return Number of calls.
+     */
     public final int getNumberOfCalls() {
         return numberOfCalls;
     }
 
+    /**
+     * Sets the number of calls.
+     * @param value New number of calls.
+     */
     public final void setNumberOfCalls(final int value) {
         numberOfCalls = value;
     }
 
-    /*
+    /**
      * Number of rings within the window defined by ListeningWindow.
+     * @return Number of rings in listening window.
      */
     public final int getNumberOfRingsInListeningWindow() {
         return numberOfRingsInListeningWindow;
     }
 
+    /**
+     * Sets the number of rings in listening window.
+     * @param value New number of rings in listening window.
+     */
     public final void setNumberOfRingsInListeningWindow(final int value) {
         numberOfRingsInListeningWindow = value;
     }
 
-    /*
+    /**
      * Number of rings outside the window defined by ListeningWindow.
+     * @return Number of rings out listening window.
      */
     public final int getNumberOfRingsOutListeningWindow() {
         return numberOfRingsOutListeningWindow;
     }
 
+    /**
+     * Sets the number of rings out listening window.
+     * @param value New number of rings out listening window.
+     */
     public final void setNumberOfRingsOutListeningWindow(final int value) {
         numberOfRingsOutListeningWindow = value;
     }

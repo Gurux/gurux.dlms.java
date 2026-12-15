@@ -64,7 +64,7 @@ import gurux.dlms.GXDLMSServerBase;
 import gurux.dlms.GXDLMSSettings;
 import gurux.dlms.GXDLMSTranslator;
 import gurux.dlms.GXSimpleEntry;
-import gurux.dlms.IGXCryptoNotifier;
+import gurux.dlms.IGXKeyNotifier;
 import gurux.dlms.ValueEventArgs;
 import gurux.dlms.asn.GXAsn1Converter;
 import gurux.dlms.asn.GXAsn1Integer;
@@ -147,6 +147,7 @@ public class GXDLMSAssociationLogicalName extends GXDLMSObject implements IGXDLM
     }
 
     /**
+     * Returns the object list.
      * @return Object list.
      */
     public final GXDLMSObjectCollection getObjectList() {
@@ -154,6 +155,7 @@ public class GXDLMSAssociationLogicalName extends GXDLMSObject implements IGXDLM
     }
 
     /**
+     * Sets the object list.
      * @param value
      *            Object list.
      */
@@ -162,6 +164,7 @@ public class GXDLMSAssociationLogicalName extends GXDLMSObject implements IGXDLM
     }
 
     /**
+     * Returns the client SAP.
      * @return Contains the identifiers of the COSEM client APs within the
      *         physical devices hosting these APs, which belong to the AA
      *         modeled by the Association LN object.
@@ -171,6 +174,7 @@ public class GXDLMSAssociationLogicalName extends GXDLMSObject implements IGXDLM
     }
 
     /**
+     * Sets the client SAP.
      * @param value
      *            Client address.
      */
@@ -179,6 +183,7 @@ public class GXDLMSAssociationLogicalName extends GXDLMSObject implements IGXDLM
     }
 
     /**
+     * Returns the server SAP.
      * @return Contains the identifiers of the COSEM server (logical device) APs
      *         within the physical devices hosting these APs, which belong to
      *         the AA modeled by the Association LN object.
@@ -188,6 +193,7 @@ public class GXDLMSAssociationLogicalName extends GXDLMSObject implements IGXDLM
     }
 
     /**
+     * Sets the server SAP.
      * @param value
      *            Server address.
      */
@@ -196,17 +202,23 @@ public class GXDLMSAssociationLogicalName extends GXDLMSObject implements IGXDLM
     }
 
     /**
+     * Returns the application context name.
      * @return Application context name.
      */
     public final GXApplicationContextName getApplicationContextName() {
         return applicationContextName;
     }
 
+    /**
+     * Returns the xdlms context info.
+     * @return Xdlms context info.
+     */
     public final GXxDLMSContextType getXDLMSContextInfo() {
         return xDLMSContextInfo;
     }
 
     /**
+     * Returns the authentication mechanism name.
      * @return Authentication mechanism name.
      */
     public final GXAuthenticationMechanismName getAuthenticationMechanismName() {
@@ -214,6 +226,7 @@ public class GXDLMSAssociationLogicalName extends GXDLMSObject implements IGXDLM
     }
 
     /**
+     * Returns the secret.
      * @return Secret used in Low Level Authentication.
      */
     public final byte[] getSecret() {
@@ -221,6 +234,7 @@ public class GXDLMSAssociationLogicalName extends GXDLMSObject implements IGXDLM
     }
 
     /**
+     * Sets the secret.
      * @param value
      *            Secret used in Low Level Authentication.
      */
@@ -229,6 +243,7 @@ public class GXDLMSAssociationLogicalName extends GXDLMSObject implements IGXDLM
     }
 
     /**
+     * Returns the association status.
      * @return Association status.
      */
     public final AssociationStatus getAssociationStatus() {
@@ -236,6 +251,7 @@ public class GXDLMSAssociationLogicalName extends GXDLMSObject implements IGXDLM
     }
 
     /**
+     * Sets the association status.
      * @param value
      *            Association status.
      */
@@ -243,10 +259,18 @@ public class GXDLMSAssociationLogicalName extends GXDLMSObject implements IGXDLM
         associationStatus = value;
     }
 
+    /**
+     * Returns the security setup reference.
+     * @return Security setup reference.
+     */
     public final String getSecuritySetupReference() {
         return securitySetupReference;
     }
 
+    /**
+     * Sets the security setup reference.
+     * @param value New security setup reference.
+     */
     public final void setSecuritySetupReference(final String value) {
         securitySetupReference = value;
     }
@@ -369,7 +393,7 @@ public class GXDLMSAssociationLogicalName extends GXDLMSObject implements IGXDLM
                 getAssociationStatus(), getSecuritySetupReference(), userList, currentUser };
     }
 
-    static Object getKey(IGXCryptoNotifier cryptoNotifier, SecuritySuite securitySuite, CertificateType certificateType,
+    static Object getKey(IGXKeyNotifier cryptoNotifier, SecuritySuite securitySuite, CertificateType certificateType,
             byte[] systemTitle, boolean encrypt) {
         if (cryptoNotifier == null) {
             throw new RuntimeException("Failed to get the certificate.");
@@ -409,10 +433,10 @@ public class GXDLMSAssociationLogicalName extends GXDLMSObject implements IGXDLM
                 // Get signature key if not set.
                 if (settings.getCipher().getSigningKeyPair() == null) {
                     PrivateKey key =
-                            (PrivateKey) getKey(settings.getCryptoNotifier(), settings.getCipher().getSecuritySuite(),
+                            (PrivateKey) getKey(settings.getOnKey(), settings.getCipher().getSecuritySuite(),
                                     CertificateType.DIGITAL_SIGNATURE, settings.getCipher().getSystemTitle(), true);
                     PublicKey pub =
-                            (PublicKey) getKey(settings.getCryptoNotifier(), settings.getCipher().getSecuritySuite(),
+                            (PublicKey) getKey(settings.getOnKey(), settings.getCipher().getSecuritySuite(),
                                     CertificateType.DIGITAL_SIGNATURE, settings.getCipher().getSystemTitle(), false);
                     settings.getCipher().setKeyAgreementKeyPair(new KeyPair(pub, key));
                 }
@@ -1603,6 +1627,7 @@ public class GXDLMSAssociationLogicalName extends GXDLMSObject implements IGXDLM
     }
 
     /**
+     * Returns the user list.
      * @return User list.
      */
     public List<Entry<Byte, String>> getUserList() {
@@ -1610,6 +1635,7 @@ public class GXDLMSAssociationLogicalName extends GXDLMSObject implements IGXDLM
     }
 
     /**
+     * Sets the user list.
      * @param userList
      *            User list.
      */
@@ -1618,6 +1644,7 @@ public class GXDLMSAssociationLogicalName extends GXDLMSObject implements IGXDLM
     }
 
     /**
+     * Returns the current user.
      * @return Current user.
      */
     public Entry<Byte, String> getCurrentUser() {
@@ -1625,6 +1652,7 @@ public class GXDLMSAssociationLogicalName extends GXDLMSObject implements IGXDLM
     }
 
     /**
+     * Sets the current user.
      * @param currentUser
      *            Current user.
      */
@@ -1633,6 +1661,7 @@ public class GXDLMSAssociationLogicalName extends GXDLMSObject implements IGXDLM
     }
 
     /**
+     * Checks whether the multiple association views flag is set.
      * @return Is this association including other association views.
      */
     public boolean isMultipleAssociationViews() {
@@ -1640,6 +1669,7 @@ public class GXDLMSAssociationLogicalName extends GXDLMSObject implements IGXDLM
     }
 
     /**
+     * Sets the multiple association views.
      * @param value
      *            Is this association including other association views.
      */

@@ -30,6 +30,7 @@ public enum CoAPSignaling {
     ABORT;
 
     /**
+     * Returns the numeric code.
      * @return Enumerated value as integer.
      */
     public int getValue() {

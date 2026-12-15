@@ -54,8 +54,17 @@ public class GXDLMSConfirmedServiceError extends RuntimeException {
      * Serial version UID.
      */
     private static final long serialVersionUID = 1L;
+    /**
+     * Confirmed service error.
+     */
     private ConfirmedServiceError confirmedServiceError;
+    /**
+     * Service error.
+     */
     private ServiceError serviceError;
+    /**
+     * Service error value.
+     */
     private byte serviceErrorValue;
 
     /*
@@ -70,6 +79,7 @@ public class GXDLMSConfirmedServiceError extends RuntimeException {
     }
 
     /**
+     * Returns the confirmed service error.
      * @return the Confirmed service error.
      */
     public final ConfirmedServiceError getConfirmedServiceError() {
@@ -77,6 +87,7 @@ public class GXDLMSConfirmedServiceError extends RuntimeException {
     }
 
     /**
+     * Returns the service error value.
      * @return the serviceErrorValue
      */
     public final byte getServiceErrorValue() {
@@ -84,6 +95,7 @@ public class GXDLMSConfirmedServiceError extends RuntimeException {
     }
 
     /**
+     * Returns the service error.
      * @return the serviceError
      */
     public final ServiceError getServiceError() {

@@ -178,11 +178,16 @@ public abstract class GXDLMSSecureServer2 extends GXDLMSServer2 {
         setCipher(ciphering);
     }
 
+    /**
+     * Returns the ciphering.
+     * @return Ciphering.
+     */
     public final GXCiphering getCiphering() {
         return ciphering;
     }
 
     /**
+     * Returns the kek.
      * @return Key Encrypting Key, also known as Master key.
      */
     public final byte[] getKek() {
@@ -190,6 +195,7 @@ public abstract class GXDLMSSecureServer2 extends GXDLMSServer2 {
     }
 
     /**
+     * Sets the kek.
      * @param value
      *            Key Encrypting Key, also known as Master key.
      */

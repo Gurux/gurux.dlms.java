@@ -36,31 +36,64 @@ package gurux.dlms.objects;
 
 import gurux.dlms.objects.enums.PppSetupIPCPOptionType;
 
+/**
+ * Represents PPP setup IPCP option data.
+ */
 public class GXDLMSPppSetupIPCPOption {
+    /**
+     * Creates a {@code GXDLMSPppSetupIPCPOption} with default values.
+     */
+    public GXDLMSPppSetupIPCPOption() {
+    }
+
     private PppSetupIPCPOptionType type;
     private int length;
     private Object data;
 
+    /**
+     * Returns the type.
+     * @return Type.
+     */
     public final PppSetupIPCPOptionType getType() {
         return type;
     }
 
+    /**
+     * Sets the type.
+     * @param value New type.
+     */
     public final void setType(final PppSetupIPCPOptionType value) {
         type = value;
     }
 
+    /**
+     * Returns the length.
+     * @return Length.
+     */
     public final int getLength() {
         return length;
     }
 
+    /**
+     * Sets the length.
+     * @param value New length.
+     */
     public final void setLength(final int value) {
         length = value;
     }
 
+    /**
+     * Returns the data.
+     * @return Data.
+     */
     public final Object getData() {
         return data;
     }
 
+    /**
+     * Sets the data.
+     * @param value New data.
+     */
     public final void setData(final Object value) {
         data = value;
     }

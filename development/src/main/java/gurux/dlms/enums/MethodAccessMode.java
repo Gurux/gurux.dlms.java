@@ -34,16 +34,19 @@
 
 package gurux.dlms.enums;
 
+/**
+ * Defines the method access mode constants.
+ */
 public enum MethodAccessMode {
-    /*
+    /**
      * No access.
      */
     NO_ACCESS(0),
-    /*
+    /**
      * access.
      */
     ACCESS(1),
-    /*
+    /**
      * Authenticated access.
      */
     AUTHENTICATED_ACCESS(2);
@@ -65,15 +68,18 @@ public enum MethodAccessMode {
         getMappings().put(value, this);
     }
 
-    /*
-     * Get integer value for enum.
+    /**
+     * Returns the numeric code.
+     * @return Encoded value.
      */
     public int getValue() {
         return intValue;
     }
 
-    /*
-     * Convert integer for enum value.
+    /**
+     * Looks up the method access mode constant by its encoded value.
+     * @param value Encoded value to look up.
+     * @return Matching method access mode constant.
      */
     public static MethodAccessMode forValue(final int value) {
         return getMappings().get(value);

@@ -40,6 +40,12 @@ import gurux.dlms.compression.enums.MaximumStringLength;
  */
 public class GXV44CompressionOptions {
     /**
+     * Creates a {@code GXV44CompressionOptions} with default values.
+     */
+    public GXV44CompressionOptions() {
+    }
+
+    /**
      * Default codeword size.
      */
     private int defaultCodewordSize = 6;
@@ -66,6 +72,7 @@ public class GXV44CompressionOptions {
     private long maxDictionarySize = 3072;
 
     /**
+     * Returns the default codeword size.
      * @return Default codeword size.
      */
     public final int getDefaultCodewordSize() {
@@ -73,6 +80,7 @@ public class GXV44CompressionOptions {
     }
 
     /**
+     * Sets the default codeword size.
      * @param value
      *            Default codeword size.
      */
@@ -85,6 +93,7 @@ public class GXV44CompressionOptions {
     }
 
     /**
+     * Returns the default ordinal size.
      * @return Default ordinal size.
      */
     public final int getDefaultOrdinalSize() {
@@ -92,6 +101,7 @@ public class GXV44CompressionOptions {
     }
 
     /**
+     * Sets the default ordinal size.
      * @param value
      *            Default ordinal size.
      */
@@ -104,6 +114,7 @@ public class GXV44CompressionOptions {
     }
 
     /**
+     * Returns the maximum number of codewords.
      * @return Maximum number of codewords that can be processed.
      */
     public final int getMaxCodewords() {
@@ -111,6 +122,7 @@ public class GXV44CompressionOptions {
     }
 
     /**
+     * Sets the maximum number of codewords.
      * @param value
      *            Maximum number of codewords that can be processed.
      */
@@ -123,6 +135,7 @@ public class GXV44CompressionOptions {
     }
 
     /**
+     * Returns the maximum string length.
      * @return The maximum string length.
      */
     public final MaximumStringLength getMaximumStringLength() {
@@ -130,6 +143,7 @@ public class GXV44CompressionOptions {
     }
 
     /**
+     * Sets the maximum string length.
      * @param value
      *            The maximum string length.
      */
@@ -138,16 +152,23 @@ public class GXV44CompressionOptions {
         maximumStringLength = value;
     }
 
-    /** @return V.44 history limit (N8). */
+    /**
+     * Returns the history limit.
+     * @return V.44 history limit (N8).
+     */
     public final int getHistoryLimit() {
         return Math.toIntExact(maxDictionarySize);
     }
 
-    /** Sets the V.44 history limit (N8). */
+    /**
+     * Sets the V.44 history limit (N8).
+     * @param value History buffer limit.
+     */
     public final void setHistoryLimit(final int value) {
         setMaxDictionarySize(value);
     }
     /**
+     * Returns the maximum dictionary size.
      * @return Max dictionary size.
      */
     public final long getMaxDictionarySize() {
@@ -155,6 +176,7 @@ public class GXV44CompressionOptions {
     }
 
     /**
+     * Sets the maximum dictionary size.
      * @param value
      *            Max dictionary size.
      */

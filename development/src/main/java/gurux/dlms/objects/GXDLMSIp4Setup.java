@@ -103,74 +103,146 @@ public class GXDLMSIp4Setup extends GXDLMSObject implements IGXDLMSBase {
         super(ObjectType.IP4_SETUP, ln, sn);
     }
 
+    /**
+     * Returns the data link layer reference.
+     * @return Data link layer reference.
+     */
     public final String getDataLinkLayerReference() {
         return dataLinkLayerReference;
     }
 
+    /**
+     * Sets the data link layer reference.
+     * @param value New data link layer reference.
+     */
     public final void setDataLinkLayerReference(final String value) {
         dataLinkLayerReference = value;
     }
 
+    /**
+     * Returns the IP address.
+     * @return IP address.
+     */
     public final InetAddress getIPAddress() {
         return ipAddress;
     }
 
+    /**
+     * Sets the IP address.
+     * @param value New IP address.
+     */
     public final void setIPAddress(final InetAddress value) {
         ipAddress = value;
     }
 
+    /**
+     * Returns the multicast IP address.
+     * @return Multicast IP address.
+     */
     public final InetAddress[] getMulticastIPAddress() {
         return multicastIPAddress;
     }
 
+    /**
+     * Sets the multicast IP address.
+     * @param value New multicast IP address.
+     */
     public final void setMulticastIPAddress(final InetAddress[] value) {
         multicastIPAddress = value;
     }
 
+    /**
+     * Returns the IP options.
+     * @return IP options.
+     */
     public final GXDLMSIp4SetupIpOption[] getIPOptions() {
         return ipOptions;
     }
 
+    /**
+     * Sets the IP options.
+     * @param value New IP options.
+     */
     public final void setIPOptions(final GXDLMSIp4SetupIpOption[] value) {
         ipOptions = value;
     }
 
+    /**
+     * Returns the subnet mask.
+     * @return Subnet mask.
+     */
     public final String getSubnetMask() {
         return subnetMask;
     }
 
+    /**
+     * Sets the subnet mask.
+     * @param value New subnet mask.
+     */
     public final void setSubnetMask(final String value) {
         subnetMask = value;
     }
 
+    /**
+     * Returns the gateway IP address.
+     * @return Gateway IP address.
+     */
     public final InetAddress getGatewayIPAddress() {
         return gatewayIPAddress;
     }
 
+    /**
+     * Sets the gateway IP address.
+     * @param value New gateway IP address.
+     */
     public final void setGatewayIPAddress(final InetAddress value) {
         gatewayIPAddress = value;
     }
 
+    /**
+     * Returns whether to use DHCP.
+     * @return Use dhcp.
+     */
     public final boolean getUseDHCP() {
         return useDHCP;
     }
 
+    /**
+     * Specifies whether to use DHCP.
+     * @param value Whether to use DHCP.
+     */
     public final void setUseDHCP(final boolean value) {
         useDHCP = value;
     }
 
+    /**
+     * Returns the primary DNS address.
+     * @return Primary DNS address.
+     */
     public final InetAddress getPrimaryDNSAddress() {
         return primaryDNSAddress;
     }
 
+    /**
+     * Sets the primary DNS address.
+     * @param value New primary DNS address.
+     */
     public final void setPrimaryDNSAddress(final InetAddress value) {
         primaryDNSAddress = value;
     }
 
+    /**
+     * Returns the secondary DNS address.
+     * @return Secondary DNS address.
+     */
     public final InetAddress getSecondaryDNSAddress() {
         return secondaryDNSAddress;
     }
 
+    /**
+     * Sets the secondary DNS address.
+     * @param value New secondary DNS address.
+     */
     public final void setSecondaryDNSAddress(final InetAddress value) {
         secondaryDNSAddress = value;
     }

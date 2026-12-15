@@ -150,6 +150,7 @@ public class GXByteBuffer {
     }
 
     /**
+     * Position.
      * @param value
      *            Buffer position.
      */
@@ -161,6 +162,7 @@ public class GXByteBuffer {
     }
 
     /**
+     * Position.
      * @return Buffer position.
      */
     public final int position() {
@@ -168,6 +170,7 @@ public class GXByteBuffer {
     }
 
     /**
+     * Size.
      * @return Buffer size.
      */
     public final int size() {
@@ -175,6 +178,7 @@ public class GXByteBuffer {
     }
 
     /**
+     * Size.
      * @param value
      *            Buffer size.
      */
@@ -189,6 +193,7 @@ public class GXByteBuffer {
     }
 
     /**
+     * Available.
      * @return Amount of non read bytes in the buffer.
      */
     public int available() {
@@ -196,7 +201,8 @@ public class GXByteBuffer {
     }
 
     /**
-     * @return Get buffer data as byte array.
+     * Copies the buffer contents from index zero to the current size.
+     * @return A copy of the used bytes, independent of the read position.
      */
     public final byte[] array() {
         return subArray(0, size);
@@ -443,6 +449,7 @@ public class GXByteBuffer {
     }
 
     /**
+     * Returns the u int8.
      * @return UInt8 value from byte buffer.
      */
     public final short getUInt8() {
@@ -452,6 +459,7 @@ public class GXByteBuffer {
     }
 
     /**
+     * Returns the int8.
      * @return Int8 value from byte buffer.
      */
     public final byte getInt8() {
@@ -473,6 +481,7 @@ public class GXByteBuffer {
     }
 
     /**
+     * Returns the u int16.
      * @return UInt16 value from byte buffer.
      */
     public final int getUInt16() {
@@ -482,6 +491,7 @@ public class GXByteBuffer {
     }
 
     /**
+     * Returns the int16.
      * @return Int16 value from byte buffer.
      */
     public final short getInt16() {
@@ -585,6 +595,7 @@ public class GXByteBuffer {
     }
 
     /**
+     * Returns the float.
      * @return Get float value from byte buffer.
      */
     public final float getFloat() {
@@ -592,6 +603,7 @@ public class GXByteBuffer {
     }
 
     /**
+     * Returns the double.
      * @return Get double value from byte buffer.
      */
     public final double getDouble() {
@@ -599,6 +611,7 @@ public class GXByteBuffer {
     }
 
     /**
+     * Returns the int64.
      * @return Get Int64 value from byte buffer.
      */
     public final long getInt64() {
@@ -630,6 +643,7 @@ public class GXByteBuffer {
     }
 
     /**
+     * Returns the data.
      * @return the data
      */
     public final byte[] getData() {
@@ -637,6 +651,7 @@ public class GXByteBuffer {
     }
 
     /**
+     * Sets the data.
      * @param value
      *            The data to set
      */
@@ -645,6 +660,7 @@ public class GXByteBuffer {
     }
 
     /**
+     * Returns the u int64.
      * @return Get UInt64 value from byte buffer.
      */
     public final BigInteger getUInt64() {
@@ -807,6 +823,7 @@ public class GXByteBuffer {
     }
 
     /**
+     * Appends the remaining bytes from another buffer.
      * @param value
      *            Set new value to byte array.
      */
@@ -880,8 +897,9 @@ public class GXByteBuffer {
     }
 
     /**
+     * Reads enough bytes to fill the destination array and advances the position.
      * @param target
-     *            get bytes from byte buffer.
+     *            Destination array.
      */
     public final void get(final byte[] target) {
         if (size - position < target.length) {

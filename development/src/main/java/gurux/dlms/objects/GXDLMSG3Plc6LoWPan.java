@@ -64,6 +64,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     private ArrayList<GXDLMSRoutingTable> routingTable;
 
     /**
+     * Returns the routing table.
      * @return Routing table PIB attribute 0x03.
      */
     public final ArrayList<GXDLMSRoutingTable> getRoutingTable() {
@@ -71,6 +72,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the routing table.
      * @param value
      *            Routing table PIB attribute 0x03.
      */
@@ -184,6 +186,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the max hops.
      * @return Defines the maximum number of hops to be used by the routing
      *         algorithm. PIB attribute 0x0F.
      */
@@ -192,6 +195,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the max hops.
      * @param value
      *            Defines the maximum number of hops to be used by the routing
      *            algorithm. PIB attribute 0x0F.
@@ -201,6 +205,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the weak LQI value.
      * @return The weak link value defines the LQI value below which a link to a
      *         neighbour is considered as a weak link. PIB attribute 0x1A.
      */
@@ -209,6 +214,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the weak LQI value.
      * @param value
      *            The weak link value defines the LQI value below which a link
      *            to a neighbour is considered as a weak link. PIB attribute
@@ -219,6 +225,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the security level.
      * @return The minimum security level to be used for incoming and outgoing
      *         adaptation frames. PIB attribute 0x00.
      */
@@ -227,6 +234,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the security level.
      * @param value
      *            The minimum security level to be used for incoming and
      *            outgoing adaptation frames. PIB attribute 0x00.
@@ -236,6 +244,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the prefix table.
      * @return Contains the list of prefixes defined on this PAN PIB attribute
      *         0x01.
      */
@@ -244,6 +253,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the prefix table.
      * @param value
      *            Contains the list of prefixes defined on this PAN PIB
      *            attribute 0x01.
@@ -253,6 +263,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the routing configuration.
      * @return The routing configuration element specifies all parameters linked
      *         to the routing mechanism described in ITU-T G.9903:2014.
      */
@@ -261,6 +272,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the routing configuration.
      * @param value
      *            The routing configuration element specifies all parameters
      *            linked to the routing mechanism described in ITU-T
@@ -271,6 +283,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the broadcast log table entry TTL.
      * @return Maximum time to live of an adpBroadcastLogTable entry (in
      *         minutes). PIB attribute 0x02.
      */
@@ -279,6 +292,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the broadcast log table entry TTL.
      * @param value
      *            Maximum time to live of an adpBroadcastLogTable entry (in
      *            minutes). PIB attribute 0x02.
@@ -288,6 +302,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the context information table.
      * @return Contains the context information associated to each CID extension
      *         field. PIB attribute 0x07.
      */
@@ -296,6 +311,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the context information table.
      * @param value
      *            Contains the context information associated to each CID
      *            extension field. PIB attribute 0x07.
@@ -305,6 +321,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the blacklist table.
      * @return Contains the list of the blacklisted neighbours.Key is 16-bit
      *         address of the blacklisted neighbour. Value is Remaining time in
      *         minutes until which this entry in the blacklisted neighbour table
@@ -315,6 +332,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the blacklist table.
      * @param value
      *            Contains the list of the blacklisted neighbours.Key is 16-bit
      *            address of the blacklisted neighbour. Value is Remaining time
@@ -326,6 +344,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the broadcast log table.
      * @return Broadcast log table PIB attribute 0x0B.
      */
     public final ArrayList<GXDLMSBroadcastLogTable> getBroadcastLogTable() {
@@ -333,6 +352,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the broadcast log table.
      * @param value
      *            Broadcast log table PIB attribute 0x0B.
      */
@@ -341,6 +361,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the group table.
      * @return Contains the group addresses to which the device belongs. array
      *         PIB attribute 0x0E.
      */
@@ -349,6 +370,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the group table.
      * @param value
      *            Contains the group addresses to which the device belongs.
      *            array PIB attribute 0x0E.
@@ -358,6 +380,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the max join wait time.
      * @return Network join timeout in seconds for LBD PIB attribute 0x20.
      */
     public final int getMaxJoinWaitTime() {
@@ -365,6 +388,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the max join wait time.
      * @param value
      *            Network join timeout in seconds for LBD PIB attribute 0x20.
      */
@@ -373,6 +397,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the path discovery time.
      * @return Timeout for path discovery in seconds. PIB attribute 0x21.
      */
     public final short getPathDiscoveryTime() {
@@ -380,6 +405,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the path discovery time.
      * @param value
      *            Timeout for path discovery in seconds. PIB attribute 0x21.
      */
@@ -388,6 +414,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the active key index.
      * @return Index of the active GMK to be used for data transmission. PIB
      *         attribute 0x22.
      */
@@ -396,6 +423,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the active key index.
      * @param value
      *            Index of the active GMK to be used for data transmission. PIB
      *            attribute 0x22.
@@ -405,6 +433,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the metric type.
      * @return Metric Type to be used for routing purposes. PIB attribute 0x3.
      */
     public final short getMetricType() {
@@ -412,6 +441,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the metric type.
      * @param value
      *            Metric Type to be used for routing purposes. PIB attribute
      *            0x3.
@@ -421,6 +451,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the coord short address.
      * @return Defines the short address of the coordinator. PIB attribute 0x8.
      */
     public final int getCoordShortAddress() {
@@ -428,6 +459,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the coord short address.
      * @param value
      *            Defines the short address of the coordinator. PIB attribute
      *            0x8.
@@ -437,6 +469,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns whether default routing is disabled.
      * @return Is default routing (LOADng) disabled. PIB attribute 0xF0.
      */
     public final boolean getDisableDefaultRouting() {
@@ -444,6 +477,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Specifies whether default routing is disabled.
      * @param value
      *            Is default routing (LOADng) disabled. PIB attribute 0xF0.
      */
@@ -452,6 +486,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the device type.
      * @return Defines the type of the device connected to the modem PIB
      *         attribute 0x10.
      */
@@ -460,6 +495,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the device type.
      * @param value
      *            Defines the type of the device connected to the modem PIB
      *            attribute 0x10.
@@ -469,6 +505,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the default coord route enabled.
      * @return If true, the default route will be created. PIB attribute 0x24.
      */
     public final boolean getDefaultCoordRouteEnabled() {
@@ -476,6 +513,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the default coord route enabled.
      * @param value
      *            If true, the default route will be created. PIB attribute
      *            0x24.
@@ -491,6 +529,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     private int[] destinationAddress;
 
     /**
+     * Returns the destination address.
      * @return List of the addresses of the devices for which this LOADng router
      *         is providing connectivity. PIB attribute 0x23.
      */
@@ -499,6 +538,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the destination address.
      * @param value
      *            List of the addresses of the devices for which this LOADng
      *            router is providing connectivity. PIB attribute 0x23.
@@ -513,6 +553,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     private short lowLQI;
 
     /**
+     * Returns the low LQI.
      * @return PIB attribute 0x04.
      */
     public final short getLowLQI() {
@@ -520,6 +561,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the low LQI.
      * @param value
      *            PIB attribute 0x04.
      */
@@ -533,6 +575,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     private short highLQI;
 
     /**
+     * Returns the high LQI.
      * @return PIB attribute 0x05.
      */
     public final short getHighLQI() {
@@ -540,6 +583,7 @@ public class GXDLMSG3Plc6LoWPan extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the high LQI.
      * @param value
      *            PIB attribute 0x05.
      */

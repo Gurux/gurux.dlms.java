@@ -58,8 +58,17 @@ import javax.xml.stream.XMLStreamReader;
 
 import gurux.dlms.enums.ObjectType;
 
+/**
+ * Stores manufacturer entries.
+ */
 public class GXManufacturerCollection
         extends java.util.ArrayList<GXManufacturer> {
+    /**
+     * Creates an empty manufacturer collection.
+     */
+    public GXManufacturerCollection() {
+    }
+
     private static final long serialVersionUID = 1L;
 
     /**
@@ -79,6 +88,7 @@ public class GXManufacturerCollection
     }
 
     /**
+     * Checks whether the first run flag is set.
      * @param path
      *            Is this first run.
      * @return Settings directory.
@@ -267,6 +277,11 @@ public class GXManufacturerCollection
         }
     }
 
+    /**
+     * Loads manufacturer definitions from the specified directory.
+     * @param manufacturers Manufacturers.
+     * @param path File system path.
+     */
     public static void readManufacturerSettings(
             final GXManufacturerCollection manufacturers, final String path) {
         manufacturers.clear();

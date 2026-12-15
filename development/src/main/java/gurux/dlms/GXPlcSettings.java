@@ -93,6 +93,7 @@ public class GXPlcSettings {
     private byte[] clientSystemTitle;
 
     /**
+     * Returns the initial credit.
      * @return Initial credit (IC) tells how many times the frame must be
      *         repeated. Maximum value is 7.
      */
@@ -101,6 +102,7 @@ public class GXPlcSettings {
     }
 
     /**
+     * Sets the initial credit.
      * @param value
      *            Initial credit (IC) tells how many times the frame must be
      *            repeated. Maximum value is 7.
@@ -110,6 +112,7 @@ public class GXPlcSettings {
     }
 
     /**
+     * Returns the current credit.
      * @return The current credit (CC) initial value equal to IC and
      *         automatically decremented by the MAC layer after each repetition.
      *         Maximum value is 7.
@@ -119,6 +122,7 @@ public class GXPlcSettings {
     }
 
     /**
+     * Sets the current credit.
      * @param value
      *            The current credit (CC) initial value equal to IC and
      *            automatically decremented by the MAC layer after each
@@ -129,6 +133,7 @@ public class GXPlcSettings {
     }
 
     /**
+     * Returns the delta credit.
      * @return Delta credit (DC) value.
      */
     public final byte getDeltaCredit() {
@@ -136,6 +141,7 @@ public class GXPlcSettings {
     }
 
     /**
+     * Sets the delta credit.
      * @param value
      *            Delta credit (DC) value.
      */
@@ -144,6 +150,7 @@ public class GXPlcSettings {
     }
 
     /**
+     * Returns the system title.
      * @return IEC 61334-4-32 LLC uses 6 bytes long system title. IEC 61334-5-1
      *         uses 8 bytes long system title so we can use the default one.
      */
@@ -156,6 +163,7 @@ public class GXPlcSettings {
     }
 
     /**
+     * Sets the system title.
      * @param value
      *            IEC 61334-4-32 LLC uses 6 bytes long system title. IEC
      *            61334-5-1 uses 8 bytes long system title so we can use the
@@ -170,6 +178,7 @@ public class GXPlcSettings {
     }
 
     /**
+     * Returns the MAC source address.
      * @return Source MAC address.
      */
     public final int getMacSourceAddress() {
@@ -177,6 +186,7 @@ public class GXPlcSettings {
     }
 
     /**
+     * Sets the MAC source address.
      * @param value
      *            Source MAC address.
      */
@@ -185,6 +195,7 @@ public class GXPlcSettings {
     }
 
     /**
+     * Returns the MAC destination address.
      * @return Destination MAC address.
      */
     public final int getMacDestinationAddress() {
@@ -192,6 +203,7 @@ public class GXPlcSettings {
     }
 
     /**
+     * Sets the MAC destination address.
      * @param value
      *            Destination MAC address.
      */
@@ -200,6 +212,7 @@ public class GXPlcSettings {
     }
 
     /**
+     * Returns the response probability.
      * @return Response probability.
      */
     public final byte getResponseProbability() {
@@ -207,6 +220,7 @@ public class GXPlcSettings {
     }
 
     /**
+     * Sets the response probability.
      * @param value
      *            Response probability.
      */
@@ -215,6 +229,7 @@ public class GXPlcSettings {
     }
 
     /**
+     * Returns the allowed time slots.
      * @return Allowed time slots.
      */
     public final int getAllowedTimeSlots() {
@@ -222,6 +237,7 @@ public class GXPlcSettings {
     }
 
     /**
+     * Sets the allowed time slots.
      * @param value
      *            Allowed time slots.
      */
@@ -230,6 +246,7 @@ public class GXPlcSettings {
     }
 
     /**
+     * Returns the client system title.
      * @return Server saves client system title.
      */
     public final byte[] getClientSystemTitle() {
@@ -237,6 +254,7 @@ public class GXPlcSettings {
     }
 
     /**
+     * Sets the client system title.
      * @param value
      *            Server saves client system title.
      */
@@ -280,6 +298,10 @@ public class GXPlcSettings {
         }
     }
 
+    /**
+     * Creates a new instance from the supplied PLC settings parameters.
+     * @param s DLMS session settings.
+     */
     public GXPlcSettings(GXDLMSSettings s) {
         settings = s;
         reset();

@@ -34,22 +34,44 @@
 
 package gurux.dlms.manufacturersettings;
 
+/**
+ * Stores attribute entries.
+ */
 public class GXAttributeCollection
         extends java.util.ArrayList<GXDLMSAttributeSettings> {
+    /**
+     * Creates an empty attribute collection.
+     */
+    public GXAttributeCollection() {
+    }
+
     private static final long serialVersionUID = 1L;
+    /**
+     * Parent.
+     */
     private Object parent;
 
     /**
+     * Returns the parent.
      * @return Parent object.
      */
     public final Object getParent() {
         return parent;
     }
 
+    /**
+     * Sets the parent.
+     * @param value New parent.
+     */
     public final void setParent(final Object value) {
         parent = value;
     }
 
+    /**
+     * Finds the matching entry.
+     * @param index Index of the requested item.
+     * @return Matching entry, or null if none is found.
+     */
     public final GXDLMSAttributeSettings find(final int index) {
         for (GXDLMSAttributeSettings it : this) {
             if (it.getIndex() == index) {

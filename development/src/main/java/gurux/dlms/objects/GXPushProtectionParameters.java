@@ -41,6 +41,12 @@ import gurux.dlms.objects.enums.ProtectionType;
  */
 public class GXPushProtectionParameters {
     /**
+     * Creates a {@code GXPushProtectionParameters} with default values.
+     */
+    public GXPushProtectionParameters() {
+    }
+
+    /**
      * Protection type.
      */
     private ProtectionType protectionType = ProtectionType.AUTHENTICATION;
@@ -71,6 +77,7 @@ public class GXPushProtectionParameters {
     private GXDLMSDataProtectionKey keyInfo = new GXDLMSDataProtectionKey();
 
     /**
+     * Returns the protection type.
      * @return Protection type.
      */
     public final ProtectionType getProtectionType() {
@@ -78,6 +85,7 @@ public class GXPushProtectionParameters {
     }
 
     /**
+     * Sets the protection type.
      * @param value
      *            Protection type.
      */
@@ -86,6 +94,7 @@ public class GXPushProtectionParameters {
     }
 
     /**
+     * Returns the transaction ID.
      * @return Transaction Id.
      */
     public final byte[] getTransactionId() {
@@ -93,6 +102,7 @@ public class GXPushProtectionParameters {
     }
 
     /**
+     * Sets the transaction ID.
      * @param value
      *            Transaction Id.
      */
@@ -101,6 +111,7 @@ public class GXPushProtectionParameters {
     }
 
     /**
+     * Returns the originator system title.
      * @return Originator system title.
      */
     public final byte[] getOriginatorSystemTitle() {
@@ -108,6 +119,7 @@ public class GXPushProtectionParameters {
     }
 
     /**
+     * Sets the originator system title.
      * @param value
      *            Originator system title.
      */
@@ -116,6 +128,7 @@ public class GXPushProtectionParameters {
     }
 
     /**
+     * Returns the recipient system title.
      * @return Recipient system title.
      */
     public final byte[] getRecipientSystemTitle() {
@@ -123,6 +136,7 @@ public class GXPushProtectionParameters {
     }
 
     /**
+     * Sets the recipient system title.
      * @param value
      *            Recipient system title.
      */
@@ -131,6 +145,7 @@ public class GXPushProtectionParameters {
     }
 
     /**
+     * Returns the other information.
      * @return Other information.
      */
     public final byte[] getOtherInformation() {
@@ -138,6 +153,7 @@ public class GXPushProtectionParameters {
     }
 
     /**
+     * Sets the other information.
      * @param value
      *            Other information.
      */
@@ -146,6 +162,7 @@ public class GXPushProtectionParameters {
     }
 
     /**
+     * Returns the key info.
      * @return Key info.
      */
     public final GXDLMSDataProtectionKey getKeyInfo() {
@@ -153,6 +170,7 @@ public class GXPushProtectionParameters {
     }
 
     /**
+     * Sets the key info.
      * @param value
      *            Key info.
      */

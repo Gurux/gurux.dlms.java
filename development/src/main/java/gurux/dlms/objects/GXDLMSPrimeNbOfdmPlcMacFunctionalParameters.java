@@ -141,6 +141,7 @@ public class GXDLMSPrimeNbOfdmPlcMacFunctionalParameters extends GXDLMSObject im
 	}
 
 	/**
+	 * Returns the LN ID.
 	 * @return LNID allocated to this node at time of its registration.
 	 */
 	public final short getLnId() {
@@ -148,6 +149,7 @@ public class GXDLMSPrimeNbOfdmPlcMacFunctionalParameters extends GXDLMSObject im
 	}
 
 	/**
+	 * Sets the LN ID.
 	 * @param value LNID allocated to this node at time of its registration.
 	 */
 	public final void setLnId(final short value) {
@@ -155,6 +157,7 @@ public class GXDLMSPrimeNbOfdmPlcMacFunctionalParameters extends GXDLMSObject im
 	}
 
 	/**
+	 * Returns the ls ID.
 	 * @return LSID allocated to this node at the time of its promotion.
 	 */
 	public final short getLsId() {
@@ -162,6 +165,7 @@ public class GXDLMSPrimeNbOfdmPlcMacFunctionalParameters extends GXDLMSObject im
 	}
 
 	/**
+	 * Sets the ls ID.
 	 * @param value LSID allocated to this node at the time of its promotion.
 	 */
 	public final void setLsId(final short value) {
@@ -169,6 +173,7 @@ public class GXDLMSPrimeNbOfdmPlcMacFunctionalParameters extends GXDLMSObject im
 	}
 
 	/**
+	 * Returns the s ID.
 	 * @return SID of the switch node through which this node is connected to the
 	 *         subnetwork.
 	 */
@@ -177,6 +182,7 @@ public class GXDLMSPrimeNbOfdmPlcMacFunctionalParameters extends GXDLMSObject im
 	}
 
 	/**
+	 * Sets the s ID.
 	 * @param value SID of the switch node through which this node is connected to
 	 *              the subnetwork.
 	 */
@@ -185,6 +191,7 @@ public class GXDLMSPrimeNbOfdmPlcMacFunctionalParameters extends GXDLMSObject im
 	}
 
 	/**
+	 * Returns the sna.
 	 * @return Subnetwork address to which this node is registered.
 	 */
 	public final byte[] getSna() {
@@ -192,6 +199,7 @@ public class GXDLMSPrimeNbOfdmPlcMacFunctionalParameters extends GXDLMSObject im
 	}
 
 	/**
+	 * Sets the sna.
 	 * @param value Subnetwork address to which this node is registered.
 	 */
 	public final void setSna(final byte[] value) {
@@ -199,6 +207,7 @@ public class GXDLMSPrimeNbOfdmPlcMacFunctionalParameters extends GXDLMSObject im
 	}
 
 	/**
+	 * Returns the state.
 	 * @return Present functional state of the node.
 	 */
 	public final MacState getState() {
@@ -206,6 +215,7 @@ public class GXDLMSPrimeNbOfdmPlcMacFunctionalParameters extends GXDLMSObject im
 	}
 
 	/**
+	 * Sets the state.
 	 * @param value Present functional state of the node.
 	 */
 	public final void setState(final MacState value) {
@@ -213,6 +223,7 @@ public class GXDLMSPrimeNbOfdmPlcMacFunctionalParameters extends GXDLMSObject im
 	}
 
 	/**
+	 * Returns the scp length.
 	 * @return The SCP length, in symbols, in present frame.
 	 */
 	public final int getScpLength() {
@@ -220,6 +231,7 @@ public class GXDLMSPrimeNbOfdmPlcMacFunctionalParameters extends GXDLMSObject im
 	}
 
 	/**
+	 * Sets the scp length.
 	 * @param value The SCP length, in symbols, in present frame.
 	 */
 	public final void setScpLength(final int value) {
@@ -227,6 +239,7 @@ public class GXDLMSPrimeNbOfdmPlcMacFunctionalParameters extends GXDLMSObject im
 	}
 
 	/**
+	 * Returns the node hierarchy level.
 	 * @return Level of this node in subnetwork hierarchy.
 	 */
 	public final short getNodeHierarchyLevel() {
@@ -234,6 +247,7 @@ public class GXDLMSPrimeNbOfdmPlcMacFunctionalParameters extends GXDLMSObject im
 	}
 
 	/**
+	 * Sets the node hierarchy level.
 	 * @param value Level of this node in subnetwork hierarchy.
 	 */
 	public final void setNodeHierarchyLevel(short value) {
@@ -241,6 +255,7 @@ public class GXDLMSPrimeNbOfdmPlcMacFunctionalParameters extends GXDLMSObject im
 	}
 
 	/**
+	 * Returns the beacon slot count.
 	 * @return Number of beacon slots provisioned in present frame structure.
 	 */
 	public final short getBeaconSlotCount() {
@@ -248,6 +263,7 @@ public class GXDLMSPrimeNbOfdmPlcMacFunctionalParameters extends GXDLMSObject im
 	}
 
 	/**
+	 * Sets the beacon slot count.
 	 * @param value Number of beacon slots provisioned in present frame structure.
 	 */
 	public final void setBeaconSlotCount(final short value) {
@@ -255,6 +271,7 @@ public class GXDLMSPrimeNbOfdmPlcMacFunctionalParameters extends GXDLMSObject im
 	}
 
 	/**
+	 * Returns the beacon RX slot.
 	 * @return Beacon slot in which this device’s switch node transmits its beacon.
 	 */
 	public final short getBeaconRxSlot() {
@@ -262,6 +279,7 @@ public class GXDLMSPrimeNbOfdmPlcMacFunctionalParameters extends GXDLMSObject im
 	}
 
 	/**
+	 * Sets the beacon RX slot.
 	 * @param value Beacon slot in which this device’s switch node transmits its
 	 *              beacon.
 	 */
@@ -270,6 +288,7 @@ public class GXDLMSPrimeNbOfdmPlcMacFunctionalParameters extends GXDLMSObject im
 	}
 
 	/**
+	 * Returns the beacon TX slot.
 	 * @return Beacon slot in which this device transmits its beacon.
 	 */
 	public final short getBeaconTxSlot() {
@@ -277,6 +296,7 @@ public class GXDLMSPrimeNbOfdmPlcMacFunctionalParameters extends GXDLMSObject im
 	}
 
 	/**
+	 * Sets the beacon TX slot.
 	 * @param value Beacon slot in which this device transmits its beacon.
 	 */
 	public final void setBeaconTxSlot(final short value) {
@@ -284,6 +304,7 @@ public class GXDLMSPrimeNbOfdmPlcMacFunctionalParameters extends GXDLMSObject im
 	}
 
 	/**
+	 * Returns the beacon RX frequency.
 	 * @return Number of frames between receptions of two successive beacons.
 	 */
 	public final short getBeaconRxFrequency() {
@@ -291,6 +312,7 @@ public class GXDLMSPrimeNbOfdmPlcMacFunctionalParameters extends GXDLMSObject im
 	}
 
 	/**
+	 * Sets the beacon RX frequency.
 	 * @param value Number of frames between receptions of two successive beacons.
 	 */
 	public final void setBeaconRxFrequency(final short value) {
@@ -298,6 +320,7 @@ public class GXDLMSPrimeNbOfdmPlcMacFunctionalParameters extends GXDLMSObject im
 	}
 
 	/**
+	 * Returns the beacon TX frequency.
 	 * @return Number of frames between transmissions of two successive beacons.
 	 */
 	public final short getBeaconTxFrequency() {
@@ -305,6 +328,7 @@ public class GXDLMSPrimeNbOfdmPlcMacFunctionalParameters extends GXDLMSObject im
 	}
 
 	/**
+	 * Sets the beacon TX frequency.
 	 * @param value Number of frames between transmissions of two successive
 	 *              beacons.
 	 */
@@ -313,6 +337,7 @@ public class GXDLMSPrimeNbOfdmPlcMacFunctionalParameters extends GXDLMSObject im
 	}
 
 	/**
+	 * Returns the capabilities.
 	 * @return This attribute defines the capabilities of the node.
 	 */
 	public final Set<MacCapabilities> getCapabilities() {

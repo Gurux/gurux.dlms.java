@@ -34,6 +34,9 @@
 
 package gurux.dlms.objects.enums;
 
+/**
+ * Defines the clock base constants.
+ */
 public enum ClockBase {
     /**
      * Not defined

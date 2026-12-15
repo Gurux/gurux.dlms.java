@@ -47,10 +47,32 @@ package gurux.dlms.objects.enums;
 
 import java.util.HashMap;
 
+/**
+ * Defines the PPP setup LCP option type constants.
+ */
 public enum PppSetupLcpOptionType {
-    MAX_REC_UNIT(1), ASYNC_CONTROL_CHAR_MAP(2), AUTH_PROTOCOL(3),
-    MAGIC_NUMBER(5), PROTOCOL_FIELD_COMPRESSION(7),
-    ADDRESS_AND_CTRL_COMPRESSION(8), FCS_ALTERNATIVES(9), CALLBACK(13);
+    /**
+     * Max rec unit.
+     */
+    MAX_REC_UNIT(1),
+    /** Async control char map. */
+    ASYNC_CONTROL_CHAR_MAP(2),
+    /** Auth protocol. */
+    AUTH_PROTOCOL(3),
+    /**
+     * Magic number.
+     */
+    MAGIC_NUMBER(5),
+    /** Protocol field compression. */
+    PROTOCOL_FIELD_COMPRESSION(7),
+    /**
+     * Address and ctrl compression.
+     */
+    ADDRESS_AND_CTRL_COMPRESSION(8),
+    /** FCS alternatives. */
+    FCS_ALTERNATIVES(9),
+    /** Callback. */
+    CALLBACK(13);
 
     private int intValue;
     private static HashMap<Integer, PppSetupLcpOptionType> mappings;
@@ -72,10 +94,19 @@ public enum PppSetupLcpOptionType {
         getMappings().put(value, this);
     }
 
+    /**
+     * Returns the numeric code.
+     * @return Encoded value.
+     */
     public int getValue() {
         return intValue;
     }
 
+    /**
+     * Looks up the PPP setup LCP option type constant by its encoded value.
+     * @param value Encoded value to look up.
+     * @return Matching PPP setup LCP option type constant.
+     */
     public static PppSetupLcpOptionType forValue(final int value) {
         PppSetupLcpOptionType ret = getMappings().get(value);
         if (ret == null) {

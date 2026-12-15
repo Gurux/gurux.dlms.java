@@ -49,6 +49,12 @@ import gurux.dlms.asn.enums.KeyUsage;
  */
 public final class GXx509CertificateCollection extends ArrayList<GXx509Certificate>
 		implements java.util.List<GXx509Certificate> {
+    /**
+     * Creates an empty X.509 certificate collection.
+     */
+    public GXx509CertificateCollection() {
+    }
+
 
 	/**
 	 * 

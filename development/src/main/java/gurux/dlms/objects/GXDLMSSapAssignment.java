@@ -96,10 +96,18 @@ public class GXDLMSSapAssignment extends GXDLMSObject implements IGXDLMSBase {
         sapAssignmentList = new ArrayList<Entry<Integer, String>>();
     }
 
+    /**
+     * Returns the SAP assignment list.
+     * @return SAP assignment list.
+     */
     public final List<Entry<Integer, String>> getSapAssignmentList() {
         return sapAssignmentList;
     }
 
+    /**
+     * Sets the SAP assignment list.
+     * @param value New SAP assignment list.
+     */
     public final void setSapAssignmentList(final List<Entry<Integer, String>> value) {
         sapAssignmentList = value;
     }

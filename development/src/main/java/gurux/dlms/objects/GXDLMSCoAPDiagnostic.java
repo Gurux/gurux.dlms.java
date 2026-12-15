@@ -111,6 +111,7 @@ public class GXDLMSCoAPDiagnostic extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the messages counter.
      * @return CoAP messages counter.
      */
     public final GXCoapMessagesCounter getMessagesCounter() {
@@ -118,6 +119,7 @@ public class GXDLMSCoAPDiagnostic extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the request response counter.
      * @return CoAP request response counter.
      */
     public final GXCoapRequestResponseCounter getRequestResponseCounter() {
@@ -125,6 +127,7 @@ public class GXDLMSCoAPDiagnostic extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the bt counter.
      * @return Bt counter.
      */
     public final GXCoapBtCounter getBtCounter() {
@@ -132,6 +135,7 @@ public class GXDLMSCoAPDiagnostic extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the capture time.
      * @return CoAP Capture time.
      */
     public final GXCoapCaptureTime getCaptureTime() {

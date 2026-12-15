@@ -106,6 +106,7 @@ public class GXDLMSFunctionControl extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the activation status.
      * @return The current status of each functional block defined in the
      *         functions property.
      */
@@ -114,6 +115,7 @@ public class GXDLMSFunctionControl extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the activation status.
      * @param value
      *            The current status of each functional block defined in the
      *            functions property.
@@ -123,6 +125,7 @@ public class GXDLMSFunctionControl extends GXDLMSObject implements IGXDLMSBase {
     };
 
     /**
+     * Returns the function list.
      * @return List of modified functions.
      */
     public final ArrayList<Entry<String, ArrayList<GXDLMSObject>>> getFunctionList() {
@@ -130,6 +133,7 @@ public class GXDLMSFunctionControl extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the function list.
      * @param value
      *            List of modified functions.
      */
@@ -459,10 +463,10 @@ public class GXDLMSFunctionControl extends GXDLMSObject implements IGXDLMSBase {
             setLogicalName(GXCommon.toLogicalName(e.getValue()));
             break;
         case 2:
-            setActivationStatus(functionStatusFromByteArray((ArrayList<?>) e.getValue()));
+            setActivationStatus(e.getValue() == null ? new ArrayList<>() : functionStatusFromByteArray((ArrayList<?>) e.getValue()));
             break;
         case 3:
-            setFunctionList(functionListFromByteArray((ArrayList<?>) e.getValue()));
+            setFunctionList(e.getValue() == null ? new ArrayList<>() : functionListFromByteArray((ArrayList<?>) e.getValue()));
             break;
         default:
             e.setError(ErrorCode.READ_WRITE_DENIED);

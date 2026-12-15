@@ -36,6 +36,7 @@ package gurux.dlms.compression;
 /**
  * This event handler is called when V.44 compression is used.
  */
+@FunctionalInterface
 public interface IGXCompressionNotifier {
     /**
      * This event handler is called when V.44 compression is used.

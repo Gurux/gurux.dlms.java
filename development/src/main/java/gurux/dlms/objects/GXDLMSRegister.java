@@ -75,6 +75,12 @@ public class GXDLMSRegister extends GXDLMSObject implements IGXDLMSBase {
         setUnit(Unit.NONE);
     }
 
+    /**
+     * Creates a new instance from the supplied register parameters.
+     * @param type Type identifier.
+     * @param ln Logical name of the object.
+     * @param sn Short name of the object.
+     */
     public GXDLMSRegister(final ObjectType type, final String ln,
             final int sn) {
         super(type, ln, sn);
@@ -105,6 +111,7 @@ public class GXDLMSRegister extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the scaler.
      * @return Scaler of COSEM Register object.
      */
     public final double getScaler() {
@@ -112,6 +119,7 @@ public class GXDLMSRegister extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the scaler.
      * @param value
      *            Scaler of COSEM Register object.
      */
@@ -120,6 +128,7 @@ public class GXDLMSRegister extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the unit.
      * @return Unit of COSEM Register object.
      */
     public final Unit getUnit() {
@@ -127,6 +136,7 @@ public class GXDLMSRegister extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the unit.
      * @param value
      *            Unit of COSEM Register object.
      */

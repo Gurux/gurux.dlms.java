@@ -92,34 +92,66 @@ public class GXDLMSSFSKMacSynchronizationTimeouts extends GXDLMSObject implement
 		super(ObjectType.SFSK_MAC_SYNCHRONIZATION_TIMEOUTS, ln, sn);
 	}
 
+	/**
+	 * Returns the search initiator timeout.
+	 * @return Search initiator timeout.
+	 */
 	public final int getSearchInitiatorTimeout() {
 		return searchInitiatorTimeout;
 	}
 
+	/**
+	 * Sets the search initiator timeout.
+	 * @param value New search initiator timeout.
+	 */
 	public final void setSearchInitiatorTimeout(final int value) {
 		searchInitiatorTimeout = value;
 	}
 
+	/**
+	 * Returns the synchronization confirmation timeout.
+	 * @return Synchronization confirmation timeout.
+	 */
 	public final int getSynchronizationConfirmationTimeout() {
 		return synchronizationConfirmationTimeout;
 	}
 
+	/**
+	 * Sets the synchronization confirmation timeout.
+	 * @param value New synchronization confirmation timeout.
+	 */
 	public final void setSynchronizationConfirmationTimeout(final int value) {
 		synchronizationConfirmationTimeout = value;
 	}
 
+	/**
+	 * Returns the time out not addressed.
+	 * @return Time out not addressed.
+	 */
 	public final int getTimeOutNotAddressed() {
 		return timeOutNotAddressed;
 	}
 
+	/**
+	 * Sets the time out not addressed.
+	 * @param value New time out not addressed.
+	 */
 	public final void setTimeOutNotAddressed(final int value) {
 		timeOutNotAddressed = value;
 	}
 
+	/**
+	 * Returns the time out frame not ok.
+	 * @return Time out frame not ok.
+	 */
 	public final int getTimeOutFrameNotOK() {
 		return timeOutFrameNotOK;
 	}
 
+	/**
+	 * Sets the time out frame not ok.
+	 * @param value New time out frame not ok.
+	 */
 	public final void setTimeOutFrameNotOK(final int value) {
 		timeOutFrameNotOK = value;
 	}

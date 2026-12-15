@@ -107,6 +107,7 @@ public class GXDLMSIec6205541Attributes extends GXDLMSObject implements IGXDLMSB
     private String stsCertificate;
 
     /**
+     * Returns the encryption algorithm.
      * @return Encryption algorithm.
      */
     public final short getEncryptionAlgorithm() {
@@ -114,6 +115,7 @@ public class GXDLMSIec6205541Attributes extends GXDLMSObject implements IGXDLMSB
     }
 
     /**
+     * Sets the encryption algorithm.
      * @param value
      *            Encryption algorithm.
      */
@@ -122,6 +124,7 @@ public class GXDLMSIec6205541Attributes extends GXDLMSObject implements IGXDLMSB
     }
 
     /**
+     * Returns the supply group code.
      * @return Supply group code.
      */
     public final long getSupplyGroupCode() {
@@ -129,6 +132,7 @@ public class GXDLMSIec6205541Attributes extends GXDLMSObject implements IGXDLMSB
     }
 
     /**
+     * Sets the supply group code.
      * @param value
      *            Supply group code.
      */
@@ -137,6 +141,7 @@ public class GXDLMSIec6205541Attributes extends GXDLMSObject implements IGXDLMSB
     }
 
     /**
+     * Returns the meter PAN.
      * @return Meter primary account number.
      */
     public final GXDLMSMeterPrimaryAccountNumber getMeterPan() {
@@ -144,6 +149,7 @@ public class GXDLMSIec6205541Attributes extends GXDLMSObject implements IGXDLMSB
     }
 
     /**
+     * Sets the meter PAN.
      * @param value
      *            Meter primary account number.
      */
@@ -152,6 +158,7 @@ public class GXDLMSIec6205541Attributes extends GXDLMSObject implements IGXDLMSB
     }
 
     /**
+     * Returns the commodity.
      * @return Meter commodity. This can be ELECTRICITY, WATER, GAS, or TIME.
      */
     public final String getCommodity() {
@@ -159,6 +166,7 @@ public class GXDLMSIec6205541Attributes extends GXDLMSObject implements IGXDLMSB
     }
 
     /**
+     * Sets the commodity.
      * @param value
      *            Meter commodity. This can be ELECTRICITY, WATER, GAS, or TIME.
      */
@@ -167,6 +175,7 @@ public class GXDLMSIec6205541Attributes extends GXDLMSObject implements IGXDLMSB
     }
 
     /**
+     * Returns the token carrier types.
      * @return Token carrier types.
      */
     public final byte[] getTokenCarrierTypes() {
@@ -174,6 +183,7 @@ public class GXDLMSIec6205541Attributes extends GXDLMSObject implements IGXDLMSB
     }
 
     /**
+     * Sets the token carrier types.
      * @param value
      *            Token carrier types.
      */
@@ -182,6 +192,7 @@ public class GXDLMSIec6205541Attributes extends GXDLMSObject implements IGXDLMSB
     }
 
     /**
+     * Returns the tariff index.
      * @return Tariff index.
      */
     public final short getTariffIndex() {
@@ -189,6 +200,7 @@ public class GXDLMSIec6205541Attributes extends GXDLMSObject implements IGXDLMSB
     }
 
     /**
+     * Sets the tariff index.
      * @param value
      *            Tariff index.
      */
@@ -197,6 +209,7 @@ public class GXDLMSIec6205541Attributes extends GXDLMSObject implements IGXDLMSB
     }
 
     /**
+     * Returns the key revision number.
      * @return Key revision number.
      */
     public final short getKeyRevisionNumber() {
@@ -204,6 +217,7 @@ public class GXDLMSIec6205541Attributes extends GXDLMSObject implements IGXDLMSB
     }
 
     /**
+     * Sets the key revision number.
      * @param value
      *            Key revision number.
      */
@@ -212,6 +226,7 @@ public class GXDLMSIec6205541Attributes extends GXDLMSObject implements IGXDLMSB
     }
 
     /**
+     * Returns the key type.
      * @return Key type.
      */
     public final short getKeyType() {
@@ -219,6 +234,7 @@ public class GXDLMSIec6205541Attributes extends GXDLMSObject implements IGXDLMSB
     }
 
     /**
+     * Sets the key type.
      * @param value
      *            Key type.
      */
@@ -227,6 +243,7 @@ public class GXDLMSIec6205541Attributes extends GXDLMSObject implements IGXDLMSB
     }
 
     /**
+     * Returns the key expiry number.
      * @return Key expiry number.
      */
     public final short getKeyExpiryNumber() {
@@ -234,6 +251,7 @@ public class GXDLMSIec6205541Attributes extends GXDLMSObject implements IGXDLMSB
     }
 
     /**
+     * Sets the key expiry number.
      * @param value
      *            Key expiry number.
      */
@@ -242,6 +260,7 @@ public class GXDLMSIec6205541Attributes extends GXDLMSObject implements IGXDLMSB
     }
 
     /**
+     * Returns the kct supported.
      * @return Number of key change tokens supported by the serve.
      */
     public final short getKctSupported() {
@@ -249,6 +268,7 @@ public class GXDLMSIec6205541Attributes extends GXDLMSObject implements IGXDLMSB
     }
 
     /**
+     * Sets the kct supported.
      * @param value
      *            Number of key change tokens supported by the serve.
      */
@@ -257,6 +277,7 @@ public class GXDLMSIec6205541Attributes extends GXDLMSObject implements IGXDLMSB
     }
 
     /**
+     * Returns the sts certificate.
      * @return Conformance certificate number.
      */
     public final String getStsCertificate() {
@@ -264,6 +285,7 @@ public class GXDLMSIec6205541Attributes extends GXDLMSObject implements IGXDLMSB
     }
 
     /**
+     * Sets the sts certificate.
      * @param value
      *            Conformance certificate number.
      */

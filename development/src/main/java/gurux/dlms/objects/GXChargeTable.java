@@ -40,6 +40,12 @@ package gurux.dlms.objects;
  */
 public class GXChargeTable {
     /**
+     * Creates a {@code GXChargeTable} with default values.
+     */
+    public GXChargeTable() {
+    }
+
+    /**
      * Index.<br>
      * Online help:<br>
      * https://www.gurux.fi/Gurux.DLMS.Objects.GXDLMSCharge

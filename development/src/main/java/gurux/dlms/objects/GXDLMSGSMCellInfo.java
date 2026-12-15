@@ -34,7 +34,16 @@
 
 package gurux.dlms.objects;
 
+/**
+ * Represents GSM cell info data.
+ */
 public class GXDLMSGSMCellInfo {
+    /**
+     * Creates a {@code GXDLMSGSMCellInfo} with default values.
+     */
+    public GXDLMSGSMCellInfo() {
+    }
+
     /**
      * Four-byte cell ID.
      */
@@ -70,6 +79,7 @@ public class GXDLMSGSMCellInfo {
     private long channelNumber;
 
     /**
+     * Returns the cell ID.
      * @return Four-byte cell ID.
      */
     public final long getCellId() {
@@ -77,6 +87,7 @@ public class GXDLMSGSMCellInfo {
     }
 
     /**
+     * Sets the cell ID.
      * @param value
      *            Four-byte cell ID.
      */
@@ -85,6 +96,7 @@ public class GXDLMSGSMCellInfo {
     }
 
     /**
+     * Returns the location ID.
      * @return Two byte location area code (LAC).
      */
     public final int getLocationId() {
@@ -92,6 +104,7 @@ public class GXDLMSGSMCellInfo {
     }
 
     /**
+     * Sets the location ID.
      * @param value
      *            Two byte location area code (LAC).
      */
@@ -100,6 +113,7 @@ public class GXDLMSGSMCellInfo {
     }
 
     /**
+     * Returns the signal quality.
      * @return Signal quality.
      */
     public final int getSignalQuality() {
@@ -107,6 +121,7 @@ public class GXDLMSGSMCellInfo {
     }
 
     /**
+     * Sets the signal quality.
      * @param value
      *            Signal quality.
      */
@@ -115,6 +130,7 @@ public class GXDLMSGSMCellInfo {
     }
 
     /**
+     * Returns the BER.
      * @return Bit Error Rate.
      */
     public final int getBer() {
@@ -122,6 +138,7 @@ public class GXDLMSGSMCellInfo {
     }
 
     /**
+     * Sets the BER.
      * @param value
      *            Bit Error Rate.
      */
@@ -130,6 +147,7 @@ public class GXDLMSGSMCellInfo {
     }
 
     /**
+     * Returns the mobile country code.
      * @return Mobile Country Code.
      */
     public int getMobileCountryCode() {
@@ -137,6 +155,7 @@ public class GXDLMSGSMCellInfo {
     }
 
     /**
+     * Sets the mobile country code.
      * @param value
      *            Mobile Country Code.
      */
@@ -145,6 +164,7 @@ public class GXDLMSGSMCellInfo {
     }
 
     /**
+     * Returns the channel number.
      * @return Absolute radio frequency channel number.
      */
     public long getChannelNumber() {
@@ -152,6 +172,7 @@ public class GXDLMSGSMCellInfo {
     }
 
     /**
+     * Sets the channel number.
      * @param value
      *            Absolute radio frequency channel number.
      */
@@ -160,6 +181,7 @@ public class GXDLMSGSMCellInfo {
     }
 
     /**
+     * Returns the mobile network code.
      * @return Mobile Network Code.
      */
     public int getMobileNetworkCode() {
@@ -167,6 +189,7 @@ public class GXDLMSGSMCellInfo {
     }
 
     /**
+     * Sets the mobile network code.
      * @param value
      *            Mobile Network Code.
      */

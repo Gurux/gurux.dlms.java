@@ -51,6 +51,9 @@ import org.xml.sax.InputSource;
 
 import gurux.dlms.enums.Command;
 
+/**
+ * Associates an XML command with its encoded DLMS protocol data unit
+ */
 public class GXDLMSXmlPdu {
     /**
      * XML Node.
@@ -77,6 +80,7 @@ public class GXDLMSXmlPdu {
     private String errorUrl;
 
     /**
+     * Returns the XML node.
      * @return XML Node.
      */
     public final Node getXmlNode() {
@@ -84,6 +88,7 @@ public class GXDLMSXmlPdu {
     }
 
     /**
+     * Returns the command.
      * @return Command.
      */
     public final int getCommand() {
@@ -91,6 +96,7 @@ public class GXDLMSXmlPdu {
     }
 
     /**
+     * Sets the command.
      * @param value
      *            Command.
      */
@@ -104,6 +110,7 @@ public class GXDLMSXmlPdu {
     private byte[] data;
 
     /**
+     * Returns the data.
      * @return Generated Pdu.
      */
     public final byte[] getData() {
@@ -111,6 +118,7 @@ public class GXDLMSXmlPdu {
     }
 
     /**
+     * Sets the data.
      * @param value
      *            Generated Pdu.
      */
@@ -119,6 +127,7 @@ public class GXDLMSXmlPdu {
     }
 
     /**
+     * Returns the description.
      * @return Description of the test.
      */
     public final String getDescription() {
@@ -126,6 +135,7 @@ public class GXDLMSXmlPdu {
     }
 
     /**
+     * Sets the description.
      * @param value
      *            Description of the test.
      */
@@ -134,6 +144,7 @@ public class GXDLMSXmlPdu {
     }
 
     /**
+     * Returns the error.
      * @return Shown error if this test fails.
      */
     public final String getError() {
@@ -141,6 +152,7 @@ public class GXDLMSXmlPdu {
     }
 
     /**
+     * Sets the error.
      * @param value
      *            Shown error if this test fails.
      */
@@ -149,6 +161,7 @@ public class GXDLMSXmlPdu {
     }
 
     /**
+     * Returns the error url.
      * @return Error url if test fails.
      */
     public final String getErrorUrl() {
@@ -156,6 +169,7 @@ public class GXDLMSXmlPdu {
     }
 
     /**
+     * Sets the error url.
      * @param value
      *            Error url if test fails.
      */
@@ -168,10 +182,18 @@ public class GXDLMSXmlPdu {
      */
     private int privateSleep;
 
+    /**
+     * Returns the sleep.
+     * @return Sleep.
+     */
     public final int getSleep() {
         return privateSleep;
     }
 
+    /**
+     * Sets the sleep.
+     * @param value New sleep.
+     */
     public final void setSleep(int value) {
         privateSleep = value;
     }
@@ -188,6 +210,7 @@ public class GXDLMSXmlPdu {
     }
 
     /**
+     * Returns the PDU as XML.
      * @return PDU as XML string.
      */
     public final String getPduAsXml() {

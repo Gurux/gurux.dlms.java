@@ -13,7 +13,13 @@ package gurux.dlms;
 public class GXDLMSInsufficientDataException extends RuntimeException {
     private static final long serialVersionUID = 1L;
 
+    /**
+     * Expected length.
+     */
     private final int expectedLength;
+    /**
+     * Actual length.
+     */
     private final int actualLength;
 
     /**
@@ -30,6 +36,7 @@ public class GXDLMSInsufficientDataException extends RuntimeException {
     }
 
     /**
+     * Returns the expected length.
      * @return Number of bytes required.
      */
     public final int getExpectedLength() {
@@ -37,6 +44,7 @@ public class GXDLMSInsufficientDataException extends RuntimeException {
     }
 
     /**
+     * Returns the actual length.
      * @return Number of bytes available.
      */
     public final int getActualLength() {

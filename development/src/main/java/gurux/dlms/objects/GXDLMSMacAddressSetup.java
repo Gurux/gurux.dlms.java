@@ -77,6 +77,7 @@ public class GXDLMSMacAddressSetup extends GXDLMSObject implements IGXDLMSBase {
 	}
 
 	/**
+	 * Returns the MAC address.
 	 * @return MAC address.
 	 */
 	public final String getMacAddress() {
@@ -84,6 +85,7 @@ public class GXDLMSMacAddressSetup extends GXDLMSObject implements IGXDLMSBase {
 	}
 
 	/**
+	 * Sets the MAC address.
 	 * @param value MAC address.
 	 */
 	public final void setMacAddress(final String value) {

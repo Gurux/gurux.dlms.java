@@ -30,6 +30,7 @@ public enum CoAPServerError {
     PROXYING_NOT_SUPPORTED;
 
     /**
+     * Returns the numeric code.
      * @return Enumerated value as integer.
      */
     public int getValue() {

@@ -39,6 +39,12 @@ package gurux.dlms.objects;
  */
 public class GXLteNetworkParameters {
     /**
+     * Creates a {@code GXLteNetworkParameters} with default values.
+     */
+    public GXLteNetworkParameters() {
+    }
+
+    /**
      * T3402 timer in seconds.
      */
     private int t3402;
@@ -74,6 +80,7 @@ public class GXLteNetworkParameters {
     private byte qRxlevMinCE;
 
     /**
+     * Returns the t3402.
      * @return T3402 timer in seconds.
      */
     public final int getT3402() {
@@ -81,6 +88,7 @@ public class GXLteNetworkParameters {
     }
 
     /**
+     * Sets the t3402.
      * @param value
      *            T3402 timer in seconds.
      */
@@ -89,6 +97,7 @@ public class GXLteNetworkParameters {
     }
 
     /**
+     * Returns the t3412.
      * @return T3412 timer in seconds.
      */
     public final int getT3412() {
@@ -96,6 +105,7 @@ public class GXLteNetworkParameters {
     }
 
     /**
+     * Sets the t3412.
      * @param value
      *            T3412 timer in seconds.
      */
@@ -104,6 +114,7 @@ public class GXLteNetworkParameters {
     }
 
     /**
+     * Returns the t3412ext2.
      * @return T3412ext2 timer in seconds.
      */
     public final long getT3412ext2() {
@@ -111,6 +122,7 @@ public class GXLteNetworkParameters {
     }
 
     /**
+     * Sets the t3412ext2.
      * @param value
      *            T3412ext2 timer in seconds.
      */
@@ -119,6 +131,7 @@ public class GXLteNetworkParameters {
     }
 
     /**
+     * Returns the t3324.
      * @return Power saving mode active timer timer in 0,01 seconds.
      */
     public final int getT3324() {
@@ -126,6 +139,7 @@ public class GXLteNetworkParameters {
     }
 
     /**
+     * Sets the t3324.
      * @param value
      *            Power saving mode active timer timer in 0,01 seconds.
      */
@@ -134,6 +148,7 @@ public class GXLteNetworkParameters {
     }
 
     /**
+     * Returns the te drx.
      * @return Extended idle mode DRX cycle timer in 0,01 seconds.
      */
     public final long getTeDRX() {
@@ -141,6 +156,7 @@ public class GXLteNetworkParameters {
     }
 
     /**
+     * Sets the te drx.
      * @param value
      *            Extended idle mode DRX cycle timer in 0,01 seconds.
      */
@@ -149,6 +165,7 @@ public class GXLteNetworkParameters {
     }
 
     /**
+     * Returns the tptw.
      * @return DRX paging time window timer in seconds.
      */
     public final int getTPTW() {
@@ -156,6 +173,7 @@ public class GXLteNetworkParameters {
     }
 
     /**
+     * Sets the tptw.
      * @param value
      *            DRX paging time window timer in seconds.
      */
@@ -164,6 +182,7 @@ public class GXLteNetworkParameters {
     }
 
     /**
+     * Returns the q rxlev min.
      * @return The minimum required Rx level in the cell in dBm.
      */
     public final byte getQRxlevMin() {
@@ -171,6 +190,7 @@ public class GXLteNetworkParameters {
     }
 
     /**
+     * Sets the q rxlev min.
      * @param value
      *            The minimum required Rx level in the cell in dBm.
      */
@@ -179,6 +199,7 @@ public class GXLteNetworkParameters {
     }
 
     /**
+     * Returns the q rxlev min ce.
      * @return The minimum required Rx level in enhanced coverage CE Mode A.
      */
     public final byte getQRxlevMinCE() {
@@ -186,6 +207,7 @@ public class GXLteNetworkParameters {
     }
 
     /**
+     * Sets the q rxlev min ce.
      * @param value
      *            The minimum required Rx level in enhanced coverage CE Mode A.
      */
@@ -198,10 +220,18 @@ public class GXLteNetworkParameters {
      */
     private byte privateQRxLevMinCE1;
 
+    /**
+     * Returns the q RX lev min ce1.
+     * @return Q RX lev min ce1.
+     */
     public final byte getQRxLevMinCE1() {
         return privateQRxLevMinCE1;
     }
 
+    /**
+     * Sets the q RX lev min ce1.
+     * @param value New q RX lev min ce1.
+     */
     public final void setQRxLevMinCE1(byte value) {
         privateQRxLevMinCE1 = value;
     }

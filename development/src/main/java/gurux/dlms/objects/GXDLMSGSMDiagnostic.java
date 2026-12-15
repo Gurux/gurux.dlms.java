@@ -128,6 +128,7 @@ public class GXDLMSGSMDiagnostic extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the operator.
      * @return Name of network operator.
      */
     public final String getOperator() {
@@ -135,6 +136,7 @@ public class GXDLMSGSMDiagnostic extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the operator.
      * @param value
      *            Name of network operator.
      */
@@ -143,6 +145,7 @@ public class GXDLMSGSMDiagnostic extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the status.
      * @return Registration status of the modem.
      */
     public final GsmStatus getStatus() {
@@ -150,6 +153,7 @@ public class GXDLMSGSMDiagnostic extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the status.
      * @param value
      *            Registration status of the modem.
      */
@@ -158,6 +162,7 @@ public class GXDLMSGSMDiagnostic extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the circuit switch status.
      * @return Registration status of the modem.
      */
     public final GsmCircuitSwitchStatus getCircuitSwitchStatus() {
@@ -165,6 +170,7 @@ public class GXDLMSGSMDiagnostic extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the circuit switch status.
      * @param value
      *            Registration status of the modem.
      */
@@ -173,6 +179,7 @@ public class GXDLMSGSMDiagnostic extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the packet switch status.
      * @return Registration status of the modem.
      */
     public final GsmPacketSwitchStatus getPacketSwitchStatus() {
@@ -180,6 +187,7 @@ public class GXDLMSGSMDiagnostic extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the packet switch status.
      * @param value
      *            Registration status of the modem.
      */
@@ -187,15 +195,24 @@ public class GXDLMSGSMDiagnostic extends GXDLMSObject implements IGXDLMSBase {
         packetSwitchStatus = value;
     }
 
+    /**
+     * Returns the cell info.
+     * @return Cell info.
+     */
     public final GXDLMSGSMCellInfo getCellInfo() {
         return cellInfo;
     }
 
+    /**
+     * Sets the cell info.
+     * @param value New cell info.
+     */
     public final void setCellInfo(final GXDLMSGSMCellInfo value) {
         cellInfo = value;
     }
 
     /**
+     * Returns the adjacent cells.
      * @return Adjacent cells.
      */
     public final List<GXAdjacentCell> getAdjacentCells() {
@@ -203,6 +220,7 @@ public class GXDLMSGSMDiagnostic extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the capture time.
      * @return Date and time when the data have been last captured.
      */
     public final GXDateTime getCaptureTime() {
@@ -210,6 +228,7 @@ public class GXDLMSGSMDiagnostic extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the capture time.
      * @param value
      *            Date and time when the data have been last captured.
      */

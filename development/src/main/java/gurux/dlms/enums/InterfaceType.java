@@ -108,6 +108,7 @@ public enum InterfaceType {
     COAP;
 
     /**
+     * Returns the numeric code.
      * @return Get integer value for enumeration.
      */
     public int getValue() {
@@ -119,15 +120,19 @@ public enum InterfaceType {
                 PLC_PRIME, WIRED_MBUS, SMS, PRIME_DC_WRAPPER, COAP };
     }
 
-    /*
-     * Convert integer for enumeration value.
+    /**
+     * Looks up the interface type constant by its encoded value.
+     * @param value Encoded value to look up.
+     * @return Matching interface type constant.
      */
     public static InterfaceType forValue(final int value) {
         return values()[value];
     }
 
-    /*
-     * Convert integer for enumeration values.
+    /**
+     * Returns the interface types.
+     * @param value Value to process.
+     * @return Interface types.
      */
     public static Set<InterfaceType> getInterfaceTypes(final int value) {
         Set<InterfaceType> types = new HashSet<InterfaceType>();
@@ -194,6 +199,11 @@ public enum InterfaceType {
         return str;
     }
 
+    /**
+     * Parses the symbolic name.
+     * @param value Value to process.
+     * @return Constant corresponding to the name.
+     */
     public static InterfaceType valueOfString(final String value) {
         InterfaceType v;
         if ("HDLC".equalsIgnoreCase(value)) {

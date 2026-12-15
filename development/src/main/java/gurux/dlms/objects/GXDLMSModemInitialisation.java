@@ -34,31 +34,64 @@
 
 package gurux.dlms.objects;
 
+/**
+ * Pairs a modem initialization request with the expected response and delay
+ */
 public class GXDLMSModemInitialisation {
+    /**
+     * Creates a {@code GXDLMSModemInitialisation} with default values.
+     */
+    public GXDLMSModemInitialisation() {
+    }
+
     private String request;
     private String response;
     private int delay;
 
+    /**
+     * Returns the request.
+     * @return Request.
+     */
     public final String getRequest() {
         return request;
     }
 
+    /**
+     * Sets the request.
+     * @param value New request.
+     */
     public final void setRequest(final String value) {
         request = value;
     }
 
+    /**
+     * Returns the response.
+     * @return Response.
+     */
     public final String getResponse() {
         return response;
     }
 
+    /**
+     * Sets the response.
+     * @param value New response.
+     */
     public final void setResponse(final String value) {
         response = value;
     }
 
+    /**
+     * Returns the delay.
+     * @return Delay.
+     */
     public final int getDelay() {
         return delay;
     }
 
+    /**
+     * Sets the delay.
+     * @param value New delay.
+     */
     public final void setDelay(final int value) {
         delay = value;
     }

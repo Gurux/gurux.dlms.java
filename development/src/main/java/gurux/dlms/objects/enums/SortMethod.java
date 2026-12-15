@@ -85,10 +85,19 @@ public enum SortMethod {
         getMappings().put(value, this);
     }
 
+    /**
+     * Returns the numeric code.
+     * @return Encoded value.
+     */
     public int getValue() {
         return intValue;
     }
 
+    /**
+     * Looks up the sort method constant by its encoded value.
+     * @param value Encoded value to look up.
+     * @return Matching sort method constant.
+     */
     public static SortMethod forValue(final int value) {
         SortMethod ret = getMappings().get(value);
         if (ret == null) {

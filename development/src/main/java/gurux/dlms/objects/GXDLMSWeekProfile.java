@@ -36,6 +36,9 @@ package gurux.dlms.objects;
 
 import gurux.dlms.internal.GXCommon;
 
+/**
+ * Maps each weekday to a day profile in the activity calendar
+ */
 public class GXDLMSWeekProfile {
     private byte[] name;
     private int monday;
@@ -52,10 +55,18 @@ public class GXDLMSWeekProfile {
     public GXDLMSWeekProfile() {
     }
 
+    /**
+     * Returns the name.
+     * @return Name.
+     */
     public final byte[] getName() {
         return name;
     }
 
+    /**
+     * Sets the name.
+     * @param value New name.
+     */
     public final void setName(final String value) {
         if (value == null) {
             name = null;
@@ -64,62 +75,122 @@ public class GXDLMSWeekProfile {
         }
     }
 
+    /**
+     * Sets the name.
+     * @param value New name.
+     */
     public final void setName(final byte[] value) {
         name = value;
     }
 
+    /**
+     * Returns the monday.
+     * @return Monday.
+     */
     public final int getMonday() {
         return monday;
     }
 
+    /**
+     * Sets the monday.
+     * @param value New monday.
+     */
     public final void setMonday(final int value) {
         monday = value;
     }
 
+    /**
+     * Returns the tuesday.
+     * @return Tuesday.
+     */
     public final int getTuesday() {
         return tuesday;
     }
 
+    /**
+     * Sets the tuesday.
+     * @param value New tuesday.
+     */
     public final void setTuesday(final int value) {
         tuesday = value;
     }
 
+    /**
+     * Returns the wednesday.
+     * @return Wednesday.
+     */
     public final int getWednesday() {
         return wednesday;
     }
 
+    /**
+     * Sets the wednesday.
+     * @param value New wednesday.
+     */
     public final void setWednesday(final int value) {
         wednesday = value;
     }
 
+    /**
+     * Returns the thursday.
+     * @return Thursday.
+     */
     public final int getThursday() {
         return thursday;
     }
 
+    /**
+     * Sets the thursday.
+     * @param value New thursday.
+     */
     public final void setThursday(final int value) {
         thursday = value;
     }
 
+    /**
+     * Returns the friday.
+     * @return Friday.
+     */
     public final int getFriday() {
         return friday;
     }
 
+    /**
+     * Sets the friday.
+     * @param value New friday.
+     */
     public final void setFriday(final int value) {
         friday = value;
     }
 
+    /**
+     * Returns the saturday.
+     * @return Saturday.
+     */
     public final int getSaturday() {
         return saturday;
     }
 
+    /**
+     * Sets the saturday.
+     * @param value New saturday.
+     */
     public final void setSaturday(final int value) {
         saturday = value;
     }
 
+    /**
+     * Returns the sunday.
+     * @return Sunday.
+     */
     public final int getSunday() {
         return sunday;
     }
 
+    /**
+     * Sets the sunday.
+     * @param value New sunday.
+     */
     public final void setSunday(final int value) {
         sunday = value;
     }

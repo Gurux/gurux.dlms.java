@@ -89,6 +89,7 @@ public class GXDLMSPrimeNbOfdmPlcApplicationsIdentification extends GXDLMSObject
 	}
 
 	/**
+	 * Returns the firmware version.
 	 * @return Textual description of the firmware version running on the device.
 	 */
 	public final String getFirmwareVersion() {
@@ -96,6 +97,7 @@ public class GXDLMSPrimeNbOfdmPlcApplicationsIdentification extends GXDLMSObject
 	}
 
 	/**
+	 * Sets the firmware version.
 	 * @param value Textual description of the firmware version running on the
 	 *              device.
 	 */
@@ -104,6 +106,7 @@ public class GXDLMSPrimeNbOfdmPlcApplicationsIdentification extends GXDLMSObject
 	}
 
 	/**
+	 * Returns the vendor ID.
 	 * @return Unique vendor identifier assigned by PRIME Alliance.
 	 */
 	public final int getVendorId() {
@@ -111,6 +114,7 @@ public class GXDLMSPrimeNbOfdmPlcApplicationsIdentification extends GXDLMSObject
 	}
 
 	/**
+	 * Sets the vendor ID.
 	 * @param value Unique vendor identifier assigned by PRIME Alliance.
 	 */
 	public final void setVendorId(final int value) {
@@ -118,6 +122,7 @@ public class GXDLMSPrimeNbOfdmPlcApplicationsIdentification extends GXDLMSObject
 	}
 
 	/**
+	 * Returns the product ID.
 	 * @return Vendor assigned unique identifier for specific product.
 	 */
 	public final int getProductId() {
@@ -125,6 +130,7 @@ public class GXDLMSPrimeNbOfdmPlcApplicationsIdentification extends GXDLMSObject
 	}
 
 	/**
+	 * Sets the product ID.
 	 * @param value Vendor assigned unique identifier for specific product.
 	 */
 	public final void setProductId(final int value) {

@@ -36,17 +36,20 @@ package gurux.dlms.enums;
 import java.util.HashSet;
 import java.util.Set;
 
+/**
+ * Defines the access mode for version 3 constants.
+ */
 public enum AccessMode3 {
 	/**
 	 * No access.
 	 */
 	NO_ACCESS(0),
-	/*
+	/**
 	 * The client is allowed only reading from the server. <p> This is used in
 	 * version 1. </p>
 	 */
 	READ(1),
-	/*
+	/**
 	 * The client is allowed only writing to the server.
 	 */
 	WRITE(2),
@@ -98,8 +101,9 @@ public enum AccessMode3 {
 		getMappings().put(mode, this);
 	}
 
-	/*
-	 * Get integer value for enum.
+	/**
+	 * Returns the numeric code.
+	 * @return Encoded value.
 	 */
 	public final int getValue() {
 		return value;

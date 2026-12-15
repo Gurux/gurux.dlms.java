@@ -117,6 +117,7 @@ public class GXDLMSPrimeNbOfdmPlcMacCounters extends GXDLMSObject
     }
 
     /**
+     * Returns the TX data pkt count.
      * @return Count of successfully transmitted MSDUs.
      */
     public final long getTxDataPktCount() {
@@ -124,6 +125,7 @@ public class GXDLMSPrimeNbOfdmPlcMacCounters extends GXDLMSObject
     }
 
     /**
+     * Sets the TX data pkt count.
      * @param value
      *            Count of successfully transmitted MSDUs.
      */
@@ -132,6 +134,7 @@ public class GXDLMSPrimeNbOfdmPlcMacCounters extends GXDLMSObject
     }
 
     /**
+     * Returns the RX data pkt count.
      * @return Count of successfully received MSDUs whose destination address
      *         was this node.
      */
@@ -140,6 +143,7 @@ public class GXDLMSPrimeNbOfdmPlcMacCounters extends GXDLMSObject
     }
 
     /**
+     * Sets the RX data pkt count.
      * @param value
      *            Count of successfully received MSDUs whose destination address
      *            was this node.
@@ -149,6 +153,7 @@ public class GXDLMSPrimeNbOfdmPlcMacCounters extends GXDLMSObject
     }
 
     /**
+     * Returns the TX ctrl pkt count.
      * @return Count of successfully transmitted MAC control packets.
      */
     public final long getTxCtrlPktCount() {
@@ -156,6 +161,7 @@ public class GXDLMSPrimeNbOfdmPlcMacCounters extends GXDLMSObject
     }
 
     /**
+     * Sets the TX ctrl pkt count.
      * @param value
      *            Count of successfully transmitted MAC control packets.
      */
@@ -164,6 +170,7 @@ public class GXDLMSPrimeNbOfdmPlcMacCounters extends GXDLMSObject
     }
 
     /**
+     * Returns the RX ctrl pkt count.
      * @return Count of successfully received MAC control packets whose
      *         destination was this node.
      */
@@ -172,6 +179,7 @@ public class GXDLMSPrimeNbOfdmPlcMacCounters extends GXDLMSObject
     }
 
     /**
+     * Sets the RX ctrl pkt count.
      * @param value
      *            Count of successfully received MAC control packets whose
      *            destination was this node.
@@ -181,6 +189,7 @@ public class GXDLMSPrimeNbOfdmPlcMacCounters extends GXDLMSObject
     }
 
     /**
+     * Returns the csma fail count.
      * @return Count of failed CSMA transmit attempts.
      */
     public final long getCsmaFailCount() {
@@ -188,6 +197,7 @@ public class GXDLMSPrimeNbOfdmPlcMacCounters extends GXDLMSObject
     }
 
     /**
+     * Sets the csma fail count.
      * @param value
      *            Count of failed CSMA transmit attempts.
      */
@@ -196,6 +206,7 @@ public class GXDLMSPrimeNbOfdmPlcMacCounters extends GXDLMSObject
     }
 
     /**
+     * Returns the csma ch busy count.
      * @return Count of number of times this node has to back off SCP
      *         transmission due to channel busy state.
      */
@@ -204,6 +215,7 @@ public class GXDLMSPrimeNbOfdmPlcMacCounters extends GXDLMSObject
     }
 
     /**
+     * Sets the csma ch busy count.
      * @param value
      *            Count of number of times this node has to back off SCP
      *            transmission due to channel busy state.

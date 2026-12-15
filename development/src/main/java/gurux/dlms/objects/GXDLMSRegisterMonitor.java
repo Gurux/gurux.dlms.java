@@ -88,14 +88,26 @@ public class GXDLMSRegisterMonitor extends GXDLMSObject implements IGXDLMSBase {
         this.setActions(new GXDLMSActionSet[0]);
     }
 
+    /**
+     * Returns the thresholds.
+     * @return Thresholds.
+     */
     public final Object[] getThresholds() {
         return thresholds;
     }
 
+    /**
+     * Sets the thresholds.
+     * @param value New thresholds.
+     */
     public final void setThresholds(final Object[] value) {
         thresholds = value;
     }
 
+    /**
+     * Returns the monitored value.
+     * @return Monitored value.
+     */
     public final GXDLMSMonitoredValue getMonitoredValue() {
         return monitoredValue;
     }
@@ -104,10 +116,18 @@ public class GXDLMSRegisterMonitor extends GXDLMSObject implements IGXDLMSBase {
         monitoredValue = value;
     }
 
+    /**
+     * Returns the actions.
+     * @return Actions.
+     */
     public final GXDLMSActionSet[] getActions() {
         return actions;
     }
 
+    /**
+     * Sets the actions.
+     * @param value New actions.
+     */
     public final void setActions(final GXDLMSActionSet[] value) {
         actions = value;
     }

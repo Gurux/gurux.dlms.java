@@ -372,6 +372,11 @@ public class GXDLMSConverter {
         }
     }
 
+    /**
+     * Returns the data type.
+     * @param value Value to process.
+     * @return Data type.
+     */
     @SuppressWarnings("rawtypes")
     public static Class getDataType(final DataType value) {
         if (value == DataType.NONE) {
@@ -440,6 +445,11 @@ public class GXDLMSConverter {
         throw new IllegalArgumentException("Invalid value.");
     }
 
+    /**
+     * Returns the DLMS data type.
+     * @param value Value to process.
+     * @return DLMS data type.
+     */
     public static DataType getDLMSDataType(final Object value) {
         if (value == null) {
             return DataType.NONE;

@@ -34,6 +34,9 @@
 
 package gurux.dlms.manufacturersettings;
 
+/**
+ * Maps a raw OBIS value to its display text
+ */
 public class GXObisValueItem {
     private String uiValue;
     private Object value;
@@ -58,6 +61,7 @@ public class GXObisValueItem {
     }
 
     /**
+     * Returns the value.
      * @return Value that is read from or written to the Device.
      */
     public final Object getValue() {
@@ -65,6 +69,7 @@ public class GXObisValueItem {
     }
 
     /**
+     * Sets the value.
      * @param val
      *            Value that is read from or written to the Device.
      */
@@ -73,6 +78,7 @@ public class GXObisValueItem {
     }
 
     /**
+     * Returns the UI value.
      * @return Value that is shown to the user.
      */
     public final String getUIValue() {
@@ -80,6 +86,7 @@ public class GXObisValueItem {
     }
 
     /**
+     * Sets the UI value.
      * @param val
      *            Value that is shown to the user.
      */

@@ -96,6 +96,7 @@ public class GXDLMSLteMonitoring extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the network parameters.
      * @return Network parameters for the LTE network.
      */
     public final GXLteNetworkParameters getNetworkParameters() {
@@ -103,6 +104,7 @@ public class GXDLMSLteMonitoring extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the network parameters.
      * @param value
      *            Network parameters for the LTE network.
      */
@@ -111,6 +113,7 @@ public class GXDLMSLteMonitoring extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the quality of service.
      * @return Quality of service of the LTE network.
      */
     public final GXLteQualityOfService getQualityOfService() {
@@ -118,6 +121,7 @@ public class GXDLMSLteMonitoring extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the quality of service.
      * @param value
      *            Quality of service of the LTE network.
      */
@@ -240,6 +244,12 @@ public class GXDLMSLteMonitoring extends GXDLMSObject implements IGXDLMSBase {
             if (s != null) {
                 getNetworkParameters().setT3402(((GXUInt16) s.get(0)).intValue());
                 getNetworkParameters().setT3412(((GXUInt16) s.get(1)).intValue());
+                if (getVersion() == 0) {
+                    getQualityOfService().setSignalQuality(((Number) s.get(2)).byteValue());
+                    getQualityOfService().setSignalLevel(((Number) s.get(3)).byteValue());
+                    getNetworkParameters().setQRxlevMin(((Number) s.get(4)).byteValue());
+                    break;
+                }
                 getNetworkParameters().setT3412ext2(((GXUInt32) s.get(2)).longValue());
                 getNetworkParameters().setT3324(((GXUInt16) s.get(3)).intValue());
                 getNetworkParameters().setTeDRX(((GXUInt32) s.get(4)).longValue());

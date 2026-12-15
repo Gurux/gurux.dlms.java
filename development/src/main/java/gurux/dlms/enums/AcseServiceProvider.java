@@ -70,15 +70,18 @@ public enum AcseServiceProvider {
         getMappings().put(value, this);
     }
 
-    /*
-     * Get integer value for enumeration.
+    /**
+     * Returns the numeric code.
+     * @return Encoded value.
      */
     public int getValue() {
         return intValue;
     }
 
-    /*
-     * Convert integer for enumeration value.
+    /**
+     * Looks up the acse service provider constant by its encoded value.
+     * @param value Encoded value to look up.
+     * @return Matching acse service provider constant.
      */
     public static AcseServiceProvider forValue(final int value) {
         return getMappings().get(value);

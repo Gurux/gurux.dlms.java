@@ -58,6 +58,7 @@ public class GXDLMSScript {
     }
 
     /**
+     * Returns the ID.
      * @return Script identifier.
      */
     public final int getId() {
@@ -65,6 +66,7 @@ public class GXDLMSScript {
     }
 
     /**
+     * Sets the ID.
      * @param value
      *            Script identifier.
      */
@@ -73,6 +75,7 @@ public class GXDLMSScript {
     }
 
     /**
+     * Returns the actions.
      * @return Script actions.
      */
     public final List<GXDLMSScriptAction> getActions() {

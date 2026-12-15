@@ -78,10 +78,19 @@ public enum Task {
         getMappings().put(value, this);
     }
 
+    /**
+     * Returns the numeric code.
+     * @return Encoded value.
+     */
     public int getValue() {
         return intValue;
     }
 
+    /**
+     * Looks up the task constant by its encoded value.
+     * @param value Encoded value to look up.
+     * @return Matching task constant.
+     */
     public static Task forValue(final int value) {
         return getMappings().get(value);
     }

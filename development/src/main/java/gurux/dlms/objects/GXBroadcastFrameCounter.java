@@ -41,6 +41,12 @@ import gurux.dlms.GXDateTime;
  */
 public class GXBroadcastFrameCounter {
     /**
+     * Creates a {@code GXBroadcastFrameCounter} with default values.
+     */
+    public GXBroadcastFrameCounter() {
+    }
+
+    /**
      * Client ID.
      */
     private short clientId;
@@ -56,6 +62,7 @@ public class GXBroadcastFrameCounter {
     private GXDateTime timeStamp;
 
     /**
+     * Returns the client ID.
      * @return Client ID.
      */
     public final short getClientId() {
@@ -63,6 +70,7 @@ public class GXBroadcastFrameCounter {
     }
 
     /**
+     * Sets the client ID.
      * @param value
      *            Client ID.
      */
@@ -71,6 +79,7 @@ public class GXBroadcastFrameCounter {
     }
 
     /**
+     * Returns the counter.
      * @return Counter.
      */
     public final long getCounter() {
@@ -78,6 +87,7 @@ public class GXBroadcastFrameCounter {
     }
 
     /**
+     * Sets the counter.
      * @param value
      *            Counter.
      */
@@ -86,6 +96,7 @@ public class GXBroadcastFrameCounter {
     }
 
     /**
+     * Returns the time stamp.
      * @return Time stamp.
      */
     public final GXDateTime getTimeStamp() {
@@ -93,6 +104,7 @@ public class GXBroadcastFrameCounter {
     }
 
     /**
+     * Sets the time stamp.
      * @param value
      *            Time stamp.
      */

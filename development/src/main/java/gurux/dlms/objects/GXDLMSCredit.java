@@ -153,6 +153,7 @@ public class GXDLMSCredit extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the current credit amount.
      * @return Current credit amount.
      */
     public final int getCurrentCreditAmount() {
@@ -160,6 +161,7 @@ public class GXDLMSCredit extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the current credit amount.
      * @param value
      *            Current credit amount.
      */
@@ -168,6 +170,7 @@ public class GXDLMSCredit extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the type.
      * @return Type.
      */
     public final CreditType getType() {
@@ -175,6 +178,7 @@ public class GXDLMSCredit extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the type.
      * @param value
      *            Type.
      */
@@ -183,6 +187,7 @@ public class GXDLMSCredit extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the priority.
      * @return Priority.
      */
     public final byte getPriority() {
@@ -190,6 +195,7 @@ public class GXDLMSCredit extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the priority.
      * @param value
      *            Priority.
      */
@@ -198,6 +204,7 @@ public class GXDLMSCredit extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the warning threshold.
      * @return Warning threshold.
      */
     public final int getWarningThreshold() {
@@ -205,6 +212,7 @@ public class GXDLMSCredit extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the warning threshold.
      * @param value
      *            Warning threshold.
      */
@@ -213,6 +221,7 @@ public class GXDLMSCredit extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the limit.
      * @return Limit.
      */
     public final int getLimit() {
@@ -220,6 +229,7 @@ public class GXDLMSCredit extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the limit.
      * @param value
      *            Limit.
      */
@@ -228,6 +238,7 @@ public class GXDLMSCredit extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the credit configuration.
      * @return Credit configuration.
      */
     public final java.util.Set<CreditConfiguration> getCreditConfiguration() {
@@ -235,6 +246,7 @@ public class GXDLMSCredit extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the credit configuration.
      * @param value
      *            Credit configuration.
      */
@@ -243,6 +255,7 @@ public class GXDLMSCredit extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the status.
      * @return Status.
      */
     public final CreditStatus getStatus() {
@@ -250,6 +263,7 @@ public class GXDLMSCredit extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the status.
      * @param value
      *            Status.
      */
@@ -258,6 +272,7 @@ public class GXDLMSCredit extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the preset credit amount.
      * @return Preset credit amount.
      */
     public final int getPresetCreditAmount() {
@@ -265,6 +280,7 @@ public class GXDLMSCredit extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the preset credit amount.
      * @param value
      *            Preset credit amount.
      */
@@ -273,6 +289,7 @@ public class GXDLMSCredit extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the credit available threshold.
      * @return Credit available threshold.
      */
     public final int getCreditAvailableThreshold() {
@@ -280,6 +297,7 @@ public class GXDLMSCredit extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the credit available threshold.
      * @param value
      *            Credit available threshold.
      */
@@ -316,7 +334,7 @@ public class GXDLMSCredit extends GXDLMSObject implements IGXDLMSBase {
 
     /**
      * Adjusts the value of the current credit amount attribute.
-     * 
+     *
      * @param client
      *            DLMS client.
      * @param value
@@ -334,6 +352,7 @@ public class GXDLMSCredit extends GXDLMSObject implements IGXDLMSBase {
      *             Illegal block size exception.
      * @throws BadPaddingException
      *             Bad padding exception.
+     * @throws java.security.SignatureException if the message signature cannot be generated or verified.
      */
     public final byte[][] updateAmount(final GXDLMSClient client, final int value)
             throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,
@@ -343,7 +362,7 @@ public class GXDLMSCredit extends GXDLMSObject implements IGXDLMSBase {
 
     /**
      * Sets the value of the current credit amount attribute.
-     * 
+     *
      * @param client
      *            DLMS client.
      * @param value
@@ -361,6 +380,7 @@ public class GXDLMSCredit extends GXDLMSObject implements IGXDLMSBase {
      *             Illegal block size exception.
      * @throws BadPaddingException
      *             Bad padding exception.
+     * @throws java.security.SignatureException if the message signature cannot be generated or verified.
      */
     public final byte[][] setAmountToValue(final GXDLMSClient client, final int value)
             throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,
@@ -370,7 +390,7 @@ public class GXDLMSCredit extends GXDLMSObject implements IGXDLMSBase {
 
     /**
      * Sets the value of the current credit amount attribute.
-     * 
+     *
      * @param client
      *            DLMS client.
      * @param value
@@ -388,6 +408,7 @@ public class GXDLMSCredit extends GXDLMSObject implements IGXDLMSBase {
      *             Illegal block size exception.
      * @throws BadPaddingException
      *             Bad padding exception.
+     * @throws java.security.SignatureException if the message signature cannot be generated or verified.
      */
     public final byte[][] invokeCredit(final GXDLMSClient client, final CreditStatus value)
             throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,

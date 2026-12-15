@@ -35,5 +35,10 @@ package gurux.dlms.enums;
 
 /** Compression algorithm for protected DLMS messages. */
 public enum Compression {
-    NONE, V44
+    /**
+     * None.
+     */
+    NONE,
+    /** V44. */
+    V44
 }

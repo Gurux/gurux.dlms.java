@@ -100,8 +100,9 @@ public enum CreditConfiguration {
         getMappings().put(value, this);
     }
 
-    /*
-     * Get integer value for enumeration.
+    /**
+     * Returns the numeric code.
+     * @return Encoded value.
      */
     public int getValue() {
         return intValue;

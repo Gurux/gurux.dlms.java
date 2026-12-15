@@ -73,10 +73,19 @@ public enum PppAuthenticationType {
         getMappings().put(value, this);
     }
 
+    /**
+     * Returns the numeric code.
+     * @return Encoded value.
+     */
     public int getValue() {
         return intValue;
     }
 
+    /**
+     * Looks up the PPP authentication type constant by its encoded value.
+     * @param value Encoded value to look up.
+     * @return Matching PPP authentication type constant.
+     */
     public static PppAuthenticationType forValue(final int value) {
         PppAuthenticationType ret = getMappings().get(value);
         if (ret == null) {

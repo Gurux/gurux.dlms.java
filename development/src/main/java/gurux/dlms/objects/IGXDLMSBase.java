@@ -46,6 +46,9 @@ import javax.xml.stream.XMLStreamException;
 import gurux.dlms.GXDLMSSettings;
 import gurux.dlms.ValueEventArgs;
 
+/**
+ * Defines the attributes and methods exposed by a COSEM object
+ */
 public interface IGXDLMSBase {
 
 	/**
@@ -58,21 +61,25 @@ public interface IGXDLMSBase {
 	int[] getAttributeIndexToRead(boolean all);
 
 	/**
+	 * Returns the attribute count.
 	 * @return Amount of attributes.
 	 */
 	int getAttributeCount();
 
 	/**
+	 * Returns the method count.
 	 * @return Amount of methods.
 	 */
 	int getMethodCount();
 
 	/**
+	 * Returns the names.
 	 * @return Returns names of attribute indexes.
 	 */
 	String[] getNames();
 
 	/**
+	 * Returns the method names.
 	 * 
 	 * @return Returns names of method indexes.
 	 */

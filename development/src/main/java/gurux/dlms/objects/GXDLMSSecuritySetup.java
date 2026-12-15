@@ -61,6 +61,7 @@ import gurux.dlms.GXDLMSTranslator;
 import gurux.dlms.GXSimpleEntry;
 import gurux.dlms.ValueEventArgs;
 import gurux.dlms.asn.GXAsn1Converter;
+import gurux.dlms.asn.GXAsn1Integer;
 import gurux.dlms.asn.GXAsn1Sequence;
 import gurux.dlms.asn.GXPkcs10;
 import gurux.dlms.asn.GXPkcs8;
@@ -195,6 +196,7 @@ public class GXDLMSSecuritySetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the guek.
      * @return Block cipher key.
      */
     public byte[] getGuek() {
@@ -202,6 +204,7 @@ public class GXDLMSSecuritySetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the guek.
      * @param value
      *            Block cipher key.
      */
@@ -214,6 +217,7 @@ public class GXDLMSSecuritySetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the gbek.
      * @return Broadcast block cipher key.
      */
     public byte[] getGbek() {
@@ -221,6 +225,7 @@ public class GXDLMSSecuritySetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the gbek.
      * @param value
      *            Broadcast block cipher key.
      */
@@ -233,6 +238,7 @@ public class GXDLMSSecuritySetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the gak.
      * @return Authentication key.
      */
     public byte[] getGak() {
@@ -240,6 +246,7 @@ public class GXDLMSSecuritySetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the gak.
      * @param value
      *            Authentication key.
      */
@@ -252,6 +259,7 @@ public class GXDLMSSecuritySetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the kek.
      * @return Master key.
      */
     public byte[] getKek() {
@@ -259,6 +267,7 @@ public class GXDLMSSecuritySetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the kek.
      * @param value
      *            Master key.
      */
@@ -267,6 +276,7 @@ public class GXDLMSSecuritySetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the security policy.
      * @return Security policy for version 1.
      */
     public final Set<SecurityPolicy> getSecurityPolicy() {
@@ -274,6 +284,7 @@ public class GXDLMSSecuritySetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the security policy.
      * @param value
      *            Security policy for version 1.
      */
@@ -282,6 +293,7 @@ public class GXDLMSSecuritySetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the security suite.
      * @return Security suite.
      */
     public final SecuritySuite getSecuritySuite() {
@@ -289,6 +301,7 @@ public class GXDLMSSecuritySetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the security suite.
      * @param value
      *            Security suite.
      */
@@ -297,6 +310,7 @@ public class GXDLMSSecuritySetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the client system title.
      * @return Client system title.
      */
     public final byte[] getClientSystemTitle() {
@@ -304,6 +318,7 @@ public class GXDLMSSecuritySetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the client system title.
      * @param value
      *            Client system title.
      */
@@ -315,6 +330,7 @@ public class GXDLMSSecuritySetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the server system title.
      * @return Server system title.
      */
     public final byte[] getServerSystemTitle() {
@@ -322,6 +338,7 @@ public class GXDLMSSecuritySetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the server system title.
      * @param value
      *            Server system title.
      */
@@ -333,6 +350,7 @@ public class GXDLMSSecuritySetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the certificates.
      * @return Available certificates.
      */
     public final GXDLMSCertificateCollection getCertificates() {
@@ -782,7 +800,8 @@ public class GXDLMSSecuritySetup extends GXDLMSObject implements IGXDLMSBase {
         bb.setUInt8(DataType.STRUCTURE.getValue());
         bb.setUInt8(2);
         // serialNumber
-        GXCommon.setData(null, bb, DataType.OCTET_STRING, serialNumber.toByteArray());
+        GXCommon.setData(null, bb, DataType.OCTET_STRING,
+                GXAsn1Converter.toByteArray(new GXAsn1Integer(serialNumber.toByteArray())));
         // issuer
         GXCommon.setData(null, bb, DataType.OCTET_STRING, issuer);
         return client.method(this, 7, bb.array(), DataType.STRUCTURE);
@@ -1209,8 +1228,10 @@ public class GXDLMSSecuritySetup extends GXDLMSObject implements IGXDLMSBase {
         }
     }
 
-    /*
+    /**
      * Server uses this method to apply new keys.
+     * @param settings DLMS session settings.
+     * @param e Event arguments.
      */
     public final void applyKeys(final GXDLMSSettings settings, final ValueEventArgs e) {
         if(e.getError()!=ErrorCode.OK)return;

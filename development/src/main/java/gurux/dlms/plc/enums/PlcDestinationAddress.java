@@ -61,15 +61,18 @@ public enum PlcDestinationAddress {
         getMappings().put(mode, this);
     }
 
-    /*
-     * Get integer value for enum.
+    /**
+     * Returns the numeric code.
+     * @return Encoded value.
      */
     public final int getValue() {
         return value;
     }
 
-    /*
-     * Convert integer for enum value.
+    /**
+     * Looks up the PLC destination address constant by its encoded value.
+     * @param value Encoded value to look up.
+     * @return Matching PLC destination address constant.
      */
     public static PlcDestinationAddress forValue(final int value) {
         return getMappings().get(value);

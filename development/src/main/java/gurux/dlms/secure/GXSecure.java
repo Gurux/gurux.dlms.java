@@ -85,6 +85,9 @@ import gurux.dlms.objects.enums.CertificateType;
 import gurux.dlms.objects.enums.SecurityPolicy;
 import gurux.dlms.objects.enums.SecuritySuite;
 
+/**
+ * Provides authentication and message protection for DLMS associations
+ */
 public final class GXSecure {
     private static final byte[] IV =
             { (byte) 0xA6, (byte) 0xA6, (byte) 0xA6, (byte) 0xA6, (byte) 0xA6, (byte) 0xA6, (byte) 0xA6, (byte) 0xA6 };
@@ -244,7 +247,7 @@ public final class GXSecure {
         return block;
     }
 
-    /*
+    /**
      * Chipher text.
      * @param settings DLMS settings.
      * @param cipher Chipher settings.
@@ -252,6 +255,12 @@ public final class GXSecure {
      * @param data Text to chipher.
      * @param secret Secret.
      * @return Chiphered text.
+     * @throws InvalidKeyException if the key is invalid for the selected algorithm.
+     * @throws NoSuchPaddingException if the requested padding scheme is unavailable.
+     * @throws InvalidAlgorithmParameterException if the algorithm parameters are invalid.
+     * @throws IllegalBlockSizeException if the input length is invalid for the block cipher.
+     * @throws BadPaddingException if the decrypted data has invalid padding.
+     * @throws SignatureException if the message signature cannot be generated or verified.
      */
     public static byte[] secure(final GXDLMSSettings settings, final GXICipher cipher, final long ic, final byte[] data,
             final byte[] secret) throws InvalidKeyException, NoSuchPaddingException, InvalidAlgorithmParameterException,
@@ -347,10 +356,11 @@ public final class GXSecure {
         }
     }
 
-    /*
+    /**
      * Generates challenge.
      * @param authentication Used authentication.
      * @return Generated challenge.
+     * @param size Size in bytes.
      */
     public static byte[] generateChallenge(final Authentication authentication, final byte size) {
         // Random challenge is 8 to 64 bytes.
@@ -370,7 +380,7 @@ public final class GXSecure {
         return result;
     }
 
-    /*
+    /**
      * Generate KDF.
      * @param hashAlg Hash Algorithm. (SHA-256 or SHA-384 )
      * @param z Shared Secret.
@@ -469,12 +479,15 @@ public final class GXSecure {
         return epk.array();
     }
 
-    /*
+    /**
      * Get Ephemeral Public Key Signature.
      * @param keyId Key ID.
      * @param ephemeralKey Ephemeral key.
      * @param signKey Private Key.
      * @return Ephemeral Public Key Signature.
+     * @throws NoSuchAlgorithmException if the requested algorithm is unavailable.
+     * @throws InvalidKeyException if the key is invalid for the selected algorithm.
+     * @throws SignatureException if the message signature cannot be generated or verified.
      */
     public static byte[] getEphemeralPublicKeySignature(final int keyId, final PublicKey ephemeralKey,
             final PrivateKey signKey) throws NoSuchAlgorithmException, InvalidKeyException, SignatureException {
@@ -517,12 +530,15 @@ public final class GXSecure {
         return data.array();
     }
 
-    /*
+    /**
      * Validate ephemeral public key signature.
      * @param data Data to validate.
      * @param sign Sign.
      * @param publicSigningKey Public Signing key from other party.
      * @return Is verify succeeded.
+     * @throws NoSuchAlgorithmException if the requested algorithm is unavailable.
+     * @throws InvalidKeyException if the key is invalid for the selected algorithm.
+     * @throws SignatureException if the message signature cannot be generated or verified.
      */
     public static boolean validateEphemeralPublicKeySignature(final byte[] data, final byte[] sign,
             final PublicKey publicSigningKey) throws NoSuchAlgorithmException, InvalidKeyException, SignatureException {
@@ -584,6 +600,19 @@ public final class GXSecure {
         return tmp;
     }
 
+    /**
+     * Protects the message using AES-GCM.
+     * @param encrypt Encrypt.
+     * @param p AES-GCM parameters.
+     * @param data Input data.
+     * @return Protected message.
+     * @throws IllegalBlockSizeException if the input length is invalid for the block cipher.
+     * @throws BadPaddingException if the decrypted data has invalid padding.
+     * @throws InvalidKeyException if the key is invalid for the selected algorithm.
+     * @throws NoSuchAlgorithmException if the requested algorithm is unavailable.
+     * @throws NoSuchPaddingException if the requested padding scheme is unavailable.
+     * @throws InvalidAlgorithmParameterException if the algorithm parameters are invalid.
+     */
     public static byte[] encryptAesGcm(final boolean encrypt, final AesGcmParameter p, final byte[] data)
             throws IllegalBlockSizeException, BadPaddingException, InvalidKeyException, NoSuchAlgorithmException,
             NoSuchPaddingException, InvalidAlgorithmParameterException {
@@ -1023,7 +1052,7 @@ public final class GXSecure {
             }
             p.setInvocationCounter(invocationCounter);
             if (p.getAuthenticationKey() == null || p.getBlockCipherKey() == null) {
-                if (p.getSettings().getCryptoNotifier() == null) {
+                if (p.getSettings().getOnKey() == null) {
                     throw new Exception("Failed to get the block cipher key.");
                 }
                 GXCryptoKeyParameter args = new GXCryptoKeyParameter();
@@ -1037,7 +1066,7 @@ public final class GXSecure {
                     args.setKeyType(CryptoKeyType
                             .forValue(args.getKeyType().getValue() | CryptoKeyType.AUTHENTICATION.getValue()));
                 }
-                p.getSettings().getCryptoNotifier().onKey(p.getSettings().getCryptoNotifier(), args);
+                p.getSettings().getOnKey().onKey(p.getSettings().getOnKey(), args);
                 if (p.getBlockCipherKey() == null) {
                     if (args.getBlockCipherKey() == null
                             || (args.getBlockCipherKey().length != 16 && args.getBlockCipherKey().length != 32)) {

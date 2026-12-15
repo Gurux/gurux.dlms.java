@@ -189,13 +189,18 @@ public enum Conformance {
         value = forValue;
     }
 
-    /*
-     * Get integer value for enumerator.
+    /**
+     * Returns the numeric code.
+     * @return Encoded value.
      */
     public int getValue() {
         return value;
     }
 
+    /**
+     * Returns the enum constants.
+     * @return Enum constants.
+     */
     public static Conformance[] getEnumConstants() {
         return new Conformance[] { ACTION, EVENT_NOTIFICATION, SELECTIVE_ACCESS, SET, GET,
                 PARAMETERIZED_ACCESS, ACCESS, DATA_NOTIFICATION, INFORMATION_REPORT,

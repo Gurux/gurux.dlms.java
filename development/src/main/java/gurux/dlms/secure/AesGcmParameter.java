@@ -42,6 +42,9 @@ import gurux.dlms.enums.Security;
 import gurux.dlms.internal.GXCommon;
 import gurux.dlms.objects.enums.SecuritySuite;
 
+/**
+ * Collects the inputs and results of an AES-GCM operation
+ */
 public class AesGcmParameter {
 
     private int tag;
@@ -136,7 +139,7 @@ public class AesGcmParameter {
 
     /**
      * Constructor.
-     * 
+     *
      * @param forTag
      *            Tag.
      * @param forSecurity
@@ -151,6 +154,7 @@ public class AesGcmParameter {
      *            Block cipher key. A.k.a EK.
      * @param forAuthenticationKey
      *            Authentication key.
+     * @param s DLMS session settings.
      */
     public AesGcmParameter(final GXDLMSSettings s, final int forTag, final Security forSecurity,
             final SecuritySuite forSecuritySuite, final long forInvocationCounter, final byte[] forSystemTitle,
@@ -161,7 +165,15 @@ public class AesGcmParameter {
         securitySuite = forSecuritySuite;
         invocationCounter = forInvocationCounter;
         systemTitle = forSystemTitle;
-        blockCipherKey = forBlockCipherKey;
+        broadcast = s != null && s.isBroadcast();
+        if (broadcast) {
+            blockCipherKey = s.getCipher().getBroadcastBlockCipherKey();
+            if (blockCipherKey == null || blockCipherKey.length == 0) {
+                throw new IllegalArgumentException("Missing broadcast block cipher key.");
+            }
+        } else {
+            blockCipherKey = forBlockCipherKey;
+        }
         authenticationKey = forAuthenticationKey;
         type = CountType.PACKET;
     }
@@ -231,6 +243,10 @@ public class AesGcmParameter {
         settings = forSettings;
     }
 
+    /**
+     * Returns the tag.
+     * @return Tag.
+     */
     public final int getTag() {
         return tag;
     }
@@ -241,6 +257,7 @@ public class AesGcmParameter {
     BigInteger transactionId;
 
     /**
+     * Returns the transaction ID.
      * @return Used transaction ID.
      */
     public final BigInteger getTransactionId() {
@@ -248,6 +265,7 @@ public class AesGcmParameter {
     }
 
     /**
+     * Sets the transaction ID.
      * @param value
      *            Used transaction ID.
      */
@@ -255,15 +273,24 @@ public class AesGcmParameter {
         transactionId = value;
     }
 
+    /**
+     * Returns the security.
+     * @return Security.
+     */
     public final Security getSecurity() {
         return security;
     }
 
+    /**
+     * Sets the security.
+     * @param value New security.
+     */
     public final void setSecurity(final Security value) {
         security = value;
     }
 
     /**
+     * Returns the invocation counter.
      * @return Invocation counter.
      */
     public final long getInvocationCounter() {
@@ -271,6 +298,7 @@ public class AesGcmParameter {
     }
 
     /**
+     * Sets the invocation counter.
      * @param value
      *            Invocation counter.
      */
@@ -278,34 +306,66 @@ public class AesGcmParameter {
         invocationCounter = value;
     }
 
+    /**
+     * Returns the system title.
+     * @return System title.
+     */
     public final byte[] getSystemTitle() {
         return systemTitle;
     }
 
+    /**
+     * Sets the system title.
+     * @param value New system title.
+     */
     public final void setSystemTitle(final byte[] value) {
         systemTitle = value;
     }
 
+    /**
+     * Returns the block cipher key.
+     * @return Block cipher key.
+     */
     public final byte[] getBlockCipherKey() {
         return blockCipherKey;
     }
 
+    /**
+     * Sets the block cipher key.
+     * @param value New block cipher key.
+     */
     public final void setBlockCipherKey(final byte[] value) {
         blockCipherKey = value;
     }
 
+    /**
+     * Returns the authentication key.
+     * @return Authentication key.
+     */
     public final byte[] getAuthenticationKey() {
         return authenticationKey;
     }
 
+    /**
+     * Sets the authentication key.
+     * @param value New authentication key.
+     */
     public final void setAuthenticationKey(final byte[] value) {
         authenticationKey = value;
     }
 
+    /**
+     * Returns the type.
+     * @return Type.
+     */
     public final int getType() {
         return type;
     }
 
+    /**
+     * Sets the type.
+     * @param value New type.
+     */
     public final void setType(final int value) {
         type = value;
     }
@@ -327,6 +387,7 @@ public class AesGcmParameter {
     }
 
     /**
+     * Returns the date time.
      * @return Optional Date time.
      */
     public byte[] getDateTime() {
@@ -334,6 +395,7 @@ public class AesGcmParameter {
     }
 
     /**
+     * Sets the date time.
      * @param value
      *            Date time.
      */
@@ -342,6 +404,7 @@ public class AesGcmParameter {
     }
 
     /**
+     * Returns the other information.
      * @return Optional other information.
      */
     public byte[] getOtherInformation() {
@@ -349,6 +412,7 @@ public class AesGcmParameter {
     }
 
     /**
+     * Sets the other information.
      * @param value
      *            Other information.
      */
@@ -357,6 +421,7 @@ public class AesGcmParameter {
     }
 
     /**
+     * Returns the recipient system title.
      * @return Recipient system title.
      */
     public byte[] getRecipientSystemTitle() {
@@ -364,6 +429,7 @@ public class AesGcmParameter {
     }
 
     /**
+     * Sets the recipient system title.
      * @param value
      *            Recipient system title.
      */
@@ -372,6 +438,7 @@ public class AesGcmParameter {
     }
 
     /**
+     * Returns the security suite.
      * @return Used security suite.
      */
     public SecuritySuite getSecuritySuite() {
@@ -379,6 +446,7 @@ public class AesGcmParameter {
     }
 
     /**
+     * Sets the security suite.
      * @param value
      *            Used security suite.
      */
@@ -387,6 +455,7 @@ public class AesGcmParameter {
     }
 
     /**
+     * Returns whether to omit the system title.
      * @return System title is not send on pre-established connections.
      */
     public boolean getIgnoreSystemTitle() {
@@ -394,6 +463,7 @@ public class AesGcmParameter {
     }
 
     /**
+     * Specifies whether to omit the system title.
      * @param value
      *            System title is not send on pre-established connections.
      */
@@ -402,6 +472,7 @@ public class AesGcmParameter {
     }
 
     /**
+     * Returns the key parameters.
      * @return Key parameters.
      */
     public int getKeyParameters() {
@@ -409,6 +480,7 @@ public class AesGcmParameter {
     }
 
     /**
+     * Sets the key parameters.
      * @param value
      *            Key parameters.
      */
@@ -417,6 +489,7 @@ public class AesGcmParameter {
     }
 
     /**
+     * Returns the key ciphered data.
      * @return Key ciphered data.
      */
     public byte[] getKeyCipheredData() {
@@ -424,6 +497,7 @@ public class AesGcmParameter {
     }
 
     /**
+     * Sets the key ciphered data.
      * @param value
      *            Key ciphered data.
      */
@@ -432,6 +506,7 @@ public class AesGcmParameter {
     }
 
     /**
+     * Returns the ciphered content.
      * @return Ciphered content.
      */
     public byte[] getCipheredContent() {
@@ -439,6 +514,7 @@ public class AesGcmParameter {
     }
 
     /**
+     * Sets the ciphered content.
      * @param value
      *            Ciphered content.
      */
@@ -446,15 +522,24 @@ public class AesGcmParameter {
         cipheredContent = value;
     }
 
+    /**
+     * Sets the XML.
+     * @param value New XML.
+     */
     public final void setXml(final GXDLMSTranslatorStructure value) {
         xml = value;
     }
 
+    /**
+     * Returns the XML.
+     * @return XML.
+     */
     public final GXDLMSTranslatorStructure getXml() {
         return xml;
     }
 
     /**
+     * Returns the settings.
      * @return DLMS settings.
      */
     public GXDLMSSettings getSettings() {
@@ -462,6 +547,7 @@ public class AesGcmParameter {
     }
 
     /**
+     * Returns the signature.
      * @return Signature.
      */
     public byte[] getSignature() {
@@ -469,6 +555,7 @@ public class AesGcmParameter {
     }
 
     /**
+     * Sets the signature.
      * @param value
      *            Signature.
      */
@@ -477,6 +564,7 @@ public class AesGcmParameter {
     }
 
     /**
+     * Checks whether the compressed flag is set.
      * @return Is the data compressed.
      */
     public boolean isCompressed() {
@@ -484,6 +572,7 @@ public class AesGcmParameter {
     }
 
     /**
+     * Sets the compressed.
      * @param value
      *            Is the data compressed.
      */
@@ -492,6 +581,7 @@ public class AesGcmParameter {
     }
 
     /**
+     * Checks whether the broadcast flag is set.
      * @return Is data send as a broadcast or unicast.
      */
     public boolean isBroadcast() {
@@ -499,6 +589,7 @@ public class AesGcmParameter {
     }
 
     /**
+     * Sets the broadcast.
      * @param value
      *            Is data send as a broadcast or unicast.
      */
@@ -507,6 +598,7 @@ public class AesGcmParameter {
     }
 
     /**
+     * Checks whether the compression flag is set.
      * @return V.44 Compression is used.
      */
     public boolean isCompression() {
@@ -514,6 +606,7 @@ public class AesGcmParameter {
     }
 
     /**
+     * Sets the compression.
      * @param value
      *            V.44 Compression is used.
      */

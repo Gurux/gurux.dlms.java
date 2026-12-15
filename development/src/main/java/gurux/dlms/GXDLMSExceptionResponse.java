@@ -46,12 +46,24 @@ public class GXDLMSExceptionResponse extends RuntimeException {
 	 * Serial version UID.
 	 */
 	private static final long serialVersionUID = 1L;
+	/**
+	 * Exception state error.
+	 */
 	private final ExceptionStateError exceptionStateError;
+	/**
+	 * Exception service error.
+	 */
 	private final ExceptionServiceError exceptionServiceError;
+	/**
+	 * Exception response value.
+	 */
 	private final Object exceptionResponseValue;
 
-	/*
+	/**
 	 * Constructor for Confirmed ServiceError.
+	 * @param error Error.
+	 * @param type Type identifier.
+	 * @param value Value to process.
 	 */
 	public GXDLMSExceptionResponse(final ExceptionStateError error, final ExceptionServiceError type,
 			final Object value) {
@@ -62,6 +74,7 @@ public class GXDLMSExceptionResponse extends RuntimeException {
 	}
 
 	/**
+	 * Returns the state error.
 	 * @return the state error.
 	 */
 	public final ExceptionStateError getStateError() {
@@ -69,6 +82,7 @@ public class GXDLMSExceptionResponse extends RuntimeException {
 	}
 
 	/**
+	 * Returns the exception service error.
 	 * @return the service error.
 	 */
 	public final ExceptionServiceError getExceptionServiceError() {
@@ -76,6 +90,7 @@ public class GXDLMSExceptionResponse extends RuntimeException {
 	}
 
 	/**
+	 * Returns the value.
 	 * @return the optional value field.
 	 */
 	public final Object getValue() {

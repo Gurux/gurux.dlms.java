@@ -37,6 +37,9 @@ package gurux.dlms;
 import gurux.dlms.enums.DataType;
 import gurux.dlms.objects.GXDLMSObject;
 
+/**
+ * Identifies the attribute and value for a write operation
+ */
 public class GXWriteItem {
 
     /**
@@ -85,6 +88,7 @@ public class GXWriteItem {
     private Object parameters;
 
     /**
+     * Returns the selector.
      * @return the selector
      */
     public final int getSelector() {
@@ -92,6 +96,7 @@ public class GXWriteItem {
     }
 
     /**
+     * Sets the selector.
      * @param value
      *            the selector to set
      */
@@ -100,6 +105,7 @@ public class GXWriteItem {
     }
 
     /**
+     * Returns the data type.
      * @return the data type
      */
     public final DataType getDataType() {
@@ -107,6 +113,7 @@ public class GXWriteItem {
     }
 
     /**
+     * Sets the data type.
      * @param value
      *            the objectType to set
      */
@@ -115,6 +122,7 @@ public class GXWriteItem {
     }
 
     /**
+     * Returns the parameters.
      * @return the parameters
      */
     public final Object getParameters() {
@@ -122,6 +130,7 @@ public class GXWriteItem {
     }
 
     /**
+     * Sets the parameters.
      * @param value
      *            the parameters to set
      */
@@ -130,6 +139,7 @@ public class GXWriteItem {
     }
 
     /**
+     * Returns the target.
      * @return the target.
      */
     public final GXDLMSObject getTarget() {
@@ -137,6 +147,7 @@ public class GXWriteItem {
     }
 
     /**
+     * Sets the target.
      * @param value
      *            the target to set.
      */
@@ -145,6 +156,7 @@ public class GXWriteItem {
     }
 
     /**
+     * Returns the index.
      * @return the index.
      */
     public final int getIndex() {
@@ -152,6 +164,7 @@ public class GXWriteItem {
     }
 
     /**
+     * Sets the index.
      * @param value
      *            the index to set.
      */

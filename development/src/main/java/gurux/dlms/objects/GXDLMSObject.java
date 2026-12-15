@@ -69,6 +69,9 @@ import gurux.dlms.manufacturersettings.GXDLMSAttributeSettings;
  */
 public class GXDLMSObject {
     private HashMap<Integer, java.util.Date> readTimes = new HashMap<Integer, java.util.Date>();
+    /**
+     * Version.
+     */
     protected int version;
     /**
      * Object type.
@@ -82,6 +85,9 @@ public class GXDLMSObject {
     private GXAttributeCollection attributes = null;
     private GXAttributeCollection methodAttributes = null;
     private int shortName;
+    /**
+     * Logical name.
+     */
     protected String logicalName;
     private String description;
 
@@ -92,15 +98,19 @@ public class GXDLMSObject {
         this(ObjectType.NONE, null, 0);
     }
 
-    /*
+    /**
      * Constructor.
+     * @param type Type identifier.
      */
     protected GXDLMSObject(final ObjectType type) {
         this(type, null, 0);
     }
 
-    /*
+    /**
      * Constructor.
+     * @param type Type identifier.
+     * @param ln Logical name of the object.
+     * @param sn Short name of the object.
      */
     protected GXDLMSObject(final ObjectType type, final String ln, final int sn) {
         attributes = new GXAttributeCollection();
@@ -116,8 +126,11 @@ public class GXDLMSObject {
         logicalName = ln;
     }
 
-    /*
+    /**
      * Constructor for custom objects.
+     * @param type Type identifier.
+     * @param ln Logical name of the object.
+     * @param sn Short name of the object.
      */
     protected GXDLMSObject(final int type, final String ln, final int sn) {
         attributes = new GXAttributeCollection();
@@ -143,6 +156,11 @@ public class GXDLMSObject {
         GXCommon.logicalNameToBytes(value);
     }
 
+    /**
+     * Copies the list into a byte array.
+     * @param list Source list.
+     * @return Bytes in list order.
+     */
     protected static byte[] toByteArray(final List<Byte> list) {
         byte[] ret = new byte[list.size()];
         int i = -1;
@@ -157,6 +175,11 @@ public class GXDLMSObject {
      * reading faster.
      */
     // CHECKSTYLE:OFF
+    /**
+     * Checks whether the read flag is set.
+     * @param index Index of the requested item.
+     * @return Whether the check succeeds.
+     */
     protected boolean isRead(final int index) {
         if (!canRead(index)) {
             return true;
@@ -165,6 +188,11 @@ public class GXDLMSObject {
     }
     // CHECKSTYLE:ON
 
+    /**
+     * Checks whether the attribute permits reading.
+     * @param index Index of the requested item.
+     * @return Whether the check succeeds.
+     */
     protected final boolean canRead(final int index) {
         return getAccess(index) != AccessMode.NO_ACCESS;
     }
@@ -185,7 +213,7 @@ public class GXDLMSObject {
         return new java.util.Date(0);
     }
 
-    /*
+    /**
      * Set time when attribute was last time read.
      * @param attributeIndex Attribute index.
      * @param tm Read time.
@@ -214,6 +242,7 @@ public class GXDLMSObject {
     }
 
     /**
+     * Returns the object type.
      * @return Interface type of the COSEM object.
      */
     public final ObjectType getObjectType() {
@@ -221,6 +250,7 @@ public class GXDLMSObject {
     }
 
     /**
+     * Sets the object type.
      * @param value
      *            Interface type of the COSEM object.
      */
@@ -229,6 +259,7 @@ public class GXDLMSObject {
     }
 
     /**
+     * Returns the version.
      * @return DLMS version number.
      */
     public final int getVersion() {
@@ -236,6 +267,7 @@ public class GXDLMSObject {
     }
 
     /**
+     * Sets the version.
      * @param value
      *            DLMS version number.
      */
@@ -279,6 +311,7 @@ public class GXDLMSObject {
     }
 
     /**
+     * Returns the logical name.
      * @return Logical Name of COSEM object.
      */
     public final String getLogicalName() {
@@ -286,6 +319,7 @@ public class GXDLMSObject {
     }
 
     /**
+     * Sets the logical name.
      * @param value
      *            Logical Name of COSEM object.
      */
@@ -294,6 +328,7 @@ public class GXDLMSObject {
     }
 
     /**
+     * Returns the description.
      * @return Description of COSEM object.
      */
     public final String getDescription() {
@@ -301,6 +336,7 @@ public class GXDLMSObject {
     }
 
     /**
+     * Sets the description.
      * @param value
      *            Description of COSEM object.
      */
@@ -309,6 +345,7 @@ public class GXDLMSObject {
     }
 
     /**
+     * Returns the attributes.
      * @return Object attribute collection.
      */
     public final GXAttributeCollection getAttributes() {
@@ -316,6 +353,7 @@ public class GXDLMSObject {
     }
 
     /**
+     * Returns the method attributes.
      * @return Object method attribute collection.
      */
     public final GXAttributeCollection getMethodAttributes() {
@@ -400,6 +438,7 @@ public class GXDLMSObject {
     }
 
     /**
+     * Returns the method count.
      * @return Returns amount of methods.
      */
     // CHECKSTYLE:OFF
@@ -505,6 +544,7 @@ public class GXDLMSObject {
     }
 
     /**
+     * Returns the attribute count.
      * @return Amount of attributes.
      */
     // CHECKSTYLE:OFF
@@ -514,6 +554,7 @@ public class GXDLMSObject {
     // CHECKSTYLE:ON
 
     /**
+     * Returns the values.
      * @return Object values as an array.
      */
     public Object[] getValues() {
@@ -723,6 +764,7 @@ public class GXDLMSObject {
     }
 
     /**
+     * Returns the custom object type.
      * @return Custom object type.
      */
     public int getCustomObjectType() {

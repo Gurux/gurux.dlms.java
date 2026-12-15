@@ -36,7 +36,16 @@ package gurux.dlms.manufacturersettings;
 
 import java.util.ArrayList;
 
+/**
+ * Stores OBIS value item entries.
+ */
 public class GXObisValueItemCollection extends ArrayList<GXObisValueItem> {
+    /**
+     * Creates an empty OBIS value item collection.
+     */
+    public GXObisValueItemCollection() {
+    }
+
     private static final long serialVersionUID = 1L;
 
     @Override
@@ -54,6 +63,11 @@ public class GXObisValueItemCollection extends ArrayList<GXObisValueItem> {
         return false;
     }
 
+    /**
+     * Checks whether the collection contains the item.
+     * @param item Item to look up.
+     * @return Whether the check succeeds.
+     */
     public final boolean contains(final GXObisValueItem item) {
         for (GXObisValueItem it : this) {
             if (it.getValue().equals(item.getValue())) {

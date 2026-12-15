@@ -34,6 +34,9 @@
 
 package gurux.dlms.objects;
 
+/**
+ * Identifies the target object and attribute of a COSEM operation.
+ */
 public class GXDLMSTarget {
     /**
      * Target COSEM object.
@@ -55,15 +58,24 @@ public class GXDLMSTarget {
      */
     private Object _value;
 
+    /**
+     * Returns the target.
+     * @return Target.
+     */
     public final GXDLMSObject getTarget() {
         return target;
     }
 
+    /**
+     * Sets the target.
+     * @param value New target.
+     */
     public final void setTarget(final GXDLMSObject value) {
         target = value;
     }
 
     /**
+     * Returns the attribute index.
      * @return Attribute Index of COSEM object.
      */
     public final int getAttributeIndex() {
@@ -71,6 +83,7 @@ public class GXDLMSTarget {
     }
 
     /**
+     * Sets the attribute index.
      * @param value
      *            Attribute Index of COSEM object.
      */
@@ -79,6 +92,7 @@ public class GXDLMSTarget {
     }
 
     /**
+     * Returns the data index.
      * @return Data index of COSEM object. All targets don't use this.
      */
     public final int getDataIndex() {
@@ -86,6 +100,7 @@ public class GXDLMSTarget {
     }
 
     /**
+     * Sets the data index.
      * @param value
      *            Data index of COSEM object. All targets don't use this.
      */
@@ -94,6 +109,7 @@ public class GXDLMSTarget {
     }
 
     /**
+     * Returns the value.
      * @return Data value of COSEM object. All targets don't use this.
      */
     public final Object getValue() {
@@ -101,6 +117,7 @@ public class GXDLMSTarget {
     }
 
     /**
+     * Sets the value.
      * @param value
      *            Data value of COSEM object. All targets don't use this.
      */

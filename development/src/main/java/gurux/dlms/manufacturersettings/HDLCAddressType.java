@@ -34,29 +34,35 @@
 
 package gurux.dlms.manufacturersettings;
 
+/**
+ * Defines the HDLC address type constants.
+ */
 public enum HDLCAddressType {
-    /*
+    /**
      * Default HDLC addressing is used.
      */
     DEFAULT,
-    /*
+    /**
      * Serial number is used to generate HDLC address.
      */
     SERIAL_NUMBER,
-    /*
+    /**
      * Custom HDLC addressing is used.
      */
     CUSTOM;
 
-    /*
-     * Get integer value for enum.
+    /**
+     * Returns the numeric code.
+     * @return Encoded value.
      */
     public int getValue() {
         return this.ordinal();
     }
 
-    /*
-     * Convert integer for enum value.
+    /**
+     * Looks up the HDLC address type constant by its encoded value.
+     * @param value Encoded value to look up.
+     * @return Matching HDLC address type constant.
      */
     public static HDLCAddressType forValue(final int value) {
         return values()[value];

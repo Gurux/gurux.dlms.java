@@ -94,6 +94,10 @@ public class GXDLMSScriptTable extends GXDLMSObject implements IGXDLMSBase {
         scripts = new ArrayList<GXDLMSScript>();
     }
 
+    /**
+     * Returns the scripts.
+     * @return Scripts.
+     */
     public final List<GXDLMSScript> getScripts() {
         return scripts;
     }

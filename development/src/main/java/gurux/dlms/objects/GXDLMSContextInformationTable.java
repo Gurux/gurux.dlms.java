@@ -5,6 +5,12 @@ package gurux.dlms.objects;
  */
 public class GXDLMSContextInformationTable {
     /**
+     * Creates a {@code GXDLMSContextInformationTable} with default values.
+     */
+    public GXDLMSContextInformationTable() {
+    }
+
+    /**
      * Corresponds to the 4-bit context information used for source and
      * destination addresses (SCI, DCI).
      */
@@ -27,6 +33,7 @@ public class GXDLMSContextInformationTable {
     private int validLifetime;
 
     /**
+     * Returns the cid.
      * @return Corresponds to the 4-bit context information used for source and
      *         destination addresses (SCI, DCI).
      */
@@ -35,6 +42,7 @@ public class GXDLMSContextInformationTable {
     }
 
     /**
+     * Sets the cid.
      * @param value
      *            Corresponds to the 4-bit context information used for source
      *            and destination addresses (SCI, DCI).
@@ -44,6 +52,7 @@ public class GXDLMSContextInformationTable {
     }
 
     /**
+     * Returns the context.
      * @return Context.
      */
     public final byte[] getContext() {
@@ -51,6 +60,7 @@ public class GXDLMSContextInformationTable {
     }
 
     /**
+     * Sets the context.
      * @param value
      *            Context.
      */
@@ -59,6 +69,7 @@ public class GXDLMSContextInformationTable {
     }
 
     /**
+     * Returns the compression.
      * @return Indicates if the context is valid for use in compression.
      */
     public final boolean getCompression() {
@@ -66,6 +77,7 @@ public class GXDLMSContextInformationTable {
     }
 
     /**
+     * Sets the compression.
      * @param value
      *            Indicates if the context is valid for use in compression.
      */
@@ -74,6 +86,7 @@ public class GXDLMSContextInformationTable {
     }
 
     /**
+     * Returns the valid lifetime.
      * @return Remaining time in minutes during which the context information
      *         table is considered valid. It is updated upon reception of the
      *         advertised context.
@@ -83,6 +96,7 @@ public class GXDLMSContextInformationTable {
     }
 
     /**
+     * Sets the valid lifetime.
      * @param value
      *            Remaining time in minutes during which the context information
      *            table is considered valid. It is updated upon reception of the

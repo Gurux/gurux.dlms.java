@@ -39,11 +39,18 @@ package gurux.dlms;
  */
 public class GXDLMSConnectionEventArgs {
     /**
+     * Creates a {@code GXDLMSConnectionEventArgs} with default values.
+     */
+    public GXDLMSConnectionEventArgs() {
+    }
+
+    /**
      * Server ID that client try to use to make connection.
      */
     private long serverID;
 
     /**
+     * Returns the server ID.
      * @return Server ID that client try to use to make connection.
      */
     public final long getServerID() {
@@ -51,6 +58,7 @@ public class GXDLMSConnectionEventArgs {
     }
 
     /**
+     * Sets the server ID.
      * @param value
      *            Server ID that client try to use to make connection.
      */

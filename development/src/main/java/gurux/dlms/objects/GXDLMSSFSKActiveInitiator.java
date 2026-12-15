@@ -93,6 +93,7 @@ public class GXDLMSSFSKActiveInitiator extends GXDLMSObject implements IGXDLMSBa
 	}
 
 	/**
+	 * Returns the system title.
 	 * @return System title of active initiator.
 	 */
 	public final byte[] getSystemTitle() {
@@ -100,6 +101,7 @@ public class GXDLMSSFSKActiveInitiator extends GXDLMSObject implements IGXDLMSBa
 	}
 
 	/**
+	 * Sets the system title.
 	 * @param value System title of active initiator.
 	 */
 	public final void setSystemTitle(final byte[] value) {
@@ -107,6 +109,7 @@ public class GXDLMSSFSKActiveInitiator extends GXDLMSObject implements IGXDLMSBa
 	}
 
 	/**
+	 * Returns the MAC address.
 	 * @return MAC address of active initiator.
 	 */
 	public final int getMacAddress() {
@@ -114,6 +117,7 @@ public class GXDLMSSFSKActiveInitiator extends GXDLMSObject implements IGXDLMSBa
 	}
 
 	/**
+	 * Sets the MAC address.
 	 * @param value MAC address of active initiator.
 	 */
 	public final void setMacAddress(final int value) {
@@ -121,6 +125,7 @@ public class GXDLMSSFSKActiveInitiator extends GXDLMSObject implements IGXDLMSBa
 	}
 
 	/**
+	 * Returns the l SAP selector.
 	 * @return L SAP selector of active initiator.
 	 */
 	public final byte getLSapSelector() {
@@ -128,6 +133,7 @@ public class GXDLMSSFSKActiveInitiator extends GXDLMSObject implements IGXDLMSBa
 	}
 
 	/**
+	 * Sets the l SAP selector.
 	 * @param value L SAP selector of active initiator.
 	 */
 	public final void setLSapSelector(final byte value) {
@@ -162,7 +168,7 @@ public class GXDLMSSFSKActiveInitiator extends GXDLMSObject implements IGXDLMSBa
 	 */
 	@Override
 	public final int getAttributeCount() {
-		return 1;
+		return 2;
 	}
 
 	/*

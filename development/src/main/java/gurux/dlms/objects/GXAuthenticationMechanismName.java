@@ -61,58 +61,114 @@ public class GXAuthenticationMechanismName {
         authenticationMechanismName = 2;
     }
 
+    /**
+     * Returns the joint ISO/ITU-T identifier.
+     * @return Joint iso CTT.
+     */
     public final int getJointIsoCtt() {
         return jointIsoCtt;
     }
 
+    /**
+     * Sets the joint ISO/ITU-T identifier.
+     * @param value New joint iso CTT.
+     */
     public final void setJointIsoCtt(final int value) {
         jointIsoCtt = value;
     }
 
+    /**
+     * Returns the country.
+     * @return Country.
+     */
     public final int getCountry() {
         return country;
     }
 
+    /**
+     * Sets the country.
+     * @param value New country.
+     */
     public final void setCountry(final int value) {
         country = value;
     }
 
+    /**
+     * Returns the country name.
+     * @return Country name.
+     */
     public final int getCountryName() {
         return countryName;
     }
 
+    /**
+     * Sets the country name.
+     * @param value New country name.
+     */
     public final void setCountryName(final int value) {
         countryName = value;
     }
 
+    /**
+     * Returns the identified organization.
+     * @return Identified organization.
+     */
     public final int getIdentifiedOrganization() {
         return identifiedOrganization;
     }
 
+    /**
+     * Sets the identified organization.
+     * @param value New identified organization.
+     */
     public final void setIdentifiedOrganization(final int value) {
         identifiedOrganization = value;
     }
 
+    /**
+     * Returns the DLMS UA.
+     * @return DLMS UA.
+     */
     public final int getDlmsUA() {
         return dlmsUA;
     }
 
+    /**
+     * Sets the DLMS UA.
+     * @param value New DLMS UA.
+     */
     public final void setDlmsUA(final int value) {
         dlmsUA = value;
     }
 
+    /**
+     * Returns the authentication mechanism name.
+     * @return Authentication mechanism name.
+     */
     public final int getAuthenticationMechanismName() {
         return authenticationMechanismName;
     }
 
+    /**
+     * Sets the authentication mechanism name.
+     * @param value New authentication mechanism name.
+     */
     public final void setAuthenticationMechanismName(final int value) {
         authenticationMechanismName = value;
     }
 
+    /**
+     * Returns the mechanism ID.
+     * @return Mechanism ID.
+     */
     public final Authentication getMechanismId() {
         return mechanismId;
     }
 
+    /**
+     * Sets the mechanism ID.
+     * @param value New mechanism ID.
+     */
     public final void setMechanismId(final Authentication value) {
         mechanismId = value;
     }

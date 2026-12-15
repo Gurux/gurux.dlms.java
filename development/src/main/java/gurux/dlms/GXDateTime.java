@@ -345,6 +345,7 @@ public class GXDateTime {
     }
 
     /**
+     * Parses a date and time using the specified pattern and locale.
      * @param value
      *            date time value as a string.
      * @param pattern
@@ -508,6 +509,7 @@ public class GXDateTime {
     }
 
     /**
+     * Returns the local calendar.
      * @return Used local calendar.
      */
     public final Calendar getLocalCalendar() {
@@ -532,6 +534,7 @@ public class GXDateTime {
     }
 
     /**
+     * Suppress warnings.
      * @return Used meter calendar.
      */
     @SuppressWarnings("squid:S4144")
@@ -540,6 +543,7 @@ public class GXDateTime {
     }
 
     /**
+     * Sets the meter calendar.
      * @param value
      *            Used meter calendar.
      */
@@ -584,6 +588,7 @@ public class GXDateTime {
     }
 
     /**
+     * Returns the date and time fields to omit.
      * @return Skipped date time fields.
      */
     public final java.util.Set<DateTimeSkips> getSkip() {
@@ -591,6 +596,7 @@ public class GXDateTime {
     }
 
     /**
+     * Sets the date and time fields to omit.
      * @param value
      *            Skipped date time fields.
      */
@@ -599,6 +605,7 @@ public class GXDateTime {
     }
 
     /**
+     * Selects the date and time fields to include.
      * @param value
      *            Used date time fields.
      */
@@ -612,6 +619,7 @@ public class GXDateTime {
     }
 
     /**
+     * Returns the day of week.
      * @return Day of week.
      */
     public final int getDayOfWeek() {
@@ -619,6 +627,7 @@ public class GXDateTime {
     }
 
     /**
+     * Sets the day of week.
      * @param forValue
      *            Day of week.
      */
@@ -627,6 +636,7 @@ public class GXDateTime {
     }
 
     /**
+     * Returns the deviation.
      * @return Deviation is time from current time zone to UTC time.
      */
     @Deprecated
@@ -645,6 +655,7 @@ public class GXDateTime {
     }
 
     /**
+     * Returns the status.
      * @return Clock status.
      */
     public final java.util.Set<ClockStatus> getStatus() {
@@ -652,6 +663,7 @@ public class GXDateTime {
     }
 
     /**
+     * Sets the status.
      * @param forValue
      *            Clock status.
      */
@@ -684,6 +696,7 @@ public class GXDateTime {
     }
 
     /**
+     * To format string.
      * @return Returns date time value as a formatted string.
      */
     public String toFormatString() {
@@ -691,6 +704,7 @@ public class GXDateTime {
     }
 
     /**
+     * To format string.
      * @param pattern
      *            Used pattern.
      * @return Returns date time value as a formatted string.
@@ -781,6 +795,7 @@ public class GXDateTime {
     }
 
     /**
+     * To format string.
      * @param locale
      *            Used locale,
      * @return Returns locate time as formatted string.
@@ -790,6 +805,7 @@ public class GXDateTime {
     }
 
     /**
+     * To format meter string.
      * @param locale
      *            Used locale,
      * @return Returns Meter time as formatted string.
@@ -799,6 +815,7 @@ public class GXDateTime {
     }
 
     /**
+     * To format meter string.
      * @param pattern
      *            Used date time string pattern.
      * @return Returns Meter time as formatted string.
@@ -856,25 +873,28 @@ public class GXDateTime {
     }
 
     /**
+     * Returns the name of the command.
      * @param locale
      *            Used locale.
-     * @return Returns local date-time as string.
+     * @return Returns local date-time as text.
      */
     public final String toString(final Locale locale) {
         return toString(locale, true);
     }
 
     /**
-     * @return Returns meter's date-time as string.
+     * To meter string.
+     * @return Returns meter's date-time as text.
      */
     public final String toMeterString() {
         return toString(Locale.getDefault(), false);
     }
 
     /**
+     * To meter string.
      * @param locale
      *            Used locale.
-     * @return Returns meter's date-time as string.
+     * @return Returns meter's date-time as text.
      */
     public final String toMeterString(final Locale locale) {
         return toString(locale, false);
@@ -906,6 +926,7 @@ public class GXDateTime {
     }
 
     /**
+     * To meter string.
      * @param pattern
      *            Used pattern.
      * @return Returns date time value as the meter time.
@@ -915,6 +936,7 @@ public class GXDateTime {
     }
 
     /**
+     * Returns the name of the command.
      * @param pattern
      *            Used pattern.
      * @return Date time value as a string.
@@ -1270,6 +1292,7 @@ public class GXDateTime {
     }
 
     /**
+     * Returns the extra.
      * @return Date time extra information.
      */
     public java.util.Set<DateTimeExtraInfo> getExtra() {
@@ -1277,6 +1300,7 @@ public class GXDateTime {
     }
 
     /**
+     * Sets the extra.
      * @param value
      *            Date time extra information.
      */

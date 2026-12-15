@@ -41,6 +41,9 @@ import gurux.dlms.asn.enums.X509Certificate;
 import gurux.dlms.asn.enums.X509Name;
 import gurux.dlms.asn.enums.X9ObjectIdentifier;
 
+/**
+ * Represents ASN.1 object identifier data.
+ */
 public class GXAsn1ObjectIdentifier {
 
     private String objectIdentifier;
@@ -62,8 +65,10 @@ public class GXAsn1ObjectIdentifier {
         objectIdentifier = oid;
     }
 
-    /*
+    /**
      * Constructor.
+     * @param bb Buffer containing the encoded data.
+     * @param count Number of elements.
      */
     public GXAsn1ObjectIdentifier(final GXByteBuffer bb, final int count) {
         objectIdentifier = oidStringFromBytes(bb, count);
@@ -148,10 +153,18 @@ public class GXAsn1ObjectIdentifier {
         return tmp.array();
     }
 
+    /**
+     * Returns the object identifier.
+     * @return Object identifier.
+     */
     public final String getObjectIdentifier() {
         return objectIdentifier;
     }
 
+    /**
+     * Sets the object identifier.
+     * @param value New object identifier.
+     */
     public final void setObjectIdentifier(final String value) {
         objectIdentifier = value;
     }
@@ -162,12 +175,17 @@ public class GXAsn1ObjectIdentifier {
     }
 
     /**
+     * Returns the encoded.
      * @return Object identifier as byte array.
      */
     public final byte[] getEncoded() {
         return oidStringtoBytes(objectIdentifier);
     }
 
+    /**
+     * Returns the description.
+     * @return Description.
+     */
     public final String getDescription() {
         Object tmp = X509Name.forValue(objectIdentifier);
         if (tmp != null) {

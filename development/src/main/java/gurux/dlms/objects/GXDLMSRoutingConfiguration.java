@@ -6,6 +6,12 @@ package gurux.dlms.objects;
  */
 public class GXDLMSRoutingConfiguration {
     /**
+     * Creates a {@code GXDLMSRoutingConfiguration} with default values.
+     */
+    public GXDLMSRoutingConfiguration() {
+    }
+
+    /**
      * Maximum time that a packet is expected to take to reach any node from any
      * node in seconds. PIB attribute: 0x11.
      */
@@ -82,6 +88,7 @@ public class GXDLMSRoutingConfiguration {
     private short addRevLinkCost;
 
     /**
+     * Returns the net traversal time.
      * @return Maximum time that a packet is expected to take to reach any node
      *         from any node in seconds. PIB attribute: 0x11.
      */
@@ -90,6 +97,7 @@ public class GXDLMSRoutingConfiguration {
     }
 
     /**
+     * Sets the net traversal time.
      * @param value
      *            Maximum time that a packet is expected to take to reach any
      *            node from any node in seconds. PIB attribute: 0x11.
@@ -99,6 +107,7 @@ public class GXDLMSRoutingConfiguration {
     }
 
     /**
+     * Returns the routing table entry TTL.
      * @return Maximum time-to-live of a routing table entry (in minutes). PIB
      *         attribute: 0x12.
      */
@@ -107,6 +116,7 @@ public class GXDLMSRoutingConfiguration {
     }
 
     /**
+     * Sets the routing table entry TTL.
      * @param value
      *            Maximum time-to-live of a routing table entry (in minutes).
      *            PIB attribute: 0x12.
@@ -116,6 +126,7 @@ public class GXDLMSRoutingConfiguration {
     }
 
     /**
+     * Returns the kr.
      * @return A weight factor for the Robust Mode to calculate link cost. PIB
      *         attribute: 0x13.
      */
@@ -124,6 +135,7 @@ public class GXDLMSRoutingConfiguration {
     }
 
     /**
+     * Sets the kr.
      * @param value
      *            A weight factor for the Robust Mode to calculate link cost.
      *            PIB attribute: 0x13.
@@ -133,6 +145,7 @@ public class GXDLMSRoutingConfiguration {
     }
 
     /**
+     * Returns the km.
      * @return A weight factor for modulation to calculate link cost. PIB
      *         attribute: 0x14.
      */
@@ -141,6 +154,7 @@ public class GXDLMSRoutingConfiguration {
     }
 
     /**
+     * Sets the km.
      * @param value
      *            A weight factor for modulation to calculate link cost. PIB
      *            attribute: 0x14.
@@ -150,6 +164,7 @@ public class GXDLMSRoutingConfiguration {
     }
 
     /**
+     * Returns the kc.
      * @return A weight factor for number of active tones to calculate link
      *         cost. PIB attribute: 0x15.
      */
@@ -158,6 +173,7 @@ public class GXDLMSRoutingConfiguration {
     }
 
     /**
+     * Sets the kc.
      * @param value
      *            A weight factor for number of active tones to calculate link
      *            cost. PIB attribute: 0x15.
@@ -167,6 +183,7 @@ public class GXDLMSRoutingConfiguration {
     }
 
     /**
+     * Returns the kq.
      * @return A weight factor for LQI to calculate route cost. PIB attribute:
      *         0x16.
      */
@@ -175,6 +192,7 @@ public class GXDLMSRoutingConfiguration {
     }
 
     /**
+     * Sets the kq.
      * @param value
      *            A weight factor for LQI to calculate route cost. PIB
      *            attribute: 0x16.
@@ -184,6 +202,7 @@ public class GXDLMSRoutingConfiguration {
     }
 
     /**
+     * Returns the kh.
      * @return A weight factor for hop to calculate link cost. PIB attribute:
      *         0x17.
      */
@@ -192,6 +211,7 @@ public class GXDLMSRoutingConfiguration {
     }
 
     /**
+     * Sets the kh.
      * @param value
      *            A weight factor for hop to calculate link cost. PIB attribute:
      *            0x17.
@@ -201,6 +221,7 @@ public class GXDLMSRoutingConfiguration {
     }
 
     /**
+     * Returns the krt.
      * @return A weight factor for the number of active routes in the routing
      *         table to calculate link cost. PIB attribute: 0x1B.
      */
@@ -209,6 +230,7 @@ public class GXDLMSRoutingConfiguration {
     }
 
     /**
+     * Sets the krt.
      * @param value
      *            A weight factor for the number of active routes in the routing
      *            table to calculate link cost. PIB attribute: 0x1B.
@@ -218,6 +240,7 @@ public class GXDLMSRoutingConfiguration {
     }
 
     /**
+     * Returns the rreq retries.
      * @return The number of RREQ retransmission in case of RREP reception time
      *         out. PIB attribute: 0x18.
      */
@@ -226,6 +249,7 @@ public class GXDLMSRoutingConfiguration {
     }
 
     /**
+     * Sets the rreq retries.
      * @param value
      *            The number of RREQ retransmission in case of RREP reception
      *            time out. PIB attribute: 0x18.
@@ -235,6 +259,7 @@ public class GXDLMSRoutingConfiguration {
     }
 
     /**
+     * Returns the rreq req wait.
      * @return The number of seconds to wait between two consecutive RREQ – RERR
      *         generations. PIB attribute: 0x19.
      */
@@ -243,6 +268,7 @@ public class GXDLMSRoutingConfiguration {
     }
 
     /**
+     * Sets the rreq req wait.
      * @param value
      *            The number of seconds to wait between two consecutive RREQ –
      *            RERR generations. PIB attribute: 0x19.
@@ -252,6 +278,7 @@ public class GXDLMSRoutingConfiguration {
     }
 
     /**
+     * Returns the blacklist table entry TTL.
      * @return Maximum time-to-live of a blacklisted neighbour entry (in
      *         minutes). PIB attribute: 0x1F.
      */
@@ -260,6 +287,7 @@ public class GXDLMSRoutingConfiguration {
     }
 
     /**
+     * Sets the blacklist table entry TTL.
      * @param value
      *            Maximum time-to-live of a blacklisted neighbour entry (in
      *            minutes). PIB attribute: 0x1F.
@@ -269,6 +297,7 @@ public class GXDLMSRoutingConfiguration {
     }
 
     /**
+     * Returns the unicast rreq gen enable.
      * @return If TRUE, the RREQ shall be generated with its 'unicast RREQ'. PIB
      *         attribute: 0x0D.
      */
@@ -277,6 +306,7 @@ public class GXDLMSRoutingConfiguration {
     }
 
     /**
+     * Sets the unicast rreq gen enable.
      * @param value
      *            If TRUE, the RREQ shall be generated with its 'unicast RREQ'.
      *            PIB attribute: 0x0D.
@@ -286,6 +316,7 @@ public class GXDLMSRoutingConfiguration {
     }
 
     /**
+     * Returns the rlc enabled.
      * @return Enable the sending of RLCREQ frame by the device. PIB attribute:
      *         0x09.
      */
@@ -294,6 +325,7 @@ public class GXDLMSRoutingConfiguration {
     }
 
     /**
+     * Sets the rlc enabled.
      * @param value
      *            Enable the sending of RLCREQ frame by the device. PIB
      *            attribute: 0x09.
@@ -303,6 +335,7 @@ public class GXDLMSRoutingConfiguration {
     }
 
     /**
+     * Returns whether to include the reverse link cost.
      * @return It represents an additional cost to take into account a possible
      *         asymmetry in the link. PIB attribute: 0x0A.
      */
@@ -311,6 +344,7 @@ public class GXDLMSRoutingConfiguration {
     }
 
     /**
+     * Specifies whether to include the reverse link cost.
      * @param value
      *            It represents an additional cost to take into account a
      *            possible asymmetry in the link. PIB attribute: 0x0A.

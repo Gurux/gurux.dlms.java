@@ -96,6 +96,7 @@ public class GXDLMSDisconnectControl extends GXDLMSObject implements IGXDLMSBase
     }
 
     /**
+     * Returns the output state.
      * @return Output state of COSEM Disconnect Control object.
      */
     public final boolean getOutputState() {
@@ -103,6 +104,7 @@ public class GXDLMSDisconnectControl extends GXDLMSObject implements IGXDLMSBase
     }
 
     /**
+     * Sets the output state.
      * @param value
      *            Output state of COSEM Disconnect Control object.
      */
@@ -111,6 +113,7 @@ public class GXDLMSDisconnectControl extends GXDLMSObject implements IGXDLMSBase
     }
 
     /**
+     * Returns the control state.
      * @return Control state of COSEM Disconnect Control object.
      */
     public final ControlState getControlState() {
@@ -118,6 +121,7 @@ public class GXDLMSDisconnectControl extends GXDLMSObject implements IGXDLMSBase
     }
 
     /**
+     * Sets the control state.
      * @param value
      *            Control state of COSEM Disconnect Control object.
      */
@@ -126,6 +130,7 @@ public class GXDLMSDisconnectControl extends GXDLMSObject implements IGXDLMSBase
     }
 
     /**
+     * Returns the control mode.
      * @return Control mode of COSEM Disconnect Control object.
      */
     public final ControlMode getControlMode() {
@@ -133,6 +138,7 @@ public class GXDLMSDisconnectControl extends GXDLMSObject implements IGXDLMSBase
     }
 
     /**
+     * Sets the control mode.
      * @param value
      *            Control mode of COSEM Disconnect Control object.
      */
@@ -168,9 +174,18 @@ public class GXDLMSDisconnectControl extends GXDLMSObject implements IGXDLMSBase
         return client.method(this, 1, 0, DataType.INT8);
     }
 
-    /*
+    /**
      * Forces the disconnect control object into the 'ready_for_reconnection'
      * state if a direct remote reconnection is disabled.
+     * @param client Client that builds the request.
+     * @return Encoded request frames to send to the meter.
+     * @throws InvalidKeyException if the key is invalid for the selected algorithm.
+     * @throws NoSuchAlgorithmException if the requested algorithm is unavailable.
+     * @throws NoSuchPaddingException if the requested padding scheme is unavailable.
+     * @throws InvalidAlgorithmParameterException if the algorithm parameters are invalid.
+     * @throws IllegalBlockSizeException if the input length is invalid for the block cipher.
+     * @throws BadPaddingException if the decrypted data has invalid padding.
+     * @throws SignatureException if the message signature cannot be generated or verified.
      */
     public final byte[][] remoteReconnect(final GXDLMSClient client)
             throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,

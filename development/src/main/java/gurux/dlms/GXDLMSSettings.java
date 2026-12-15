@@ -168,6 +168,8 @@ public class GXDLMSSettings {
      */
     private ServiceClass serviceClass = ServiceClass.CONFIRMED;
 
+    private boolean broadcast;
+
     /**
      * Assigned association for the server.
      */
@@ -317,17 +319,21 @@ public class GXDLMSSettings {
     /**
      * Crypto notifier.
      */
-    private final IGXCryptoNotifier cryptoNotifier;
+    private IGXCryptoNotifier cryptoNotifier;
 
     /**
      * Custom object notifier.
      */
-    private final IGXCustomObjectNotifier customObjectNotifier;
+    private IGXCustomObjectNotifier customObjectNotifier;
 
     /**
      * Compression notifier.
      */
-    private final IGXCompressionNotifier compressionNotifier;
+    private IGXCompressionNotifier compressionNotifier;
+    private IGXPduNotifier onPdu;
+    private IGXKeyNotifier onKey;
+    private IGXCryptoHandler onCrypto;
+
 
     /**
      * Compression options.
@@ -444,6 +450,7 @@ public class GXDLMSSettings {
     private GXx509Certificate serverPublicKeyCertificate;
 
     /**
+     * Returns the ephemeral block cipher key.
      * @return Ephemeral Block cipher key.
      */
     public final byte[] getEphemeralBlockCipherKey() {
@@ -451,6 +458,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the ephemeral block cipher key.
      * @param value
      *            Ephemeral Block cipher key.
      */
@@ -459,6 +467,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the ephemeral broadcast block cipher key.
      * @return Ephemeral broadcast block cipher key.
      */
     public final byte[] getEphemeralBroadcastBlockCipherKey() {
@@ -466,6 +475,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the ephemeral broadcast block cipher key.
      * @param value
      *            Ephemeral broadcast block cipher key.
      */
@@ -474,6 +484,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the ephemeral authentication key.
      * @return Ephemeral authentication key.
      */
     public final byte[] getEphemeralAuthenticationKey() {
@@ -481,6 +492,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the ephemeral authentication key.
      * @param value
      *            Ephemeral authentication key.
      */
@@ -524,6 +536,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the cipher.
      * @return Cipher interface that is used to cipher PDU.
      */
     public final GXICipher getCipher() {
@@ -531,6 +544,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the client-to-server challenge.
      * @return Client to Server challenge.
      */
     public final byte[] getCtoSChallenge() {
@@ -538,6 +552,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the client-to-server challenge.
      * @param value
      *            Client to Server challenge.
      */
@@ -551,6 +566,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the server-to-client challenge.
      * @return Server to Client challenge.
      */
     public final byte[] getStoCChallenge() {
@@ -558,6 +574,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the server-to-client challenge.
      * @param value
      *            Server to Client challenge.
      */
@@ -568,6 +585,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the authentication.
      * @return Used authentication.
      */
     public final Authentication getAuthentication() {
@@ -575,6 +593,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the authentication.
      * @param value
      *            Used authentication.
      */
@@ -583,6 +602,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the password.
      * @return Gets password.
      */
     public final byte[] getPassword() {
@@ -590,6 +610,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the password.
      * @param value
      *            Sets password.
      */
@@ -598,6 +619,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the DLMS version number.
      * @return Used DLMS version number.
      */
     public final int getDlmsVersionNumber() {
@@ -605,6 +627,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the DLMS version number.
      * @param value
      *            Used DLMS version number.
      */
@@ -613,6 +636,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the connected.
      * @return Is connected to the meter.
      */
     public final byte getConnected() {
@@ -620,6 +644,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the connected.
      * @param value
      *            Is connected to the meter.
      */
@@ -791,6 +816,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the block number ACK.
      * @return Block number acknowledged in GBT.
      */
     public final int getBlockNumberAck() {
@@ -798,6 +824,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the block number ACK.
      * @param value
      *            Block number acknowledged in GBT.
      */
@@ -821,6 +848,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Checks whether the server flag is set.
      * @return Is server or client.
      */
     public final boolean isServer() {
@@ -828,6 +856,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the server.
      * @param value
      *            Is server or client.
      */
@@ -836,6 +865,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the HDLC settings.
      * @return Information from the frame size that server can handle.
      */
     public final GXHdlcSettings getHdlcSettings() {
@@ -843,6 +873,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the gateway.
      * @return Gateway settings.
      */
     public final GXDLMSGateway getGateway() {
@@ -850,6 +881,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the gateway.
      * @param value
      *            Gateway settings.
      */
@@ -858,6 +890,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the PLC settings.
      * @return PLC settings.
      */
     public final GXPlcSettings getPlc() {
@@ -865,6 +898,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the PLC settings.
      * @param value
      *            PLC settings.
      */
@@ -873,6 +907,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the limits.
      * @param value
      *            HDLC connection settings.
      */
@@ -881,6 +916,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the interface type.
      * @return Used interface.
      */
     public final InterfaceType getInterfaceType() {
@@ -888,6 +924,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the interface type.
      * @param value
      *            Used interface.
      */
@@ -896,6 +933,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the client address.
      * @return Client address.
      */
     public final int getClientAddress() {
@@ -908,6 +946,7 @@ public class GXDLMSSettings {
     private int gbtCount;
 
     /**
+     * Sets the GBT count.
      * @param value
      *            General Block Transfer count in server.
      */
@@ -916,6 +955,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the GBT count.
      * @return General Block Transfer count in server.
      */
     public final int getGbtCount() {
@@ -923,6 +963,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the client address.
      * @param value
      *            Client address.
      */
@@ -931,6 +972,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the server address size.
      * @return Server address size in bytes. If it is Zero it is counted
      *         automatically.
      */
@@ -939,6 +981,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the server address size.
      * @param value
      *            Server address size in bytes. If it is Zero it is counted
      *            automatically.
@@ -948,6 +991,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the server address.
      * @return Server address.
      */
     public final int getServerAddress() {
@@ -955,6 +999,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the server address.
      * @param value
      *            Server address.
      */
@@ -963,6 +1008,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the DLMS version.
      * @return DLMS version number.
      */
     public final int getDLMSVersion() {
@@ -970,6 +1016,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the DLMS version.
      * @param value
      *            DLMS version number.
      */
@@ -978,6 +1025,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the max PDU size.
      * @return Maximum PDU size.
      */
     public final int getMaxPduSize() {
@@ -985,6 +1033,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the max PDU size.
      * @param value
      *            Maximum PDU size.
      */
@@ -993,6 +1042,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the max server PDU size.
      * @return Server maximum PDU size.
      */
     public final int getMaxServerPDUSize() {
@@ -1000,6 +1050,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the max server PDU size.
      * @param value
      *            Server maximum PDU size.
      */
@@ -1008,6 +1059,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns whether to use logical name referencing.
      * @return Is Logical Name Referencing used.
      */
     public final boolean getUseLogicalNameReferencing() {
@@ -1015,6 +1067,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets whether to use logical name referencing.
      * @param value
      *            Is Logical Name Referencing used.
      */
@@ -1030,6 +1083,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the priority.
      * @return Used priority.
      */
     public final Priority getPriority() {
@@ -1037,6 +1091,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the priority.
      * @param value
      *            Used priority.
      */
@@ -1045,6 +1100,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the service class.
      * @return Used service class.
      */
     public final ServiceClass getServiceClass() {
@@ -1052,11 +1108,22 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the service class.
      * @param value
      *            Used service class.
      */
     public final void setServiceClass(final ServiceClass value) {
         serviceClass = value;
+    }
+
+    /** @return Whether outgoing protected messages use broadcast security. */
+    public final boolean isBroadcast() {
+        return broadcast;
+    }
+
+    /** @param value Whether to use broadcast security for outgoing protected messages. */
+    public final void setBroadcast(final boolean value) {
+        broadcast = value;
     }
 
     private void updateSecurity(byte[] systemTitle, GXDLMSSecuritySetup ss) {
@@ -1124,6 +1191,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the assigned association.
      * @param value
      *            Current association of the server.
      */
@@ -1150,6 +1218,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the assigned association.
      * @return Current server association.
      */
     public final GXDLMSAssociationLogicalName getAssignedAssociation() {
@@ -1157,6 +1226,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the invoke ID.
      * @return Invoke ID.
      */
     public final int getInvokeID() {
@@ -1182,6 +1252,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the invoke ID.
      * @param value
      *            Invoke ID.
      */
@@ -1193,6 +1264,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the long invoke ID.
      * @return Invoke ID.
      */
     public final long getLongInvokeID() {
@@ -1200,6 +1272,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the long invoke ID.
      * @param value
      *            Invoke ID.
      */
@@ -1211,6 +1284,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the objects.
      * @return Collection of the objects.
      */
     public final GXDLMSObjectCollection getObjects() {
@@ -1218,6 +1292,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Checks whether the custom challenges flag is set.
      * @return Is custom challenges used.
      */
     public final boolean isCustomChallenges() {
@@ -1225,6 +1300,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets whether to use a custom challenge.
      * @param value
      *            Is custom challenges used.
      */
@@ -1232,6 +1308,11 @@ public class GXDLMSSettings {
         customChallenges = value;
     }
 
+    /**
+     * Checks whether the ciphered flag is set.
+     * @param checkGeneralSigning Check general signing.
+     * @return Whether the check succeeds.
+     */
     public boolean isCiphered(boolean checkGeneralSigning) {
         if (cipher == null) {
             return false;
@@ -1241,6 +1322,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the source system title.
      * @return Source system title.
      */
     public final byte[] getSourceSystemTitle() {
@@ -1248,6 +1330,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the source system title.
      * @param value
      *            Source system title.
      */
@@ -1259,6 +1342,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the kek.
      * @return Key Encrypting Key, also known as Master key.
      */
     public final byte[] getKek() {
@@ -1266,6 +1350,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the kek.
      * @param value
      *            Key Encrypting Key, also known as Master key.
      */
@@ -1274,6 +1359,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the count.
      * @return Long data count.
      */
     public final long getCount() {
@@ -1281,6 +1367,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the count.
      * @param value
      *            Data count.
      */
@@ -1292,6 +1379,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the index.
      * @return Long data index.
      */
     public final long getIndex() {
@@ -1299,6 +1387,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the index.
      * @param value
      *            Long data index
      */
@@ -1310,6 +1399,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the target ephemeral key.
      * @return Target ephemeral public key.
      */
     public PublicKey getTargetEphemeralKey() {
@@ -1317,6 +1407,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the target ephemeral key.
      * @param value
      *            Target ephemeral public key .
      */
@@ -1325,6 +1416,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the proposed conformance.
      * @return Proposed conformance block.
      */
     public Set<Conformance> getProposedConformance() {
@@ -1332,6 +1424,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the proposed conformance.
      * @param value
      *            Proposed conformance block.
      */
@@ -1340,6 +1433,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the negotiated conformance.
      * @return Server tells what functionality is available and client will know
      *         it.
      */
@@ -1348,6 +1442,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the negotiated conformance.
      * @param value
      *            Server tells what functionality is available and client will
      *            know it.
@@ -1366,6 +1461,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the HDLC.
      * @return HDLC settings.
      */
     public GXDLMSHdlcSetup getHdlc() {
@@ -1373,6 +1469,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the HDLC.
      * @param value
      *            HDLC settings.
      */
@@ -1381,6 +1478,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the wrapper.
      * @return Wrapper settings.
      */
     public GXDLMSTcpUdpSetup getWrapper() {
@@ -1388,6 +1486,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the wrapper.
      * @param value
      *            Wrapper settings.
      */
@@ -1396,6 +1495,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the GBT window size.
      * @return GBT window size.
      */
     public final byte getGbtWindowSize() {
@@ -1403,6 +1503,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the GBT window size.
      * @param value
      *            GBT window size.
      */
@@ -1411,6 +1512,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the user ID.
      * @return User id is the identifier of the user.
      */
     public final int getUserId() {
@@ -1418,6 +1520,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the user ID.
      * @param value
      *            User id is the identifier of the user.
      */
@@ -1449,6 +1552,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns whether to increment the invocation counter for GMAC authentication.
      * @return Some meters expect that Invocation Counter is increased for
      *         Authentication when connection is established.
      */
@@ -1457,6 +1561,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Specifies whether to increment the invocation counter for GMAC authentication.
      * @param value
      *            Some meters expect that Invocation Counter is increased for
      *            Authentication when connection is established.
@@ -1466,6 +1571,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the date time skips.
      * @return Skipped date time fields. This value can be used if meter can't
      *         handle deviation or status.
      */
@@ -1474,6 +1580,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the date time skips.
      * @param value
      *            Skipped date time fields. This value can be used if meter
      *            can't handle deviation or status.
@@ -1483,6 +1590,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the date time skips on read.
      * @return Skipped date time fields on read. This value can be used if meter
      *         returns invalid deviation on read.
      */
@@ -1491,6 +1599,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the date time skips on read.
      * @param value
      *            Skipped date time fields on read. This value can be used if
      *            meter returns invalid deviation on read.
@@ -1500,6 +1609,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the standard.
      * @return Used standard.
      */
     public Standard getStandard() {
@@ -1507,6 +1617,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the standard.
      * @param value
      *            Used standard.
      */
@@ -1515,6 +1626,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the protocol version.
      * @return Protocol version.
      */
     public String getProtocolVersion() {
@@ -1522,6 +1634,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the protocol version.
      * @param value
      *            Protocol version.
      */
@@ -1530,6 +1643,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the pre established system title.
      * @return Pre-established system title.
      */
     public byte[] getPreEstablishedSystemTitle() {
@@ -1537,6 +1651,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the pre established system title.
      * @param value
      *            Pre-established system title.
      */
@@ -1548,6 +1663,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the command.
      * @return the command
      */
     public int getCommand() {
@@ -1555,6 +1671,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the command.
      * @param value
      *            the command to set
      */
@@ -1563,6 +1680,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the command type.
      * @return the commandType
      */
     public byte getCommandType() {
@@ -1570,6 +1688,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the command type.
      * @param value
      *            the commandType to set
      */
@@ -1578,6 +1697,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the quality of service.
      * @return Quality of service.
      */
     public byte getQualityOfService() {
@@ -1585,6 +1705,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the quality of service.
      * @param value
      *            Quality of service.
      */
@@ -1593,6 +1714,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns whether to increment the invoke ID automatically.
      * @return Auto increase Invoke ID.
      */
     public final boolean getAutoIncreaseInvokeID() {
@@ -1600,6 +1722,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Specifies whether to increment the invoke ID automatically.
      * @param value
      *            Auto increase Invoke ID.
      */
@@ -1608,6 +1731,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the version.
      * @return The version can be used for backward compatibility.
      */
     public int getVersion() {
@@ -1615,6 +1739,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the version.
      * @param value
      *            The version can be used for backward compatibility.
      */
@@ -1626,6 +1751,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the push client address.
      * @return Server is using push client address when sending push messages.
      *         Client address is used if PushAddress is zero.
      */
@@ -1634,6 +1760,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the push client address.
      * @param value
      *            Server is using push client address when sending push
      *            messages. Client address is used if PushAddress is zero.
@@ -1643,6 +1770,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the keys.
      * @return XML needs list of certificates to decrypt the data.
      */
     public List<Map.Entry<GXPkcs8, GXx509Certificate>> getKeys() {
@@ -1650,6 +1778,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the keys.
      * @param value
      *            XML needs list of certificates to decrypt the data.
      */
@@ -1658,33 +1787,126 @@ public class GXDLMSSettings {
     }
 
     private byte[] expectedClientSystemTitle;
-    /** Configured peer title, independent of the title received in AARQ. */
+    /**
+     * Configured peer title, independent of the title received in AARQ.
+     * @return Expected client system title.
+     */
     public byte[] getExpectedClientSystemTitle(){return expectedClientSystemTitle;}
     private long expectedInvocationCounter;
-    /** Returns the next acceptable receive counter. */
+    /**
+     * Returns the next acceptable receive counter.
+     * @return Expected invocation counter.
+     */
     public long getExpectedInvocationCounter() {
         return invocationCounter!=null && invocationCounter.getValue() instanceof Number ? ((Number)invocationCounter.getValue()).longValue() : expectedInvocationCounter;
     }
-    /** Updates the receive floor, including a linked COSEM counter when present. */
+    /**
+     * Updates the receive floor, including a linked COSEM counter when present.
+     * @param value New expected invocation counter.
+     */
     public void setExpectedInvocationCounter(long value) {
         if(value<0 || value>0x100000000L)throw new IllegalArgumentException("Invalid invocation counter floor.");
         expectedInvocationCounter=value;
         if(invocationCounter!=null)invocationCounter.setValue(value);
     }
 
+    /**
+     * Returns the invocation counter.
+     * @return Invocation counter.
+     */
     public GXDLMSData getInvocationCounter() {
         return invocationCounter;
     }
 
     /**
+     * Returns the crypto notifier.
      * @return Crypto notifier.
      */
     public IGXCryptoNotifier getCryptoNotifier() {
         return cryptoNotifier;
     }
 
+    /**
+     * Sets the crypto notifier.
+     * @param value combined crypto handler, or null to unregister it.
+     */
+    public void setCryptoNotifier(final IGXCryptoNotifier value) {
+        cryptoNotifier = value;
+    }
+
+    /**
+     * Sets the compression notifier.
+     * @param value compression handler, or null to unregister it.
+     */
+    public void setCompressionNotifier(final IGXCompressionNotifier value) {
+        compressionNotifier = value;
+    }
+
+    /**
+     * Sets the custom object notifier.
+     * @param value custom object creation handler, or null to unregister it.
+     */
+    public void setCustomObjectNotifier(final IGXCustomObjectNotifier value) {
+        customObjectNotifier = value;
+    }
+
+    /**
+     * Returns the callback for unciphered PDUs.
+     * @return unciphered PDU handler, falling back to the combined crypto notifier, or null.
+     */
+    public IGXPduNotifier getOnPdu() {
+        return onPdu != null ? onPdu : cryptoNotifier;
+    }
+
+    /**
+     * Sets the callback for unciphered PDUs.
+     * @param value unciphered PDU handler, or null to restore the combined crypto notifier.
+     */
+    public void setOnPdu(final IGXPduNotifier value) {
+        onPdu = value;
+    }
+
+    /**
+     * Returns the callback for key requests.
+     * @return key request handler, falling back to the combined crypto notifier, or null.
+     */
+    public IGXKeyNotifier getOnKey() {
+        return onKey != null ? onKey : cryptoNotifier;
+    }
+
+    /**
+     * Sets the callback for key requests.
+     * @param value key request handler, or null to restore the combined crypto notifier.
+     */
+    public void setOnKey(final IGXKeyNotifier value) {
+        onKey = value;
+    }
+
+    /**
+     * Returns the external cryptography callback.
+     * @return external cryptography handler, falling back to the combined crypto notifier, or null.
+     */
+    public IGXCryptoHandler getOnCrypto() {
+        return onCrypto != null ? onCrypto : cryptoNotifier;
+    }
+
+    /**
+     * Sets the external cryptography callback.
+     * @param value external cryptography handler, or null to restore the combined crypto notifier.
+     */
+    public void setOnCrypto(final IGXCryptoHandler value) {
+        onCrypto = value;
+    }
+
+    /**
+     * Returns the key.
+     * @param certificateType Certificate type.
+     * @param systemTitle System title of the device.
+     * @param encrypt Encrypt.
+     * @return Key.
+     */
     public Object getKey(CertificateType certificateType, byte[] systemTitle, boolean encrypt) {
-        if (cryptoNotifier == null) {
+        if (getOnKey() == null) {
             throw new RuntimeException("Failed to get the certificate.");
         }
         if (certificateType == CertificateType.DIGITAL_SIGNATURE && cipher.getSigningKeyPair() != null) {
@@ -1709,7 +1931,7 @@ public class GXDLMSSettings {
         args.setSecuritySuite(cipher.getSecuritySuite());
         args.setCertificateType(certificateType);
         args.setSystemTitle(systemTitle);
-        cryptoNotifier.onKey(cryptoNotifier, args);
+        getOnKey().onKey(getOnKey(), args);
         if (encrypt) {
             return args.getPrivateKey();
         } else {
@@ -1718,6 +1940,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the challenge size.
      * @return Size of the challenge.
      */
     public byte getChallengeSize() {
@@ -1725,6 +1948,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the challenge size.
      * @param value
      *            Size of the challenge.
      */
@@ -1739,6 +1963,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns whether to overwrite attribute access rights.
      * @return Overwrite attribute access rights if association view tells wrong
      *         access rights and they need to be overwritten.
      */
@@ -1747,6 +1972,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Specifies whether to overwrite attribute access rights.
      * @param value
      *            Overwrite attribute access rights if association view tells
      *            wrong access rights and they need to be overwritten.
@@ -1756,6 +1982,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the M-Bus settings.
      * @return M-Bus settings.
      */
     public GXMBusSettings getMbus() {
@@ -1763,6 +1990,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the CoAP settings.
      * @return CoAP settings.
      */
     public GXCoAPSettings getCoap() {
@@ -1770,6 +1998,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the client public key certificate.
      * @return Optional ECDSA public key certificate that is send in part of
      *         AARQ.
      */
@@ -1778,6 +2007,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the client public key certificate.
      * @param value
      *            Optional ECDSA public key certificate that is send in part of
      *            AARQ.
@@ -1787,6 +2017,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the server public key certificate.
      * @return Optional ECDSA public key certificate that is send in part of
      *         AARE.
      */
@@ -1795,6 +2026,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the server public key certificate.
      * @param value
      *            Optional ECDSA public key certificate that is send in part of
      *            AARE.
@@ -1804,6 +2036,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Checks whether the decrypt only flag is set.
      * @return Data is only decrypted and PDU is not parsed.
      */
     public boolean isDecryptOnly() {
@@ -1811,6 +2044,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Sets the decrypt only.
      * @param value
      *            Data is only decrypted and PDU is not parsed.
      */
@@ -1819,6 +2053,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the custom object notifier.
      * @return Custom object notifier.
      */
     public IGXCustomObjectNotifier getCustomObjectNotifier() {
@@ -1828,10 +2063,18 @@ public class GXDLMSSettings {
     /// <summary>
     /// Gets or sets the compression options used for data transmission.
     /// </summary>
+    /**
+     * Returns the compression options.
+     * @return Compression options.
+     */
     public GXCompressionOptions getCompressionOptions() {
         return compressionOptions;
     }
 
+    /**
+     * Sets the compression options.
+     * @param value New compression options.
+     */
     public void setCompressionOptions(final GXCompressionOptions value) {
         if (value == null) {
             throw new NullPointerException("CompressionOptions");
@@ -1840,6 +2083,7 @@ public class GXDLMSSettings {
     }
 
     /**
+     * Returns the compression notifier.
      * @return Compression notifier.
      */
     public IGXCompressionNotifier getCompressionNotifier() {

@@ -40,8 +40,9 @@ package gurux.dlms.objects;
  * Online help: <br>
  * https://www.gurux.fi/Gurux.DLMS.Objects.GXDLMSIp6Setup
  */
-/** 
-*/
+/**
+ * Configures IPv6 neighbor discovery retries and timeouts.
+ */
 public class GXNeighborDiscoverySetup {
     /**
      * Gives the maximum number of router solicitation retries to be performed
@@ -66,23 +67,40 @@ public class GXNeighborDiscoverySetup {
         setRetryWaitTime(10000);
     }
 
+    /**
+     * Returns the max retry.
+     * @return Max retry.
+     */
     public final int getMaxRetry() {
         return maxRetry;
     }
 
+    /**
+     * Sets the max retry.
+     * @param value New max retry.
+     */
     public final void setMaxRetry(final int value) {
         maxRetry = value;
     }
 
+    /**
+     * Returns the retry wait time.
+     * @return Retry wait time.
+     */
     public final int getRetryWaitTime() {
         return retryWaitTime;
     }
 
+    /**
+     * Sets the retry wait time.
+     * @param value New retry wait time.
+     */
     public final void setRetryWaitTime(final int value) {
         retryWaitTime = value;
     }
 
     /**
+     * Returns the send period.
      * @return Gives the router advertisement transmission period in seconds.
      */
     public final long getSendPeriod() {
@@ -90,6 +108,7 @@ public class GXNeighborDiscoverySetup {
     }
 
     /**
+     * Sets the send period.
      * @param value
      *            Router advertisement transmission period in seconds.
      */

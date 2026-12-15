@@ -91,66 +91,130 @@ public class GXDLMSHdlcSetup extends GXDLMSObject implements IGXDLMSBase {
 		setVersion(1);
 	}
 
+	/**
+	 * Returns the communication speed.
+	 * @return Communication speed.
+	 */
 	public final BaudRate getCommunicationSpeed() {
 		return communicationSpeed;
 	}
 
+	/**
+	 * Sets the communication speed.
+	 * @param value New communication speed.
+	 */
 	public final void setCommunicationSpeed(final BaudRate value) {
 		communicationSpeed = value;
 	}
 
+	/**
+	 * Returns the window size transmit.
+	 * @return Window size transmit.
+	 */
 	public final int getWindowSizeTransmit() {
 		return windowSizeTransmit;
 	}
 
+	/**
+	 * Sets the window size transmit.
+	 * @param value New window size transmit.
+	 */
 	public final void setWindowSizeTransmit(final int value) {
 		windowSizeTransmit = value;
 	}
 
+	/**
+	 * Returns the window size receive.
+	 * @return Window size receive.
+	 */
 	public final int getWindowSizeReceive() {
 		return windowSizeReceive;
 	}
 
+	/**
+	 * Sets the window size receive.
+	 * @param value New window size receive.
+	 */
 	public final void setWindowSizeReceive(final int value) {
 		windowSizeReceive = value;
 	}
 
+	/**
+	 * Returns the maximum info length transmit.
+	 * @return Maximum info length transmit.
+	 */
 	public final int getMaximumInfoLengthTransmit() {
 		return maximumInfoLengthTransmit;
 	}
 
+	/**
+	 * Sets the maximum info length transmit.
+	 * @param value New maximum info length transmit.
+	 */
 	public final void setMaximumInfoLengthTransmit(final int value) {
 		maximumInfoLengthTransmit = value;
 	}
 
+	/**
+	 * Returns the maximum info length receive.
+	 * @return Maximum info length receive.
+	 */
 	public final int getMaximumInfoLengthReceive() {
 		return maximumInfoLengthReceive;
 	}
 
+	/**
+	 * Sets the maximum info length receive.
+	 * @param value New maximum info length receive.
+	 */
 	public final void setMaximumInfoLengthReceive(final int value) {
 		maximumInfoLengthReceive = value;
 	}
 
+	/**
+	 * Returns the inter charachter timeout.
+	 * @return Inter charachter timeout.
+	 */
 	public final int getInterCharachterTimeout() {
 		return interCharachterTimeout;
 	}
 
+	/**
+	 * Sets the inter charachter timeout.
+	 * @param value New inter charachter timeout.
+	 */
 	public final void setInterCharachterTimeout(final int value) {
 		interCharachterTimeout = value;
 	}
 
+	/**
+	 * Returns the inactivity timeout.
+	 * @return Inactivity timeout.
+	 */
 	public final int getInactivityTimeout() {
 		return inactivityTimeout;
 	}
 
+	/**
+	 * Sets the inactivity timeout.
+	 * @param value New inactivity timeout.
+	 */
 	public final void setInactivityTimeout(final int value) {
 		inactivityTimeout = value;
 	}
 
+	/**
+	 * Returns the device address.
+	 * @return Device address.
+	 */
 	public final int getDeviceAddress() {
 		return deviceAddress;
 	}
 
+	/**
+	 * Sets the device address.
+	 * @param value New device address.
+	 */
 	public final void setDeviceAddress(final int value) {
 		deviceAddress = value;
 	}

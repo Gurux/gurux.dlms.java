@@ -139,6 +139,7 @@ public class GXDLMSMBusPortSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the profile selection.
      * @return References an M-Bus communication port setup object describing
      *         the physical capabilities for wired or wireless communication.
      */
@@ -147,6 +148,7 @@ public class GXDLMSMBusPortSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the profile selection.
      * @param value
      *            References an M-Bus communication port setup object describing
      *            the physical capabilities for wired or wireless communication.
@@ -156,6 +158,7 @@ public class GXDLMSMBusPortSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the port communication status.
      * @return Communication status of the M-Bus node.
      */
     public final MBusPortCommunicationState getPortCommunicationStatus() {
@@ -163,6 +166,7 @@ public class GXDLMSMBusPortSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the port communication status.
      * @param value
      *            Communication status of the M-Bus node.
      */
@@ -171,6 +175,7 @@ public class GXDLMSMBusPortSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the data header type.
      * @return M-Bus data header type.
      */
     public final MBusDataHeaderType getDataHeaderType() {
@@ -178,6 +183,7 @@ public class GXDLMSMBusPortSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the data header type.
      * @param value
      *            M-Bus data header type.
      */
@@ -186,6 +192,7 @@ public class GXDLMSMBusPortSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the primary address.
      * @return The primary address of the M-Bus slave device.
      */
     public final short getPrimaryAddress() {
@@ -193,6 +200,7 @@ public class GXDLMSMBusPortSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the primary address.
      * @param value
      *            The primary address of the M-Bus slave device.
      */
@@ -201,6 +209,7 @@ public class GXDLMSMBusPortSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the identification number.
      * @return Identification Number element of the data header.
      */
     public final long getIdentificationNumber() {
@@ -208,6 +217,7 @@ public class GXDLMSMBusPortSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the identification number.
      * @param value
      *            Identification Number element of the data header.
      */
@@ -216,6 +226,7 @@ public class GXDLMSMBusPortSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the manufacturer ID.
      * @return Manufacturer Identification element.
      */
     public final int getManufacturerId() {
@@ -223,6 +234,7 @@ public class GXDLMSMBusPortSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the manufacturer ID.
      * @param value
      *            Manufacturer Identification element.
      */
@@ -231,6 +243,7 @@ public class GXDLMSMBusPortSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the m bus version.
      * @return M-Bus version.
      */
     public final short getMBusVersion() {
@@ -238,6 +251,7 @@ public class GXDLMSMBusPortSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the m bus version.
      * @param value
      *            M-Bus version.
      */
@@ -246,6 +260,7 @@ public class GXDLMSMBusPortSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the device type.
      * @return Device type.
      */
     public final MBusDeviceType getDeviceType() {
@@ -253,6 +268,7 @@ public class GXDLMSMBusPortSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the device type.
      * @param value
      *            Device type.
      */
@@ -261,6 +277,7 @@ public class GXDLMSMBusPortSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the max PDU size.
      * @return Max PSU size.
      */
     public final int getMaxPduSize() {
@@ -268,6 +285,7 @@ public class GXDLMSMBusPortSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the max PDU size.
      * @param value
      *            Max PSU size.
      */
@@ -275,10 +293,18 @@ public class GXDLMSMBusPortSetup extends GXDLMSObject implements IGXDLMSBase {
         maxPduSize = value;
     }
 
+    /**
+     * Returns the listening window.
+     * @return Listening window.
+     */
     public final java.util.ArrayList<Entry<GXDateTime, GXDateTime>> getListeningWindow() {
         return listeningWindow;
     }
 
+    /**
+     * Sets the listening window.
+     * @param value New listening window.
+     */
     public final void setListeningWindow(java.util.ArrayList<Entry<GXDateTime, GXDateTime>> value) {
         listeningWindow = value;
     }

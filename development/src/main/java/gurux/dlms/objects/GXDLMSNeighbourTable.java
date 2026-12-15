@@ -43,6 +43,12 @@ import gurux.dlms.objects.enums.Modulation;
  */
 public class GXDLMSNeighbourTable {
     /**
+     * Creates a {@code GXDLMSNeighbourTable} with default values.
+     */
+    public GXDLMSNeighbourTable() {
+    }
+
+    /**
      * MAC Short Address of the node.
      */
     private int shortAddress;
@@ -98,6 +104,7 @@ public class GXDLMSNeighbourTable {
     private short neighbourValidTime;
 
     /**
+     * Returns the short address.
      * @return MAC Short Address of the node.
      */
     public final int getShortAddress() {
@@ -105,6 +112,7 @@ public class GXDLMSNeighbourTable {
     }
 
     /**
+     * Sets the short address.
      * @param value
      *            MAC Short Address of the node.
      */
@@ -113,6 +121,7 @@ public class GXDLMSNeighbourTable {
     }
 
     /**
+     * Returns whether to use payload modulation.
      * @return Is Payload Modulation scheme used.
      */
     public final boolean getEnabled() {
@@ -120,6 +129,7 @@ public class GXDLMSNeighbourTable {
     }
 
     /**
+     * Sets whether to use payload modulation.
      * @param value
      *            Is Payload Modulation scheme used.
      */
@@ -128,6 +138,7 @@ public class GXDLMSNeighbourTable {
     }
 
     /**
+     * Returns the tone map.
      * @return Frequency sub-band can be used for communication with the device.
      */
     public final String getToneMap() {
@@ -135,6 +146,7 @@ public class GXDLMSNeighbourTable {
     }
 
     /**
+     * Sets the tone map.
      * @param value
      *            Frequency sub-band can be used for communication with the
      *            device.
@@ -144,6 +156,7 @@ public class GXDLMSNeighbourTable {
     }
 
     /**
+     * Returns the modulation.
      * @return Modulation type.
      */
     public final Modulation getModulation() {
@@ -151,6 +164,7 @@ public class GXDLMSNeighbourTable {
     }
 
     /**
+     * Sets the modulation.
      * @param value
      *            Modulation type.
      */
@@ -159,6 +173,7 @@ public class GXDLMSNeighbourTable {
     }
 
     /**
+     * Returns the TX gain.
      * @return Tx Gain.
      */
     public final byte getTxGain() {
@@ -168,13 +183,14 @@ public class GXDLMSNeighbourTable {
     /**
      * Tx Gain.
      * 
-     * @param value
+     * @param value Transmit gain.
      */
     public final void setTxGain(byte value) {
         txGain = value;
     }
 
     /**
+     * Returns the TX res.
      * @return Tx Gain resolution.
      */
     public final GainResolution getTxRes() {
@@ -182,6 +198,7 @@ public class GXDLMSNeighbourTable {
     }
 
     /**
+     * Sets the TX res.
      * @param value
      *            Tx Gain resolution.
      */
@@ -190,6 +207,7 @@ public class GXDLMSNeighbourTable {
     }
 
     /**
+     * Returns the TX coeff.
      * @return Transmitter gain for each group of tones represented by one valid
      *         bit of the tone map.
      */
@@ -198,6 +216,7 @@ public class GXDLMSNeighbourTable {
     }
 
     /**
+     * Sets the TX coeff.
      * @param value
      *            Transmitter gain for each group of tones represented by one
      *            valid bit of the tone map.
@@ -207,6 +226,7 @@ public class GXDLMSNeighbourTable {
     }
 
     /**
+     * Returns the LQI.
      * @return Link Quality Indicator.
      */
     public final short getLqi() {
@@ -214,6 +234,7 @@ public class GXDLMSNeighbourTable {
     }
 
     /**
+     * Sets the LQI.
      * @param value
      *            Link Quality Indicator.
      */
@@ -222,6 +243,7 @@ public class GXDLMSNeighbourTable {
     }
 
     /**
+     * Returns the phase differential.
      * @return Phase difference in multiples of 60 degrees between the mains
      *         phase of the local node and the neighbour node.
      */
@@ -230,6 +252,7 @@ public class GXDLMSNeighbourTable {
     }
 
     /**
+     * Sets the phase differential.
      * @param value
      *            Phase difference in multiples of 60 degrees between the mains
      *            phase of the local node and the neighbour node.
@@ -239,6 +262,7 @@ public class GXDLMSNeighbourTable {
     }
 
     /**
+     * Returns the tmr valid time.
      * @return Remaining time in minutes until which the tone map response
      *         parameters in the neighbour table are considered valid.
      */
@@ -247,6 +271,7 @@ public class GXDLMSNeighbourTable {
     }
 
     /**
+     * Sets the tmr valid time.
      * @param value
      *            Remaining time in minutes until which the tone map response
      *            parameters in the neighbour table are considered valid.
@@ -256,6 +281,7 @@ public class GXDLMSNeighbourTable {
     }
 
     /**
+     * Returns the neighbour valid time.
      * @return Remaining time in minutes until which this entry in the neighbour
      *         table is considered valid.
      */
@@ -264,6 +290,7 @@ public class GXDLMSNeighbourTable {
     }
 
     /**
+     * Sets the neighbour valid time.
      * @param value
      *            Remaining time in minutes until which this entry in the
      *            neighbour table is considered valid.

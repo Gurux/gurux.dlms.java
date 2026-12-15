@@ -36,9 +36,25 @@ package gurux.dlms.manufacturersettings;
 
 import gurux.dlms.enums.ObjectType;
 
+/**
+ * Stores OBIS code entries.
+ */
 public class GXObisCodeCollection extends java.util.ArrayList<GXObisCode> {
+    /**
+     * Creates an empty OBIS code collection.
+     */
+    public GXObisCodeCollection() {
+    }
+
     private static final long serialVersionUID = 1L;
 
+    /**
+     * Looks up an object by logical name.
+     * @param type Type identifier.
+     * @param ln Logical name of the object.
+     * @param skipItem Skip item.
+     * @return Matching entry, or null if none is found.
+     */
     public final GXObisCode findByLN(final ObjectType type, final String ln,
             final GXObisCode skipItem) {
         for (GXObisCode it : this) {

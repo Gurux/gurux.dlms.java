@@ -40,7 +40,16 @@ import gurux.dlms.asn.GXAsn1Converter;
 import gurux.dlms.objects.enums.CertificateEntity;
 import gurux.dlms.objects.enums.CertificateType;
 
+/**
+ * Stores certificate records and supports lookup by entity, type and system title
+ */
 public class GXDLMSCertificateCollection extends ArrayList<GXDLMSCertificateInfo> {
+    /**
+     * Creates an empty certificate collection.
+     */
+    public GXDLMSCertificateCollection() {
+    }
+
 	private static final long serialVersionUID = 1L;
 
 	/**
@@ -49,7 +58,7 @@ public class GXDLMSCertificateCollection extends ArrayList<GXDLMSCertificateInfo
 	 * @param entity      Certificate entity.
 	 * @param type        Certificate type.
 	 * @param systemtitle System title.
-	 * @return
+	 * @return Matching certificate, or null if absent.
 	 */
 	public GXDLMSCertificateInfo find(final CertificateEntity entity, final CertificateType type,
 			final byte[] systemtitle) {

@@ -34,6 +34,9 @@
 
 package gurux.dlms.asn;
 
+/**
+ * Represents text encoded as an ASN.1 UTF8String.
+ */
 public class GXAsn1Utf8String {
 
     private String utf8String;
@@ -55,10 +58,18 @@ public class GXAsn1Utf8String {
         utf8String = str;
     }
 
+    /**
+     * Returns the string identifier.
+     * @return Encoded value.
+     */
     public final String getValue() {
         return utf8String;
     }
 
+    /**
+     * Sets the value.
+     * @param value New value.
+     */
     public final void setValue(final String value) {
         utf8String = value;
     }

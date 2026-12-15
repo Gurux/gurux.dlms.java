@@ -39,6 +39,12 @@ package gurux.dlms.objects;
  */
 public class GXMacPhyCommunication {
     /**
+     * Creates a {@code GXMacPhyCommunication} with default values.
+     */
+    public GXMacPhyCommunication() {
+    }
+
+    /**
      * EUI is the EUI-48 of the other device.
      */
     private byte[] eui;
@@ -79,6 +85,7 @@ public class GXMacPhyCommunication {
     private byte rxCodingModified;
 
     /**
+     * Returns the EUI.
      * @return EUI is the EUI-48 of the other device.
      */
     public final byte[] getEui() {
@@ -86,6 +93,7 @@ public class GXMacPhyCommunication {
     }
 
     /**
+     * Sets the EUI.
      * @param value
      *            EUI is the EUI-48 of the other device.
      */
@@ -94,6 +102,7 @@ public class GXMacPhyCommunication {
     }
 
     /**
+     * Returns the TX power.
      * @return The tx power of GPDU packets sent to the device.
      */
     public final byte getTxPower() {
@@ -101,6 +110,7 @@ public class GXMacPhyCommunication {
     }
 
     /**
+     * Sets the TX power.
      * @param value
      *            The tx power of GPDU packets sent to the device.
      */
@@ -109,6 +119,7 @@ public class GXMacPhyCommunication {
     }
 
     /**
+     * Returns the TX coding.
      * @return The Tx coding of GPDU packets sent to the device.
      */
     public final byte getTxCoding() {
@@ -116,6 +127,7 @@ public class GXMacPhyCommunication {
     }
 
     /**
+     * Sets the TX coding.
      * @param value
      *            The Tx coding of GPDU packets sent to the device.
      */
@@ -124,6 +136,7 @@ public class GXMacPhyCommunication {
     }
 
     /**
+     * Returns the RX coding.
      * @return The Rx coding of GPDU packets received from the device.
      */
     public final byte getRxCoding() {
@@ -131,6 +144,7 @@ public class GXMacPhyCommunication {
     }
 
     /**
+     * Sets the RX coding.
      * @param value
      *            The Rx coding of GPDU packets received from the device.
      */
@@ -139,6 +153,7 @@ public class GXMacPhyCommunication {
     }
 
     /**
+     * Returns the RX lvl.
      * @return The Rx power level of GPDU packets received from the device.
      */
     public final byte getRxLvl() {
@@ -146,6 +161,7 @@ public class GXMacPhyCommunication {
     }
 
     /**
+     * Sets the RX lvl.
      * @param value
      *            The Rx power level of GPDU packets received from the device.
      */
@@ -154,6 +170,7 @@ public class GXMacPhyCommunication {
     }
 
     /**
+     * Returns the snr.
      * @return SNR of GPDU packets received from the device.
      */
     public final byte getSnr() {
@@ -161,6 +178,7 @@ public class GXMacPhyCommunication {
     }
 
     /**
+     * Sets the snr.
      * @param value
      *            SNR of GPDU packets received from the device.
      */
@@ -169,6 +187,7 @@ public class GXMacPhyCommunication {
     }
 
     /**
+     * Returns the TX power modified.
      * @return The number of times the Tx power was modified.
      */
     public final byte getTxPowerModified() {
@@ -176,6 +195,7 @@ public class GXMacPhyCommunication {
     }
 
     /**
+     * Sets the TX power modified.
      * @param value
      *            The number of times the Tx power was modified.
      */
@@ -184,6 +204,7 @@ public class GXMacPhyCommunication {
     }
 
     /**
+     * Returns the TX coding modified.
      * @return The number of times the Tx coding was modified.
      */
     public final byte getTxCodingModified() {
@@ -191,6 +212,7 @@ public class GXMacPhyCommunication {
     }
 
     /**
+     * Sets the TX coding modified.
      * @param value
      *            The number of times the Tx coding was modified.
      */
@@ -199,6 +221,7 @@ public class GXMacPhyCommunication {
     }
 
     /**
+     * Returns the RX coding modified.
      * @return The number of times the Rx coding was modified.
      */
     public final byte getRxCodingModified() {
@@ -206,6 +229,7 @@ public class GXMacPhyCommunication {
     }
 
     /**
+     * Sets the RX coding modified.
      * @param value
      *            The number of times the Rx coding was modified.
      */

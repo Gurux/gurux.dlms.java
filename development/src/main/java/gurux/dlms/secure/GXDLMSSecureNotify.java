@@ -71,6 +71,7 @@ public class GXDLMSSecureNotify extends GXDLMSNotify {
     }
 
     /**
+     * Returns the ciphering.
      * @return Ciphering settings.
      */
     public final GXCiphering getCiphering() {

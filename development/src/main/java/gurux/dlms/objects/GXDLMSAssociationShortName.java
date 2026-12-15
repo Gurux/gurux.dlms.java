@@ -100,6 +100,7 @@ public class GXDLMSAssociationShortName extends GXDLMSObject implements IGXDLMSB
     }
 
     /**
+     * Returns the secret.
      * @return Secret used in LLS Authentication.
      */
     public final byte[] getSecret() {
@@ -107,6 +108,7 @@ public class GXDLMSAssociationShortName extends GXDLMSObject implements IGXDLMSB
     }
 
     /**
+     * Sets the secret.
      * @param value
      *            Secret used in LLS Authentication.
      */
@@ -114,14 +116,26 @@ public class GXDLMSAssociationShortName extends GXDLMSObject implements IGXDLMSB
         secret = value;
     }
 
+    /**
+     * Returns the object list.
+     * @return Object list.
+     */
     public final GXDLMSObjectCollection getObjectList() {
         return objectList;
     }
 
+    /**
+     * Returns the security setup reference.
+     * @return Security setup reference.
+     */
     public final String getSecuritySetupReference() {
         return securitySetupReference;
     }
 
+    /**
+     * Sets the security setup reference.
+     * @param value New security setup reference.
+     */
     public final void setSecuritySetupReference(final String value) {
         securitySetupReference = value;
     }

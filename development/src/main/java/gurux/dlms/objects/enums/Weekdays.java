@@ -37,7 +37,7 @@ package gurux.dlms.objects.enums;
 import java.util.HashSet;
 import java.util.Set;
 
-/*
+/**
  * Defines the weekdays.
  */
 public enum Weekdays {
@@ -79,8 +79,9 @@ public enum Weekdays {
         value = forValue;
     }
 
-    /*
-     * Get integer value for enumerator.
+    /**
+     * Returns the numeric code.
+     * @return Encoded value.
      */
     public int getValue() {
         return value;

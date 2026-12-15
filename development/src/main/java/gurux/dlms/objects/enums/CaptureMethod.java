@@ -34,7 +34,7 @@
 
 package gurux.dlms.objects.enums;
 
-/*
+/**
  * Defines capture method of compact data object.
  */
 public enum CaptureMethod {

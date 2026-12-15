@@ -82,6 +82,7 @@ public class GXDLMSIec8802LlcType1Setup extends GXDLMSObject implements IGXDLMSB
 	}
 
 	/**
+	 * Returns the maximum octets UI PDU.
 	 * @return Maximum number of octets in a UI PDU.
 	 */
 	public final int getMaximumOctetsUiPdu() {
@@ -89,6 +90,7 @@ public class GXDLMSIec8802LlcType1Setup extends GXDLMSObject implements IGXDLMSB
 	}
 
 	/**
+	 * Sets the maximum octets UI PDU.
 	 * @param value Maximum number of octets in a UI PDU.
 	 */
 	public final void setMaximumOctetsUiPdu(final int value) {

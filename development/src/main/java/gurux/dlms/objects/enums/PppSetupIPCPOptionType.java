@@ -36,25 +36,28 @@ package gurux.dlms.objects.enums;
 
 import java.util.HashMap;
 
+/**
+ * Defines the PPP setup IPCP option type constants.
+ */
 public enum PppSetupIPCPOptionType {
-    /*
-     * 
+    /**
+     * IP compression protocol.
      */
     IP_COMPRESSION_PROTOCOL(2),
-    /*
-     * 
+    /**
+     * Pref local IP.
      */
     PREF_LOCAL_IP(3),
-    /*
-     * 
+    /**
+     * Pref peer IP.
      */
     PREF_PEER_IP(20),
-    /*
-     * 
+    /**
+     * Gao.
      */
     GAO(21),
-    /*
-     * 
+    /**
+     * Usip.
      */
     USIP(22);
 
@@ -75,10 +78,19 @@ public enum PppSetupIPCPOptionType {
         getMappings().put(value, this);
     }
 
+    /**
+     * Returns the numeric code.
+     * @return Encoded value.
+     */
     public int getValue() {
         return intValue;
     }
 
+    /**
+     * Looks up the PPP setup IPCP option type constant by its encoded value.
+     * @param value Encoded value to look up.
+     * @return Matching PPP setup IPCP option type constant.
+     */
     public static PppSetupIPCPOptionType forValue(final int value) {
         PppSetupIPCPOptionType ret = getMappings().get(value);
         if (ret == null) {

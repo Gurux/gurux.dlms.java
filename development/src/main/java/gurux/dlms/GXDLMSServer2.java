@@ -73,7 +73,7 @@ import gurux.dlms.objects.GXDLMSTcpUdpSetup;
 /**
  * GXDLMSServer implements methods to implement DLMS/COSEM meter/proxy.
  */
-public abstract class GXDLMSServer2 {
+public abstract class GXDLMSServer2 extends GXDLMSNotifierBase {
 
     private final GXDLMSServerBase base;
 
@@ -177,6 +177,7 @@ public abstract class GXDLMSServer2 {
     }
 
     /**
+     * Returns the push client address.
      * @return Server is using push client address when sending push messages.
      *         Client address is used if PushAddress is zero.
      */
@@ -185,6 +186,7 @@ public abstract class GXDLMSServer2 {
     }
 
     /**
+     * Sets the push client address.
      * @param value
      *            Server is using push client address when sending push
      *            messages. Client address is used if PushAddress is zero.
@@ -194,6 +196,7 @@ public abstract class GXDLMSServer2 {
     }
 
     /**
+     * Returns the connection state.
      * @return Client connection state.
      */
     public byte getConnectionState() {
@@ -201,6 +204,7 @@ public abstract class GXDLMSServer2 {
     }
 
     /**
+     * Returns the items.
      * @return List of objects that meter supports.
      */
     public final GXDLMSObjectCollection getItems() {
@@ -208,6 +212,7 @@ public abstract class GXDLMSServer2 {
     }
 
     /**
+     * Returns the authentication.
      * @return Used authentication.
      */
     public final Authentication getAuthentication() {
@@ -215,6 +220,7 @@ public abstract class GXDLMSServer2 {
     }
 
     /**
+     * Sets the HDLC.
      * @param value
      *            HDLC settings.
      */
@@ -223,6 +229,7 @@ public abstract class GXDLMSServer2 {
     }
 
     /**
+     * Returns the HDLC.
      * @return HDLC settings.
      */
     public final GXDLMSHdlcSetup getHdlc() {
@@ -230,6 +237,7 @@ public abstract class GXDLMSServer2 {
     }
 
     /**
+     * Sets the wrapper.
      * @param value
      *            Wrapper settings.
      */
@@ -238,6 +246,7 @@ public abstract class GXDLMSServer2 {
     }
 
     /**
+     * Returns the wrapper.
      * @return Wrapper settings.
      */
     public final GXDLMSTcpUdpSetup getWrapper() {
@@ -245,6 +254,7 @@ public abstract class GXDLMSServer2 {
     }
 
     /**
+     * Returns the window size.
      * @return GBT window size.
      */
     public final int getWindowSize() {
@@ -252,6 +262,7 @@ public abstract class GXDLMSServer2 {
     }
 
     /**
+     * Sets the window size.
      * @param value
      *            GBT window size.
      */
@@ -269,6 +280,7 @@ public abstract class GXDLMSServer2 {
     }
 
     /**
+     * Returns the HDLC settings.
      * @return HDLC connection settings.
      */
     public final GXHdlcSettings getHdlcSettings() {
@@ -299,6 +311,7 @@ public abstract class GXDLMSServer2 {
     }
 
     /**
+     * Returns the date time skips.
      * @return Skipped date time fields. This value can be used if meter can't
      *         handle deviation or status.
      */
@@ -307,6 +320,7 @@ public abstract class GXDLMSServer2 {
     }
 
     /**
+     * Sets the date time skips.
      * @param value
      *            Skipped date time fields. This value can be used if meter
      *            can't handle deviation or status.
@@ -327,6 +341,7 @@ public abstract class GXDLMSServer2 {
     }
 
     /**
+     * Sets the max receive PDU size.
      * @param value
      *            Maximum size of received PDU.
      */
@@ -349,6 +364,7 @@ public abstract class GXDLMSServer2 {
     }
 
     /**
+     * Sets whether to use logical name referencing.
      * @param value
      *            Is Logical Name referencing used.
      */
@@ -364,6 +380,7 @@ public abstract class GXDLMSServer2 {
     }
 
     /**
+     * Sets the cipher.
      * @param value
      *            Cipher interface that is used to cipher PDU.
      */
@@ -371,10 +388,18 @@ public abstract class GXDLMSServer2 {
         base.setCipher(value);
     }
 
+    /**
+     * Returns the fla ID.
+     * @return Fla ID.
+     */
     public String getFlaID() {
         return base.getFlaID();
     }
 
+    /**
+     * Sets the fla ID.
+     * @param value New fla ID.
+     */
     public void setFlaID(final String value) {
         if (value == null || value.length() != 3) {
             throw new IllegalArgumentException("Invalid FLAG ID.");
@@ -433,6 +458,7 @@ public abstract class GXDLMSServer2 {
     }
 
     /**
+     * Returns the client-to-server challenge.
      * @return Client to Server challenge.
      */
     public final byte[] getCtoSChallenge() {
@@ -440,6 +466,7 @@ public abstract class GXDLMSServer2 {
     }
 
     /**
+     * Returns the server-to-client challenge.
      * @return Server to Client challenge.
      */
     public final byte[] getStoCChallenge() {
@@ -447,6 +474,7 @@ public abstract class GXDLMSServer2 {
     }
 
     /**
+     * Returns the interface type.
      * @return Interface type.
      */
     public final InterfaceType getInterfaceType() {
@@ -463,6 +491,7 @@ public abstract class GXDLMSServer2 {
     }
 
     /**
+     * Sets the conformance.
      * @param value
      *            What kind of services server is offering.
      */
@@ -493,6 +522,7 @@ public abstract class GXDLMSServer2 {
     }
 
     /**
+     * Returns the invoke ID.
      * @return Invoke ID.
      */
     public final int getInvokeID() {
@@ -500,6 +530,7 @@ public abstract class GXDLMSServer2 {
     }
 
     /**
+     * Sets the invoke ID.
      * @param value
      *            Invoke ID.
      */
@@ -508,6 +539,7 @@ public abstract class GXDLMSServer2 {
     }
 
     /**
+     * Returns the service class.
      * @return Used service class.
      */
     public final ServiceClass getServiceClass() {
@@ -515,6 +547,7 @@ public abstract class GXDLMSServer2 {
     }
 
     /**
+     * Sets the service class.
      * @param value
      *            Used service class.
      */
@@ -523,6 +556,7 @@ public abstract class GXDLMSServer2 {
     }
 
     /**
+     * Returns the priority.
      * @return Used priority.
      */
     public final Priority getPriority() {
@@ -530,6 +564,7 @@ public abstract class GXDLMSServer2 {
     }
 
     /**
+     * Sets the priority.
      * @param value
      *            Used priority.
      */
@@ -538,6 +573,7 @@ public abstract class GXDLMSServer2 {
     }
 
     /**
+     * Sets the assigned association.
      * @param value
      *            Current association of the server.
      */
@@ -546,6 +582,7 @@ public abstract class GXDLMSServer2 {
     }
 
     /**
+     * Returns the assigned association.
      * @return Current server association.
      */
     public final GXDLMSAssociationLogicalName getAssignedAssociation() {
@@ -926,6 +963,7 @@ public abstract class GXDLMSServer2 {
     }
 
     /**
+     * Returns the client system title.
      * @return Client system title.
      *         <p>
      *         Client system title is optional and it's used when
@@ -936,6 +974,7 @@ public abstract class GXDLMSServer2 {
     }
 
     /**
+     * Sets the client system title.
      * @param value
      *            Client system title.
      */
@@ -965,12 +1004,18 @@ public abstract class GXDLMSServer2 {
                 || objectType == ObjectType.REGISTER_ACTIVATION;
     }
 
-    /** @return Compression settings for protected messages. */
+    /**
+     * Returns the compression options.
+     * @return Compression settings for protected messages.
+     */
     public GXCompressionOptions getCompressionOptions() {
         return getSettings().getCompressionOptions();
     }
 
-    /** Sets the compression settings for protected messages. */
+    /**
+     * Sets the compression settings for protected messages.
+     * @param value New compression options.
+     */
     public void setCompressionOptions(final GXCompressionOptions value) {
         getSettings().setCompressionOptions(value);
     }

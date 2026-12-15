@@ -71,7 +71,14 @@ public class GXDLMSImageTransfer extends GXDLMSObject implements IGXDLMSBase {
     private byte[] transferIdentifier;
     private java.util.function.BiPredicate<java.io.File,Long> verifyImage,activateImage;
     private java.nio.file.Path imagePath(){return storageDirectory.resolve("image.bin");}
-    /** Configures bounded durable staging and application-owned verification and activation hooks. */
+    /**
+     * Configures bounded durable staging and application-owned verification and activation hooks.
+     * @param directory Directory for the staged image and transfer checkpoint.
+     * @param maximumSize Maximum image size in bytes.
+     * @param verify Callback that verifies the staged file and its size.
+     * @param activate Callback that activates the verified file.
+     * @throws java.io.IOException if the storage directory or transfer checkpoint cannot be read or created.
+     */
     public void configureStorage(java.io.File directory,long maximumSize,java.util.function.BiPredicate<java.io.File,Long> verify,java.util.function.BiPredicate<java.io.File,Long> activate)throws java.io.IOException {
         if(directory==null || maximumSize<1 || maximumSize>Integer.MAX_VALUE || imageBlockSize<1)throw new IllegalArgumentException("Invalid image storage bounds.");
         storageDirectory=directory.toPath().toAbsolutePath();maximumImageSize=maximumSize;verifyImage=verify;activateImage=activate;java.nio.file.Files.createDirectories(storageDirectory);
@@ -174,6 +181,7 @@ public class GXDLMSImageTransfer extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the image block size.
      * @return Holds the ImageBlockSize, expressed in octets, which can be
      *         handled by the server.
      */
@@ -182,6 +190,7 @@ public class GXDLMSImageTransfer extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the image block size.
      * @param value
      *            Holds the ImageBlockSize, expressed in octets, which can be
      *            handled by the server.
@@ -191,6 +200,7 @@ public class GXDLMSImageTransfer extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the image transferred blocks status.
      * @return Provides information about the transfer status of each
      *         ImageBlock. Each bit in the bit-string provides information about
      *         one individual ImageBlock.
@@ -200,6 +210,7 @@ public class GXDLMSImageTransfer extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the image transferred blocks status.
      * @param value
      *            Provides information about the transfer status of each
      *            ImageBlock. Each bit in the bit-string provides information
@@ -210,6 +221,7 @@ public class GXDLMSImageTransfer extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the image first not transferred block number.
      * @return Provides the ImageBlockNumber of the first ImageBlock not
      *         transferred. NOTE If the Image is complete, the value returned
      *         should be above the number of blocks calculated from the Image
@@ -220,6 +232,7 @@ public class GXDLMSImageTransfer extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the image first not transferred block number.
      * @param value
      *            Provides the ImageBlockNumber of the first ImageBlock not
      *            transferred. NOTE If the Image is complete, the value returned
@@ -231,6 +244,7 @@ public class GXDLMSImageTransfer extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the image transfer enabled.
      * @return Controls enabling the Image transfer process. The method can be
      *         invoked successfully only if the value of this attribute is true.
      */
@@ -239,6 +253,7 @@ public class GXDLMSImageTransfer extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the image transfer enabled.
      * @param value
      *            Controls enabling the Image transfer process. The method can
      *            be invoked successfully only if the value of this attribute is
@@ -249,6 +264,7 @@ public class GXDLMSImageTransfer extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the image transfer status.
      * @return Holds the status of the Image transfer process.
      */
     public final ImageTransferStatus getImageTransferStatus() {
@@ -256,6 +272,7 @@ public class GXDLMSImageTransfer extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the image transfer status.
      * @param value
      *            Holds the status of the Image transfer process.
      */
@@ -264,6 +281,7 @@ public class GXDLMSImageTransfer extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the image activate info.
      * @return Holds the images available to activated.
      */
     public final GXDLMSImageActivateInfo[] getImageActivateInfo() {
@@ -271,6 +289,7 @@ public class GXDLMSImageTransfer extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the image activate info.
      * @param value
      *            Holds the images available to activated.
      */
@@ -465,12 +484,40 @@ public class GXDLMSImageTransfer extends GXDLMSObject implements IGXDLMSBase {
         }
     }
 
+    /**
+     * Starts a transfer for the specified image.
+     * @param client Client that builds the request.
+     * @param imageIdentifier Image identifier.
+     * @param forImageSize For image size.
+     * @return Encoded request frames to send to the meter.
+     * @throws InvalidKeyException if the key is invalid for the selected algorithm.
+     * @throws NoSuchAlgorithmException if the requested algorithm is unavailable.
+     * @throws NoSuchPaddingException if the requested padding scheme is unavailable.
+     * @throws InvalidAlgorithmParameterException if the algorithm parameters are invalid.
+     * @throws IllegalBlockSizeException if the input length is invalid for the block cipher.
+     * @throws BadPaddingException if the decrypted data has invalid padding.
+     * @throws SignatureException if the message signature cannot be generated or verified.
+     */
     public final byte[][] imageTransferInitiate(final GXDLMSClient client, final String imageIdentifier,
             final long forImageSize) throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,
             InvalidAlgorithmParameterException, IllegalBlockSizeException, BadPaddingException, SignatureException {
         return imageTransferInitiate(client, GXCommon.getBytes(imageIdentifier), forImageSize);
     }
 
+    /**
+     * Starts a transfer for the specified image.
+     * @param client Client that builds the request.
+     * @param imageIdentifier Image identifier.
+     * @param forImageSize For image size.
+     * @return Encoded request frames to send to the meter.
+     * @throws InvalidKeyException if the key is invalid for the selected algorithm.
+     * @throws NoSuchAlgorithmException if the requested algorithm is unavailable.
+     * @throws NoSuchPaddingException if the requested padding scheme is unavailable.
+     * @throws InvalidAlgorithmParameterException if the algorithm parameters are invalid.
+     * @throws IllegalBlockSizeException if the input length is invalid for the block cipher.
+     * @throws BadPaddingException if the decrypted data has invalid padding.
+     * @throws SignatureException if the message signature cannot be generated or verified.
+     */
     public final byte[][] imageTransferInitiate(final GXDLMSClient client, final byte[] imageIdentifier,
             final long forImageSize) throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,
             InvalidAlgorithmParameterException, IllegalBlockSizeException, BadPaddingException, SignatureException {
@@ -657,12 +704,36 @@ public class GXDLMSImageTransfer extends GXDLMSObject implements IGXDLMSBase {
         return packets.toArray(new byte[packets.size()][]);
     }
 
+    /**
+     * Requests verification of the transferred image.
+     * @param client Client that builds the request.
+     * @return Encoded request frames to send to the meter.
+     * @throws InvalidKeyException if the key is invalid for the selected algorithm.
+     * @throws NoSuchAlgorithmException if the requested algorithm is unavailable.
+     * @throws NoSuchPaddingException if the requested padding scheme is unavailable.
+     * @throws InvalidAlgorithmParameterException if the algorithm parameters are invalid.
+     * @throws IllegalBlockSizeException if the input length is invalid for the block cipher.
+     * @throws BadPaddingException if the decrypted data has invalid padding.
+     * @throws SignatureException if the message signature cannot be generated or verified.
+     */
     public final byte[][] imageVerify(final GXDLMSClient client)
             throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,
             InvalidAlgorithmParameterException, IllegalBlockSizeException, BadPaddingException, SignatureException {
         return client.method(this, 3, 0, DataType.INT8);
     }
 
+    /**
+     * Requests activation of the verified image.
+     * @param client Client that builds the request.
+     * @return Encoded request frames to send to the meter.
+     * @throws InvalidKeyException if the key is invalid for the selected algorithm.
+     * @throws NoSuchAlgorithmException if the requested algorithm is unavailable.
+     * @throws NoSuchPaddingException if the requested padding scheme is unavailable.
+     * @throws InvalidAlgorithmParameterException if the algorithm parameters are invalid.
+     * @throws IllegalBlockSizeException if the input length is invalid for the block cipher.
+     * @throws BadPaddingException if the decrypted data has invalid padding.
+     * @throws SignatureException if the message signature cannot be generated or verified.
+     */
     public final byte[][] imageActivate(final GXDLMSClient client)
             throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,
             InvalidAlgorithmParameterException, IllegalBlockSizeException, BadPaddingException, SignatureException {

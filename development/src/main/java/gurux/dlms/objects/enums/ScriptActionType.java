@@ -41,16 +41,19 @@
 // Filename:        $HeadURL$
 package gurux.dlms.objects.enums;
 
+/**
+ * Defines the script action type constants.
+ */
 public enum ScriptActionType {
-    /*
+    /**
      * Nothing is executed.
      */
     NONE,
-    /*
+    /**
      * Write attribute.
      */
     WRITE,
-    /*
+    /**
      * Execute specific method
      */
     EXECUTE

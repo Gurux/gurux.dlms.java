@@ -117,6 +117,7 @@ public class GXDLMSPrimeNbOfdmPlcMacNetworkAdministrationData
     }
 
     /**
+     * Returns the multicast entries.
      * @return List of entries in multicast switching table.
      */
     public final GXMacMulticastEntry[] getMulticastEntries() {
@@ -124,6 +125,7 @@ public class GXDLMSPrimeNbOfdmPlcMacNetworkAdministrationData
     }
 
     /**
+     * Sets the multicast entries.
      * @param value
      *            List of entries in multicast switching table.
      */
@@ -132,6 +134,7 @@ public class GXDLMSPrimeNbOfdmPlcMacNetworkAdministrationData
     }
 
     /**
+     * Returns the switch table.
      * @return Switch table.
      */
     public final short[] getSwitchTable() {
@@ -139,6 +142,7 @@ public class GXDLMSPrimeNbOfdmPlcMacNetworkAdministrationData
     }
 
     /**
+     * Sets the switch table.
      * @param value
      *            Switch table.
      */
@@ -147,6 +151,7 @@ public class GXDLMSPrimeNbOfdmPlcMacNetworkAdministrationData
     }
 
     /**
+     * Returns the direct table.
      * @return List of entries in multicast switching table.
      */
     public final GXMacDirectTable[] getDirectTable() {
@@ -154,6 +159,7 @@ public class GXDLMSPrimeNbOfdmPlcMacNetworkAdministrationData
     }
 
     /**
+     * Sets the direct table.
      * @param value
      *            List of entries in multicast switching table.
      */
@@ -162,6 +168,7 @@ public class GXDLMSPrimeNbOfdmPlcMacNetworkAdministrationData
     }
 
     /**
+     * Returns the available switches.
      * @return List of available switches.
      */
     public final GXMacAvailableSwitch[] getAvailableSwitches() {
@@ -169,6 +176,7 @@ public class GXDLMSPrimeNbOfdmPlcMacNetworkAdministrationData
     }
 
     /**
+     * Sets the available switches.
      * @param value
      *            List of available switches.
      */
@@ -177,6 +185,7 @@ public class GXDLMSPrimeNbOfdmPlcMacNetworkAdministrationData
     }
 
     /**
+     * Returns the communications.
      * @return List of PHY communication parameters.
      */
     public final GXMacPhyCommunication[] getCommunications() {
@@ -184,6 +193,7 @@ public class GXDLMSPrimeNbOfdmPlcMacNetworkAdministrationData
     }
 
     /**
+     * Sets the communications.
      * @param value
      *            List of PHY communication parameters.
      */

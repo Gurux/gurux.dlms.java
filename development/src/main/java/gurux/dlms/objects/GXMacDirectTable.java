@@ -39,6 +39,12 @@ package gurux.dlms.objects;
  */
 public class GXMacDirectTable {
     /**
+     * Creates a {@code GXMacDirectTable} with default values.
+     */
+    public GXMacDirectTable() {
+    }
+
+    /**
      * SID of switch through which the source service node is connected.
      */
     private short sourceSId;
@@ -72,6 +78,7 @@ public class GXMacDirectTable {
     private byte[] did;
 
     /**
+     * Returns the source s ID.
      * @return SID of switch through which the source service node is connected.
      */
     public final short getSourceSId() {
@@ -79,6 +86,7 @@ public class GXMacDirectTable {
     }
 
     /**
+     * Sets the source s ID.
      * @param value
      *            SID of switch through which the source service node is
      *            connected.
@@ -88,6 +96,7 @@ public class GXMacDirectTable {
     }
 
     /**
+     * Returns the source LN ID.
      * @return NID allocated to the source service node.
      */
     public final short getSourceLnId() {
@@ -95,6 +104,7 @@ public class GXMacDirectTable {
     }
 
     /**
+     * Sets the source LN ID.
      * @param value
      *            NID allocated to the source service node.
      */
@@ -103,6 +113,7 @@ public class GXMacDirectTable {
     }
 
     /**
+     * Returns the source lc ID.
      * @return LCID allocated to this connection at the source.
      */
     public final short getSourceLcId() {
@@ -110,6 +121,7 @@ public class GXMacDirectTable {
     }
 
     /**
+     * Sets the source lc ID.
      * @param value
      *            LCID allocated to this connection at the source.
      */
@@ -118,6 +130,7 @@ public class GXMacDirectTable {
     }
 
     /**
+     * Returns the destination s ID.
      * @return SID of the switch through which the destination service node is
      *         connected.
      */
@@ -126,6 +139,7 @@ public class GXMacDirectTable {
     }
 
     /**
+     * Sets the destination s ID.
      * @param value
      *            SID of the switch through which the destination service node
      *            is connected.
@@ -135,6 +149,7 @@ public class GXMacDirectTable {
     }
 
     /**
+     * Returns the destination LN ID.
      * @return NID allocated to the destination service node.
      */
     public final short getDestinationLnId() {
@@ -142,6 +157,7 @@ public class GXMacDirectTable {
     }
 
     /**
+     * Sets the destination LN ID.
      * @param value
      *            NID allocated to the destination service node.
      */
@@ -150,6 +166,7 @@ public class GXMacDirectTable {
     }
 
     /**
+     * Returns the destination lc ID.
      * @return LCID allocated to this connection at the destination.
      */
     public final short getDestinationLcId() {
@@ -157,6 +174,7 @@ public class GXMacDirectTable {
     }
 
     /**
+     * Sets the destination lc ID.
      * @param value
      *            LCID allocated to this connection at the destination.
      */
@@ -165,6 +183,7 @@ public class GXMacDirectTable {
     }
 
     /**
+     * Returns the did.
      * @return Entry DID is the EUI-48 of the direct switch.
      */
     public final byte[] getDid() {
@@ -172,6 +191,7 @@ public class GXMacDirectTable {
     }
 
     /**
+     * Sets the did.
      * @param value
      *            Entry DID is the EUI-48 of the direct switch.
      */

@@ -36,11 +36,17 @@ package gurux.dlms;
 
 import java.lang.annotation.Native;
 
+/**
+ * Represents an unsigned 16-bit DLMS integer.
+ */
 public class GXUInt16 extends Number implements Comparable<GXUInt16> {
     /**
      * 
      */
     private static final long serialVersionUID = 1L;
+    /**
+     * Value.
+     */
     private int value;
 
     /**
@@ -72,6 +78,11 @@ public class GXUInt16 extends Number implements Comparable<GXUInt16> {
         value = val;
     }
 
+    /**
+     * Converts the supplied value.
+     * @param i Integer to represent as an unsigned 16-bit value.
+     * @return Corresponding value.
+     */
     public static GXUInt16 valueOf(int i) {
         return new GXUInt16(i);
     }
@@ -106,6 +117,12 @@ public class GXUInt16 extends Number implements Comparable<GXUInt16> {
         return compare(this.value, o.value);
     }
 
+    /**
+     * Compares two values.
+     * @param x First value.
+     * @param y Second value.
+     * @return A negative number, zero or a positive number according to the ordering.
+     */
     public static int compare(int x, int y) {
         return (x < y) ? -1 : ((x == y) ? 0 : 1);
     }

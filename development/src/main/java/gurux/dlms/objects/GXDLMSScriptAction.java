@@ -44,6 +44,9 @@ import gurux.dlms.enums.ObjectType;
 import gurux.dlms.internal.GXCommon;
 import gurux.dlms.objects.enums.ScriptActionType;
 
+/**
+ * Describes the target and parameter of a COSEM script action.
+ */
 public class GXDLMSScriptAction {
 
     /**
@@ -68,6 +71,7 @@ public class GXDLMSScriptAction {
     }
 
     /**
+     * Returns the target.
      * @return Executed object.
      */
     public final GXDLMSObject getTarget() {
@@ -75,6 +79,7 @@ public class GXDLMSScriptAction {
     }
 
     /**
+     * Sets the target.
      * @param value
      *            Executed object.
      */
@@ -83,6 +88,7 @@ public class GXDLMSScriptAction {
     }
 
     /**
+     * Returns the type.
      * @return Defines which action to be applied to the referenced object.
      */
     public final ScriptActionType getType() {
@@ -90,6 +96,7 @@ public class GXDLMSScriptAction {
     }
 
     /**
+     * Sets the type.
      * @param value
      *            Defines which action to be applied to the referenced object.
      */
@@ -132,6 +139,7 @@ public class GXDLMSScriptAction {
     }
 
     /**
+     * Returns the index.
      * @return Defines which attribute of the selected object is affected; or
      *         which specific method is to be executed.
      */
@@ -140,6 +148,7 @@ public class GXDLMSScriptAction {
     }
 
     /**
+     * Sets the index.
      * @param value
      *            Defines which attribute of the selected object is affected; or
      *            which specific method is to be executed.
@@ -149,6 +158,7 @@ public class GXDLMSScriptAction {
     }
 
     /**
+     * Returns the parameter.
      * @return Parameter is service specific.
      */
     public final Object getParameter() {
@@ -156,6 +166,7 @@ public class GXDLMSScriptAction {
     }
 
     /**
+     * Sets the parameter.
      * @param value
      *            Parameter is service specific.
      * @param dataType
@@ -168,6 +179,7 @@ public class GXDLMSScriptAction {
     }
 
     /**
+     * Returns the parameter type.
      * @return Return parameter type.
      */
     public final DataType getParameterType() {

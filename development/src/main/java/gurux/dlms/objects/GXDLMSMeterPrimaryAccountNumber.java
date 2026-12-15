@@ -36,7 +36,16 @@ package gurux.dlms.objects;
 
 import java.math.BigInteger;
 
+/**
+ * Holds the issuer, decoder reference and check digit of a meter account number
+ */
 public class GXDLMSMeterPrimaryAccountNumber {
+    /**
+     * Creates a {@code GXDLMSMeterPrimaryAccountNumber} with default values.
+     */
+    public GXDLMSMeterPrimaryAccountNumber() {
+    }
+
     /**
      * The isuer identification number.
      */
@@ -54,6 +63,7 @@ public class GXDLMSMeterPrimaryAccountNumber {
 
     /**
      * The isuer identification number.
+     * @return Issuer ID.
      */
     public final BigInteger getIssuerId() {
         return issuerId;
@@ -61,6 +71,7 @@ public class GXDLMSMeterPrimaryAccountNumber {
 
     /**
      * The isuer identification number.
+     * @param value New issuer ID.
      */
     public final void setIssuerId(final BigInteger value) {
         issuerId = value;
@@ -68,6 +79,7 @@ public class GXDLMSMeterPrimaryAccountNumber {
 
     /**
      * Decoder reference number.
+     * @return Decoder reference number.
      */
     public final BigInteger getDecoderReferenceNumber() {
         return decoderReferenceNumber;
@@ -75,6 +87,7 @@ public class GXDLMSMeterPrimaryAccountNumber {
 
     /**
      * Decoder reference number.
+     * @param value New decoder reference number.
      */
     public final void setDecoderReferenceNumber(final BigInteger value) {
         decoderReferenceNumber = value;
@@ -82,6 +95,7 @@ public class GXDLMSMeterPrimaryAccountNumber {
 
     /**
      * Pan check digit.
+     * @return PAN check digit.
      */
     public final short getPanCheckDigit() {
         return panCheckDigit;
@@ -89,6 +103,7 @@ public class GXDLMSMeterPrimaryAccountNumber {
 
     /**
      * Pan check digit.
+     * @param value New PAN check digit.
      */
     public final void setPanCheckDigit(final short value) {
         panCheckDigit = value;

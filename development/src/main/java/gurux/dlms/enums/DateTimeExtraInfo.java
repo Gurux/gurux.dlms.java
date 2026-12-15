@@ -37,17 +37,29 @@ package gurux.dlms.enums;
 import java.util.HashSet;
 import java.util.Set;
 
-/*
+/**
  *  Date time extra info.
  */
 public enum DateTimeExtraInfo {
     // Daylight savings begin.
+    /**
+     * Dst begin.
+     */
     DST_BEGIN(0x1),
     // Daylight savings end.
+    /**
+     * Dst end.
+     */
     DST_END(0x2),
     // Last day of month.
+    /**
+     * Last day.
+     */
     LAST_DAY(0x4),
     // 2nd last day of month
+    /**
+     * Last day2.
+     */
     LAST_DAY2(0x8);
 
     private int value;
@@ -59,8 +71,9 @@ public enum DateTimeExtraInfo {
         value = forValue;
     }
 
-    /*
-     * Get integer value for enumerator.
+    /**
+     * Returns the numeric code.
+     * @return Encoded value.
      */
     public int getValue() {
         return value;

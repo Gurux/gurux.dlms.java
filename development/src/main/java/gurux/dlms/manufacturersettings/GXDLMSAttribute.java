@@ -36,6 +36,9 @@ package gurux.dlms.manufacturersettings;
 
 import gurux.dlms.enums.DataType;
 
+/**
+ * Stores metadata for a COSEM attribute
+ */
 public class GXDLMSAttribute extends GXDLMSAttributeSettings {
     /**
      * Constructor.

@@ -34,6 +34,9 @@
 
 package gurux.dlms.objects;
 
+/**
+ * Pairs the actions for upward and downward threshold crossings
+ */
 public class GXDLMSActionSet {
     private GXDLMSActionItem actionUp;
     private GXDLMSActionItem actionDown;
@@ -46,18 +49,34 @@ public class GXDLMSActionSet {
         setActionDown(new GXDLMSActionItem());
     }
 
+    /**
+     * Returns the action up.
+     * @return Action up.
+     */
     public final GXDLMSActionItem getActionUp() {
         return actionUp;
     }
 
+    /**
+     * Sets the action up.
+     * @param value New action up.
+     */
     public final void setActionUp(final GXDLMSActionItem value) {
         actionUp = value;
     }
 
+    /**
+     * Returns the action down.
+     * @return Action down.
+     */
     public final GXDLMSActionItem getActionDown() {
         return actionDown;
     }
 
+    /**
+     * Sets the action down.
+     * @param value New action down.
+     */
     public final void setActionDown(final GXDLMSActionItem value) {
         actionDown = value;
     }

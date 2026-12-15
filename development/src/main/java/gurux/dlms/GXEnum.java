@@ -35,10 +35,13 @@
 package gurux.dlms;
 
 /**
- * 
+ * Represents a DLMS enumeration as a numeric value.
  */
 public class GXEnum extends Number implements Comparable<GXEnum> {
     private static final long serialVersionUID = 1L;
+    /**
+     * Value.
+     */
     private int value;
 
     /**
@@ -87,6 +90,12 @@ public class GXEnum extends Number implements Comparable<GXEnum> {
         return compare(this.value, o.value);
     }
 
+    /**
+     * Compares two values.
+     * @param x First value.
+     * @param y Second value.
+     * @return A negative number, zero or a positive number according to the ordering.
+     */
     public static int compare(int x, int y) {
         return (x < y) ? -1 : ((x == y) ? 0 : 1);
     }

@@ -36,6 +36,9 @@ package gurux.dlms.objects;
 
 import gurux.dlms.GXDateTime;
 
+/**
+ * Selects a week profile from the start of a season
+ */
 public class GXDLMSSeasonProfile {
     private byte[] name;
     private GXDateTime start;
@@ -83,6 +86,7 @@ public class GXDLMSSeasonProfile {
     }
 
     /**
+     * Returns the name.
      * @return Name of season profile.
      */
     public final byte[] getName() {
@@ -90,6 +94,7 @@ public class GXDLMSSeasonProfile {
     }
 
     /**
+     * Sets the name.
      * @param value
      *            Name of season profile.
      */
@@ -102,6 +107,7 @@ public class GXDLMSSeasonProfile {
     }
 
     /**
+     * Sets the name.
      * @param value
      *            Name of season profile.
      */
@@ -110,6 +116,7 @@ public class GXDLMSSeasonProfile {
     }
 
     /**
+     * Returns the start.
      * @return Season Profile start time.
      */
     public final GXDateTime getStart() {
@@ -117,6 +124,7 @@ public class GXDLMSSeasonProfile {
     }
 
     /**
+     * Sets the start.
      * @param value
      *            Season Profile start time.
      */
@@ -125,6 +133,7 @@ public class GXDLMSSeasonProfile {
     }
 
     /**
+     * Sets the week name.
      * @param value
      *            Week name of season profile.
      */
@@ -137,6 +146,7 @@ public class GXDLMSSeasonProfile {
     }
 
     /**
+     * Returns the week name.
      * @return Week name of season profile.
      */
     public final byte[] getWeekName() {
@@ -144,6 +154,7 @@ public class GXDLMSSeasonProfile {
     }
 
     /**
+     * Sets the week name.
      * @param value
      *            Week name of season profile.
      */

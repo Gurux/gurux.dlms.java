@@ -103,26 +103,50 @@ public class GXDLMSModemConfiguration extends GXDLMSObject implements IGXDLMSBas
         modemProfile = defultProfiles();
     }
 
+    /**
+     * Returns the communication speed.
+     * @return Communication speed.
+     */
     public final BaudRate getCommunicationSpeed() {
         return communicationSpeed;
     }
 
+    /**
+     * Sets the communication speed.
+     * @param value New communication speed.
+     */
     public final void setCommunicationSpeed(final BaudRate value) {
         communicationSpeed = value;
     }
 
+    /**
+     * Returns the initialisation strings.
+     * @return Initialisation strings.
+     */
     public final GXDLMSModemInitialisation[] getInitialisationStrings() {
         return initialisationStrings;
     }
 
+    /**
+     * Sets the initialisation strings.
+     * @param value New initialisation strings.
+     */
     public final void setInitialisationStrings(final GXDLMSModemInitialisation[] value) {
         initialisationStrings = value;
     }
 
+    /**
+     * Returns the modem profile.
+     * @return Modem profile.
+     */
     public final String[] getModemProfile() {
         return modemProfile;
     }
 
+    /**
+     * Sets the modem profile.
+     * @param value New modem profile.
+     */
     public final void setModemProfile(final String[] value) {
         modemProfile = value;
     }

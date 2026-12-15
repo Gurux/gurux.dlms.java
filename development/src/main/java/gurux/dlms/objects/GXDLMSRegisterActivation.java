@@ -97,6 +97,7 @@ public class GXDLMSRegisterActivation extends GXDLMSObject implements IGXDLMSBas
     }
 
     /**
+     * Returns the register assignment.
      * @return Register assignment list.
      */
     public final List<GXDLMSObjectDefinition> getRegisterAssignment() {
@@ -104,6 +105,7 @@ public class GXDLMSRegisterActivation extends GXDLMSObject implements IGXDLMSBas
     }
 
     /**
+     * Returns the mask list.
      * @return Mask list.
      */
     public final List<Entry<byte[], byte[]>> getMaskList() {
@@ -111,6 +113,7 @@ public class GXDLMSRegisterActivation extends GXDLMSObject implements IGXDLMSBas
     }
 
     /**
+     * Returns the active mask.
      * @return Active mask.
      */
     public final byte[] getActiveMask() {
@@ -118,6 +121,7 @@ public class GXDLMSRegisterActivation extends GXDLMSObject implements IGXDLMSBas
     }
 
     /**
+     * Sets the active mask.
      * @param value
      *            Active mask.
      */

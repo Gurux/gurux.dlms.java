@@ -41,6 +41,9 @@ import gurux.dlms.enums.Authentication;
 import gurux.dlms.enums.InterfaceType;
 import gurux.dlms.enums.Security;
 
+/**
+ * Stores manufacturer-specific communication settings and OBIS definitions
+ */
 public class GXManufacturer {
     private InactivityMode inactivityMode = InactivityMode.KEEPALIVE;
     private boolean useIEC47;
@@ -87,6 +90,7 @@ public class GXManufacturer {
     }
 
     /**
+     * Sets the identification.
      * @param value
      *            Manufacturer Identification.
      */
@@ -95,6 +99,7 @@ public class GXManufacturer {
     }
 
     /**
+     * Returns the name.
      * @return Real name of the manufacturer.
      */
     public final String getName() {
@@ -102,6 +107,7 @@ public class GXManufacturer {
     }
 
     /**
+     * Sets the name.
      * @param value
      *            Real name of the manufacturer.
      */
@@ -110,6 +116,7 @@ public class GXManufacturer {
     }
 
     /**
+     * Returns whether to use logical name referencing.
      * @return Is Logical name referencing used.
      */
     public final boolean getUseLogicalNameReferencing() {
@@ -117,6 +124,7 @@ public class GXManufacturer {
     }
 
     /**
+     * Sets whether to use logical name referencing.
      * @param value
      *            Is Logical name referencing used.
      */
@@ -125,6 +133,7 @@ public class GXManufacturer {
     }
 
     /**
+     * Returns the inactivity mode.
      * @return Is Keep alive message used.
      */
     public final InactivityMode getInactivityMode() {
@@ -132,6 +141,7 @@ public class GXManufacturer {
     }
 
     /**
+     * Sets the inactivity mode.
      * @param value
      *            Is Keep alive message used.
      */
@@ -140,6 +150,7 @@ public class GXManufacturer {
     }
 
     /**
+     * Returns the force inactivity.
      * @return Is Keep alive message forced for network connection as well.
      */
     public final boolean getForceInactivity() {
@@ -147,6 +158,7 @@ public class GXManufacturer {
     }
 
     /**
+     * Sets the force inactivity.
      * @param value
      *            Is Keep alive message forced for network connection as well.
      */
@@ -155,6 +167,7 @@ public class GXManufacturer {
     }
 
     /**
+     * Returns the OBIS codes.
      * @return Collection of custom OBIS codes.
      */
     public final GXObisCodeCollection getObisCodes() {
@@ -162,6 +175,7 @@ public class GXManufacturer {
     }
 
     /**
+     * Returns whether to use IEC 47.
      * @return Is IEC 62056-47 supported.
      */
     public final boolean getUseIEC47() {
@@ -169,6 +183,7 @@ public class GXManufacturer {
     }
 
     /**
+     * Specifies whether to use IEC 47.
      * @param value
      *            Is IEC 62056-47 supported.
      */
@@ -177,6 +192,7 @@ public class GXManufacturer {
     }
 
     /**
+     * Returns the start protocol.
      * @return Start protocol.
      */
     public final StartProtocolType getStartProtocol() {
@@ -184,6 +200,7 @@ public class GXManufacturer {
     }
 
     /**
+     * Sets the start protocol.
      * @param value
      *            Start protocol.
      */
@@ -192,6 +209,7 @@ public class GXManufacturer {
     }
 
     /**
+     * Returns the keep alive interval.
      * @return Keep Alive interval.
      */
     public final int getKeepAliveInterval() {
@@ -199,6 +217,7 @@ public class GXManufacturer {
     }
 
     /**
+     * Sets the keep alive interval.
      * @param value
      *            Keep Alive interval.
      */
@@ -207,6 +226,7 @@ public class GXManufacturer {
     }
 
     /**
+     * Returns the settings.
      * @return Initialize settings.
      */
     public final java.util.ArrayList<GXAuthentication> getSettings() {
@@ -214,6 +234,7 @@ public class GXManufacturer {
     }
 
     /**
+     * Sets the settings.
      * @param value
      *            Initialize settings.
      */
@@ -222,12 +243,18 @@ public class GXManufacturer {
     }
 
     /**
+     * Returns the server settings.
      * @return Server settings
      */
     public final java.util.ArrayList<GXServerAddress> getServerSettings() {
         return serverSettings;
     }
 
+    /**
+     * Returns the server.
+     * @param type Type identifier.
+     * @return Server.
+     */
     public final GXServerAddress getServer(final HDLCAddressType type) {
         for (GXServerAddress it : this.getServerSettings()) {
             if (it.getHDLCAddress() == type) {
@@ -254,6 +281,7 @@ public class GXManufacturer {
     }
 
     /**
+     * Returns the web address.
      * @return Web address where is more information.
      */
     public String getWebAddress() {
@@ -261,6 +289,7 @@ public class GXManufacturer {
     }
 
     /**
+     * Sets the web address.
      * @param value
      *            Web address where is more information.
      */
@@ -269,6 +298,7 @@ public class GXManufacturer {
     }
 
     /**
+     * Returns the info.
      * @return Additional info.
      */
     public String getInfo() {
@@ -276,6 +306,7 @@ public class GXManufacturer {
     }
 
     /**
+     * Sets the info.
      * @param value
      *            Additional info.
      */
@@ -284,6 +315,7 @@ public class GXManufacturer {
     }
 
     /**
+     * Returns the security.
      * @return Used GMAC Security type.
      */
     public Security getSecurity() {
@@ -291,6 +323,7 @@ public class GXManufacturer {
     }
 
     /**
+     * Sets the security.
      * @param value
      *            Used GMAC Security type.
      */
@@ -299,6 +332,7 @@ public class GXManufacturer {
     }
 
     /**
+     * Returns the system title.
      * @return System Title.
      */
     public byte[] getSystemTitle() {
@@ -306,6 +340,7 @@ public class GXManufacturer {
     }
 
     /**
+     * Sets the system title.
      * @param value
      *            System Title.
      */
@@ -314,6 +349,7 @@ public class GXManufacturer {
     }
 
     /**
+     * Returns the server system title.
      * @return Server System Title.
      */
     public byte[] getServerSystemTitle() {
@@ -321,6 +357,7 @@ public class GXManufacturer {
     }
 
     /**
+     * Sets the server system title.
      * @param value
      *            Server System Title.
      */
@@ -329,6 +366,7 @@ public class GXManufacturer {
     }
 
     /**
+     * Returns the block cipher key.
      * @return GMAC block cipher key.
      */
     public byte[] getBlockCipherKey() {
@@ -336,6 +374,7 @@ public class GXManufacturer {
     }
 
     /**
+     * Sets the block cipher key.
      * @param value
      *            GMAC block cipher key.
      */
@@ -344,6 +383,7 @@ public class GXManufacturer {
     }
 
     /**
+     * Returns the authentication key.
      * @return GMAC authentication key.
      */
     public byte[] getAuthenticationKey() {
@@ -351,6 +391,7 @@ public class GXManufacturer {
     }
 
     /**
+     * Sets the authentication key.
      * @param value
      *            GMAC authentication key.
      */
@@ -359,6 +400,7 @@ public class GXManufacturer {
     }
 
     /**
+     * Returns the supporterd interfaces.
      * @return Supported interface types.
      */
     public List<InterfaceType> getSupporterdInterfaces() {

@@ -34,7 +34,16 @@
 
 package gurux.dlms.objects;
 
+/**
+ * Represents MAC multicast entry data.
+ */
 public class GXMacMulticastEntry {
+    /**
+     * Creates a {@code GXMacMulticastEntry} with default values.
+     */
+    public GXMacMulticastEntry() {
+    }
+
     /**
      * LCID of multicast group
      */
@@ -45,6 +54,7 @@ public class GXMacMulticastEntry {
     private short members;
 
     /**
+     * Returns the ID.
      * @return LCID of multicast group
      */
     public final byte getId() {
@@ -52,6 +62,7 @@ public class GXMacMulticastEntry {
     }
 
     /**
+     * Sets the ID.
      * @param value
      *            LCID of multicast group
      */
@@ -60,6 +71,7 @@ public class GXMacMulticastEntry {
     }
 
     /**
+     * Returns the members.
      * @return Number of child nodes.
      */
     public final short getMembers() {
@@ -67,6 +79,7 @@ public class GXMacMulticastEntry {
     }
 
     /**
+     * Sets the members.
      * @param value
      *            Number of child nodes.
      */

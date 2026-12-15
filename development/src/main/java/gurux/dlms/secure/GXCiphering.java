@@ -151,6 +151,19 @@ public class GXCiphering implements GXICipher {
         signing = Signing.NONE;
     }
 
+    /**
+     * Decrypts the protected message.
+     * @param c Cipher settings.
+     * @param p AES-GCM parameters.
+     * @param data Input data.
+     * @return Decrypted message.
+     * @throws InvalidKeyException if the key is invalid for the selected algorithm.
+     * @throws NoSuchAlgorithmException if the requested algorithm is unavailable.
+     * @throws NoSuchPaddingException if the requested padding scheme is unavailable.
+     * @throws InvalidAlgorithmParameterException if the algorithm parameters are invalid.
+     * @throws IllegalBlockSizeException if the input length is invalid for the block cipher.
+     * @throws BadPaddingException if the decrypted data has invalid padding.
+     */
     public static byte[] decrypt(final GXICipher c, final AesGcmParameter p,
             final GXByteBuffer data)
             throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,
@@ -279,6 +292,7 @@ public class GXCiphering implements GXICipher {
     }
 
     /**
+     * Sets the recipient system title.
      * @param value
      *            Recipient system title.
      */

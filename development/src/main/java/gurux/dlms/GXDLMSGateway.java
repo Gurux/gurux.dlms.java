@@ -56,6 +56,7 @@ public class GXDLMSGateway {
     }
 
     /**
+     * Returns the network ID.
      * @return Gateway network ID.
      */
     public final short getNetworkId() {
@@ -63,6 +64,7 @@ public class GXDLMSGateway {
     }
 
     /**
+     * Sets the network ID.
      * @param value
      *            Gateway network ID.
      */
@@ -71,6 +73,7 @@ public class GXDLMSGateway {
     }
 
     /**
+     * Returns the physical device address.
      * @return Physical device address.
      */
     public final byte[] getPhysicalDeviceAddress() {
@@ -78,6 +81,7 @@ public class GXDLMSGateway {
     }
 
     /**
+     * Sets the physical device address.
      * @param value
      *            Physical device address.
      */

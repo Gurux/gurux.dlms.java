@@ -116,6 +116,7 @@ public class GXDLMSSFSKMacCounters extends GXDLMSObject implements IGXDLMSBase {
 	}
 
 	/**
+	 * Returns the synchronization register.
 	 * @return List of synchronization registers.
 	 */
 	public final java.util.ArrayList<java.util.Map.Entry<Integer, Long>> getSynchronizationRegister() {
@@ -123,53 +124,95 @@ public class GXDLMSSFSKMacCounters extends GXDLMSObject implements IGXDLMSBase {
 	}
 
 	/**
+	 * Sets the synchronization register.
 	 * @param value List of synchronization registers.
 	 */
 	public final void setSynchronizationRegister(final java.util.ArrayList<java.util.Map.Entry<Integer, Long>> value) {
 		synchronizationRegister = value;
 	}
 
+	/**
+	 * Returns the physical layer desynchronization.
+	 * @return Physical layer desynchronization.
+	 */
 	public final long getPhysicalLayerDesynchronization() {
 		return physicalLayerDesynchronization;
 	}
 
+	/**
+	 * Sets the physical layer desynchronization.
+	 * @param value New physical layer desynchronization.
+	 */
 	public final void setPhysicalLayerDesynchronization(long value) {
 		physicalLayerDesynchronization = value;
 	}
 
+	/**
+	 * Returns the time out not addressed desynchronization.
+	 * @return Time out not addressed desynchronization.
+	 */
 	public final long getTimeOutNotAddressedDesynchronization() {
 		return timeOutNotAddressedDesynchronization;
 	}
 
+	/**
+	 * Sets the time out not addressed desynchronization.
+	 * @param value New time out not addressed desynchronization.
+	 */
 	public final void setTimeOutNotAddressedDesynchronization(long value) {
 		timeOutNotAddressedDesynchronization = value;
 	}
 
+	/**
+	 * Returns the time out frame not ok desynchronization.
+	 * @return Time out frame not ok desynchronization.
+	 */
 	public final long getTimeOutFrameNotOkDesynchronization() {
 		return timeOutFrameNotOkDesynchronization;
 	}
 
+	/**
+	 * Sets the time out frame not ok desynchronization.
+	 * @param value New time out frame not ok desynchronization.
+	 */
 	public final void setTimeOutFrameNotOkDesynchronization(long value) {
 		timeOutFrameNotOkDesynchronization = value;
 	}
 
+	/**
+	 * Returns the write request desynchronization.
+	 * @return Write request desynchronization.
+	 */
 	public final long getWriteRequestDesynchronization() {
 		return writeRequestDesynchronization;
 	}
 
+	/**
+	 * Sets the write request desynchronization.
+	 * @param value New write request desynchronization.
+	 */
 	public final void setWriteRequestDesynchronization(long value) {
 		writeRequestDesynchronization = value;
 	}
 
+	/**
+	 * Returns the wrong initiator desynchronization.
+	 * @return Wrong initiator desynchronization.
+	 */
 	public final long getWrongInitiatorDesynchronization() {
 		return wrongInitiatorDesynchronization;
 	}
 
+	/**
+	 * Sets the wrong initiator desynchronization.
+	 * @param value New wrong initiator desynchronization.
+	 */
 	public final void setWrongInitiatorDesynchronization(long value) {
 		wrongInitiatorDesynchronization = value;
 	}
 
 	/**
+	 * Returns the broadcast frames counter.
 	 * @return List of broadcast frames counter.
 	 */
 	public final java.util.ArrayList<java.util.Map.Entry<Integer, Long>> getBroadcastFramesCounter() {
@@ -177,6 +220,7 @@ public class GXDLMSSFSKMacCounters extends GXDLMSObject implements IGXDLMSBase {
 	}
 
 	/**
+	 * Sets the broadcast frames counter.
 	 * @param value List of broadcast frames counter.
 	 */
 	public final void setBroadcastFramesCounter(java.util.ArrayList<java.util.Map.Entry<Integer, Long>> value) {
@@ -184,6 +228,7 @@ public class GXDLMSSFSKMacCounters extends GXDLMSObject implements IGXDLMSBase {
 	}
 
 	/**
+	 * Returns the repetitions counter.
 	 * @return Repetitions counter.
 	 */
 	public final long getRepetitionsCounter() {
@@ -191,6 +236,7 @@ public class GXDLMSSFSKMacCounters extends GXDLMSObject implements IGXDLMSBase {
 	}
 
 	/**
+	 * Sets the repetitions counter.
 	 * @param value Repetitions counter.
 	 */
 	public final void setRepetitionsCounter(long value) {
@@ -198,6 +244,7 @@ public class GXDLMSSFSKMacCounters extends GXDLMSObject implements IGXDLMSBase {
 	}
 
 	/**
+	 * Returns the transmissions counter.
 	 * @return Transmissions counter.
 	 */
 	public final long getTransmissionsCounter() {
@@ -205,6 +252,7 @@ public class GXDLMSSFSKMacCounters extends GXDLMSObject implements IGXDLMSBase {
 	}
 
 	/**
+	 * Sets the transmissions counter.
 	 * @param value Transmissions counter.
 	 */
 	public final void setTransmissionsCounter(long value) {
@@ -212,6 +260,7 @@ public class GXDLMSSFSKMacCounters extends GXDLMSObject implements IGXDLMSBase {
 	}
 
 	/**
+	 * Returns the CRC ok frames counter.
 	 * @return CRC OK frames counter.
 	 */
 	public final long getCrcOkFramesCounter() {
@@ -219,6 +268,7 @@ public class GXDLMSSFSKMacCounters extends GXDLMSObject implements IGXDLMSBase {
 	}
 
 	/**
+	 * Sets the CRC ok frames counter.
 	 * @param value CRC OK frames counter.
 	 */
 	public final void setCrcOkFramesCounter(long value) {
@@ -226,6 +276,7 @@ public class GXDLMSSFSKMacCounters extends GXDLMSObject implements IGXDLMSBase {
 	}
 
 	/**
+	 * Returns the CRC n ok frames counter.
 	 * @return CRC NOK frames counter.
 	 */
 	public final long getCrcNOkFramesCounter() {
@@ -233,6 +284,7 @@ public class GXDLMSSFSKMacCounters extends GXDLMSObject implements IGXDLMSBase {
 	}
 
 	/**
+	 * Sets the CRC n ok frames counter.
 	 * @param value CRC NOK frames counter.
 	 */
 	public final void setCrcNOkFramesCounter(long value) {

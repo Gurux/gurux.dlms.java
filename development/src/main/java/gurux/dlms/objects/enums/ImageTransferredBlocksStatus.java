@@ -40,5 +40,10 @@ package gurux.dlms.objects.enums;
  * in the bit-string provides information about one individual ImageBlock:
  */
 public enum ImageTransferredBlocksStatus {
-    NOT_TRANSFERRED, TRANSFERRED
+    /**
+     * Not transferred.
+     */
+    NOT_TRANSFERRED,
+    /** Transferred. */
+    TRANSFERRED
 }

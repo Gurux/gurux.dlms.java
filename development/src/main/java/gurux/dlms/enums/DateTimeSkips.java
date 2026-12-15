@@ -37,7 +37,7 @@ package gurux.dlms.enums;
 import java.util.HashSet;
 import java.util.Set;
 
-/*
+/**
  * DataType enumerates skipped fields from date time.
  */
 public enum DateTimeSkips {
@@ -100,8 +100,9 @@ public enum DateTimeSkips {
         value = forValue;
     }
 
-    /*
-     * Get integer value for enumerator.
+    /**
+     * Returns the numeric code.
+     * @return Encoded value.
      */
     public int getValue() {
         return value;

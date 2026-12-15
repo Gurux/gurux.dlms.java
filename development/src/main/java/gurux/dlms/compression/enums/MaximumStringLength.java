@@ -41,6 +41,7 @@ public enum MaximumStringLength {
     }
 
     /**
+     * Returns the numeric code.
      * @return Get integer value for enumeration.
      */
     public int getValue() {

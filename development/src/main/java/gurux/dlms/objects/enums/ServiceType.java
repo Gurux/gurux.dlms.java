@@ -105,10 +105,19 @@ public enum ServiceType {
         getMappings().put(value, this);
     }
 
+    /**
+     * Returns the numeric code.
+     * @return Encoded value.
+     */
     public int getValue() {
         return intValue;
     }
 
+    /**
+     * Looks up the service type constant by its encoded value.
+     * @param value Encoded value to look up.
+     * @return Matching service type constant.
+     */
     public static ServiceType forValue(final int value) {
         ServiceType ret = getMappings().get(value);
         if (ret == null) {

@@ -103,42 +103,82 @@ public class GXDLMSAutoConnect extends GXDLMSObject implements IGXDLMSBase {
         setVersion(2);
     }
 
+    /**
+     * Returns the mode.
+     * @return Mode.
+     */
     public final AutoConnectMode getMode() {
         return mode;
     }
 
+    /**
+     * Sets the mode.
+     * @param value New mode.
+     */
     public final void setMode(final AutoConnectMode value) {
         mode = value;
     }
 
+    /**
+     * Returns the repetitions.
+     * @return Repetitions.
+     */
     public final int getRepetitions() {
         return repetitions;
     }
 
+    /**
+     * Sets the repetitions.
+     * @param value New repetitions.
+     */
     public final void setRepetitions(final int value) {
         repetitions = value;
     }
 
+    /**
+     * Returns the repetition delay.
+     * @return Repetition delay.
+     */
     public final int getRepetitionDelay() {
         return repetitionDelay;
     }
 
+    /**
+     * Sets the repetition delay.
+     * @param value New repetition delay.
+     */
     public final void setRepetitionDelay(final int value) {
         repetitionDelay = value;
     }
 
+    /**
+     * Returns the calling window.
+     * @return Calling window.
+     */
     public final List<Entry<GXDateTime, GXDateTime>> getCallingWindow() {
         return callingWindow;
     }
 
+    /**
+     * Sets the calling window.
+     * @param value New calling window.
+     */
     public final void setCallingWindow(final List<Entry<GXDateTime, GXDateTime>> value) {
         callingWindow = value;
     }
 
+    /**
+     * Returns the destinations.
+     * @return Destinations.
+     */
     public final String[] getDestinations() {
         return destinations;
     }
 
+    /**
+     * Sets the destinations.
+     * @param value New destinations.
+     */
     public final void setDestinations(final String[] value) {
         destinations = value;
     }
@@ -161,7 +201,7 @@ public class GXDLMSAutoConnect extends GXDLMSObject implements IGXDLMSBase {
      *             Bad padding exception.
      * @throws IllegalBlockSizeException
      *             Illegal block size exception.
-     * @throws SignatureException
+     * @throws SignatureException if the message signature cannot be generated or verified.
      */
     public final byte[][] connect(final GXDLMSClient client) throws InvalidKeyException,
             NoSuchAlgorithmException, NoSuchPaddingException, InvalidAlgorithmParameterException,

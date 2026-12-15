@@ -34,7 +34,16 @@
 
 package gurux.dlms.asn;
 
+/**
+ * Represents ASN.1 sequence data.
+ */
 public class GXAsn1Sequence extends java.util.ArrayList<Object> {
+    /**
+     * Creates an empty ASN.1 sequence.
+     */
+    public GXAsn1Sequence() {
+    }
+
     /**
      * 
      */

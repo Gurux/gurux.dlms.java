@@ -80,6 +80,7 @@ public class GXxDLMSContextType {
     }
 
     /**
+     * Returns the conformance.
      * @return Conformance
      */
     public final Set<Conformance> getConformance() {
@@ -87,6 +88,7 @@ public class GXxDLMSContextType {
     }
 
     /**
+     * Sets the conformance.
      * @param value
      *            Conformance
      */
@@ -94,42 +96,82 @@ public class GXxDLMSContextType {
         conformance = value;
     }
 
+    /**
+     * Returns the max receive PDU size.
+     * @return Max receive PDU size.
+     */
     public final int getMaxReceivePduSize() {
         return maxReceivePduSize;
     }
 
+    /**
+     * Sets the max receive PDU size.
+     * @param value New max receive PDU size.
+     */
     public final void setMaxReceivePduSize(final int value) {
         maxReceivePduSize = value;
     }
 
+    /**
+     * Returns the max send PDU size.
+     * @return Max send PDU size.
+     */
     public final int getMaxSendPduSize() {
         return maxSendPduSize;
     }
 
+    /**
+     * Sets the max send PDU size.
+     * @param value New max send PDU size.
+     */
     public final void setMaxSendPduSize(final int value) {
         maxSendPduSize = value;
     }
 
+    /**
+     * Returns the DLMS version number.
+     * @return DLMS version number.
+     */
     public final int getDlmsVersionNumber() {
         return dlmsVersionNumber;
     }
 
+    /**
+     * Sets the DLMS version number.
+     * @param value New DLMS version number.
+     */
     public final void setDlmsVersionNumber(final int value) {
         dlmsVersionNumber = value;
     }
 
+    /**
+     * Returns the quality of service.
+     * @return Quality of service.
+     */
     public final int getQualityOfService() {
         return qualityOfService;
     }
 
+    /**
+     * Sets the quality of service.
+     * @param value New quality of service.
+     */
     public final void setQualityOfService(final int value) {
         qualityOfService = value;
     }
 
+    /**
+     * Returns the ciphering info.
+     * @return Ciphering info.
+     */
     public final byte[] getCypheringInfo() {
         return cypheringInfo;
     }
 
+    /**
+     * Sets the ciphering info.
+     * @param value New ciphering info.
+     */
     public final void setCypheringInfo(final byte[] value) {
         cypheringInfo = value;
     }

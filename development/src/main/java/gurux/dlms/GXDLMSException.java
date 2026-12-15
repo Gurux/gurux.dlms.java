@@ -47,15 +47,32 @@ public class GXDLMSException extends RuntimeException {
 	 * Serial version UID.
 	 */
 	private static final long serialVersionUID = 1L;
+	/**
+	 * Result.
+	 */
 	private AssociationResult result = AssociationResult.ACCEPTED;
+	/**
+	 * Diagnostic.
+	 */
 	private int diagnostic = 0;
+	/**
+	 * Error code.
+	 */
 	private int errorCode;
 
+	/**
+	 * Creates a new instance from the supplied exception parameters.
+	 * @param errCode Err code.
+	 */
 	public GXDLMSException(final int errCode) {
 		super(GXDLMS.getDescription(errCode));
 		setErrorCode(errCode);
 	}
 
+	/**
+	 * Creates a new instance from the supplied exception parameters.
+	 * @param message Message.
+	 */
 	public GXDLMSException(final String message) {
 		super(message);
 	}
@@ -152,6 +169,7 @@ public class GXDLMSException extends RuntimeException {
 	}
 
 	/**
+	 * Returns the error code.
 	 * @return Error code.
 	 */
 	public final int getErrorCode() {
@@ -159,6 +177,7 @@ public class GXDLMSException extends RuntimeException {
 	}
 
 	/**
+	 * Sets the error code.
 	 * @param value Error code.
 	 */
 	public final void setErrorCode(final int value) {
@@ -166,6 +185,7 @@ public class GXDLMSException extends RuntimeException {
 	}
 
 	/**
+	 * Returns the result.
 	 * @return Association Result in AARE message.
 	 */
 	public final AssociationResult getResult() {
@@ -173,6 +193,7 @@ public class GXDLMSException extends RuntimeException {
 	}
 
 	/**
+	 * Returns the diagnostic.
 	 * @return Diagnostic code in AARE message.
 	 */
 	public final int getDiagnostic() {

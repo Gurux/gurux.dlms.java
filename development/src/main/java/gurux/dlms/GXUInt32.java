@@ -36,8 +36,14 @@ package gurux.dlms;
 
 import java.lang.annotation.Native;
 
+/**
+ * Represents an unsigned 32-bit DLMS integer.
+ */
 public class GXUInt32 extends Number implements Comparable<GXUInt32> {
     private static final long serialVersionUID = 1L;
+    /**
+     * Value.
+     */
     private long value;
 
     /**
@@ -99,6 +105,12 @@ public class GXUInt32 extends Number implements Comparable<GXUInt32> {
         return compare(this.value, o.value);
     }
 
+    /**
+     * Compares two values.
+     * @param x First value.
+     * @param y Second value.
+     * @return A negative number, zero or a positive number according to the ordering.
+     */
     public static int compare(long x, long y) {
         return (x < y) ? -1 : ((x == y) ? 0 : 1);
     }

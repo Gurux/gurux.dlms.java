@@ -40,6 +40,12 @@ import java.util.ArrayList;
  * DLMS array list.
  */
 public class GXArray extends ArrayList<Object> implements java.util.List<Object> {
+    /**
+     * Creates an empty array.
+     */
+    public GXArray() {
+    }
+
     private static final long serialVersionUID = 1L;
 
     /**

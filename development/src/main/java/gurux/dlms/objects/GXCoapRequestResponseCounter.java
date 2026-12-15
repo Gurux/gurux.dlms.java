@@ -5,6 +5,12 @@ package gurux.dlms.objects;
  */
 public class GXCoapRequestResponseCounter {
     /**
+     * Creates a {@code GXCoapRequestResponseCounter} with default values.
+     */
+    public GXCoapRequestResponseCounter() {
+    }
+
+    /**
      * CoAP requests received.
      */
     private long rxRequests;
@@ -41,6 +47,7 @@ public class GXCoapRequestResponseCounter {
     private long rxServerError;
 
     /**
+     * Returns the RX requests.
      * @return CoAP requests received.
      */
     public final long getRxRequests() {
@@ -48,6 +55,7 @@ public class GXCoapRequestResponseCounter {
     }
 
     /**
+     * Sets the RX requests.
      * @param value
      *            CoAP requests received.
      */
@@ -56,6 +64,7 @@ public class GXCoapRequestResponseCounter {
     }
 
     /**
+     * Returns the TX requests.
      * @return CoAP requests sent.
      */
     public final long getTxRequests() {
@@ -63,6 +72,7 @@ public class GXCoapRequestResponseCounter {
     }
 
     /**
+     * Sets the TX requests.
      * @param value
      *            CoAP requests sent.
      */
@@ -71,6 +81,7 @@ public class GXCoapRequestResponseCounter {
     }
 
     /**
+     * Returns the RX response.
      * @return CoAP responses received.
      */
     public final long getRxResponse() {
@@ -78,6 +89,7 @@ public class GXCoapRequestResponseCounter {
     }
 
     /**
+     * Sets the RX response.
      * @param value
      *            CoAP responses received.
      */
@@ -86,6 +98,7 @@ public class GXCoapRequestResponseCounter {
     }
 
     /**
+     * Returns the TX response.
      * @return CoAP responses sent.
      */
     public final long getTxResponse() {
@@ -93,6 +106,7 @@ public class GXCoapRequestResponseCounter {
     }
 
     /**
+     * Sets the TX response.
      * @param value
      *            CoAP responses sent.
      */
@@ -101,6 +115,7 @@ public class GXCoapRequestResponseCounter {
     }
 
     /**
+     * Returns the TX client error.
      * @return CoAP client errors sent.
      */
     public final long getTxClientError() {
@@ -108,6 +123,7 @@ public class GXCoapRequestResponseCounter {
     }
 
     /**
+     * Sets the TX client error.
      * @param value
      *            CoAP client errors sent.
      */
@@ -116,6 +132,7 @@ public class GXCoapRequestResponseCounter {
     }
 
     /**
+     * Returns the RX client error.
      * @return CoAP client errors received.
      */
     public final long getRxClientError() {
@@ -123,6 +140,7 @@ public class GXCoapRequestResponseCounter {
     }
 
     /**
+     * Sets the RX client error.
      * @param value
      *            CoAP client errors received.
      */
@@ -131,6 +149,7 @@ public class GXCoapRequestResponseCounter {
     }
 
     /**
+     * Returns the TX server error.
      * @return CoAP server errors sent.
      */
     public final long getTxServerError() {
@@ -138,6 +157,7 @@ public class GXCoapRequestResponseCounter {
     }
 
     /**
+     * Sets the TX server error.
      * @param value
      *            CoAP server errors sent.
      */
@@ -146,6 +166,7 @@ public class GXCoapRequestResponseCounter {
     }
 
     /**
+     * Returns the RX server error.
      * @return CoAP server errors received.
      */
     public final long getRxServerError() {
@@ -153,6 +174,7 @@ public class GXCoapRequestResponseCounter {
     }
 
     /**
+     * Sets the RX server error.
      * @param value
      *            CoAP server errors received.
      */

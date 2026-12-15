@@ -38,6 +38,7 @@ public enum CoAPMethod {
     IPATCH;
 
     /**
+     * Returns the numeric code.
      * @return Enumerated value as integer.
      */
     public int getValue() {

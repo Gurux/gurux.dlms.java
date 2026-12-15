@@ -39,7 +39,16 @@ import java.math.BigInteger;
 import gurux.dlms.objects.enums.CertificateEntity;
 import gurux.dlms.objects.enums.CertificateType;
 
+/**
+ * Describes a certificate by entity, type, serial number, issuer and subject.
+ */
 public class GXDLMSCertificateInfo {
+    /**
+     * Creates a {@code GXDLMSCertificateInfo} with default values.
+     */
+    public GXDLMSCertificateInfo() {
+    }
+
     /**
      * Used certificate entity.
      */
@@ -86,6 +95,7 @@ public class GXDLMSCertificateInfo {
     private byte[] subjectAltNameRaw;
 
     /**
+     * Returns the entity.
      * @return Used certificate entity.
      */
     public final CertificateEntity getEntity() {
@@ -93,6 +103,7 @@ public class GXDLMSCertificateInfo {
     }
 
     /**
+     * Sets the entity.
      * @param value
      *            Used certificate entity.
      */
@@ -101,6 +112,7 @@ public class GXDLMSCertificateInfo {
     }
 
     /**
+     * Returns the type.
      * @return Used certificate type.
      */
     public final CertificateType getType() {
@@ -108,6 +120,7 @@ public class GXDLMSCertificateInfo {
     }
 
     /**
+     * Sets the type.
      * @param value
      *            Used certificate type.
      */
@@ -116,6 +129,7 @@ public class GXDLMSCertificateInfo {
     }
 
     /**
+     * Returns the serial number.
      * @return Certificate serial number.
      */
     public final BigInteger getSerialNumber() {
@@ -123,6 +137,7 @@ public class GXDLMSCertificateInfo {
     }
 
     /**
+     * Sets the serial number.
      * @param value
      *            Certificate serial number.
      */
@@ -131,6 +146,7 @@ public class GXDLMSCertificateInfo {
     }
 
     /**
+     * Returns the issuer.
      * @return Certificate issuer.
      */
     public final String getIssuer() {
@@ -138,6 +154,7 @@ public class GXDLMSCertificateInfo {
     }
 
     /**
+     * Sets the issuer.
      * @param value
      *            Certificate issuer.
      */
@@ -146,6 +163,7 @@ public class GXDLMSCertificateInfo {
     }
 
     /**
+     * Returns the subject.
      * @return Certificate subject.
      */
     public final String getSubject() {
@@ -153,6 +171,7 @@ public class GXDLMSCertificateInfo {
     }
 
     /**
+     * Sets the subject.
      * @param value
      *            Certificate subject.
      */
@@ -161,6 +180,7 @@ public class GXDLMSCertificateInfo {
     }
 
     /**
+     * Returns the subject alt name.
      * @return Certificate subject alt name.
      */
     public final String getSubjectAltName() {
@@ -168,6 +188,7 @@ public class GXDLMSCertificateInfo {
     }
 
     /**
+     * Sets the subject alt name.
      * @param value
      *            Certificate subject alt name.
      */
@@ -176,6 +197,7 @@ public class GXDLMSCertificateInfo {
     }
 
     /**
+     * Returns the encoded issuer name.
      * @return Raw Issuer in ASN1 format.
      */
     public byte[] getIssuerRaw() {
@@ -183,6 +205,7 @@ public class GXDLMSCertificateInfo {
     }
 
     /**
+     * Sets the encoded issuer name.
      * @param value
      *            Raw Issuer in ASN1 format.
      */
@@ -191,6 +214,7 @@ public class GXDLMSCertificateInfo {
     }
 
     /**
+     * Returns the encoded subject name.
      * @return Raw subject in ASN1 format.
      */
     public byte[] getSubjectRaw() {
@@ -198,6 +222,7 @@ public class GXDLMSCertificateInfo {
     }
 
     /**
+     * Sets the encoded subject name.
      * @param value
      *            Raw subject in ASN1 format.
      */
@@ -206,6 +231,7 @@ public class GXDLMSCertificateInfo {
     }
 
     /**
+     * Returns the subject alt name raw.
      * @return Raw subject alt name in ASN1 format.
      */
     public byte[] getSubjectAltNameRaw() {
@@ -213,6 +239,7 @@ public class GXDLMSCertificateInfo {
     }
 
     /**
+     * Sets the subject alt name raw.
      * @param value
      *            Raw subject alt name in ASN1 format.
      */

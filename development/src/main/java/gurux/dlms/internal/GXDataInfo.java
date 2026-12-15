@@ -44,6 +44,12 @@ import gurux.dlms.enums.DataType;
  */
 public class GXDataInfo {
     /**
+     * Creates a {@code GXDataInfo} with default values.
+     */
+    public GXDataInfo() {
+    }
+
+    /**
      * Last array index.
      */
     private int index;
@@ -68,6 +74,7 @@ public class GXDataInfo {
     private GXDLMSTranslatorStructure xml;
 
     /**
+     * Returns the index.
      * @return Last array index.
      */
     public final int getIndex() {
@@ -75,6 +82,7 @@ public class GXDataInfo {
     }
 
     /**
+     * Sets the index.
      * @param value
      *            Last array index.
      */
@@ -83,6 +91,7 @@ public class GXDataInfo {
     }
 
     /**
+     * Returns the count.
      * @return Items count in array.
      */
     public final int getCount() {
@@ -90,6 +99,7 @@ public class GXDataInfo {
     }
 
     /**
+     * Sets the count.
      * @param value
      *            Items count in array.
      */
@@ -98,6 +108,7 @@ public class GXDataInfo {
     }
 
     /**
+     * Returns the type.
      * @return Object data type.
      */
     public final DataType getType() {
@@ -105,6 +116,7 @@ public class GXDataInfo {
     }
 
     /**
+     * Sets the type.
      * @param value
      *            Object data type.
      */
@@ -113,6 +125,7 @@ public class GXDataInfo {
     }
 
     /**
+     * Checks whether the complete flag is set.
      * @return Is data parsed to the end.
      */
     public final boolean isComplete() {
@@ -120,6 +133,7 @@ public class GXDataInfo {
     }
 
     /**
+     * Sets the complete.
      * @param value
      *            Is data parsed to the end.
      */
@@ -127,14 +141,25 @@ public class GXDataInfo {
         complete = value;
     }
 
+    /**
+     * Sets the XML.
+     * @param value New XML.
+     */
     public final void setXml(final GXDLMSTranslatorStructure value) {
         xml = value;
     }
 
+    /**
+     * Returns the XML.
+     * @return XML.
+     */
     public final GXDLMSTranslatorStructure getXml() {
         return xml;
     }
 
+    /**
+     * Resets the decoding state.
+     */
     public final void clear() {
         index = 0;
         count = 0;
@@ -143,6 +168,7 @@ public class GXDataInfo {
     }
 
     /**
+     * Checks whether the append aa flag is set.
      * @return AA Added to compact data in Italy standard.
      */
     public boolean isAppendAA() {
@@ -150,6 +176,7 @@ public class GXDataInfo {
     }
 
     /**
+     * Sets the append aa.
      * @param value
      *            AA Added to compact data in Italy standard.
      */

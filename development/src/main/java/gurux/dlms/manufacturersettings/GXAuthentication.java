@@ -48,6 +48,9 @@ public class GXAuthentication {
     private byte[] password;
     private String name;
 
+    /**
+     * Creates a new instance with the default settings.
+     */
     public GXAuthentication() {
     }
 
@@ -108,6 +111,7 @@ public class GXAuthentication {
     }
 
     /**
+     * Returns the type.
      * @return Authentication type.
      */
     public final Authentication getType() {
@@ -115,6 +119,7 @@ public class GXAuthentication {
     }
 
     /**
+     * Sets the type.
      * @param value
      *            Authentication type.
      */
@@ -123,6 +128,7 @@ public class GXAuthentication {
     }
 
     /**
+     * Returns the client address.
      * @return Client address.
      */
     public final int getClientAddress() {
@@ -130,6 +136,7 @@ public class GXAuthentication {
     }
 
     /**
+     * Sets the client address.
      * @param value
      *            Client address.
      */
@@ -138,6 +145,7 @@ public class GXAuthentication {
     }
 
     /**
+     * Returns the password.
      * @return Used password.
      */
     public final byte[] getPassword() {
@@ -145,6 +153,7 @@ public class GXAuthentication {
     }
 
     /**
+     * Sets the password.
      * @param value
      *            Used password.
      */
@@ -153,6 +162,7 @@ public class GXAuthentication {
     }
 
     /**
+     * Returns the name.
      * @return Authentication name.
      */
     public String getName() {
@@ -160,6 +170,7 @@ public class GXAuthentication {
     }
 
     /**
+     * Sets the name.
      * @param value
      *            Authentication name.
      */

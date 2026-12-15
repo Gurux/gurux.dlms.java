@@ -33,7 +33,16 @@
 //---------------------------------------------------------------------------
 package gurux.dlms;
 
+/**
+ * Controls how objects are loaded from XML.
+ */
 public class GXXmlLoadSettings {
+    /**
+     * Creates a {@code GXXmlLoadSettings} with default values.
+     */
+    public GXXmlLoadSettings() {
+    }
+
     /**
      * Start date of profile Generic.
      */
@@ -44,6 +53,7 @@ public class GXXmlLoadSettings {
     private java.util.Date end = new java.util.Date(0);
 
     /**
+     * Returns the start.
      * @return Start date of profile Generic.
      */
     public final java.util.Date getStart() {
@@ -51,6 +61,7 @@ public class GXXmlLoadSettings {
     }
 
     /**
+     * Sets the start.
      * @param value
      *            Start date of profile Generic.
      */
@@ -59,6 +70,7 @@ public class GXXmlLoadSettings {
     }
 
     /**
+     * Returns the end.
      * @return End date of profile Generic.
      */
     public final java.util.Date getEnd() {
@@ -66,6 +78,7 @@ public class GXXmlLoadSettings {
     }
 
     /**
+     * Sets the end.
      * @param value
      *            End date of profile Generic.
      */

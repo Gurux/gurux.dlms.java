@@ -3,26 +3,23 @@
 //  Gurux Ltd
 package gurux.dlms.asn;
 
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.security.GeneralSecurityException;
+import java.security.cert.CertificateFactory;
 import java.math.BigInteger;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
-import java.security.KeyFactory;
 import java.security.KeyPair;
-import java.security.NoSuchAlgorithmException;
 import java.security.PublicKey;
 import java.security.Signature;
-import java.security.spec.InvalidKeySpecException;
-import java.security.spec.X509EncodedKeySpec;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
 import gurux.dlms.GXBitString;
 import gurux.dlms.GXByteBuffer;
@@ -30,7 +27,6 @@ import gurux.dlms.GXDLMSCertificateException;
 import gurux.dlms.asn.enums.ExtendedKeyUsage;
 import gurux.dlms.asn.enums.HashAlgorithm;
 import gurux.dlms.asn.enums.KeyUsage;
-import gurux.dlms.asn.enums.PkcsType;
 import gurux.dlms.asn.enums.X509Certificate;
 import gurux.dlms.asn.enums.X509Name;
 import gurux.dlms.enums.BerType;
@@ -152,6 +148,7 @@ public class GXx509Certificate {
     }
 
     /**
+     * Returns the file path.
      * @param cert
      *            Certificate.
      * @return Return default file path.
@@ -247,161 +244,125 @@ public class GXx509Certificate {
         return cert;
     }
 
-    static String getAlgorithm(final String algorithm) {
-        if (algorithm.endsWith("RSA")) {
-            return "RSA";
-        } else if (algorithm.endsWith("ECDSA")) {
-            return "EC";
-        } else {
-            throw new IllegalStateException("Unknown algorithm:" + algorithm);
+    private static java.security.cert.X509Certificate parseCertificate(final byte[] data)
+            throws java.security.cert.CertificateException {
+        ByteArrayInputStream input = new ByteArrayInputStream(data);
+        CertificateFactory factory = CertificateFactory.getInstance("X.509");
+        java.security.cert.X509Certificate cert = (java.security.cert.X509Certificate)
+                factory.generateCertificate(input);
+        if (input.available() != 0 || !java.util.Arrays.equals(cert.getEncoded(), data)) {
+            throw new java.security.cert.CertificateException("Expected a single DER certificate.");
+        }
+        return cert;
+    }
+
+    // JCA exposes the key identifier extensions as wrapped OCTET STRINGs.
+    private void readAuthority(final byte[] data) {
+        Object value = GXAsn1Converter.fromByteArray(data);
+        for (Object i : (GXAsn1Sequence) value) {
+            GXAsn1Context a = (GXAsn1Context) i;
+            switch (a.getIndex()) {
+            case 0:
+                // Authority Key Identifier.
+                authorityKeyIdentifier = (byte[]) a.get(0);
+                break;
+            case 1: {
+                StringBuilder sb = new StringBuilder();
+                // authorityCertIssuer
+                for (Object kp : ((GXAsn1Sequence) ((GXAsn1Context) a.get(0)).get(0))) {
+                    Map.Entry<?, ?> it2 = (Map.Entry<?, ?>) kp;
+                    if (sb.length() != 0) {
+                        sb.append(", ");
+                    }
+                    sb.append(X509Name.forValue(String.valueOf(it2.getKey())));
+                    sb.append("=");
+                    sb.append(String.valueOf(it2.getValue()));
+                }
+                authorityCertIssuer = sb.toString();
+            }
+                break;
+            case 2:
+                // Authority cert serial number.
+                authorityCertificationSerialNumber = (byte[]) a.get(0);
+                break;
+            default:
+                throw new IllegalArgumentException("Invalid context." + a.getIndex());
+            }
         }
     }
 
     private void init(final byte[] data) {
-        rawData = data;
-        GXAsn1Sequence seq = (GXAsn1Sequence) GXAsn1Converter.fromByteArray(data);
-        if (seq.size() != 3) {
-            throw new IllegalArgumentException("Wrong number of elements in sequence.");
-        }
-        if (!(seq.get(0) instanceof GXAsn1Sequence)) {
-            PkcsType type = GXAsn1Converter.getCertificateType(data, seq);
-            switch (type) {
-            case PKCS_8:
-                throw new GXDLMSCertificateException(
-                        "Invalid Certificate. This is PKCS 8 private key, not x509 certificate.");
-            case PKCS_10:
-                throw new GXDLMSCertificateException(
-                        "Invalid Certificate. This is PKCS 10 certification requests, not x509 certificate.");
-            default:
-                throw new GXDLMSCertificateException("Invalid Certificate Version.");
+        java.security.cert.X509Certificate cert;
+        try {
+            cert = parseCertificate(data);
+            java.util.List<String> usages = cert.getExtendedKeyUsage();
+            if (usages != null) {
+                for (String oid : usages) {
+                    if ("1.3.6.1.5.5.7.3.1".equals(oid)) {
+                        extendedKeyUsage.add(ExtendedKeyUsage.SERVER_AUTH);
+                    } else if ("1.3.6.1.5.5.7.3.2".equals(oid)) {
+                        extendedKeyUsage.add(ExtendedKeyUsage.CLIENT_AUTH);
+                    } else {
+                        throw new IllegalArgumentException("Invalid extended key usage.");
+                    }
+                }
             }
+        } catch (java.security.cert.CertificateException e) {
+            throw new GXDLMSCertificateException(e.getMessage());
         }
-        GXAsn1Sequence reqInfo = (GXAsn1Sequence) seq.get(0);
-        if (!(reqInfo.get(0) instanceof GXAsn1Context)) {
-            throw new GXDLMSCertificateException("Invalid Certificate Version.");
-        }
-
-        version = CertificateVersion.forValue(((Number) ((GXAsn1Context) reqInfo.get(0)).get(0)).byteValue());
-        if (reqInfo.get(1) instanceof GXAsn1Integer) {
-            serialNumber = new BigInteger(((GXAsn1Integer) reqInfo.get(1)).getByteArray()).abs();
-        } else {
-            serialNumber = BigInteger.valueOf(((Number) reqInfo.get(1)).longValue());
-        }
-        String tmp = ((GXAsn1Sequence) reqInfo.get(2)).get(0).toString();
-        // Signature Algorithm
-        signatureAlgorithm = HashAlgorithm.forValue(tmp);
+        rawData = data;
+        version = CertificateVersion.forValue((byte) (cert.getVersion() - 1));
+        serialNumber = cert.getSerialNumber();
+        signatureAlgorithm = HashAlgorithm.forValue(cert.getSigAlgOID());
         if (signatureAlgorithm != HashAlgorithm.SHA_256_WITH_ECDSA
                 && signatureAlgorithm != HashAlgorithm.SHA_384_WITH_ECDSA) {
-            throw new IllegalArgumentException(
-                    "DLMS certificate must be signed with ecdsa-with-SHA256 or ecdsa-with-SHA384.");
+            throw new IllegalArgumentException("DLMS requires ECDSA with SHA256 or SHA384.");
         }
-        // Optional.
-        if (((GXAsn1Sequence) reqInfo.get(2)).size() > 1) {
-            publicKeyParameters = ((GXAsn1Sequence) reqInfo.get(2)).get(1);
+        publicKeyAlgorithm = signatureAlgorithm;
+        signature = cert.getSignature();
+        publicKey = cert.getPublicKey();
+        if (!(publicKey instanceof java.security.interfaces.ECPublicKey)) {
+            throw new IllegalArgumentException("Expected an EC public key.");
         }
-        // Issuer
-        issuerRaw = GXAsn1Converter.toByteArray(reqInfo.get(3));
-        issuer = GXAsn1Converter.getSubject((GXAsn1Sequence) reqInfo.get(3));
-        boolean basicConstraintsExists = false;
-        // Validity
-        validFrom = (Date) ((GXAsn1Sequence) reqInfo.get(4)).get(0);
-        validTo = (Date) ((GXAsn1Sequence) reqInfo.get(4)).get(1);
-        subject = GXAsn1Converter.getSubject((GXAsn1Sequence) reqInfo.get(5));
-        // subject public key Info
-        GXAsn1Sequence subjectPKInfo = (GXAsn1Sequence) reqInfo.get(6);
-        // Get Standard Extensions.
-        if (reqInfo.size() > 7) {
-            for (Object it : (GXAsn1Sequence) ((GXAsn1Context) reqInfo.get(7)).get(0)) {
-                GXAsn1Sequence s = (GXAsn1Sequence) it;
-                GXAsn1ObjectIdentifier id = (GXAsn1ObjectIdentifier) s.get(0);
-                Object value = s.get(1);
-                X509Certificate t = X509Certificate.forValue(id.toString());
-                switch (t) {
-                case SUBJECT_KEY_IDENTIFIER:
-                    subjectKeyIdentifier = (byte[]) value;
-                    break;
-                case AUTHORITY_KEY_IDENTIFIER:
-                    for (Object i : (GXAsn1Sequence) value) {
-                        GXAsn1Context a = (GXAsn1Context) i;
-                        switch (a.getIndex()) {
-                        case 0:
-                            // Authority Key Identifier.
-                            authorityKeyIdentifier = (byte[]) a.get(0);
-                            break;
-                        case 1: {
-                            StringBuilder sb = new StringBuilder();
-                            // authorityCertIssuer
-                            for (Object kp : ((GXAsn1Sequence) ((GXAsn1Context) a.get(0)).get(0))) {
-                                Map.Entry<?, ?> it2 = (Map.Entry<?, ?>) kp;
-                                if (sb.length() != 0) {
-                                    sb.append(", ");
-                                }
-                                sb.append(X509Name.forValue(String.valueOf(it2.getKey())));
-                                sb.append("=");
-                                sb.append(String.valueOf(it2.getValue()));
-                            }
-                            authorityCertIssuer = sb.toString();
-                        }
-                            break;
-                        case 2:
-                            // Authority cert serial number.
-                            authorityCertificationSerialNumber = (byte[]) a.get(0);
-                            break;
-                        default:
-                            throw new IllegalArgumentException("Invalid context." + a.getIndex());
-                        }
-                    }
-                    break;
-                case KEY_USAGE:
-                    if (value instanceof GXBitString) {
-                        // critical is optional. BOOLEAN DEFAULT FALSE,
-                        keyUsage = KeyUsage.forValue(((GXBitString) value).toInteger());
-                    } else if (value instanceof Boolean) {
-                        value = s.get(2);
-                        keyUsage = KeyUsage.forValue(((GXBitString) value).toInteger());
-                    } else {
-                        throw new IllegalStateException("Invalid key usage.");
-                    }
-                    break;
-                case EXTENDED_KEY_USAGE:
-                    if (value instanceof GXAsn1Sequence) {
-                        for (Object tmp2 : (GXAsn1Sequence) value) {
-                            GXAsn1ObjectIdentifier eku = (GXAsn1ObjectIdentifier) tmp2;
-                            if ("1.3.6.1.5.5.7.3.1".compareTo(eku.getObjectIdentifier()) == 0) {
-                                extendedKeyUsage.add(ExtendedKeyUsage.SERVER_AUTH);
-                            } else if ("1.3.6.1.5.5.7.3.2".compareTo(eku.getObjectIdentifier()) == 0) {
-                                extendedKeyUsage.add(ExtendedKeyUsage.CLIENT_AUTH);
-                            } else {
-                                throw new IllegalStateException("Invalid extended key usage.");
-                            }
-                        }
-                    } else {
-                        throw new IllegalStateException("Invalid extended key usage.");
-                    }
-                    break;
-                case BASIC_CONSTRAINTS:
-                    basicConstraintsExists = true;
-                    if (value instanceof GXAsn1Sequence) {
-                        if (((GXAsn1Sequence) value).size() != 0) {
-                            basicConstraints = (boolean) ((GXAsn1Sequence) value).get(0);
-                        }
-                    } else if (value instanceof Boolean) {
-                        basicConstraints = (Boolean) value;
-                    } else {
-                        throw new IllegalStateException("Invalid key usage.");
-                    }
-                    break;
-                default:
-                    Logger.getLogger(GXx509Certificate.class.getName()).log(Level.SEVERE,
-                            "Unknown extensions: " + id.toString());
+        int bits = ((java.security.interfaces.ECPublicKey) publicKey).getParams().getCurve().getField().getFieldSize();
+        if (bits != 256 && bits != 384) {
+            throw new IllegalArgumentException("Unsupported DLMS curve.");
+        }
+        validFrom = cert.getNotBefore();
+        validTo = cert.getNotAfter();
+        issuerRaw = cert.getIssuerX500Principal().getEncoded();
+        issuer = GXAsn1Converter.getSubject((GXAsn1Sequence) GXAsn1Converter.fromByteArray(issuerRaw));
+        GXAsn1Sequence subjectName = (GXAsn1Sequence) GXAsn1Converter.fromByteArray(
+                cert.getSubjectX500Principal().getEncoded());
+        subject = GXAsn1Converter.getSubject(subjectName);
+        boolean basicConstraintsExists = cert.getExtensionValue(X509Certificate.BASIC_CONSTRAINTS.getValue()) != null;
+        basicConstraints = cert.getBasicConstraints() >= 0;
+        boolean[] flags = cert.getKeyUsage();
+        int usage = 0;
+        if (flags != null) {
+            for (int i = 0; i < Math.min(flags.length, 9); ++i) {
+                if (flags[i]) {
+                    usage |= 1 << i;
                 }
             }
         }
-
+        keyUsage = KeyUsage.forValue(usage);
+        byte[] ski = cert.getExtensionValue(X509Certificate.SUBJECT_KEY_IDENTIFIER.getValue());
+        if (ski != null) {
+            GXByteBuffer value = new GXByteBuffer((byte[]) GXAsn1Converter.fromByteArray(ski));
+            if (value.getUInt8() != BerType.OCTET_STRING || GXCommon.getObjectCount(value) != value.available()) {
+                throw new IllegalArgumentException("Invalid subject key identifier.");
+            }
+            subjectKeyIdentifier = value.subArray(value.position(), value.available());
+        }
+        byte[] aki = cert.getExtensionValue(X509Certificate.AUTHORITY_KEY_IDENTIFIER.getValue());
+        if (aki != null) {
+            readAuthority(aki);
+        }
         if (!basicConstraintsExists) {
             // Verify that Common Name is included to system title.
             boolean commonNameFound = false;
-            for (Object tmp2 : (GXAsn1Sequence) reqInfo.get(5)) {
+            for (Object tmp2 : subjectName) {
                 Map.Entry<?, ?> it = (Map.Entry<?, ?>) tmp2;
                 if (X509Name.CN.getValue().equals((String.valueOf(it.getKey())))) {
                     if (it.getValue().toString().length() != 16) {
@@ -417,47 +378,18 @@ public class GXx509Certificate {
 
         }
         if (keyUsage == null || keyUsage.isEmpty()) {
-            throw new IllegalArgumentException("Key usage not present. It's mandotory.");
+            throw new IllegalArgumentException("Key usage not present. It's mandatory.");
         }
         if ((keyUsage.contains(KeyUsage.KEY_CERT_SIGN) || keyUsage.contains(KeyUsage.CRL_SIGN))
                 && !basicConstraintsExists) {
-            throw new IllegalArgumentException("Basic Constraints value not present. It's mandotory.");
+            throw new IllegalArgumentException("Basic Constraints value not present. It's mandatory.");
         }
-        if (keyUsage.contains(KeyUsage.DIGITAL_SIGNATURE) && keyUsage.contains(KeyUsage.KEY_AGREEMENT)
-                && extendedKeyUsage.isEmpty()) {
-            throw new IllegalArgumentException("Extended key usage not present. It's mandotory for TLS.");
+        boolean tls = keyUsage.size() == 2 && keyUsage.contains(KeyUsage.DIGITAL_SIGNATURE)
+                && keyUsage.contains(KeyUsage.KEY_AGREEMENT);
+        boolean hasExtendedUsage = !extendedKeyUsage.isEmpty();
+        if (tls != hasExtendedUsage) {
+            throw new IllegalArgumentException("Extended key usage is required only for TLS.");
         }
-        if (extendedKeyUsage.isEmpty() && keyUsage.contains(KeyUsage.DIGITAL_SIGNATURE)
-                && keyUsage.contains(KeyUsage.KEY_AGREEMENT)) {
-            throw new IllegalArgumentException("Extended key usage present. It's used only for TLS.");
-        }
-
-        // Make public key.
-        KeyFactory eckf;
-        try {
-            eckf = KeyFactory.getInstance(getAlgorithm(signatureAlgorithm.toString()));
-        } catch (NoSuchAlgorithmException e) {
-            throw new IllegalStateException(
-                    signatureAlgorithm.name().substring(0, 2) + "key factory not present in runtime");
-        }
-        try {
-            byte[] encodedKey = GXAsn1Converter.toByteArray(subjectPKInfo);
-            X509EncodedKeySpec ecpks = new X509EncodedKeySpec(encodedKey);
-            publicKey = eckf.generatePublic(ecpks);
-        } catch (InvalidKeySpecException e) {
-            throw new IllegalArgumentException(e.getMessage());
-        }
-        publicKeyAlgorithm = HashAlgorithm.forValue(((GXAsn1Sequence) seq.get(1)).get(0).toString());
-        if (publicKeyAlgorithm != HashAlgorithm.SHA_256_WITH_ECDSA
-                && publicKeyAlgorithm != HashAlgorithm.SHA_384_WITH_ECDSA) {
-            throw new IllegalArgumentException("DLMS certificate must be signed with ECDSA with SHA256 or SHA384.");
-        }
-        // Optional.
-        if (((GXAsn1Sequence) seq.get(1)).size() > 1) {
-            signatureParameters = ((GXAsn1Sequence) seq.get(1)).get(1);
-        }
-        // signature
-        signature = ((GXBitString) seq.get(2)).getValue();
     }
 
     /**
@@ -471,6 +403,7 @@ public class GXx509Certificate {
     }
 
     /**
+     * Returns the subject.
      * @return Subject.
      */
     public final String getSubject() {
@@ -478,6 +411,7 @@ public class GXx509Certificate {
     }
 
     /**
+     * Sets the subject.
      * @param value
      *            Subject.
      */
@@ -486,6 +420,7 @@ public class GXx509Certificate {
     }
 
     /**
+     * Returns the issuer.
      * @return Issuer.
      */
     public final String getIssuer() {
@@ -493,6 +428,7 @@ public class GXx509Certificate {
     }
 
     /**
+     * Sets the issuer.
      * @param value
      *            Issuer.
      */
@@ -501,6 +437,7 @@ public class GXx509Certificate {
     }
 
     /**
+     * Returns the serial number.
      * @return Serial number.
      */
     public final BigInteger getSerialNumber() {
@@ -508,6 +445,7 @@ public class GXx509Certificate {
     }
 
     /**
+     * Sets the serial number.
      * @param value
      *            Serial number.
      */
@@ -516,6 +454,7 @@ public class GXx509Certificate {
     }
 
     /**
+     * Returns the version.
      * @return Version number.
      */
     public final CertificateVersion getVersion() {
@@ -523,6 +462,7 @@ public class GXx509Certificate {
     }
 
     /**
+     * Sets the version.
      * @param value
      *            Version number.
      */
@@ -531,6 +471,7 @@ public class GXx509Certificate {
     }
 
     /**
+     * Returns the valid from.
      * @return Validity from.
      */
     public final Date getValidFrom() {
@@ -538,6 +479,7 @@ public class GXx509Certificate {
     }
 
     /**
+     * Sets the valid from.
      * @param value
      *            Validity from.
      */
@@ -546,6 +488,7 @@ public class GXx509Certificate {
     }
 
     /**
+     * Returns the valid to.
      * @return Validity to.
      */
     public final Date getValidTo() {
@@ -553,6 +496,7 @@ public class GXx509Certificate {
     }
 
     /**
+     * Sets the valid to.
      * @param value
      *            Validity to.
      */
@@ -561,6 +505,7 @@ public class GXx509Certificate {
     }
 
     /**
+     * Returns the signature algorithm.
      * @return Signature algorithm
      */
     public final HashAlgorithm getSignatureAlgorithm() {
@@ -568,6 +513,7 @@ public class GXx509Certificate {
     }
 
     /**
+     * Sets the signature algorithm.
      * @param value
      *            Signature algorithm.
      */
@@ -576,6 +522,7 @@ public class GXx509Certificate {
     }
 
     /**
+     * Returns the parameters.
      * @return Parameters.
      */
     public final Object getParameters() {
@@ -583,6 +530,7 @@ public class GXx509Certificate {
     }
 
     /**
+     * Sets the parameters.
      * @param value
      *            Parameters.
      */
@@ -591,6 +539,7 @@ public class GXx509Certificate {
     }
 
     /**
+     * Returns the public key.
      * @return Public key.
      */
     public final PublicKey getPublicKey() {
@@ -598,6 +547,7 @@ public class GXx509Certificate {
     }
 
     /**
+     * Sets the public key.
      * @param value
      *            Public key.
      */
@@ -606,6 +556,7 @@ public class GXx509Certificate {
     }
 
     /**
+     * Returns the signature.
      * @return Signature.
      */
     public final byte[] getSignature() {
@@ -613,6 +564,7 @@ public class GXx509Certificate {
     }
 
     /**
+     * Sets the signature.
      * @param value
      *            Signature.
      */
@@ -676,8 +628,8 @@ public class GXx509Certificate {
         s1.add(new GXAsn1ObjectIdentifier(X509Certificate.BASIC_CONSTRAINTS.getValue()));
         GXAsn1Sequence seq = new GXAsn1Sequence();
         if (basicConstraints) {
-            // BasicConstraints is critical if it exists.
-            s1.add(basicConstraints);
+            s1.add(true); // critical
+            seq.add(true); // cA
         }
         s1.add(GXAsn1Converter.toByteArray(seq));
         s.add(s1);
@@ -707,15 +659,10 @@ public class GXx509Certificate {
         valid.add(validFrom);
         valid.add(validTo);
         Object[] list;
-        Object[] tmp3 = new Object[] { new GXAsn1ObjectIdentifier("1.2.840.10045.2.1"),
-                new GXAsn1ObjectIdentifier("1.2.840.10045.3.1.7") };
         GXAsn1Context tmp4 = new GXAsn1Context();
         tmp4.setIndex(3);
         tmp4.add(s);
-        GXByteBuffer bb = new GXByteBuffer();
-        bb.setUInt8(4);
-        bb.set(GXAsn1Converter.rawValue(publicKey));
-        Object[] tmp2 = new Object[] { tmp3, new GXBitString(bb.array(), 0) };
+        Object tmp2 = GXAsn1Converter.fromByteArray(publicKey.getEncoded());
         Object[] p2;
         if (signatureParameters == null) {
             p2 = new Object[] { a };
@@ -728,6 +675,7 @@ public class GXx509Certificate {
     }
 
     /**
+     * Returns the encoded.
      * @return Encoded x509 certificate.
      */
     public final byte[] getEncoded() {
@@ -748,15 +696,38 @@ public class GXx509Certificate {
      *            Used signature algorithm.
      */
     public void sign(final KeyPair kp, final HashAlgorithm hashAlgorithm) {
+        signatureAlgorithm = hashAlgorithm;
+        publicKeyAlgorithm = hashAlgorithm;
+        signatureParameters = null;
         byte[] data = GXAsn1Converter.toByteArray(getdata());
         try {
-            Signature instance = Signature.getInstance(hashAlgorithm.toString());
+            Signature instance = Signature.getInstance(hashAlgorithm.getValue());
             instance.initSign(kp.getPrivate());
             instance.update(data);
-            signatureAlgorithm = hashAlgorithm;
             signature = instance.sign();
+            rawData = null;
         } catch (Exception e) {
             throw new IllegalArgumentException(e.getMessage());
+        }
+    }
+
+    /**
+     * Verify the original signed certificate bytes with the issuer public key.
+     * This does not perform certificate path or validity checks.
+     * @param issuer Public key of the issuer.
+     * @return True when the DER signature is valid.
+     */
+    public boolean isCertified(final PublicKey issuer) {
+        try {
+            java.security.cert.X509Certificate cert = parseCertificate(getEncoded());
+            int width = signatureAlgorithm == HashAlgorithm.SHA_256_WITH_ECDSA ? 32 : 48;
+            if (!GXAsn1Converter.isEcdsaSignature(cert.getSignature(), width)) {
+                return false;
+            }
+            cert.verify(issuer);
+            return true;
+        } catch (GeneralSecurityException ex) {
+            return false;
         }
     }
 
@@ -826,6 +797,7 @@ public class GXx509Certificate {
     }
 
     /**
+     * Returns the key usage.
      * @return Key usage.
      */
     public Set<KeyUsage> getKeyUsage() {
@@ -833,6 +805,7 @@ public class GXx509Certificate {
     }
 
     /**
+     * Sets the key usage.
      * @param value
      *            Key usage.
      */
@@ -841,6 +814,7 @@ public class GXx509Certificate {
     }
 
     /**
+     * Returns the extended key usage.
      * @return Indicates that a certificate can be used as an TLS server or
      *         client certificate.
      */
@@ -849,6 +823,7 @@ public class GXx509Certificate {
     }
 
     /**
+     * Sets the extended key usage.
      * @param value
      *            Indicates that a certificate can be used as an TLS server or
      *            client certificate.
@@ -858,6 +833,7 @@ public class GXx509Certificate {
     }
 
     /**
+     * Returns the subject key identifier.
      * @return Identifies the public key being certified.
      */
     public byte[] getSubjectKeyIdentifier() {
@@ -865,6 +841,7 @@ public class GXx509Certificate {
     }
 
     /**
+     * Sets the subject key identifier.
      * @param value
      *            Identifies the public key being certified.
      */
@@ -873,6 +850,7 @@ public class GXx509Certificate {
     }
 
     /**
+     * Returns the authority key identifier.
      * @return May be used either as a certificate or CRL extension.
      */
     public byte[] getAuthorityKeyIdentifier() {
@@ -880,6 +858,7 @@ public class GXx509Certificate {
     }
 
     /**
+     * Sets the authority key identifier.
      * @param value
      *            May be used either as a certificate or CRL extension.
      */
@@ -888,6 +867,7 @@ public class GXx509Certificate {
     }
 
     /**
+     * Checks whether the basic constraints flag is set.
      * @return Indicates if the subject may act as a CA.
      */
     public boolean isBasicConstraints() {
@@ -895,6 +875,7 @@ public class GXx509Certificate {
     }
 
     /**
+     * Sets the basic constraints.
      * @param value
      *            Indicates if the subject may act as a CA.
      */
@@ -929,6 +910,7 @@ public class GXx509Certificate {
     }
 
     /**
+     * To pem.
      * @return Public key in PEM format.
      */
     public String toPem() {
@@ -943,6 +925,7 @@ public class GXx509Certificate {
     }
 
     /**
+     * To der.
      * @return Public key in DER format.
      */
     public String toDer() {
@@ -950,6 +933,7 @@ public class GXx509Certificate {
     }
 
     /**
+     * Returns the encoded issuer name.
      * @return Raw Issuer in ASN1 format.
      */
     public byte[] getIssuerRaw() {

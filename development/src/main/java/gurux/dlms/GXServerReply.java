@@ -40,6 +40,9 @@ import java.util.Set;
 import gurux.dlms.enums.Command;
 import gurux.dlms.enums.RequestTypes;
 
+/**
+ * Carries a received request and the server response across processing steps
+ */
 public class GXServerReply {
 
     /**
@@ -95,6 +98,7 @@ public class GXServerReply {
     }
 
     /**
+     * Returns the data.
      * @return the data
      */
     public final byte[] getData() {
@@ -102,6 +106,7 @@ public class GXServerReply {
     }
 
     /**
+     * Sets the data.
      * @param value
      *            The data to set.
      */
@@ -110,6 +115,7 @@ public class GXServerReply {
     }
 
     /**
+     * Returns the reply.
      * @return The reply message.
      */
     public final byte[] getReply() {
@@ -117,6 +123,7 @@ public class GXServerReply {
     }
 
     /**
+     * Sets the reply.
      * @param value
      *            the replyMessages to set
      */
@@ -125,6 +132,7 @@ public class GXServerReply {
     }
 
     /**
+     * Returns the connection info.
      * @return Connection info.
      */
     public final GXDLMSConnectionEventArgs getConnectionInfo() {
@@ -132,6 +140,7 @@ public class GXServerReply {
     }
 
     /**
+     * Sets the connection info.
      * @param value
      *            Connection info.
      */
@@ -140,6 +149,7 @@ public class GXServerReply {
     }
 
     /**
+     * Checks whether the streaming flag is set.
      * @return Is GBT streaming in progress.
      */
     public final boolean isStreaming() {
@@ -148,6 +158,7 @@ public class GXServerReply {
     }
 
     /**
+     * Returns the count.
      * @return Message count to send.
      */
     public final int getCount() {
@@ -155,6 +166,7 @@ public class GXServerReply {
     }
 
     /**
+     * Sets the count.
      * @param value
      *            Message count to send.
      */
@@ -163,6 +175,7 @@ public class GXServerReply {
     }
 
     /**
+     * Returns the more data.
      * @return Is GBT streaming in progress.
      */
     public Set<RequestTypes> getMoreData() {
@@ -170,6 +183,7 @@ public class GXServerReply {
     }
 
     /**
+     * Returns the more data.
      * @param value
      *            Is GBT streaming in progress.
      */
@@ -178,6 +192,7 @@ public class GXServerReply {
     }
 
     /**
+     * Returns the HDLC window count.
      * @return HDLC window count to send.
      */
     public final short getHdlcWindowCount() {
@@ -185,6 +200,7 @@ public class GXServerReply {
     }
 
     /**
+     * Sets the HDLC window count.
      * @param value
      *            HDLC window count to send.
      */
@@ -193,6 +209,7 @@ public class GXServerReply {
     }
 
     /**
+     * Returns the command.
      * @return Received command.
      */
     public final Command getCommand() {
@@ -200,6 +217,7 @@ public class GXServerReply {
     }
 
     /**
+     * Sets the command.
      * @param value
      *            Received command.
      */
@@ -207,15 +225,24 @@ public class GXServerReply {
         command = value;
     }
 
+    /**
+     * Returns the gateway.
+     * @return Gateway.
+     */
     public final GXDLMSGateway getGateway() {
         return gateway;
     }
 
+    /**
+     * Sets the gateway.
+     * @param value New gateway.
+     */
     public final void setGateway(final GXDLMSGateway value) {
         gateway = value;
     }
 
     /**
+     * Returns the new baud rate.
      * @return Baudrate is changed when optical probe is used.
      */
     public final int getNewBaudRate() {
@@ -223,6 +250,7 @@ public class GXServerReply {
     }
 
     /**
+     * Sets the new baud rate.
      * @param value
      *            Baudrate is changed when optical probe is used.
      */

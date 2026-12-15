@@ -36,15 +36,32 @@ package gurux.dlms.objects;
 
 import gurux.dlms.objects.enums.Ip4SetupIpOptionType;
 
+/**
+ * Stores the type, length and payload of an IPv4 option
+ */
 public class GXDLMSIp4SetupIpOption {
+    /**
+     * Creates a {@code GXDLMSIp4SetupIpOption} with default values.
+     */
+    public GXDLMSIp4SetupIpOption() {
+    }
+
     private Ip4SetupIpOptionType type;
     private short length;
     private byte[] data;
 
+    /**
+     * Returns the type.
+     * @return Type.
+     */
     public final Ip4SetupIpOptionType getType() {
         return type;
     }
 
+    /**
+     * Sets the type.
+     * @param value New type.
+     */
     public final void setType(final Ip4SetupIpOptionType value) {
         if (value == null) {
             throw new IllegalArgumentException(
@@ -53,18 +70,34 @@ public class GXDLMSIp4SetupIpOption {
         type = value;
     }
 
+    /**
+     * Returns the length.
+     * @return Length.
+     */
     public final short getLength() {
         return length;
     }
 
+    /**
+     * Sets the length.
+     * @param value New length.
+     */
     public final void setLength(final short value) {
         length = value;
     }
 
+    /**
+     * Returns the data.
+     * @return Data.
+     */
     public final byte[] getData() {
         return data;
     }
 
+    /**
+     * Sets the data.
+     * @param value New data.
+     */
     public final void setData(final byte[] value) {
         data = value;
     }

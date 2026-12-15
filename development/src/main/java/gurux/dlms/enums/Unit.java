@@ -81,224 +81,224 @@ public enum Unit {
      * Phase angle degree.
      */
     PHASE_ANGLE_DEGREE(8),
-    /*
+    /**
      * Temperature T degree centigrade, rad*180/p.
      */
     TEMPERATURE(9),
-    /*
+    /**
      * Local currency.
      */
     LOCAL_CURRENCY(10),
-    /*
+    /**
      * Length l meter m.
      */
     LENGTH(11),
-    /*
+    /**
      * Speed v m/s.
      */
     SPEED(12),
-    /*
+    /**
      * Volume V m3.
      */
     VOLUME_CUBIC_METER(13),
-    /*
+    /**
      * Corrected volume m3.
      */
     CORRECTED_VOLUME(14),
-    /*
+    /**
      * Volume flux m3/60*60s.
      */
     VOLUME_FLUX_HOUR(15),
-    /*
+    /**
      * Corrected volume flux m3/60*60s.
      */
     CORRECTED_VOLUME_FLUX_HOUR(16),
-    /*
+    /**
      * Volume flux m3/24*60*60s.
      */
     VOLUME_FLUX_DAY(17),
-    /*
+    /**
      * Corrected volume flux m3/24*60*60s.
      */
     CORRECTED_VOLUME_FLUX_DAY(18),
-    /*
+    /**
      * Volume 10-3 m3.
      */
     VOLUME_LITER(19),
-    /*
+    /**
      * Mass m kilogram kg.
      */
     MASS_KG(20),
-    /*
+    /**
      * return "Force F newton N.
      */
     FORCE(21),
-    /*
+    /**
      * Energy newtonmeter J = Nm = Ws.
      */
     ENERGY(22),
-    /*
+    /**
      * Pressure p pascal N/m2.
      */
     PRESSURE_PASCAL(23),
-    /*
+    /**
      * Pressure p bar 10-5 N/m2.
      */
     PRESSURE_BAR(24),
-    /*
+    /**
      * Energy joule J = Nm = Ws.
      */
     ENERGY_JOULE(25),
-    /*
+    /**
      * Thermal power J/60*60s.
      */
     THERMAL_POWER(26),
-    /*
+    /**
      * Active power P watt W = J/s.
      */
     ACTIVE_POWER(27),
-    /*
+    /**
      * Apparent power S.
      */
     APPARENT_POWER(28),
-    /*
+    /**
      * Reactive power Q.
      */
     REACTIVE_POWER(29),
-    /*
+    /**
      * Active energy W*60*60s.
      */
     ACTIVE_ENERGY(30),
-    /*
+    /**
      * Apparent energy VA*60*60s.
      */
     APPARENT_ENERGY(31),
-    /*
+    /**
      * Reactive energy var*60*60s.
      */
     REACTIVE_ENERGY(32),
-    /*
+    /**
      * Current I ampere A.
      */
     CURRENT(33),
-    /*
+    /**
      * Electrical charge Q coulomb C = As.
      */
     ELECTRICAL_CHARGE(34),
-    /*
+    /**
      * Voltage.
      */
     VOLTAGE(35),
-    /*
+    /**
      * Electrical field strength E V/m.
      */
     ELECTRICAL_FIELD_STRENGTH(36),
-    /*
+    /**
      * Capacity C farad C/V = As/V.
      */
     CAPACITY(37),
-    /*
+    /**
      * Resistance R ohm = V/A.
      */
     RESISTANCE(38),
-    /*
+    /**
      * Resistivity.
      */
     RESISTIVITY(39),
-    /*
+    /**
      * Magnetic flux F weber Wb = Vs.
      */
     MAGNETIC_FLUX(40),
-    /*
+    /**
      * Induction T tesla Wb/m2.
      */
     INDUCTION(41),
-    /*
+    /**
      * Magnetic field strength H A/m.
      */
     MAGNETIC(42),
-    /*
+    /**
      * Inductivity L henry H = Wb/A.
      */
     INDUCTIVITY(43),
-    /*
+    /**
      * Frequency f.
      */
     FREQUENCY(44),
-    /*
+    /**
      * Active energy meter constant 1/Wh.
      */
     ACTIVE(45),
-    /*
+    /**
      * Reactive energy meter constant.
      */
     REACTIVE(46),
-    /*
+    /**
      * Apparent energy meter constant.
      */
     APPARENT(47),
-    /*
+    /**
      * V260*60s.
      */
     V260(48),
-    /*
+    /**
      * A260*60s.
      */
     A260(49),
-    /*
+    /**
      * Mass flux kg/s.
      */
     MASS_KG_PER_SECOND(50),
-    /*
+    /**
      * Unit is Conductance siemens 1/ohm.
      */
     CONDUCTANCE(51),
-    /*
+    /**
      * Temperature in Kelvin.
      */
     KELVIN(52),
-    /*
+    /**
      * 1/(V2h) RU2h , volt-squared hour meter constant or pulse value.
      */
     RU2H(53),
-    /*
+    /**
      * 1/(A2h) RI2h , ampere-squared hour meter constant or pulse value.
      */
     RI2H(54),
-    /*
+    /**
      * 1/m3 RV , meter constant or pulse value (volume).
      */
     CUBIC_METER_RV(55),
-    /*
+    /**
      * Percentage.
      */
     PERCENTAGE(56),
-    /*
+    /**
      * Ah ampere hours.
      */
     AMPERE_HOURS(57),
-    /*
+    /**
      * Wh/m3 energy per volume 3,6*103 J/m3.
      */
     ENERGY_PER_VOLUME(60),
-    /*
+    /**
      * J/m3 calorific value, wobbe.
      */
     WOBBE(61),
-    /*
+    /**
      * Mol % molar fraction of gas composition mole percent (Basic gas
      * composition unit).
      */
     MOLE_PERCENT(62),
-    /*
+    /**
      * g/m3 mass density, quantity of material.
      */
     MASS_DENSITY(63),
-    /*
+    /**
      * Dynamic viscosity pascal second (Characteristic of gas stream).
      */
     PASCAL_SECOND(64),
-    /*
+    /**
      * J/kg Specific energy NOTE The amount of energy per unit of mass of a
      * substance Joule / kilogram m2 . kg . s -2 / kg = m2.
      */
@@ -312,7 +312,7 @@ public enum Unit {
      */
     PRESSURE_ATMOSPHERE(67),
 
-    /*
+    /**
      * Signal strength, dB milliwatt (e.g. of GSM radio systems).
      */
     SIGNAL_STRENGTH_MILLI_WATT(70),
@@ -514,11 +514,11 @@ public enum Unit {
      * British thermal unit per day.
      */
     BRITISH_THERMAL_UNIT_PER_DAY(174),
-    /*
+    /**
      * Other Unit.
      */
     OTHER_UNIT(254),
-    /*
+    /**
      * No Unit.
      */
     NO_UNIT(255);
@@ -540,15 +540,18 @@ public enum Unit {
         getMappings().put(value, this);
     }
 
-    /*
-     * Get integer value for enum.
+    /**
+     * Returns the numeric code.
+     * @return Encoded value.
      */
     public int getValue() {
         return intValue;
     }
 
-    /*
-     * Convert integer for enum value.
+    /**
+     * Looks up the unit constant by its encoded value.
+     * @param value Encoded value to look up.
+     * @return Matching unit constant.
      */
     public static Unit forValue(final int value) {
         return getMappings().get(value);

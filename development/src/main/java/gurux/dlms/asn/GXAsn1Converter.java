@@ -72,8 +72,8 @@ import gurux.dlms.enums.BerType;
 import gurux.dlms.internal.GXCommon;
 import gurux.dlms.objects.enums.CertificateType;
 
-/*
- * ASN1 converter. This class is used to convert 
+/**
+ * ASN1 converter. This class is used to convert
  * public and private keys to byte array and vice verse.
  */
 public final class GXAsn1Converter {
@@ -265,6 +265,11 @@ public final class GXAsn1Converter {
         return list;
     }
 
+    /**
+     * Returns the subject.
+     * @param values Values.
+     * @return Subject.
+     */
     public static String getSubject(final GXAsn1Sequence values) {
         Object value;
         StringBuilder sb = new StringBuilder();
@@ -573,6 +578,11 @@ public final class GXAsn1Converter {
     /// </summary>
     /// <param name="data"></param>
     /// <returns></returns>
+    /**
+     * Returns the next.
+     * @param data Input data.
+     * @return Next.
+     */
     public static Object getNext(GXByteBuffer data) {
         List<Object> objects = new ArrayList<Object>();
         getValue(data, objects, null, true);
@@ -1004,6 +1014,11 @@ public final class GXAsn1Converter {
         return cn;
     }
 
+    /**
+     * Maps a certificate type to its key usage flags.
+     * @param type Type identifier.
+     * @return Key usage flags.
+     */
     public static Set<KeyUsage> certificateTypeToKeyUsage(final CertificateType type) {
         Set<KeyUsage> k = new HashSet<KeyUsage>();
         switch (type) {
@@ -1101,5 +1116,36 @@ public final class GXAsn1Converter {
     @Deprecated
     public static PkcsType GetCertificateType(final String der) {
         return getCertificateType(der);
+    }
+
+    // Some JCA providers interpret negative INTEGERs as unsigned. Require
+    // canonical DER before passing a P-256 or P-384 signature to a provider.
+    static boolean isEcdsaSignature(final byte[] der, final int width) {
+        if (der == null || der.length < 8 || der.length > 2 * width + 8
+                || der[0] != 0x30 || der[1] != der.length - 2) {
+            return false;
+        }
+        int offset = 2;
+        for (int i = 0; i < 2; ++i) {
+            if (offset + 3 > der.length || der[offset++] != 2) {
+                return false;
+            }
+            int length = der[offset++];
+            if (length < 1 || offset + length > der.length || der[offset] < 0) {
+                return false;
+            }
+            if (der[offset] == 0) {
+                if (length == 1 || der[offset + 1] >= 0) {
+                    return false;
+                }
+                ++offset;
+                --length;
+            }
+            if (length > width) {
+                return false;
+            }
+            offset += length;
+        }
+        return offset == der.length;
     }
 }

@@ -42,5 +42,11 @@ package gurux.dlms.objects;
  */
 public class GXDLMSIECOpticalPortSetup extends GXDLMSIECLocalPortSetup
         implements IGXDLMSBase {
+    /**
+     * Creates a {@code GXDLMSIECOpticalPortSetup} with default values.
+     */
+    public GXDLMSIECOpticalPortSetup() {
+    }
+
 
 }

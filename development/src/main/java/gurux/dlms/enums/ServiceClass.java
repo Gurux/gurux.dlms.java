@@ -34,6 +34,14 @@
 
 package gurux.dlms.enums;
 
+/**
+ * Defines the service class constants.
+ */
 public enum ServiceClass {
-    UN_CONFIRMED, CONFIRMED
+    /**
+     * Un confirmed.
+     */
+    UN_CONFIRMED,
+    /** Confirmed. */
+    CONFIRMED
 }

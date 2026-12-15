@@ -86,6 +86,7 @@ public class GXAsn1PublicKey {
     }
 
     /**
+     * Returns the value.
      * @return Public key as byte array.
      */
     public final byte[] getValue() {

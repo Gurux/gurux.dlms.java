@@ -67,6 +67,7 @@ public class GXDLMSTranslatorStructure {
     private boolean comments;
 
     /**
+     * Returns the output type.
      * @return Amount of spaces.
      */
     public final TranslatorOutputType getOutputType() {
@@ -74,6 +75,7 @@ public class GXDLMSTranslatorStructure {
     }
 
     /**
+     * Returns the offset.
      * @return Amount of spaces.
      */
     public final int getOffset() {
@@ -81,6 +83,7 @@ public class GXDLMSTranslatorStructure {
     }
 
     /**
+     * Sets the offset.
      * @param value
      *            Amount of spaces.
      */
@@ -91,6 +94,10 @@ public class GXDLMSTranslatorStructure {
         offset = value;
     }
 
+    /**
+     * Returns the show string as hex.
+     * @return Show string as hex.
+     */
     public final boolean getShowStringAsHex() {
         return showStringAsHex;
     }
@@ -118,6 +125,11 @@ public class GXDLMSTranslatorStructure {
         return sb.toString();
     }
 
+    /**
+     * Returns the data type.
+     * @param type Type identifier.
+     * @return Data type.
+     */
     public final String getDataType(final DataType type) {
         return getTag(GXDLMS.DATA_TYPE_OFFSET + type.getValue());
     }
@@ -142,6 +154,10 @@ public class GXDLMSTranslatorStructure {
         return "x:" + tmp;
     }
 
+    /**
+     * Appends a line to the XML output.
+     * @param str Input text.
+     */
     public final void appendLine(final String str) {
         appendSpaces(sb, 2 * offset);
         sb.append(str);
@@ -149,6 +165,12 @@ public class GXDLMSTranslatorStructure {
         sb.append('\n');
     }
 
+    /**
+     * Appends a line to the XML output.
+     * @param tag Tag identifier.
+     * @param name Element name.
+     * @param value Value to process.
+     */
     public final void appendLine(final int tag, final String name, final Object value) {
         String tmp = getTag(tag);
         if (tmp == null) {
@@ -157,6 +179,12 @@ public class GXDLMSTranslatorStructure {
         appendLine(tmp, name, value);
     }
 
+    /**
+     * Appends a line to the XML output.
+     * @param tag Tag identifier.
+     * @param name Element name.
+     * @param value Value to process.
+     */
     public final void appendLine(final String tag, final String name, final Object value) {
         appendSpaces(sb, 2 * offset);
         sb.append('<');
@@ -244,10 +272,19 @@ public class GXDLMSTranslatorStructure {
         }
     }
 
+    /**
+     * Appends content to the XML output.
+     * @param value Value to process.
+     */
     public final void append(final String value) {
         sb.append(value);
     }
 
+    /**
+     * Appends content to the XML output.
+     * @param tag Tag identifier.
+     * @param start Whether this is the opening tag.
+     */
     public final void append(final int tag, final boolean start) {
         if (start) {
             appendSpaces(sb, 2 * offset);
@@ -259,10 +296,22 @@ public class GXDLMSTranslatorStructure {
         sb.append('>');
     }
 
+    /**
+     * Writes an opening XML tag.
+     * @param tag Tag identifier.
+     * @param name Element name.
+     * @param value Value to process.
+     */
     public final void appendStartTag(final int tag, final String name, final String value) {
         appendStartTag(getTag(tag), name, value);
     }
 
+    /**
+     * Writes an opening XML tag.
+     * @param tag Tag identifier.
+     * @param name Element name.
+     * @param value Value to process.
+     */
     public final void appendStartTag(final String tag, final String name, final String value) {
         appendSpaces(sb, 2 * offset);
         sb.append('<');
@@ -281,10 +330,19 @@ public class GXDLMSTranslatorStructure {
         ++offset;
     }
 
+    /**
+     * Writes an opening XML tag.
+     * @param tag Tag identifier.
+     */
     public final void appendStartTag(final int tag) {
         appendStartTag(tag, false);
     }
 
+    /**
+     * Writes an opening XML tag.
+     * @param tag Tag identifier.
+     * @param plain Plain.
+     */
     public final void appendStartTag(final int tag, final boolean plain) {
         String tmp = getTag(tag);
         if (tmp == null) {
@@ -301,26 +359,54 @@ public class GXDLMSTranslatorStructure {
         ++offset;
     }
 
+    /**
+     * Writes an opening XML tag.
+     * @param cmd Cmd.
+     * @param type Type identifier.
+     */
     public final void appendStartTag(final int cmd, final byte type) {
         appendStartTag(cmd << 8 | type);
     }
 
+    /**
+     * Writes a closing XML tag.
+     * @param cmd Cmd.
+     * @param type Type identifier.
+     */
     public final void appendEndTag(final int cmd, final byte type) {
         appendEndTag(cmd << 8 | type);
     }
 
+    /**
+     * Writes a closing XML tag.
+     * @param tag Tag identifier.
+     * @param plain Plain.
+     */
     public final void appendEndTag(final int tag, final boolean plain) {
         appendEndTag(getTag(tag), plain);
     }
 
+    /**
+     * Writes a closing XML tag.
+     * @param tag Tag identifier.
+     */
     public final void appendEndTag(final int tag) {
         appendEndTag(getTag(tag));
     }
 
+    /**
+     * Writes a closing XML tag.
+     * @param tag Tag identifier.
+     */
     public final void appendEndTag(final String tag) {
         appendEndTag(tag, false);
     }
 
+    /**
+     * Writes a closing XML tag.
+     * @param tag Tag identifier.
+     * @param plain Plain.
+     */
     public final void appendEndTag(final String tag, final boolean plain) {
         setOffset(getOffset() - 1);
         if (!plain) {
@@ -333,10 +419,18 @@ public class GXDLMSTranslatorStructure {
         sb.append('\n');
     }
 
+    /**
+     * Writes an empty XML element.
+     * @param tag Tag identifier.
+     */
     public final void appendEmptyTag(final int tag) {
         appendEmptyTag(getTag(tag));
     }
 
+    /**
+     * Writes an empty XML element.
+     * @param tag Tag identifier.
+     */
     public final void appendEmptyTag(final String tag) {
         appendSpaces(sb, 2 * offset);
         sb.append("<");
@@ -355,6 +449,7 @@ public class GXDLMSTranslatorStructure {
     }
 
     /**
+     * Returns the XML length.
      * @return XML Length.
      */
     public final int getXmlLength() {
@@ -362,6 +457,7 @@ public class GXDLMSTranslatorStructure {
     }
 
     /**
+     * Sets the XML length.
      * @param value
      *            Set XML Length.
      */
@@ -376,7 +472,7 @@ public class GXDLMSTranslatorStructure {
      *            Converted value.
      * @param desimals
      *            Amount of decimals.
-     * @return Integer as string.
+     * @return Integer as text.
      */
     public final String integerToHex(final long value, final int desimals) {
         return integerToHex(value, desimals, false);
@@ -391,7 +487,7 @@ public class GXDLMSTranslatorStructure {
      *            Amount of decimals.
      * @param forceHex
      *            Force value as hex.
-     * @return Integer as string.
+     * @return Integer as text.
      */
     public final String integerToHex(final long value, final int desimals, final boolean forceHex) {
         if (forceHex || (showNumericsAsHex && outputType == TranslatorOutputType.SIMPLE_XML)) {
@@ -407,7 +503,7 @@ public class GXDLMSTranslatorStructure {
      *            Converted value.
      * @param desimals
      *            Amount of decimals.
-     * @return Integer as string.
+     * @return Integer as text.
      */
     public final String integerToHex(final Object value, final int desimals) {
         if (showNumericsAsHex && outputType == TranslatorOutputType.SIMPLE_XML) {
@@ -417,6 +513,7 @@ public class GXDLMSTranslatorStructure {
     }
 
     /**
+     * Checks whether the comments flag is set.
      * @return Are comments added.
      */
     public boolean isComments() {
@@ -424,6 +521,7 @@ public class GXDLMSTranslatorStructure {
     }
 
     /**
+     * Sets the comments.
      * @param value
      *            Are comments added.
      */

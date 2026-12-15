@@ -85,6 +85,7 @@ public class GXDLMSMBusSlavePortSetup extends GXDLMSObject implements IGXDLMSBas
 	}
 
 	/**
+	 * Returns the default baud.
 	 * @return Defines the baud rate for the opening sequence.
 	 */
 	public final BaudRate getDefaultBaud() {
@@ -92,6 +93,7 @@ public class GXDLMSMBusSlavePortSetup extends GXDLMSObject implements IGXDLMSBas
 	}
 
 	/**
+	 * Sets the default baud.
 	 * @param value Defines the baud rate for the opening sequence.
 	 */
 	public final void setDefaultBaud(final BaudRate value) {
@@ -99,6 +101,7 @@ public class GXDLMSMBusSlavePortSetup extends GXDLMSObject implements IGXDLMSBas
 	}
 
 	/**
+	 * Returns the available baud.
 	 * @return Defines the baud rate for the opening sequence.
 	 */
 	public final BaudRate getAvailableBaud() {
@@ -106,6 +109,7 @@ public class GXDLMSMBusSlavePortSetup extends GXDLMSObject implements IGXDLMSBas
 	}
 
 	/**
+	 * Sets the available baud.
 	 * @param value Defines the baud rate for the opening sequence.
 	 */
 	public final void setAvailableBaud(final BaudRate value) {
@@ -113,6 +117,7 @@ public class GXDLMSMBusSlavePortSetup extends GXDLMSObject implements IGXDLMSBas
 	}
 
 	/**
+	 * Returns the address state.
 	 * @return Defines whether or not the device has been assigned an address since
 	 *         last power up of the device.
 	 */
@@ -121,6 +126,7 @@ public class GXDLMSMBusSlavePortSetup extends GXDLMSObject implements IGXDLMSBas
 	}
 
 	/**
+	 * Sets the address state.
 	 * @param value Defines whether or not the device has been assigned an address
 	 *              since last power up of the device.
 	 */
@@ -129,6 +135,7 @@ public class GXDLMSMBusSlavePortSetup extends GXDLMSObject implements IGXDLMSBas
 	}
 
 	/**
+	 * Returns the bus address.
 	 * @return Defines the baud rate for the opening sequence.
 	 */
 	public final int getBusAddress() {
@@ -136,6 +143,7 @@ public class GXDLMSMBusSlavePortSetup extends GXDLMSObject implements IGXDLMSBas
 	}
 
 	/**
+	 * Sets the bus address.
 	 * @param value Defines the baud rate for the opening sequence.
 	 */
 	public final void setBusAddress(final int value) {

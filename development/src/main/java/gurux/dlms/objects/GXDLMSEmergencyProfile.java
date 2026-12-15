@@ -36,31 +36,64 @@ package gurux.dlms.objects;
 
 import gurux.dlms.GXDateTime;
 
+/**
+ * Defines when a limiter emergency profile starts and how long it applies
+ */
 public class GXDLMSEmergencyProfile {
+    /**
+     * Creates a {@code GXDLMSEmergencyProfile} with default values.
+     */
+    public GXDLMSEmergencyProfile() {
+    }
+
     private int id;
     private GXDateTime activationTime;
     private long duration;
 
+    /**
+     * Returns the ID.
+     * @return ID.
+     */
     public final int getID() {
         return id;
     }
 
+    /**
+     * Sets the ID.
+     * @param value New ID.
+     */
     public final void setID(final int value) {
         id = value;
     }
 
+    /**
+     * Returns the activation time.
+     * @return Activation time.
+     */
     public final GXDateTime getActivationTime() {
         return activationTime;
     }
 
+    /**
+     * Sets the activation time.
+     * @param value New activation time.
+     */
     public final void setActivationTime(final GXDateTime value) {
         activationTime = value;
     }
 
+    /**
+     * Returns the duration.
+     * @return Duration.
+     */
     public final long getDuration() {
         return duration;
     }
 
+    /**
+     * Sets the duration.
+     * @param value New duration.
+     */
     public final void setDuration(final long value) {
         duration = value;
     }

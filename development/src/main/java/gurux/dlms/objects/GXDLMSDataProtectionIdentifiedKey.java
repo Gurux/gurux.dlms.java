@@ -41,11 +41,18 @@ import gurux.dlms.objects.enums.DataProtectionIdentifiedKeyType;
  */
 public class GXDLMSDataProtectionIdentifiedKey {
     /**
+     * Creates a {@code GXDLMSDataProtectionIdentifiedKey} with default values.
+     */
+    public GXDLMSDataProtectionIdentifiedKey() {
+    }
+
+    /**
      * Data protection key type.
      */
     private DataProtectionIdentifiedKeyType keyType = DataProtectionIdentifiedKeyType.UNICAST_ENCRYPTION;
 
     /**
+     * Returns the key type.
      * @return Data protection key type.
      */
     public final DataProtectionIdentifiedKeyType getKeyType() {
@@ -53,6 +60,7 @@ public class GXDLMSDataProtectionIdentifiedKey {
     }
 
     /**
+     * Sets the key type.
      * @param value
      *            Data protection key type.
      */

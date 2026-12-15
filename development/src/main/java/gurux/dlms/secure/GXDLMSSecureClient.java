@@ -100,6 +100,7 @@ public class GXDLMSSecureClient extends GXDLMSClient {
     }
 
     /**
+     * Returns the ciphering.
      * @return Ciphering settings.
      */
     public final GXCiphering getCiphering() {
@@ -188,6 +189,7 @@ public class GXDLMSSecureClient extends GXDLMSClient {
     }
 
     /**
+     * Returns the client public key certificate.
      * @return Optional ECDSA public key certificate that is send in part of
      *         AARQ.
      */
@@ -196,6 +198,7 @@ public class GXDLMSSecureClient extends GXDLMSClient {
     }
 
     /**
+     * Sets the client public key certificate.
      * @param value
      *            Optional ECDSA public key certificate that is send in part of
      *            AARQ.
@@ -205,6 +208,7 @@ public class GXDLMSSecureClient extends GXDLMSClient {
     }
 
     /**
+     * Returns the server public key certificate.
      * @return Optional ECDSA public key certificate that server send in part of
      *         AARQ.
      */

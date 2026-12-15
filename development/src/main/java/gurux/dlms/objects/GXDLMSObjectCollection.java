@@ -56,6 +56,9 @@ import gurux.dlms.enums.ObjectType;
  */
 public class GXDLMSObjectCollection extends ArrayList<GXDLMSObject> implements java.util.List<GXDLMSObject> {
     private static final long serialVersionUID = 1L;
+    /**
+     * Parent.
+     */
     private Object parent;
 
     /**
@@ -74,6 +77,10 @@ public class GXDLMSObjectCollection extends ArrayList<GXDLMSObject> implements j
         parent = forParent;
     }
 
+    /**
+     * Returns the parent.
+     * @return Parent.
+     */
     public final Object getParent() {
         return parent;
     }
@@ -82,6 +89,11 @@ public class GXDLMSObjectCollection extends ArrayList<GXDLMSObject> implements j
         parent = value;
     }
 
+    /**
+     * Returns the objects.
+     * @param type Type identifier.
+     * @return Objects.
+     */
     public final GXDLMSObjectCollection getObjects(final ObjectType type) {
         GXDLMSObjectCollection items = new GXDLMSObjectCollection();
         for (GXDLMSObject it : this) {
@@ -92,6 +104,11 @@ public class GXDLMSObjectCollection extends ArrayList<GXDLMSObject> implements j
         return items;
     }
 
+    /**
+     * Returns the objects.
+     * @param types Types.
+     * @return Objects.
+     */
     public final GXDLMSObjectCollection getObjects(final ObjectType[] types) {
         GXDLMSObjectCollection items = new GXDLMSObjectCollection();
         for (GXDLMSObject it : this) {
@@ -141,6 +158,11 @@ public class GXDLMSObjectCollection extends ArrayList<GXDLMSObject> implements j
         return null;
     }
 
+    /**
+     * Looks up an object by short name.
+     * @param sn Short name of the object.
+     * @return Matching entry, or null if none is found.
+     */
     public final GXDLMSObject findBySN(final int sn) {
         for (GXDLMSObject it : this) {
             if (it.getShortName() == sn) {
@@ -164,10 +186,12 @@ public class GXDLMSObjectCollection extends ArrayList<GXDLMSObject> implements j
         return sb.toString();
     }
 
-    /*
+    /**
      * Load COSEM objects from the file.
      * @param path File path.
      * @return Collection of serialized COSEM objects.
+     * @throws XMLStreamException if the XML stream cannot be processed.
+     * @throws IOException if an I/O operation fails.
      */
     public static GXDLMSObjectCollection load(final String path) throws XMLStreamException, IOException {
         FileInputStream stream = new FileInputStream(path);

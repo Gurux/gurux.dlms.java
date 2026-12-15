@@ -106,6 +106,7 @@ public class GXDLMSPrimeNbOfdmPlcMacSetup extends GXDLMSObject implements IGXDLM
 	}
 
 	/**
+	 * Returns the MAC min switch search time.
 	 * @return PIB attribute 0x0010.
 	 */
 	public final short getMacMinSwitchSearchTime() {
@@ -113,6 +114,7 @@ public class GXDLMSPrimeNbOfdmPlcMacSetup extends GXDLMSObject implements IGXDLM
 	}
 
 	/**
+	 * Sets the MAC min switch search time.
 	 * @param value PIB attribute 0x0010.
 	 */
 	public final void setMacMinSwitchSearchTime(final short value) {
@@ -120,6 +122,7 @@ public class GXDLMSPrimeNbOfdmPlcMacSetup extends GXDLMSObject implements IGXDLM
 	}
 
 	/**
+	 * Returns the MAC max promotion PDU.
 	 * @return PIB attribute 0x0011.
 	 */
 	public final short getMacMaxPromotionPdu() {
@@ -127,6 +130,7 @@ public class GXDLMSPrimeNbOfdmPlcMacSetup extends GXDLMSObject implements IGXDLM
 	}
 
 	/**
+	 * Sets the MAC max promotion PDU.
 	 * @param value PIB attribute 0x0011.
 	 */
 	public final void setMacMaxPromotionPdu(final short value) {
@@ -134,6 +138,7 @@ public class GXDLMSPrimeNbOfdmPlcMacSetup extends GXDLMSObject implements IGXDLM
 	}
 
 	/**
+	 * Returns the MAC promotion PDU TX period.
 	 * @return PIB attribute 0x0012.
 	 */
 	public final short getMacPromotionPduTxPeriod() {
@@ -141,6 +146,7 @@ public class GXDLMSPrimeNbOfdmPlcMacSetup extends GXDLMSObject implements IGXDLM
 	}
 
 	/**
+	 * Sets the MAC promotion PDU TX period.
 	 * @param value PIB attribute 0x0012.
 	 */
 	public final void setMacPromotionPduTxPeriod(final short value) {
@@ -148,6 +154,7 @@ public class GXDLMSPrimeNbOfdmPlcMacSetup extends GXDLMSObject implements IGXDLM
 	}
 
 	/**
+	 * Returns the MAC beacons per frame.
 	 * @return PIB attribute 0x0013.
 	 */
 	public final short getMacBeaconsPerFrame() {
@@ -155,6 +162,7 @@ public class GXDLMSPrimeNbOfdmPlcMacSetup extends GXDLMSObject implements IGXDLM
 	}
 
 	/**
+	 * Sets the MAC beacons per frame.
 	 * @param value PIB attribute 0x0013.
 	 */
 	public final void setMacBeaconsPerFrame(final short value) {
@@ -162,6 +170,7 @@ public class GXDLMSPrimeNbOfdmPlcMacSetup extends GXDLMSObject implements IGXDLM
 	}
 
 	/**
+	 * Returns the MAC scp max TX attempts.
 	 * @return PIB attribute 0x0014.
 	 */
 	public final short getMacScpMaxTxAttempts() {
@@ -169,6 +178,7 @@ public class GXDLMSPrimeNbOfdmPlcMacSetup extends GXDLMSObject implements IGXDLM
 	}
 
 	/**
+	 * Sets the MAC scp max TX attempts.
 	 * @param value PIB attribute 0x0014.
 	 */
 	public final void setMacScpMaxTxAttempts(final short value) {
@@ -176,6 +186,7 @@ public class GXDLMSPrimeNbOfdmPlcMacSetup extends GXDLMSObject implements IGXDLM
 	}
 
 	/**
+	 * Returns the MAC ctl re TX timer.
 	 * @return PIB attribute 0x0015.
 	 */
 	public final short getMacCtlReTxTimer() {
@@ -183,6 +194,7 @@ public class GXDLMSPrimeNbOfdmPlcMacSetup extends GXDLMSObject implements IGXDLM
 	}
 
 	/**
+	 * Sets the MAC ctl re TX timer.
 	 * @param value PIB attribute 0x0015.
 	 */
 	public final void setMacCtlReTxTimer(final short value) {
@@ -190,6 +202,7 @@ public class GXDLMSPrimeNbOfdmPlcMacSetup extends GXDLMSObject implements IGXDLM
 	}
 
 	/**
+	 * Returns the MAC max ctl re TX.
 	 * @return PIB attribute 0x0018.
 	 */
 	public final short getMacMaxCtlReTx() {
@@ -197,6 +210,7 @@ public class GXDLMSPrimeNbOfdmPlcMacSetup extends GXDLMSObject implements IGXDLM
 	}
 
 	/**
+	 * Sets the MAC max ctl re TX.
 	 * @param value PIB attribute 0x0018.
 	 */
 	public final void setMacMaxCtlReTx(final short value) {

@@ -41,6 +41,12 @@ import gurux.dlms.objects.enums.DataProtectionKeyType;
  */
 public class GXDLMSDataProtectionKey {
     /**
+     * Creates a {@code GXDLMSDataProtectionKey} with default values.
+     */
+    public GXDLMSDataProtectionKey() {
+    }
+
+    /**
      * Data protectionKey type.
      */
     private DataProtectionKeyType dataProtectionKeyType = DataProtectionKeyType.IDENTIFIED;
@@ -60,6 +66,7 @@ public class GXDLMSDataProtectionKey {
     private GXDLMSDataProtectionAgreedKey agreedKey = new GXDLMSDataProtectionAgreedKey();
 
     /**
+     * Returns the data protection key type.
      * @return Data protectionKey type.
      */
     public final DataProtectionKeyType getDataProtectionKeyType() {
@@ -67,6 +74,7 @@ public class GXDLMSDataProtectionKey {
     }
 
     /**
+     * Sets the data protection key type.
      * @param value
      *            Data protectionKey type.
      */
@@ -75,6 +83,7 @@ public class GXDLMSDataProtectionKey {
     }
 
     /**
+     * Returns the identified key.
      * @return Identified key parameters.
      */
     public final GXDLMSDataProtectionIdentifiedKey getIdentifiedKey() {
@@ -82,6 +91,7 @@ public class GXDLMSDataProtectionKey {
     }
 
     /**
+     * Sets the identified key.
      * @param value
      *            Identified key parameters.
      */
@@ -90,6 +100,7 @@ public class GXDLMSDataProtectionKey {
     }
 
     /**
+     * Returns the wrapped key.
      * @return Wrapped key parameters.
      */
     public final GXDLMSDataProtectionWrappeddKey getWrappedKey() {
@@ -97,6 +108,7 @@ public class GXDLMSDataProtectionKey {
     }
 
     /**
+     * Sets the wrapped key.
      * @param value
      *            Wrapped key parameters.
      */
@@ -105,6 +117,7 @@ public class GXDLMSDataProtectionKey {
     }
 
     /**
+     * Returns the agreed key.
      * @return Agreed key parameters.
      */
     public final GXDLMSDataProtectionAgreedKey getAgreedKey() {
@@ -112,6 +125,7 @@ public class GXDLMSDataProtectionKey {
     }
 
     /**
+     * Sets the agreed key.
      * @param value
      *            Agreed key parameters.
      */

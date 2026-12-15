@@ -90,6 +90,7 @@ public class GXDLMSLlcSscsSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the service node address.
      * @return Address assigned to the service node during its registration by
      *         the base node.
      */
@@ -98,6 +99,7 @@ public class GXDLMSLlcSscsSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the service node address.
      * @param value
      *            Address assigned to the service node during its registration
      *            by the base node.
@@ -107,6 +109,7 @@ public class GXDLMSLlcSscsSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the base node address.
      * @return Base node address to which the service node is registered.
      */
     public final int getBaseNodeAddress() {
@@ -114,6 +117,7 @@ public class GXDLMSLlcSscsSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the base node address.
      * @param value
      *            Base node address to which the service node is registered.
      */
@@ -141,7 +145,7 @@ public class GXDLMSLlcSscsSetup extends GXDLMSObject implements IGXDLMSBase {
      *             Bad padding exception.
      * @throws IllegalBlockSizeException
      *             Illegal block size exception.
-     * @throws SignatureException
+     * @throws SignatureException if the message signature cannot be generated or verified.
      */
     public final byte[][] reset(final GXDLMSClient client)
             throws InvalidKeyException, NoSuchAlgorithmException,

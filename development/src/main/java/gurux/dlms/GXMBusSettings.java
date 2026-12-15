@@ -42,6 +42,12 @@ import java.math.BigInteger;
  */
 public class GXMBusSettings {
     /**
+     * Creates a {@code GXMBusSettings} with default values.
+     */
+    public GXMBusSettings() {
+    }
+
+    /**
      * Device identification number.
      */
     private BigInteger id;
@@ -62,6 +68,7 @@ public class GXMBusSettings {
     private MBusMeterType meterType;
 
     /**
+     * Returns the ID.
      * @return Device identification number.
      */
     public final BigInteger getId() {
@@ -69,6 +76,7 @@ public class GXMBusSettings {
     }
 
     /**
+     * Sets the ID.
      * @param value
      *            Device identification number.
      */
@@ -76,15 +84,24 @@ public class GXMBusSettings {
         id = value;
     }
 
+    /**
+     * Returns the manufacturer ID.
+     * @return Manufacturer ID.
+     */
     public final String getManufacturerId() {
         return manufacturerId;
     }
 
+    /**
+     * Sets the manufacturer ID.
+     * @param value New manufacturer ID.
+     */
     public final void setManufacturerId(String value) {
         manufacturerId = value;
     }
 
     /**
+     * Returns the version.
      * @return Version.
      */
     public final byte getVersion() {
@@ -92,6 +109,7 @@ public class GXMBusSettings {
     }
 
     /**
+     * Sets the version.
      * @param value
      *            Version.
      */
@@ -100,6 +118,7 @@ public class GXMBusSettings {
     }
 
     /**
+     * Returns the meter type.
      * @return Device type.
      */
     public final MBusMeterType getMeterType() {
@@ -107,6 +126,7 @@ public class GXMBusSettings {
     }
 
     /**
+     * Sets the meter type.
      * @param value
      *            Device type.
      */

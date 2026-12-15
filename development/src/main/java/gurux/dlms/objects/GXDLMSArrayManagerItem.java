@@ -34,13 +34,23 @@
 
 package gurux.dlms.objects;
 
+/**
+ * Maps an array identifier to a target COSEM attribute
+ */
 public class GXDLMSArrayManagerItem {
+    /**
+     * Creates a {@code GXDLMSArrayManagerItem} with default values.
+     */
+    public GXDLMSArrayManagerItem() {
+    }
+
     /**
      * Array object ID.
      */
     private short id;
 
     /**
+     * Returns the ID.
      * @return Array object ID.
      */
     public final short getId() {
@@ -53,6 +63,7 @@ public class GXDLMSArrayManagerItem {
     private GXDLMSTargetObject element;
 
     /**
+     * Sets the ID.
      * @param value
      *            Array object ID.
      */
@@ -61,6 +72,7 @@ public class GXDLMSArrayManagerItem {
     }
 
     /**
+     * Returns the element.
      * @return Array objects.
      */
     public final GXDLMSTargetObject getElement() {
@@ -68,6 +80,7 @@ public class GXDLMSArrayManagerItem {
     }
 
     /**
+     * Sets the element.
      * @param value
      *            Array objects.
      */

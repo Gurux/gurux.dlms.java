@@ -43,11 +43,11 @@ public enum SourceDiagnostic {
      * OK.
      */
     NONE(0),
-    /*
+    /**
      * No reason is given.
      */
     NO_REASON_GIVEN(1),
-    /*
+    /**
      * The application context name is not supported.
      */
     APPLICATION_CONTEXT_NAME_NOT_SUPPORTED(2),
@@ -83,19 +83,19 @@ public enum SourceDiagnostic {
      * Called AE invocation identifier not recognized
      */
     CALLED_AE_INVOCATION_IDENTIFIER_NOT_RECOGNIZED(10),
-    /*
+    /**
      * The authentication mechanism name is not recognized.
      */
     AUTHENTICATION_MECHANISM_NAME_NOT_RECOGNIZED(11),
-    /*
+    /**
      * Authentication mechanism name is required.
      */
     AUTHENTICATION_MECHANISM_NAME_REGUIRED(12),
-    /*
+    /**
      * Authentication failure.
      */
     AUTHENTICATION_FAILURE(13),
-    /*
+    /**
      * Authentication is required.
      */
     AUTHENTICATION_REQUIRED(14);
@@ -117,15 +117,18 @@ public enum SourceDiagnostic {
         getMappings().put(value, this);
     }
 
-    /*
-     * Get integer value for enumeration.
+    /**
+     * Returns the numeric code.
+     * @return Encoded value.
      */
     public int getValue() {
         return intValue;
     }
 
-    /*
-     * Convert integer for enumeration value.
+    /**
+     * Looks up the source diagnostic constant by its encoded value.
+     * @param value Encoded value to look up.
+     * @return Matching source diagnostic constant.
      */
     public static SourceDiagnostic forValue(final int value) {
         return getMappings().get(value);

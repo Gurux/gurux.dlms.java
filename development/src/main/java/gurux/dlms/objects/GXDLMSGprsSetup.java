@@ -92,26 +92,50 @@ public class GXDLMSGprsSetup extends GXDLMSObject implements IGXDLMSBase {
         requestedQualityOfService = new GXDLMSQualityOfService();
     }
 
+    /**
+     * Returns the apn.
+     * @return Apn.
+     */
     public final String getAPN() {
         return apn;
     }
 
+    /**
+     * Sets the apn.
+     * @param value New apn.
+     */
     public final void setAPN(final String value) {
         apn = value;
     }
 
+    /**
+     * Returns the PIN code.
+     * @return PIN code.
+     */
     public final long getPINCode() {
         return pinCode;
     }
 
+    /**
+     * Sets the PIN code.
+     * @param value New PIN code.
+     */
     public final void setPINCode(final long value) {
         pinCode = value;
     }
 
+    /**
+     * Returns the default quality of service.
+     * @return Default quality of service.
+     */
     public final GXDLMSQualityOfService getDefaultQualityOfService() {
         return defaultQualityOfService;
     }
 
+    /**
+     * Returns the requested quality of service.
+     * @return Requested quality of service.
+     */
     public final GXDLMSQualityOfService getRequestedQualityOfService() {
         return requestedQualityOfService;
     }

@@ -36,6 +36,9 @@ package gurux.dlms.objects;
 
 import gurux.dlms.enums.ObjectType;
 
+/**
+ * Identifies a COSEM object by class and logical name
+ */
 public class GXDLMSObjectDefinition {
     private ObjectType objectType;
     private String logicalName;
@@ -58,6 +61,7 @@ public class GXDLMSObjectDefinition {
     }
 
     /**
+     * Returns the object type.
      * @return Object type.
      */
     public final ObjectType getObjectType() {
@@ -65,6 +69,7 @@ public class GXDLMSObjectDefinition {
     }
 
     /**
+     * Sets the object type.
      * @param value
      *            Object type.
      */
@@ -73,6 +78,7 @@ public class GXDLMSObjectDefinition {
     }
 
     /**
+     * Returns the logical name.
      * @return Logical Name.
      */
     public final String getLogicalName() {
@@ -80,6 +86,7 @@ public class GXDLMSObjectDefinition {
     }
 
     /**
+     * Sets the logical name.
      * @param value
      *            Logical Name.
      */
@@ -87,15 +94,17 @@ public class GXDLMSObjectDefinition {
         logicalName = value;
     }
 
-    /*
+    /**
      * Constructor
      */
     public GXDLMSObjectDefinition() {
 
     }
 
-    /*
+    /**
      * Constructor
+     * @param type Type identifier.
+     * @param ln Logical name of the object.
      */
     public GXDLMSObjectDefinition(final ObjectType type, final String ln) {
         objectType = type;

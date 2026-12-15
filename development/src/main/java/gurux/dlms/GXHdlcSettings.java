@@ -194,6 +194,7 @@ public class GXHdlcSettings {
     }
 
     /**
+     * Checks whether the use frame size flag is set.
      * @return Is Max Info TX and RX count for frame size or PDU size.
      */
     public boolean isUseFrameSize() {
@@ -201,6 +202,7 @@ public class GXHdlcSettings {
     }
 
     /**
+     * Specifies whether to use the frame size.
      * @param value
      *            Is Max Info TX and RX count for frame size or PDU size.
      */

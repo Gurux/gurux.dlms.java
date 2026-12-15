@@ -40,6 +40,12 @@ package gurux.dlms.objects;
  */
 public class GXCommodity {
     /**
+     * Creates a {@code GXCommodity} with default values.
+     */
+    public GXCommodity() {
+    }
+
+    /**
      * Executed object.<br>
      * Online help:<br>
      * https://www.gurux.fi/Gurux.DLMS.Objects.GXDLMSCharge
@@ -54,6 +60,7 @@ public class GXCommodity {
     private int index;
 
     /**
+     * Returns the target.
      * @return Executed object.
      */
     public final GXDLMSObject getTarget() {
@@ -61,6 +68,7 @@ public class GXCommodity {
     }
 
     /**
+     * Sets the target.
      * @param value
      *            Executed object.
      */
@@ -69,6 +77,7 @@ public class GXCommodity {
     }
 
     /**
+     * Returns the index.
      * @return Attribute index.
      */
     public final int getIndex() {
@@ -76,6 +85,7 @@ public class GXCommodity {
     }
 
     /**
+     * Sets the index.
      * @param value
      *            Attribute index.
      */

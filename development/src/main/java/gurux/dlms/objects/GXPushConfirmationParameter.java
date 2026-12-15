@@ -7,6 +7,12 @@ import gurux.dlms.GXDateTime;
  */
 public class GXPushConfirmationParameter {
     /**
+     * Creates a {@code GXPushConfirmationParameter} with default values.
+     */
+    public GXPushConfirmationParameter() {
+    }
+
+    /**
      * Confirmation start date. Fields of date-time not specified are not used.
      */
     private GXDateTime startDate;
@@ -16,6 +22,7 @@ public class GXPushConfirmationParameter {
     private long interval;
 
     /**
+     * Returns the start date.
      * @return Confirmation start date. Fields of date-time not specified are
      *         not used.
      */
@@ -24,6 +31,7 @@ public class GXPushConfirmationParameter {
     }
 
     /**
+     * Sets the start date.
      * @param value
      *            Confirmation start date. Fields of date-time not specified are
      *            not used.
@@ -33,6 +41,7 @@ public class GXPushConfirmationParameter {
     }
 
     /**
+     * Returns the interval.
      * @return Confirmation time interval in seconds. Disabled, if zero.
      */
     public final long getInterval() {
@@ -40,6 +49,7 @@ public class GXPushConfirmationParameter {
     }
 
     /**
+     * Sets the interval.
      * @param value
      *            Confirmation time interval in seconds. Disabled, if zero.
      */

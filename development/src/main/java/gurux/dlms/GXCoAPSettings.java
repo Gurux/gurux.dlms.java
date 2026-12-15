@@ -146,6 +146,7 @@ public class GXCoAPSettings {
     }
 
     /**
+     * Returns the version.
      * @return CoAP version.
      */
     public final byte getVersion() {
@@ -153,6 +154,7 @@ public class GXCoAPSettings {
     }
 
     /**
+     * Sets the version.
      * @param value
      *            CoAP version.
      */
@@ -161,6 +163,7 @@ public class GXCoAPSettings {
     }
 
     /**
+     * Returns the type.
      * @return CoAP type.
      */
     public final CoAPType getType() {
@@ -168,6 +171,7 @@ public class GXCoAPSettings {
     }
 
     /**
+     * Sets the type.
      * @param value
      *            CoAP type.
      */
@@ -176,6 +180,7 @@ public class GXCoAPSettings {
     }
 
     /**
+     * Returns the class code.
      * @return CoAP class code.
      */
     public CoAPClass getClassCode() {
@@ -183,6 +188,7 @@ public class GXCoAPSettings {
     }
 
     /**
+     * Sets the class code.
      * @param value
      *            CoAP class code.
      */
@@ -190,47 +196,88 @@ public class GXCoAPSettings {
         classCode = value;
     }
 
+    /**
+     * Returns the method.
+     * @return Method.
+     */
     public final CoAPMethod getMethod() {
         return method;
     }
 
+    /**
+     * Sets the method.
+     * @param value New method.
+     */
     public final void setMethod(final CoAPMethod value) {
         method = value;
     }
 
+    /**
+     * Returns the success.
+     * @return Success.
+     */
     public final CoAPSuccess getSuccess() {
         return success;
     }
 
+    /**
+     * Sets the success.
+     * @param value New success.
+     */
     public final void setSuccess(final CoAPSuccess value) {
         success = value;
     }
 
+    /**
+     * Returns the client error.
+     * @return Client error.
+     */
     public final CoAPClientError getClientError() {
         return clientError;
     }
 
+    /**
+     * Sets the client error.
+     * @param value New client error.
+     */
     public final void setClientError(final CoAPClientError value) {
         clientError = value;
     }
 
+    /**
+     * Returns the server error.
+     * @return Server error.
+     */
     public final CoAPServerError getServerError() {
         return serverError;
     }
 
+    /**
+     * Sets the server error.
+     * @param value New server error.
+     */
     public final void setServerError(final CoAPServerError value) {
         serverError = value;
     }
 
+    /**
+     * Returns the signaling.
+     * @return Signaling.
+     */
     public final CoAPSignaling getSignaling() {
         return signaling;
     }
 
+    /**
+     * Sets the signaling.
+     * @param value New signaling.
+     */
     public final void setSignaling(final CoAPSignaling value) {
         signaling = value;
     }
 
     /**
+     * Returns the message ID.
      * @return CoAP message Id.
      */
     public final int getMessageId() {
@@ -238,6 +285,7 @@ public class GXCoAPSettings {
     }
 
     /**
+     * Sets the message ID.
      * @param value
      *            CoAP message Id.
      */
@@ -246,6 +294,7 @@ public class GXCoAPSettings {
     }
 
     /**
+     * Returns the token.
      * @return CoAP token.
      */
     public final BigInteger getToken() {
@@ -253,6 +302,7 @@ public class GXCoAPSettings {
     }
 
     /**
+     * Sets the token.
      * @param value
      *            CoAP token.
      */
@@ -261,6 +311,7 @@ public class GXCoAPSettings {
     }
 
     /**
+     * Returns the host.
      * @return Uri host.
      */
     public final String getHost() {
@@ -268,6 +319,7 @@ public class GXCoAPSettings {
     }
 
     /**
+     * Sets the host.
      * @param value
      *            Uri host.
      */
@@ -276,6 +328,7 @@ public class GXCoAPSettings {
     }
 
     /**
+     * Returns the path.
      * @return Uri Path.
      */
     public final String getPath() {
@@ -283,6 +336,7 @@ public class GXCoAPSettings {
     }
 
     /**
+     * Sets the path.
      * @param value
      *            Uri Path.
      */
@@ -291,6 +345,7 @@ public class GXCoAPSettings {
     }
 
     /**
+     * Returns the port.
      * @return Uri port.
      */
     public final int getPort() {
@@ -298,6 +353,7 @@ public class GXCoAPSettings {
     }
 
     /**
+     * Sets the port.
      * @param value
      *            Uri port.
      */
@@ -306,6 +362,7 @@ public class GXCoAPSettings {
     }
 
     /**
+     * Returns the if none match.
      * @return If none match.
      */
     public final CoAPContentType getIfNoneMatch() {
@@ -313,6 +370,7 @@ public class GXCoAPSettings {
     }
 
     /**
+     * Sets the if none match.
      * @param value
      *            If none match.
      */
@@ -321,6 +379,7 @@ public class GXCoAPSettings {
     }
 
     /**
+     * Returns the content format.
      * @return Content format.
      */
     public final CoAPContentType getContentFormat() {
@@ -328,6 +387,7 @@ public class GXCoAPSettings {
     }
 
     /**
+     * Sets the content format.
      * @param value
      *            Content format.
      */
@@ -336,6 +396,7 @@ public class GXCoAPSettings {
     }
 
     /**
+     * Returns the max age.
      * @return Max age.
      */
     public int getMaxAge() {
@@ -343,6 +404,7 @@ public class GXCoAPSettings {
     }
 
     /**
+     * Sets the max age.
      * @param value
      *            Max age.
      */
@@ -351,6 +413,7 @@ public class GXCoAPSettings {
     }
 
     /**
+     * Returns the block number.
      * @return CoAP block number.
      */
     public final int getBlockNumber() {
@@ -358,6 +421,7 @@ public class GXCoAPSettings {
     }
 
     /**
+     * Sets the block number.
      * @param value
      *            CoAP block number.
      */
@@ -366,6 +430,7 @@ public class GXCoAPSettings {
     }
 
     /**
+     * Returns the options.
      * @return Unknown options.
      */
     public final SortedMap<Integer, Object> getOptions() {
@@ -373,6 +438,7 @@ public class GXCoAPSettings {
     }
 
     /**
+     * Sets the options.
      * @param value
      *            Unknown options.
      */

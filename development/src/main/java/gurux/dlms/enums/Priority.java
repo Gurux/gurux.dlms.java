@@ -67,10 +67,19 @@ public enum Priority {
         getMappings().put(value, this);
     }
 
+    /**
+     * Returns the numeric code.
+     * @return Encoded value.
+     */
     public int getValue() {
         return intValue;
     }
 
+    /**
+     * Looks up the priority constant by its encoded value.
+     * @param value Encoded value to look up.
+     * @return Matching priority constant.
+     */
     public static Priority forValue(final int value) {
         return getMappings().get(value);
     }

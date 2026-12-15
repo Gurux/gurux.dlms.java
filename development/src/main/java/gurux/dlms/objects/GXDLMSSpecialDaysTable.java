@@ -94,6 +94,7 @@ public class GXDLMSSpecialDaysTable extends GXDLMSObject implements IGXDLMSBase 
     }
 
     /**
+     * Returns the entries.
      * @return Special day entries.
      */
     public final GXDLMSSpecialDay[] getEntries() {
@@ -101,6 +102,7 @@ public class GXDLMSSpecialDaysTable extends GXDLMSObject implements IGXDLMSBase 
     }
 
     /**
+     * Sets the entries.
      * @param value
      *            Special day entries.
      */

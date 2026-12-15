@@ -62,6 +62,7 @@ public class GXDLMSDayProfile {
     }
 
     /**
+     * Returns the day ID.
      * @return User defined identifier, identifying the current day_profile.
      */
     public final int getDayId() {
@@ -69,6 +70,7 @@ public class GXDLMSDayProfile {
     }
 
     /**
+     * Sets the day ID.
      * @param value
      *            User defined identifier, identifying the current day_profile.
      */
@@ -76,10 +78,18 @@ public class GXDLMSDayProfile {
         dayId = value;
     }
 
+    /**
+     * Returns the day schedules.
+     * @return Day schedules.
+     */
     public final GXDLMSDayProfileAction[] getDaySchedules() {
         return daySchedules;
     }
 
+    /**
+     * Sets the day schedules.
+     * @param value New day schedules.
+     */
     public final void setDaySchedules(final GXDLMSDayProfileAction[] value) {
         daySchedules = value;
     }

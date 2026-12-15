@@ -7,6 +7,12 @@ import gurux.dlms.GXDateTime;
  */
 public class GXCoapCaptureTime {
     /**
+     * Creates a {@code GXCoapCaptureTime} with default values.
+     */
+    public GXCoapCaptureTime() {
+    }
+
+    /**
      * The most recent change attribute Id (3, 4 or 5).
      */
     private byte attributeId;
@@ -16,6 +22,7 @@ public class GXCoapCaptureTime {
     private GXDateTime timeStamp;
 
     /**
+     * Returns the attribute ID.
      * @return The most recent change attribute Id (3, 4 or 5).
      */
     public final byte getAttributeId() {
@@ -23,6 +30,7 @@ public class GXCoapCaptureTime {
     }
 
     /**
+     * Sets the attribute ID.
      * @param value
      *            The most recent change attribute Id (3, 4 or 5).
      */
@@ -31,6 +39,7 @@ public class GXCoapCaptureTime {
     }
 
     /**
+     * Returns the time stamp.
      * @return Time stamp.
      */
     public final GXDateTime getTimeStamp() {
@@ -38,6 +47,7 @@ public class GXCoapCaptureTime {
     }
 
     /**
+     * Sets the time stamp.
      * @param value
      *            Time stamp.
      */

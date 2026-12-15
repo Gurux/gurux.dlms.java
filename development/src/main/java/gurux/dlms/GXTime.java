@@ -39,6 +39,9 @@ import java.util.Locale;
 
 import gurux.dlms.enums.DateTimeSkips;
 
+/**
+ * Represents a DLMS time of day.
+ */
 public class GXTime extends GXDateTime {
     /**
      * Constructor.

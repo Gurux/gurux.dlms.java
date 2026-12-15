@@ -115,6 +115,7 @@ public class GXAsn1Integer extends Number {
     }
 
     /**
+     * Returns the byte array.
      * @return Bit string.
      */
     public final byte[] getByteArray() {
@@ -122,7 +123,8 @@ public class GXAsn1Integer extends Number {
     }
 
     /**
-     * @return Get integer value as int.
+     * To byte.
+     * @return Get integer value as an integer.
      */
     public final byte toByte() {
         GXByteBuffer bb = new GXByteBuffer(value);
@@ -130,6 +132,7 @@ public class GXAsn1Integer extends Number {
     }
 
     /**
+     * To short.
      * @return Get integer value as short.
      */
     public final short toShort() {

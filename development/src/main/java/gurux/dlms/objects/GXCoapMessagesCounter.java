@@ -39,6 +39,12 @@ package gurux.dlms.objects;
  */
 public class GXCoapMessagesCounter {
     /**
+     * Creates a {@code GXCoapMessagesCounter} with default values.
+     */
+    public GXCoapMessagesCounter() {
+    }
+
+    /**
      * Transmit messages.
      */
     private long tx;
@@ -87,6 +93,7 @@ public class GXCoapMessagesCounter {
     private long maxRtxExceeded;
 
     /**
+     * Returns the TX.
      * @return Transmit messages.
      */
     public final long getTx() {
@@ -94,6 +101,7 @@ public class GXCoapMessagesCounter {
     }
 
     /**
+     * Sets the TX.
      * @param value
      *            Transmit messages.
      */
@@ -102,6 +110,7 @@ public class GXCoapMessagesCounter {
     }
 
     /**
+     * Returns the RX.
      * @return Received messages.
      */
     public final long getRx() {
@@ -109,6 +118,7 @@ public class GXCoapMessagesCounter {
     }
 
     /**
+     * Sets the RX.
      * @param value
      *            Received messages.
      */
@@ -117,6 +127,7 @@ public class GXCoapMessagesCounter {
     }
 
     /**
+     * Returns the TX resend.
      * @return CoAP messages that have been re-sent.
      */
     public final long getTxResend() {
@@ -124,6 +135,7 @@ public class GXCoapMessagesCounter {
     }
 
     /**
+     * Sets the TX resend.
      * @param value
      *            CoAP messages that have been re-sent.
      */
@@ -132,6 +144,7 @@ public class GXCoapMessagesCounter {
     }
 
     /**
+     * Returns the RX reset.
      * @return Received CoAP reset messages.
      */
     public final long getRxReset() {
@@ -139,6 +152,7 @@ public class GXCoapMessagesCounter {
     }
 
     /**
+     * Sets the RX reset.
      * @param value
      *            Received CoAP reset messages.
      */
@@ -147,6 +161,7 @@ public class GXCoapMessagesCounter {
     }
 
     /**
+     * Returns the TX reset.
      * @return Transmit CoAP reset messages.
      */
     public final long getTxReset() {
@@ -154,6 +169,7 @@ public class GXCoapMessagesCounter {
     }
 
     /**
+     * Sets the TX reset.
      * @param value
      *            Transmit CoAP reset messages.
      */
@@ -162,6 +178,7 @@ public class GXCoapMessagesCounter {
     }
 
     /**
+     * Returns the RX ACK.
      * @return Received CoAP acknowledgement messages.
      */
     public final long getRxAck() {
@@ -169,6 +186,7 @@ public class GXCoapMessagesCounter {
     }
 
     /**
+     * Sets the RX ACK.
      * @param value
      *            Received CoAP acknowledgement messages.
      */
@@ -177,6 +195,7 @@ public class GXCoapMessagesCounter {
     }
 
     /**
+     * Returns the TX ACK.
      * @return Transmit CoAP acknowledgement messages.
      */
     public final long getTxAck() {
@@ -184,6 +203,7 @@ public class GXCoapMessagesCounter {
     }
 
     /**
+     * Sets the TX ACK.
      * @param value
      *            Transmit CoAP acknowledgement messages.
      */
@@ -192,6 +212,7 @@ public class GXCoapMessagesCounter {
     }
 
     /**
+     * Returns the RX drop.
      * @return The number of CoAP messages received but silently dropped due to
      *         message format error or other reason.
      */
@@ -200,6 +221,7 @@ public class GXCoapMessagesCounter {
     }
 
     /**
+     * Sets the RX drop.
      * @param value
      *            The number of CoAP messages received but silently dropped due
      *            to message format error or other reason.
@@ -209,6 +231,7 @@ public class GXCoapMessagesCounter {
     }
 
     /**
+     * Returns the TX non piggybacked.
      * @return The number of CoAP responses that were returned non-piggybacked.
      */
     public final long getTxNonPiggybacked() {
@@ -216,6 +239,7 @@ public class GXCoapMessagesCounter {
     }
 
     /**
+     * Sets the TX non piggybacked.
      * @param value
      *            The number of CoAP responses that were returned
      *            non-piggybacked.
@@ -225,6 +249,7 @@ public class GXCoapMessagesCounter {
     }
 
     /**
+     * Returns the max rtx exceeded.
      * @return The number of times transmission of a CoAP message was abandoned
      *         due to exceed of the max retransmission counter of the CoAP
      *         messaging layer.
@@ -234,6 +259,7 @@ public class GXCoapMessagesCounter {
     }
 
     /**
+     * Sets the max rtx exceeded.
      * @param value
      *            The number of times transmission of a CoAP message was
      *            abandoned due to exceed of the max retransmission counter of

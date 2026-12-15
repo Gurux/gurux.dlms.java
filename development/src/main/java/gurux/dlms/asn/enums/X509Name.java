@@ -186,6 +186,9 @@ public enum X509Name {
      */
     E("1.2.840.113549.1.9.1"),
 
+    /**
+     * Object identifier for dc (0.9.2342.19200300.100.1.25).
+     */
     DC("0.9.2342.19200300.100.1.25"),
 
     /**
@@ -210,15 +213,18 @@ public enum X509Name {
         getMappings().put(new String(mode), this);
     }
 
-    /*
+    /**
      * Get string value for enum.
+     * @return Encoded value.
      */
     public final String getValue() {
         return value;
     }
 
-    /*
+    /**
      * Convert string for enum value.
+     * @param value Encoded value to look up.
+     * @return Matching X.509 name constant.
      */
     public static X509Name forValue(final String value) {
         return getMappings().get(value);

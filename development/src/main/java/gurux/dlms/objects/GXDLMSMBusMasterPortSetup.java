@@ -81,6 +81,7 @@ public class GXDLMSMBusMasterPortSetup extends GXDLMSObject implements IGXDLMSBa
 	}
 
 	/**
+	 * Returns the comm speed.
 	 * @return The communication speed supported by the port.
 	 */
 	public final BaudRate getCommSpeed() {
@@ -88,6 +89,7 @@ public class GXDLMSMBusMasterPortSetup extends GXDLMSObject implements IGXDLMSBa
 	}
 
 	/**
+	 * Sets the comm speed.
 	 * @param value The communication speed supported by the port.
 	 */
 	public final void setCommSpeed(final BaudRate value) {

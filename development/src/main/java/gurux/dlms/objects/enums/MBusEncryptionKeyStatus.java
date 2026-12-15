@@ -39,6 +39,18 @@ package gurux.dlms.objects.enums;
  * https://www.gurux.fi/Gurux.DLMS.Objects.GXDLMSMBusClient
  */
 public enum MBusEncryptionKeyStatus {
-    NO_ENCRYPTION_KEY, ENCRYPTION_KEY_SET, ENCRYPTION_KEY_TRANSFERRED,
-    ENCRYPTION_KEY_SET_AND_TRANSFERRED, ENCRYPTION_KEY_INUSE
+    /**
+     * No encryption key.
+     */
+    NO_ENCRYPTION_KEY,
+    /** Encryption key set. */
+    ENCRYPTION_KEY_SET,
+    /** Encryption key transferred. */
+    ENCRYPTION_KEY_TRANSFERRED,
+    /**
+     * Encryption key set and transferred.
+     */
+    ENCRYPTION_KEY_SET_AND_TRANSFERRED,
+    /** Encryption key inuse. */
+    ENCRYPTION_KEY_INUSE
 }

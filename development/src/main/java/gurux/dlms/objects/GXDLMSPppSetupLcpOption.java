@@ -51,31 +51,64 @@ package gurux.dlms.objects;
 
 import gurux.dlms.objects.enums.PppSetupLcpOptionType;
 
+/**
+ * Represents PPP setup LCP option data.
+ */
 public class GXDLMSPppSetupLcpOption {
+    /**
+     * Creates a {@code GXDLMSPppSetupLcpOption} with default values.
+     */
+    public GXDLMSPppSetupLcpOption() {
+    }
+
     private PppSetupLcpOptionType type;
     private Object data;
     private int length;
 
+    /**
+     * Returns the type.
+     * @return Type.
+     */
     public final PppSetupLcpOptionType getType() {
         return type;
     }
 
+    /**
+     * Sets the type.
+     * @param value New type.
+     */
     public final void setType(final PppSetupLcpOptionType value) {
         type = value;
     }
 
+    /**
+     * Returns the length.
+     * @return Length.
+     */
     public final int getLength() {
         return length;
     }
 
+    /**
+     * Sets the length.
+     * @param value New length.
+     */
     public final void setLength(final int value) {
         length = value;
     }
 
+    /**
+     * Returns the data.
+     * @return Data.
+     */
     public final Object getData() {
         return data;
     }
 
+    /**
+     * Sets the data.
+     * @param value New data.
+     */
     public final void setData(final Object value) {
         data = value;
     }

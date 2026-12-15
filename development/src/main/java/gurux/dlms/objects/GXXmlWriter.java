@@ -72,6 +72,10 @@ public class GXXmlWriter implements AutoCloseable {
 
     private GXXmlWriterSettings settings;
 
+    /**
+     * Checks whether the skip defaults flag is set.
+     * @return Whether the check succeeds.
+     */
     public boolean isSkipDefaults() {
         if (settings == null) {
             return false;
@@ -80,6 +84,7 @@ public class GXXmlWriter implements AutoCloseable {
     }
 
     /**
+     * Checks whether the use meter time flag is set.
      * @return GXDateTime values are serialised using meter time, not local
      *         time.
      */
@@ -150,6 +155,10 @@ public class GXXmlWriter implements AutoCloseable {
         }
     }
 
+    /**
+     * Starts the XML document.
+     * @throws XMLStreamException if the XML stream cannot be processed.
+     */
     public final void writeStartDocument() throws XMLStreamException {
         if (spaces == null) {
             spaces = new char[100];
@@ -162,6 +171,11 @@ public class GXXmlWriter implements AutoCloseable {
         indenting = 0;
     }
 
+    /**
+     * Writes an opening XML tag.
+     * @param name Element name.
+     * @throws XMLStreamException if the XML stream cannot be processed.
+     */
     public final void writeStartElement(final String name) throws XMLStreamException {
         appendSpaces();
         writer.writeStartElement(name);
@@ -169,6 +183,14 @@ public class GXXmlWriter implements AutoCloseable {
         ++indenting;
     }
 
+    /**
+     * Writes an opening XML tag.
+     * @param elementName Element name.
+     * @param attributeName Attribute name.
+     * @param value Value to process.
+     * @param newLine New line.
+     * @throws XMLStreamException if the XML stream cannot be processed.
+     */
     public final void writeStartElement(final String elementName, final String attributeName, final String value,
             final boolean newLine) throws XMLStreamException {
         appendSpaces();
@@ -180,6 +202,13 @@ public class GXXmlWriter implements AutoCloseable {
         ++indenting;
     }
 
+    /**
+     * Writes an opening XML tag.
+     * @param elementName Element name.
+     * @param attributes Attributes.
+     * @param newLine New line.
+     * @throws XMLStreamException if the XML stream cannot be processed.
+     */
     public final void writeStartElement(final String elementName, final List<Map.Entry<String, String>> attributes,
             final boolean newLine) throws XMLStreamException {
         appendSpaces();
@@ -193,6 +222,12 @@ public class GXXmlWriter implements AutoCloseable {
         ++indenting;
     }
 
+    /**
+     * Writes the value as XML element text.
+     * @param name Element name.
+     * @param value Value to process.
+     * @throws XMLStreamException if the XML stream cannot be processed.
+     */
     public final void writeElementString(final String name, final Date value) throws XMLStreamException {
         if (value != null && value.compareTo(new Date(0)) != 0) {
             SimpleDateFormat sd = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss", Locale.US);
@@ -200,16 +235,35 @@ public class GXXmlWriter implements AutoCloseable {
         }
     }
 
+    /**
+     * Writes the value as XML element text.
+     * @param name Element name.
+     * @param value Value to process.
+     * @throws XMLStreamException if the XML stream cannot be processed.
+     */
     public final void writeElementString(final String name, final long value) throws XMLStreamException {
         if (!isSkipDefaults() || value != 0) {
             writeElementString(name, String.valueOf(value));
         }
     }
 
+    /**
+     * Writes the value as XML element text.
+     * @param name Element name.
+     * @param value Value to process.
+     * @throws XMLStreamException if the XML stream cannot be processed.
+     */
     public final void writeElementString(final String name, final double value) throws XMLStreamException {
         writeElementString(name, value, 0);
     }
 
+    /**
+     * Writes the value as XML element text.
+     * @param name Element name.
+     * @param value Value to process.
+     * @param defaultValue Value used when the element is absent.
+     * @throws XMLStreamException if the XML stream cannot be processed.
+     */
     public final void writeElementString(final String name, final double value, final double defaultValue)
             throws XMLStreamException {
         if (!isSkipDefaults() || value != defaultValue) {
@@ -217,12 +271,24 @@ public class GXXmlWriter implements AutoCloseable {
         }
     }
 
+    /**
+     * Writes the value as XML element text.
+     * @param name Element name.
+     * @param value Value to process.
+     * @throws XMLStreamException if the XML stream cannot be processed.
+     */
     public final void writeElementString(final String name, final int value) throws XMLStreamException {
         if (!isSkipDefaults() || value != 0) {
             writeElementString(name, String.valueOf(value));
         }
     }
 
+    /**
+     * Writes the value as XML element text.
+     * @param name Element name.
+     * @param value Value to process.
+     * @throws XMLStreamException if the XML stream cannot be processed.
+     */
     public final void writeElementString(final String name, final String value) throws XMLStreamException {
         if (!isSkipDefaults() || (value != null && value.length() != 0)) {
             appendSpaces();
@@ -235,6 +301,12 @@ public class GXXmlWriter implements AutoCloseable {
         }
     }
 
+    /**
+     * Writes the value as XML element text.
+     * @param name Element name.
+     * @param value Value to process.
+     * @throws XMLStreamException if the XML stream cannot be processed.
+     */
     public final void writeElementString(final String name, final BigInteger value) throws XMLStreamException {
         if (value != null) {
             writeElementString(name, value.toString());
@@ -243,12 +315,24 @@ public class GXXmlWriter implements AutoCloseable {
         }
     }
 
+    /**
+     * Writes the value as XML element text.
+     * @param name Element name.
+     * @param value Value to process.
+     * @throws XMLStreamException if the XML stream cannot be processed.
+     */
     public final void writeElementString(final String name, final boolean value) throws XMLStreamException {
         if (!isSkipDefaults() || value) {
             writeElementString(name, value ? "1" : "0");
         }
     }
 
+    /**
+     * Writes the value as XML element text.
+     * @param name Element name.
+     * @param value Value to process.
+     * @throws XMLStreamException if the XML stream cannot be processed.
+     */
     public final void writeElementString(final String name, final GXDateTime value) throws XMLStreamException {
         if (value != null && value.getMeterCalendar().getTime() != new java.util.Date(0)) {
             if (isUseMeterTime()) {
@@ -281,6 +365,12 @@ public class GXXmlWriter implements AutoCloseable {
         }
     }
 
+    /**
+     * Writes a typed value to an XML element.
+     * @param name Element name.
+     * @param value Value to process.
+     * @throws XMLStreamException if the XML stream cannot be processed.
+     */
     public final void writeElementObject(final String name, final Object value) throws XMLStreamException {
         writeElementObject(name, value, isSkipDefaults());
     }

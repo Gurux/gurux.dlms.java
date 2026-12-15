@@ -37,7 +37,7 @@ package gurux.dlms;
 /**
  * Get crypto keys.
  */
-public interface IGXCryptoNotifier {
+public interface IGXCryptoNotifier extends IGXPduNotifier, IGXKeyNotifier, IGXCryptoHandler {
     /**
      * Notifies Un-ciphered PDU.
      * 

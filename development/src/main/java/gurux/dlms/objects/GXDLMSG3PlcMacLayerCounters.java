@@ -129,6 +129,7 @@ public class GXDLMSG3PlcMacLayerCounters extends GXDLMSObject implements IGXDLMS
     }
 
     /**
+     * Returns the TX data packet count.
      * @return Statistic counter of successfully transmitted data packets. PIB
      *         attribute: 0x0101.
      */
@@ -137,6 +138,7 @@ public class GXDLMSG3PlcMacLayerCounters extends GXDLMSObject implements IGXDLMS
     }
 
     /**
+     * Sets the TX data packet count.
      * @param value
      *            Statistic counter of successfully transmitted data packets.
      *            PIB attribute: 0x0101.
@@ -146,6 +148,7 @@ public class GXDLMSG3PlcMacLayerCounters extends GXDLMSObject implements IGXDLMS
     }
 
     /**
+     * Returns the RX data packet count.
      * @return Statistic counter of successfully received data packets. PIB
      *         attribute: 0x0102.
      */
@@ -154,6 +157,7 @@ public class GXDLMSG3PlcMacLayerCounters extends GXDLMSObject implements IGXDLMS
     }
 
     /**
+     * Sets the RX data packet count.
      * @param value
      *            Statistic counter of successfully received data packets. PIB
      *            attribute: 0x0102.
@@ -163,6 +167,7 @@ public class GXDLMSG3PlcMacLayerCounters extends GXDLMSObject implements IGXDLMS
     }
 
     /**
+     * Returns the TX cmd packet count.
      * @return Statistic counter of successfully transmitted command packets.
      *         PIB attribute: 0x0103.
      */
@@ -171,6 +176,7 @@ public class GXDLMSG3PlcMacLayerCounters extends GXDLMSObject implements IGXDLMS
     }
 
     /**
+     * Sets the TX cmd packet count.
      * @param value
      *            Statistic counter of successfully transmitted command packets.
      *            PIB attribute: 0x0103.
@@ -180,6 +186,7 @@ public class GXDLMSG3PlcMacLayerCounters extends GXDLMSObject implements IGXDLMS
     }
 
     /**
+     * Returns the RX cmd packet count.
      * @return Statistic counter of successfully received command packets. PIB
      *         attribute: 0x0104.
      */
@@ -188,6 +195,7 @@ public class GXDLMSG3PlcMacLayerCounters extends GXDLMSObject implements IGXDLMS
     }
 
     /**
+     * Sets the RX cmd packet count.
      * @param value
      *            Statistic counter of successfully received command packets.
      *            PIB attribute: 0x0104.
@@ -197,6 +205,7 @@ public class GXDLMSG3PlcMacLayerCounters extends GXDLMSObject implements IGXDLMS
     }
 
     /**
+     * Returns the csma fail count.
      * @return Counts the number of times when CSMA backoffs reach
      *         macMaxCSMABackoffs. PIB attribute: 0x0105.
      */
@@ -205,6 +214,7 @@ public class GXDLMSG3PlcMacLayerCounters extends GXDLMSObject implements IGXDLMS
     }
 
     /**
+     * Sets the csma fail count.
      * @param value
      *            Counts the number of times when CSMA backoffs reach
      *            macMaxCSMABackoffs. PIB attribute: 0x0105.
@@ -214,6 +224,7 @@ public class GXDLMSG3PlcMacLayerCounters extends GXDLMSObject implements IGXDLMS
     }
 
     /**
+     * Returns the csma no ACK count.
      * @return Counts the number of times when an ACK is not received while
      *         transmitting a unicast data frame. PIB attribute: 0x0106.
      */
@@ -222,6 +233,7 @@ public class GXDLMSG3PlcMacLayerCounters extends GXDLMSObject implements IGXDLMS
     }
 
     /**
+     * Sets the csma no ACK count.
      * @param value
      *            Counts the number of times when an ACK is not received while
      *            transmitting a unicast data frame. PIB attribute: 0x0106.
@@ -231,6 +243,7 @@ public class GXDLMSG3PlcMacLayerCounters extends GXDLMSObject implements IGXDLMS
     }
 
     /**
+     * Returns the bad CRC count.
      * @return Statistic counter of the number of frames received with bad CRC.
      *         PIB attribute: 0x0109.
      */
@@ -239,6 +252,7 @@ public class GXDLMSG3PlcMacLayerCounters extends GXDLMSObject implements IGXDLMS
     }
 
     /**
+     * Sets the bad CRC count.
      * @param value
      *            Statistic counter of the number of frames received with bad
      *            CRC. PIB attribute: 0x0109.
@@ -248,6 +262,7 @@ public class GXDLMSG3PlcMacLayerCounters extends GXDLMSObject implements IGXDLMS
     }
 
     /**
+     * Returns the TX data broadcast count.
      * @return Statistic counter of the number of broadcast frames sent. PIB
      *         attribute: 0x0108.
      */
@@ -256,6 +271,7 @@ public class GXDLMSG3PlcMacLayerCounters extends GXDLMSObject implements IGXDLMS
     }
 
     /**
+     * Sets the TX data broadcast count.
      * @param value
      *            Statistic counter of the number of broadcast frames sent. PIB
      *            attribute: 0x0108.
@@ -265,6 +281,7 @@ public class GXDLMSG3PlcMacLayerCounters extends GXDLMSObject implements IGXDLMS
     }
 
     /**
+     * Returns the RX data broadcast count.
      * @return Statistic counter of successfully received broadcast packets PIB
      *         attribute: 0x0107.
      */
@@ -273,6 +290,7 @@ public class GXDLMSG3PlcMacLayerCounters extends GXDLMSObject implements IGXDLMS
     }
 
     /**
+     * Sets the RX data broadcast count.
      * @param value
      *            Statistic counter of successfully received broadcast packets
      *            PIB attribute: 0x0107.

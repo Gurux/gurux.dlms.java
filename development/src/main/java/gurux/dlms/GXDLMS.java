@@ -1136,8 +1136,8 @@ abstract class GXDLMS {
                 }
             }
             if (reply.size() != 0 && p.command != Command.GENERAL_BLOCK_TRANSFER
-                    && p.getSettings().getCryptoNotifier() != null) {
-                p.getSettings().getCryptoNotifier().onPdu(p.getSettings().getCryptoNotifier(), reply.array());
+                    && p.getSettings().getOnPdu() != null) {
+                p.getSettings().getOnPdu().onPdu(p.getSettings().getOnPdu(), reply.array());
             }
             if (ciphering && reply.size() != 0 && p.getCommand() != Command.RELEASE_REQUEST && (!p.isMultipleBlocks()
                     || !p.getSettings().getNegotiatedConformance().contains(Conformance.GENERAL_BLOCK_TRANSFER))) {
@@ -5168,9 +5168,9 @@ if (standardXml) {data.getXml().appendEndTag(TranslatorTags.SINGLE_RESPONSE);}
                 }
                 cipher.setSecuritySuite(p.getSecuritySuite());
                 cipher.setSecurity(p.getSecurity());
-                if (settings.getCryptoNotifier() != null && data.isComplete()
+                if (settings.getOnPdu() != null && data.isComplete()
                         && !data.getMoreData().contains(RequestTypes.FRAME)) {
-                    settings.getCryptoNotifier().onPdu(settings.getCryptoNotifier(), tmp);
+                    settings.getOnPdu().onPdu(settings.getOnPdu(), tmp);
                 }
                 data.getData().clear();
                 data.getData().set(tmp);
@@ -5224,9 +5224,9 @@ if (standardXml) {data.getXml().appendEndTag(TranslatorTags.SINGLE_RESPONSE);}
                     tmp = decompress(settings, tmp);
                 }
                 data.getData().set(tmp);
-                if (settings.getCryptoNotifier() != null && data.isComplete()
+                if (settings.getOnPdu() != null && data.isComplete()
                         && !data.getMoreData().contains(RequestTypes.FRAME)) {
-                    settings.getCryptoNotifier().onPdu(settings.getCryptoNotifier(), tmp);
+                    settings.getOnPdu().onPdu(settings.getOnPdu(), tmp);
                 }
 
                 // Get command.

@@ -56,6 +56,7 @@ public class GXDLMSRestriction {
     private Object to;
 
     /**
+     * Returns the type.
      * @return Restriction type.
      */
     public final RestrictionType getType() {
@@ -63,6 +64,7 @@ public class GXDLMSRestriction {
     }
 
     /**
+     * Sets the type.
      * @param value
      *            Restriction type.
      */
@@ -71,6 +73,7 @@ public class GXDLMSRestriction {
     }
 
     /**
+     * Returns the from.
      * @return From date or entry.
      */
     public final Object getFrom() {
@@ -78,6 +81,7 @@ public class GXDLMSRestriction {
     }
 
     /**
+     * Sets the from.
      * @param value
      *            From date or entry.
      */
@@ -86,6 +90,7 @@ public class GXDLMSRestriction {
     }
 
     /**
+     * Returns the to.
      * @return To date or entry.
      */
     public final Object getTo() {
@@ -93,6 +98,7 @@ public class GXDLMSRestriction {
     }
 
     /**
+     * Sets the to.
      * @param value
      *            To date or entry.
      */

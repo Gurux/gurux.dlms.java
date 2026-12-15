@@ -38,6 +38,9 @@ import gurux.dlms.enums.DataType;
 import gurux.dlms.enums.ErrorCode;
 import gurux.dlms.objects.GXDLMSObject;
 
+/**
+ * Carries the target, value and status of a COSEM attribute or method operation
+ */
 public class ValueEventArgs {
     /**
      * Object value.
@@ -118,6 +121,7 @@ public class ValueEventArgs {
     private long invokeId;
 
     /**
+     * Returns the target.
      * @return Target DLMS object.
      */
     public final GXDLMSObject getTarget() {
@@ -129,17 +133,23 @@ public class ValueEventArgs {
     }
 
     /**
+     * Returns the index.
      * @return Attribute index of queried object.
      */
     public final int getIndex() {
         return index;
     }
 
+    /**
+     * Sets the index.
+     * @param value New index.
+     */
     public final void setIndex(final int value) {
         index = value;
     }
 
     /**
+     * Returns the value.
      * @return Object value.
      */
     public final Object getValue() {
@@ -147,6 +157,7 @@ public class ValueEventArgs {
     }
 
     /**
+     * Sets the value.
      * @param value
      *            Object value.
      */
@@ -155,6 +166,7 @@ public class ValueEventArgs {
     }
 
     /**
+     * Returns the data type.
      * @return Data type of the value.
      */
     public final DataType getDataType() {
@@ -162,6 +174,7 @@ public class ValueEventArgs {
     }
 
     /**
+     * Sets the data type.
      * @param value
      *            Data type of the value.
      */
@@ -170,6 +183,7 @@ public class ValueEventArgs {
     }
 
     /**
+     * Returns the handled.
      * @return Is request handled.
      */
     public final boolean getHandled() {
@@ -177,6 +191,7 @@ public class ValueEventArgs {
     }
 
     /**
+     * Sets the handled.
      * @param value
      *            Is request handled.
      */
@@ -185,6 +200,7 @@ public class ValueEventArgs {
     }
 
     /**
+     * Returns the selector.
      * @return Optional selector.
      */
     public final int getSelector() {
@@ -192,6 +208,7 @@ public class ValueEventArgs {
     }
 
     /**
+     * Sets the selector.
      * @param value
      *            Selector.
      */
@@ -200,6 +217,7 @@ public class ValueEventArgs {
     }
 
     /**
+     * Returns the parameters.
      * @return Optional parameters.
      */
     public final Object getParameters() {
@@ -207,6 +225,7 @@ public class ValueEventArgs {
     }
 
     /**
+     * Sets the parameters.
      * @param value
      *            Optional parameters.
      */
@@ -287,6 +306,7 @@ public class ValueEventArgs {
     }
 
     /**
+     * Returns the error.
      * @return Occurred error.
      */
     public final ErrorCode getError() {
@@ -294,6 +314,7 @@ public class ValueEventArgs {
     }
 
     /**
+     * Sets the error.
      * @param value
      *            Occurred error.
      */
@@ -302,6 +323,7 @@ public class ValueEventArgs {
     }
 
     /**
+     * Checks whether the action flag is set.
      * @return Is action.
      */
     public final boolean isAction() {
@@ -309,6 +331,7 @@ public class ValueEventArgs {
     }
 
     /**
+     * Sets the action.
      * @param value
      *            Is action.
      */
@@ -317,6 +340,7 @@ public class ValueEventArgs {
     }
 
     /**
+     * Returns the settings.
      * @return DLMS settings.
      */
     public final GXDLMSSettings getSettings() {
@@ -324,6 +348,7 @@ public class ValueEventArgs {
     }
 
     /**
+     * Checks whether the skip max PDU size flag is set.
      * @return Is value max PDU size skipped when converting data to bytes.
      */
     public final boolean isSkipMaxPduSize() {
@@ -331,6 +356,7 @@ public class ValueEventArgs {
     }
 
     /**
+     * Sets the skip max PDU size.
      * @param value
      *            Is value max PDU size skipped when converting data to bytes.
      */
@@ -339,6 +365,7 @@ public class ValueEventArgs {
     }
 
     /**
+     * Checks whether the byte array flag is set.
      * @return Is reply handled as byte array or octet string.
      */
     public boolean isByteArray() {
@@ -346,6 +373,7 @@ public class ValueEventArgs {
     }
 
     /**
+     * Sets the byte array.
      * @param value
      *            Is reply handled as byte array or octet string.
      */
@@ -354,6 +382,7 @@ public class ValueEventArgs {
     }
 
     /**
+     * Returns the row to PDU.
      * @return How many rows are read to one PDU.
      */
     public final int getRowToPdu() {
@@ -361,6 +390,7 @@ public class ValueEventArgs {
     }
 
     /**
+     * Sets the row to PDU.
      * @param value
      *            How many rows are read to one PDU.
      */
@@ -369,6 +399,7 @@ public class ValueEventArgs {
     }
 
     /**
+     * Returns the row end index.
      * @return Rows end index.
      */
     public final long getRowEndIndex() {
@@ -376,6 +407,7 @@ public class ValueEventArgs {
     }
 
     /**
+     * Sets the row end index.
      * @param value
      *            Rows end index.
      */
@@ -384,6 +416,7 @@ public class ValueEventArgs {
     }
 
     /**
+     * Returns the row begin index.
      * @return Rows begin index.
      */
     public final long getRowBeginIndex() {
@@ -391,6 +424,7 @@ public class ValueEventArgs {
     }
 
     /**
+     * Sets the row begin index.
      * @param value
      *            Rows begin index.
      */
@@ -399,6 +433,7 @@ public class ValueEventArgs {
     }
 
     /**
+     * Returns the server.
      * @return DLMS server.
      */
     public final GXDLMSServerBase getServer() {
@@ -406,6 +441,7 @@ public class ValueEventArgs {
     }
 
     /**
+     * Returns the invoke ID.
      * @return Invoke ID.
      */
     public final long getInvokeId() {
@@ -413,6 +449,7 @@ public class ValueEventArgs {
     }
 
     /**
+     * Sets the invoke ID.
      * @param value
      *            Invoke ID.
      */

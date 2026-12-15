@@ -37,16 +37,19 @@ package gurux.dlms.enums;
 import java.util.HashSet;
 import java.util.Set;
 
+/**
+ * Defines the method access mode for version 3 constants.
+ */
 public enum MethodAccessMode3 {
-	/*
+	/**
 	 * No access.
 	 */
 	NO_ACCESS(0),
-	/*
+	/**
 	 * access.
 	 */
 	ACCESS(1),
-	/*
+	/**
 	 * Authenticated request.
 	 */
 	AUTHENTICATED_REQUEST(4),
@@ -93,8 +96,9 @@ public enum MethodAccessMode3 {
 		getMappings().put(value, this);
 	}
 
-	/*
-	 * Get integer value for enum.
+	/**
+	 * Returns the numeric code.
+	 * @return Encoded value.
 	 */
 	public int getValue() {
 		return intValue;

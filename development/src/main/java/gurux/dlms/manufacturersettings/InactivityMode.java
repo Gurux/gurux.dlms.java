@@ -39,22 +39,25 @@ package gurux.dlms.manufacturersettings;
  * serial port connection.
  */
 public enum InactivityMode {
+    /**
+     * None.
+     */
     NONE(0),
-    /*
+    /**
      * Keep alive message is sent, only if there is no traffic on the active
      * connection.
      */
     KEEPALIVE(1),
-    /*
+    /**
      * Connection is reopened, if there is no traffic on the active connection.
      */
     REOPEN(2),
-    /*
+    /**
      * Connection is reopened, even if there is traffic on the active
      * connection.
      */
     REOPENACTIVE(3),
-    /*
+    /**
      * Closes connection, if there is no traffic on the active connection.
      */
     DISCONNECT(4);
@@ -76,15 +79,18 @@ public enum InactivityMode {
         getMappings().put(value, this);
     }
 
-    /*
-     * Get integer value for enum.
+    /**
+     * Returns the numeric code.
+     * @return Encoded value.
      */
     public int getValue() {
         return intValue;
     }
 
-    /*
-     * Convert integer for enum value.
+    /**
+     * Looks up the inactivity mode constant by its encoded value.
+     * @param value Encoded value to look up.
+     * @return Matching inactivity mode constant.
      */
     public static InactivityMode forValue(final int value) {
         return getMappings().get(value);

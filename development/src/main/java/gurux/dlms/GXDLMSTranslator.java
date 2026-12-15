@@ -191,35 +191,77 @@ public class GXDLMSTranslator {
     /** Local private and peer public key-agreement keys. */
     private KeyPair keyAgreementKeyPair;
 
-    /** @return National protocol conventions used for subsequent translations. */
+    /**
+     * Returns the standard.
+     * @return National protocol conventions used for subsequent translations.
+     */
     public final Standard getStandard() { return standard; }
-    /** @param value National protocol conventions for subsequent translations. */
+    /**
+     * Sets the standard.
+     * @param value National protocol conventions for subsequent translations.
+     */
     public final void setStandard(final Standard value) { standard = value; }
-    /** @return Optional external key lookup and crypto callback implementation. */
+    /**
+     * Returns the crypto notifier.
+     * @return Optional external key lookup and crypto callback implementation.
+     */
     public final IGXCryptoNotifier getCryptoNotifier() {
         return cryptoNotifier != null ? cryptoNotifier : this instanceof IGXCryptoNotifier ? (IGXCryptoNotifier) this : null;
     }
-    /** @param value Optional callbacks; null retains subclass notifier compatibility. */
+    /**
+     * Sets the crypto notifier.
+     * @param value Optional callbacks; null retains subclass notifier compatibility.
+     */
     public final void setCryptoNotifier(final IGXCryptoNotifier value) { cryptoNotifier = value; }
-    /** @return Mutable offline key and peer certificate collection owned by this translator. */
+    /**
+     * Returns the keys.
+     * @return Mutable offline key and peer certificate collection owned by this translator.
+     */
     public final List<Entry<GXPkcs8, GXx509Certificate>> getKeys() { return keys; }
-    /** @param value Offline keys and certificates to use for subsequent translations. */
+    /**
+     * Sets the keys.
+     * @param value Offline keys and certificates to use for subsequent translations.
+     */
     public final void setKeys(final List<Entry<GXPkcs8, GXx509Certificate>> value) { keys = value; }
-    /** @return Local private and peer public signing keys, or null. */
+    /**
+     * Returns the signing key pair.
+     * @return Local private and peer public signing keys, or null.
+     */
     public final KeyPair getSigningKeyPair() { return signingKeyPair; }
-    /** @param value Local private and peer public signing keys, or null. */
+    /**
+     * Sets the signing key pair.
+     * @param value Local private and peer public signing keys, or null.
+     */
     public final void setSigningKeyPair(final KeyPair value) { signingKeyPair = value; }
-    /** @return Local private and peer public TLS keys, or null. */
+    /**
+     * Returns the tls key pair.
+     * @return Local private and peer public TLS keys, or null.
+     */
     public final KeyPair getTlsKeyPair() { return tlsKeyPair; }
-    /** @param value Local private and peer public TLS keys, or null. */
+    /**
+     * Sets the tls key pair.
+     * @param value Local private and peer public TLS keys, or null.
+     */
     public final void setTlsKeyPair(final KeyPair value) { tlsKeyPair = value; }
-    /** @return Ephemeral key-agreement keys, or null. */
+    /**
+     * Returns the ephemeral key pair.
+     * @return Ephemeral key-agreement keys, or null.
+     */
     public final KeyPair getEphemeralKeyPair() { return ephemeralKeyPair; }
-    /** @param value Ephemeral key-agreement keys, or null. */
+    /**
+     * Sets the ephemeral key pair.
+     * @param value Ephemeral key-agreement keys, or null.
+     */
     public final void setEphemeralKeyPair(final KeyPair value) { ephemeralKeyPair = value; }
-    /** @return Local private and peer public key-agreement keys, or null. */
+    /**
+     * Returns the key agreement key pair.
+     * @return Local private and peer public key-agreement keys, or null.
+     */
     public final KeyPair getKeyAgreementKeyPair() { return keyAgreementKeyPair; }
-    /** @param value Local private and peer public key-agreement keys, or null. */
+    /**
+     * Sets the key agreement key pair.
+     * @param value Local private and peer public key-agreement keys, or null.
+     */
     public final void setKeyAgreementKeyPair(final KeyPair value) { keyAgreementKeyPair = value; }
 
     /**
@@ -241,6 +283,7 @@ public class GXDLMSTranslator {
     }
 
     /**
+     * Returns the output type.
      * @return Output type.
      */
     public final TranslatorOutputType getOutputType() {
@@ -248,6 +291,7 @@ public class GXDLMSTranslator {
     }
 
     /**
+     * Returns the PDU only.
      * @return Is only PDU shown when data is parsed with messageToXml.
      */
     public final boolean getPduOnly() {
@@ -255,6 +299,7 @@ public class GXDLMSTranslator {
     }
 
     /**
+     * Sets the PDU only.
      * @param value
      *            Is only PDU shown when data is parsed with messageToXml.
      */
@@ -263,6 +308,7 @@ public class GXDLMSTranslator {
     }
 
     /**
+     * Returns the security.
      * @return Used security.
      */
     public final Security getSecurity() {
@@ -270,6 +316,7 @@ public class GXDLMSTranslator {
     }
 
     /**
+     * Sets the security.
      * @param value
      *            Used security.
      */
@@ -278,6 +325,7 @@ public class GXDLMSTranslator {
     }
 
     /**
+     * Returns the security suite.
      * @return Used security suite.
      */
     public final SecuritySuite getSecuritySuite() {
@@ -285,6 +333,7 @@ public class GXDLMSTranslator {
     }
 
     /**
+     * Sets the security suite.
      * @param value
      *            Used security suite.
      */
@@ -293,6 +342,7 @@ public class GXDLMSTranslator {
     }
 
     /**
+     * Returns the system title.
      * @return System title.
      */
     public final byte[] getSystemTitle() {
@@ -300,6 +350,7 @@ public class GXDLMSTranslator {
     }
 
     /**
+     * Sets the system title.
      * @param value
      *            System title.
      */
@@ -308,6 +359,7 @@ public class GXDLMSTranslator {
     }
 
     /**
+     * Returns the server system title.
      * @return Server system title.
      */
     public byte[] getServerSystemTitle() {
@@ -315,6 +367,7 @@ public class GXDLMSTranslator {
     }
 
     /**
+     * Sets the server system title.
      * @param value
      *            Server system title.
      */
@@ -323,6 +376,7 @@ public class GXDLMSTranslator {
     }
 
     /**
+     * Returns the dedicated key.
      * @return Dedicated key.
      */
     public byte[] getDedicatedKey() {
@@ -330,6 +384,7 @@ public class GXDLMSTranslator {
     }
 
     /**
+     * Sets the dedicated key.
      * @param value
      *            Dedicated key.
      */
@@ -338,6 +393,7 @@ public class GXDLMSTranslator {
     }
 
     /**
+     * Returns the block cipher key.
      * @return Block cipher key.
      */
     public final byte[] getBlockCipherKey() {
@@ -345,6 +401,7 @@ public class GXDLMSTranslator {
     }
 
     /**
+     * Sets the block cipher key.
      * @param value
      *            Block cipher key.
      */
@@ -353,6 +410,7 @@ public class GXDLMSTranslator {
     }
 
     /**
+     * Returns the authentication key.
      * @return Authentication key.
      */
     public final byte[] getAuthenticationKey() {
@@ -360,6 +418,7 @@ public class GXDLMSTranslator {
     }
 
     /**
+     * Sets the authentication key.
      * @param value
      *            Authentication key.
      */
@@ -368,6 +427,7 @@ public class GXDLMSTranslator {
     }
 
     /**
+     * Returns the invocation counter.
      * @return Invocation Counter.
      */
     public final int getInvocationCounter() {
@@ -375,6 +435,7 @@ public class GXDLMSTranslator {
     }
 
     /**
+     * Sets the invocation counter.
      * @param value
      *            Invocation Counter.
      */
@@ -382,7 +443,10 @@ public class GXDLMSTranslator {
         invocationCounter = value;
     }
 
-    /** @return Unsigned 32-bit invocation counter as a nonnegative Java long. */
+    /**
+     * Returns the invocation counter value.
+     * @return Unsigned 32-bit invocation counter as a nonnegative Java long.
+     */
     public final long getInvocationCounterValue() {
         return Integer.toUnsignedLong(invocationCounter);
     }
@@ -444,6 +508,7 @@ public class GXDLMSTranslator {
     private boolean completePdu;
 
     /**
+     * Returns the complete PDU.
      * @return Is only complete PDU parsed and shown.
      */
     public final boolean getCompletePdu() {
@@ -451,6 +516,7 @@ public class GXDLMSTranslator {
     }
 
     /**
+     * Sets the complete PDU.
      * @param value
      *            Is only complete PDU parsed and shown.
      */
@@ -459,6 +525,7 @@ public class GXDLMSTranslator {
     }
 
     /**
+     * Sets the compleate PDU.
      * @param value
      *            Is only complete PDU parsed and shown.
      */
@@ -467,6 +534,7 @@ public class GXDLMSTranslator {
     }
 
     /**
+     * Returns the show string as hex.
      * @return Is string serialized as hex.
      */
     public final boolean getShowStringAsHex() {
@@ -474,6 +542,7 @@ public class GXDLMSTranslator {
     }
 
     /**
+     * Sets the show string as hex.
      * @param value
      *            Is string serialized as hex.
      */
@@ -655,6 +724,18 @@ list.put(16,type==TranslatorOutputType.SIMPLE_XML?"DataNotificationConfirm":"dat
         tagsByName.put(type == TranslatorOutputType.SIMPLE_XML ? "reason" : "Reason", TranslatorTags.REASON);
     }
 
+    /**
+     * Returns the PDU.
+     * @param value Value to process.
+     * @return PDU.
+     * @throws InvalidKeyException if the key is invalid for the selected algorithm.
+     * @throws NoSuchAlgorithmException if the requested algorithm is unavailable.
+     * @throws NoSuchPaddingException if the requested padding scheme is unavailable.
+     * @throws InvalidAlgorithmParameterException if the algorithm parameters are invalid.
+     * @throws IllegalBlockSizeException if the input length is invalid for the block cipher.
+     * @throws BadPaddingException if the decrypted data has invalid padding.
+     * @throws SignatureException if the message signature cannot be generated or verified.
+     */
     public final byte[] getPdu(final byte[] value)
             throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,
             InvalidAlgorithmParameterException, IllegalBlockSizeException, BadPaddingException, SignatureException {
@@ -667,13 +748,13 @@ list.put(16,type==TranslatorOutputType.SIMPLE_XML?"DataNotificationConfirm":"dat
      * @param value
      *            Input data.
      * @return Interface type.
-     * @throws SignatureException
-     * @throws BadPaddingException
-     * @throws IllegalBlockSizeException
-     * @throws InvalidAlgorithmParameterException
-     * @throws NoSuchPaddingException
-     * @throws NoSuchAlgorithmException
-     * @throws InvalidKeyException
+     * @throws SignatureException if the message signature cannot be generated or verified.
+     * @throws BadPaddingException if the decrypted data has invalid padding.
+     * @throws IllegalBlockSizeException if the input length is invalid for the block cipher.
+     * @throws InvalidAlgorithmParameterException if the algorithm parameters are invalid.
+     * @throws NoSuchPaddingException if the requested padding scheme is unavailable.
+     * @throws NoSuchAlgorithmException if the requested algorithm is unavailable.
+     * @throws InvalidKeyException if the key is invalid for the selected algorithm.
      */
     public static InterfaceType getDlmsFraming(final GXByteBuffer value)
             throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,
@@ -705,6 +786,18 @@ list.put(16,type==TranslatorOutputType.SIMPLE_XML?"DataNotificationConfirm":"dat
         throw new IllegalArgumentException("Invalid DLMS framing.");
     }
 
+    /**
+     * Returns the PDU.
+     * @param value Value to process.
+     * @return PDU.
+     * @throws InvalidKeyException if the key is invalid for the selected algorithm.
+     * @throws NoSuchAlgorithmException if the requested algorithm is unavailable.
+     * @throws NoSuchPaddingException if the requested padding scheme is unavailable.
+     * @throws InvalidAlgorithmParameterException if the algorithm parameters are invalid.
+     * @throws IllegalBlockSizeException if the input length is invalid for the block cipher.
+     * @throws BadPaddingException if the decrypted data has invalid padding.
+     * @throws SignatureException if the message signature cannot be generated or verified.
+     */
     public final byte[] getPdu(final GXByteBuffer value)
             throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,
             InvalidAlgorithmParameterException, IllegalBlockSizeException, BadPaddingException, SignatureException {
@@ -1507,6 +1600,7 @@ list.put(16,type==TranslatorOutputType.SIMPLE_XML?"DataNotificationConfirm":"dat
     }
 
     /**
+     * Checks whether the comments flag is set.
      * @return Are comments added.
      */
     public boolean isComments() {
@@ -1514,6 +1608,7 @@ list.put(16,type==TranslatorOutputType.SIMPLE_XML?"DataNotificationConfirm":"dat
     }
 
     /**
+     * Sets the comments.
      * @param value
      *            Are comments added.
      */
@@ -3553,6 +3648,7 @@ case Command.GENERAL_CIPHERING:
     }
 
     /**
+     * Checks whether the hex flag is set.
      * @return Are numeric values shown as hex.
      */
     public final boolean isHex() {
@@ -3560,6 +3656,7 @@ case Command.GENERAL_CIPHERING:
     }
 
     /**
+     * Sets the hex.
      * @param value
      *            Are numeric values shows as hex.
      */
@@ -3568,6 +3665,7 @@ case Command.GENERAL_CIPHERING:
     }
 
     /**
+     * Checks whether the omit XML declaration flag is set.
      * @return Is XML declaration skipped.
      */
     public final boolean isOmitXmlDeclaration() {
@@ -3575,6 +3673,7 @@ case Command.GENERAL_CIPHERING:
     }
 
     /**
+     * Sets the omit XML declaration.
      * @param value
      *            Is XML declaration skipped.
      */
@@ -3583,6 +3682,7 @@ case Command.GENERAL_CIPHERING:
     }
 
     /**
+     * Checks whether the omit XML name space flag is set.
      * @return Is XML name space skipped.
      */
     public final boolean isOmitXmlNameSpace() {
@@ -3590,6 +3690,7 @@ case Command.GENERAL_CIPHERING:
     }
 
     /**
+     * Sets the omit XML name space.
      * @param value
      *            Is XML name space skipped.
      */
@@ -3618,7 +3719,7 @@ case Command.GENERAL_CIPHERING:
      * 
      * @param value
      *            Converted value.
-     * @return
+     * @return Value encoded as simple XML.
      */
     public static String valueToXml(Object value) {
         HashMap<Integer, String> tags = new HashMap<Integer, String>();
@@ -3814,6 +3915,7 @@ case Command.GENERAL_CIPHERING:
     }
 
     /**
+     * Returns whether to use general protection.
      * @return Is General Protection used.
      */
     public boolean getUseGeneralProtection() {
@@ -3821,6 +3923,7 @@ case Command.GENERAL_CIPHERING:
     }
 
     /**
+     * Specifies whether to use general protection.
      * @param value
      *            Is General Protection used.
      */

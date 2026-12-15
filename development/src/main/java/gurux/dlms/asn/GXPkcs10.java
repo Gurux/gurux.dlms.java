@@ -289,6 +289,7 @@ public class GXPkcs10 {
     }
 
     /**
+     * Returns the version.
      * @return Certificate version.
      */
     public final CertificateVersion getVersion() {
@@ -296,6 +297,7 @@ public class GXPkcs10 {
     }
 
     /**
+     * Sets the version.
      * @param value
      *            Certificate version.
      */
@@ -304,6 +306,7 @@ public class GXPkcs10 {
     }
 
     /**
+     * Returns the subject.
      * @return Subject.
      */
     public final String getSubject() {
@@ -311,6 +314,7 @@ public class GXPkcs10 {
     }
 
     /**
+     * Sets the subject.
      * @param value
      *            Subject.
      */
@@ -319,6 +323,7 @@ public class GXPkcs10 {
     }
 
     /**
+     * Returns the public key.
      * @return Subject public key info.
      */
     public final PublicKey getPublicKey() {
@@ -326,6 +331,7 @@ public class GXPkcs10 {
     }
 
     /**
+     * Sets the public key.
      * @param value
      *            Subject public key info.
      */
@@ -334,6 +340,7 @@ public class GXPkcs10 {
     }
 
     /**
+     * Returns the algorithm.
      * @return Algorithm
      */
     public final GXOid getAlgorithm() {
@@ -341,6 +348,7 @@ public class GXPkcs10 {
     }
 
     /**
+     * Sets the algorithm.
      * @param value
      *            Algorithm
      */
@@ -349,6 +357,7 @@ public class GXPkcs10 {
     }
 
     /**
+     * Returns the signature algorithm.
      * @return Signature algorithm.
      */
     public final GXOid getSignatureAlgorithm() {
@@ -356,6 +365,7 @@ public class GXPkcs10 {
     }
 
     /**
+     * Sets the signature algorithm.
      * @param value
      *            Signature algorithm.
      */
@@ -364,6 +374,7 @@ public class GXPkcs10 {
     }
 
     /**
+     * Returns the signature parameters.
      * @return Signature parameters.
      */
     public final Object getSignatureParameters() {
@@ -371,6 +382,7 @@ public class GXPkcs10 {
     }
 
     /**
+     * Sets the signature parameters.
      * @param value
      *            Signature parameters.
      */
@@ -379,6 +391,7 @@ public class GXPkcs10 {
     }
 
     /**
+     * Returns the signature.
      * @return Signature.
      */
     public final byte[] getSignature() {
@@ -386,6 +399,7 @@ public class GXPkcs10 {
     }
 
     /**
+     * Sets the signature.
      * @param value
      *            Signature.
      */
@@ -444,6 +458,10 @@ public class GXPkcs10 {
             } else {
                 throw new IllegalArgumentException("Invalid Signature: " + signatureAlgorithm.toString());
             }
+            if (signatureAlgorithm != HashAlgorithm.SHA_256_RSA && !GXAsn1Converter.isEcdsaSignature(sign,
+                    signatureAlgorithm == HashAlgorithm.SHA_256_WITH_ECDSA ? 32 : 48)) {
+                return false;
+            }
             instance.initVerify(publicKey);
             instance.update(data);
             return instance.verify(sign);
@@ -453,12 +471,7 @@ public class GXPkcs10 {
     }
 
     private Object[] getData() {
-        GXByteBuffer bb = new GXByteBuffer();
-        bb.setUInt8(4);
-        bb.set(GXAsn1Converter.rawValue(publicKey));
-        Object subjectPKInfo = new GXBitString(bb.array(), 0);
-        Object[] tmp = new Object[] { new GXAsn1ObjectIdentifier("1.2.840.10045.2.1"),
-                new GXAsn1ObjectIdentifier("1.2.840.10045.3.1.7") };
+        Object subjectPKInfo = GXAsn1Converter.fromByteArray(publicKey.getEncoded());
         GXAsn1Context list = new GXAsn1Context();
         for (Map.Entry<PkcsObjectIdentifier, Object[]> it : attributes) {
             GXAsn1Sequence s = new GXAsn1Sequence();
@@ -472,10 +485,11 @@ public class GXPkcs10 {
             list.add(s);
         }
         return new Object[] { version.getValue(), GXAsn1Converter.encodeSubject(subject),
-                new Object[] { tmp, subjectPKInfo }, list };
+                subjectPKInfo, list };
     }
 
     /**
+     * Returns the encoded.
      * @return PKCS #10 certificate as a byte array.
      */
     public final byte[] getEncoded() {
@@ -504,11 +518,12 @@ public class GXPkcs10 {
     public void sign(final KeyPair kp, final HashAlgorithm hashAlgorithm) {
         byte[] data = GXAsn1Converter.toByteArray(getData());
         try {
-            Signature instance = Signature.getInstance(hashAlgorithm.toString());
+            Signature instance = Signature.getInstance(hashAlgorithm.getValue());
             instance.initSign(kp.getPrivate());
             instance.update(data);
             signatureAlgorithm = hashAlgorithm;
             signature = instance.sign();
+            rawData = null;
         } catch (Exception e) {
             throw new RuntimeException(e.getMessage());
         }
@@ -529,7 +544,7 @@ public class GXPkcs10 {
         pkc10.setPublicKey(kp.getPublic());
         pkc10.setSubject(subject);
         HashAlgorithm algorithm;
-        if (kp.getPrivate().getEncoded().length < 70) {
+        if (((java.security.interfaces.ECPublicKey) kp.getPublic()).getParams().getOrder().bitLength() == 256) {
             algorithm = HashAlgorithm.SHA_256_WITH_ECDSA;
         } else {
             algorithm = HashAlgorithm.SHA_384_WITH_ECDSA;
@@ -717,6 +732,7 @@ public class GXPkcs10 {
     }
 
     /**
+     * To pem.
      * @return Certificate Signing Request in PEM format.
      */
     public String toPem() {
@@ -731,6 +747,7 @@ public class GXPkcs10 {
     }
 
     /**
+     * To der.
      * @return Certificate Signing Request in DER format.
      */
     public String toDer() {

@@ -57,10 +57,19 @@ public enum SecuritySuite {
 	 */
 	SUITE_2;
 
+	/**
+	 * Returns the numeric code.
+	 * @return Encoded value.
+	 */
 	public int getValue() {
 		return this.ordinal();
 	}
 
+	/**
+	 * Looks up the security suite constant by its encoded value.
+	 * @param value Encoded value to look up.
+	 * @return Matching security suite constant.
+	 */
 	public static SecuritySuite forValue(final int value) {
 		SecuritySuite ret = values()[value];
 		if (ret == null) {

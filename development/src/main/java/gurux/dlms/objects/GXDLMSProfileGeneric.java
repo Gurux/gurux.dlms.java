@@ -117,6 +117,7 @@ public class GXDLMSProfileGeneric extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the buffer.
      * @return Data of profile generic.
      */
     public final Object[] getBuffer() {
@@ -124,6 +125,7 @@ public class GXDLMSProfileGeneric extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the buffer.
      * @param value
      *            Data of profile generic.
      */
@@ -134,6 +136,7 @@ public class GXDLMSProfileGeneric extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Add row.
      * @param value
      *            Add new row to Profile Generic data buffer.
      */
@@ -142,6 +145,7 @@ public class GXDLMSProfileGeneric extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Add buffer.
      * @param value
      *            Data of profile generic.
      */
@@ -150,6 +154,7 @@ public class GXDLMSProfileGeneric extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Add buffer.
      * @param value
      *            Data of profile generic.
      */
@@ -182,7 +187,7 @@ public class GXDLMSProfileGeneric extends GXDLMSObject implements IGXDLMSBase {
      *             Bad padding exception.
      * @throws IllegalBlockSizeException
      *             Illegal block size exception.
-     * @throws SignatureException
+     * @throws SignatureException if the message signature cannot be generated or verified.
      */
     public final byte[][] reset(final GXDLMSClient client)
             throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,
@@ -218,8 +223,11 @@ public class GXDLMSProfileGeneric extends GXDLMSObject implements IGXDLMSBase {
         return client.method(this, 2, 0, DataType.INT8);
     }
 
-    /*
+    /**
      * Add new capture object (column) to the profile generic.
+     * @param item Item to look up.
+     * @param attributeIndex Attribute index.
+     * @param dataIndex Index within the attribute value.
      */
     public final void addCaptureObject(final GXDLMSObject item, final int attributeIndex, final int dataIndex) {
         if (item == null) {
@@ -236,6 +244,7 @@ public class GXDLMSProfileGeneric extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the capture objects.
      * @return Captured Objects.
      */
     public final List<Entry<GXDLMSObject, GXDLMSCaptureObject>> getCaptureObjects() {
@@ -243,6 +252,7 @@ public class GXDLMSProfileGeneric extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the capture period.
      * @return How often values are captured.
      */
     public final long getCapturePeriod() {
@@ -250,6 +260,7 @@ public class GXDLMSProfileGeneric extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the capture period.
      * @param value
      *            How often values are captured.
      */
@@ -258,6 +269,7 @@ public class GXDLMSProfileGeneric extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the sort method.
      * @return How columns are sorted.
      */
     public final SortMethod getSortMethod() {
@@ -265,6 +277,7 @@ public class GXDLMSProfileGeneric extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the sort method.
      * @param value
      *            How columns are sorted.
      */
@@ -273,6 +286,7 @@ public class GXDLMSProfileGeneric extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the sort object.
      * @return Column that is used for sorting.
      */
     public final GXDLMSObject getSortObject() {
@@ -280,6 +294,7 @@ public class GXDLMSProfileGeneric extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the sort object.
      * @param value
      *            Column that is used for sorting.
      */
@@ -288,6 +303,7 @@ public class GXDLMSProfileGeneric extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the sort object attribute index.
      * @return Attribute index of sort object.
      */
     public final int getSortObjectAttributeIndex() {
@@ -295,6 +311,7 @@ public class GXDLMSProfileGeneric extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the sort object attribute index.
      * @param value
      *            Attribute index of sort object.
      */
@@ -303,6 +320,7 @@ public class GXDLMSProfileGeneric extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the sort object data index.
      * @return Data index of sort object.
      */
     public final int getSortObjectDataIndex() {
@@ -310,6 +328,7 @@ public class GXDLMSProfileGeneric extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the sort object.
      * @param value
      *            Data index of sort object.
      */
@@ -318,6 +337,7 @@ public class GXDLMSProfileGeneric extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the entries in use.
      * @return Entries (rows) in Use.
      */
     public final int getEntriesInUse() {
@@ -325,6 +345,7 @@ public class GXDLMSProfileGeneric extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the entries in use.
      * @param value
      *            Entries (rows) in Use.
      */
@@ -333,6 +354,7 @@ public class GXDLMSProfileGeneric extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the profile entries.
      * @return Maximum Entries (rows) count.
      */
     public final int getProfileEntries() {
@@ -340,6 +362,7 @@ public class GXDLMSProfileGeneric extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the profile entries.
      * @param value
      *            Maximum Entries (rows) count.
      */
@@ -955,9 +978,11 @@ public class GXDLMSProfileGeneric extends GXDLMSObject implements IGXDLMSBase {
         }
     }
 
-    /*
+    /**
      * Copies the values of the objects to capture into the buffer by reading
      * capture objects.
+     * @param server Server supplying the captured values.
+     * @throws Exception if the operation cannot be completed.
      */
     public final void capture(final Object server) throws Exception {
         synchronized (this) {

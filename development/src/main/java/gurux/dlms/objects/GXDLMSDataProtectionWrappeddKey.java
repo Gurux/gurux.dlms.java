@@ -7,6 +7,12 @@ import gurux.dlms.objects.enums.DataProtectionWrappedKeyType;
  */
 public class GXDLMSDataProtectionWrappeddKey {
     /**
+     * Creates a {@code GXDLMSDataProtectionWrappeddKey} with default values.
+     */
+    public GXDLMSDataProtectionWrappeddKey() {
+    }
+
+    /**
      * Data protectionKey type.
      */
     private DataProtectionWrappedKeyType keyType = DataProtectionWrappedKeyType.MASTER_KEY;
@@ -17,6 +23,7 @@ public class GXDLMSDataProtectionWrappeddKey {
     private byte[] key;
 
     /**
+     * Returns the key type.
      * @return Data protectionKey type.
      */
     public final DataProtectionWrappedKeyType getKeyType() {
@@ -24,6 +31,7 @@ public class GXDLMSDataProtectionWrappeddKey {
     }
 
     /**
+     * Sets the key type.
      * @param value
      *            Data protectionKey type.
      */
@@ -32,6 +40,7 @@ public class GXDLMSDataProtectionWrappeddKey {
     }
 
     /**
+     * Returns the key.
      * @return Key ciphered data.
      */
     public final byte[] getKey() {
@@ -39,6 +48,7 @@ public class GXDLMSDataProtectionWrappeddKey {
     }
 
     /**
+     * Sets the key.
      * @param value
      *            Key ciphered data.
      */

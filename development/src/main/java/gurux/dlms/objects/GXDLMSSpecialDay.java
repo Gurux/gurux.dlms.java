@@ -36,31 +36,64 @@ package gurux.dlms.objects;
 
 import gurux.dlms.GXDate;
 
+/**
+ * Maps a calendar date to a special day identifier.
+ */
 public class GXDLMSSpecialDay {
+    /**
+     * Creates a {@code GXDLMSSpecialDay} with default values.
+     */
+    public GXDLMSSpecialDay() {
+    }
+
     private int index;
     private GXDate date;
     private int dayId;
 
+    /**
+     * Returns the index.
+     * @return Index.
+     */
     public final int getIndex() {
         return index;
     }
 
+    /**
+     * Sets the index.
+     * @param value New index.
+     */
     public final void setIndex(final int value) {
         index = value;
     }
 
+    /**
+     * Returns the date.
+     * @return Date.
+     */
     public final GXDate getDate() {
         return date;
     }
 
+    /**
+     * Sets the date.
+     * @param value New date.
+     */
     public final void setDate(final GXDate value) {
         date = value;
     }
 
+    /**
+     * Returns the day ID.
+     * @return Day ID.
+     */
     public final int getDayId() {
         return dayId;
     }
 
+    /**
+     * Sets the day ID.
+     * @param value New day ID.
+     */
     public final void setDayId(final int value) {
         dayId = value;
     }

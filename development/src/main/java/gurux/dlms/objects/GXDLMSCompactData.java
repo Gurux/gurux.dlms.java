@@ -117,6 +117,7 @@ public class GXDLMSCompactData extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the buffer.
      * @return Compact buffer
      */
     public final byte[] getBuffer() {
@@ -124,6 +125,7 @@ public class GXDLMSCompactData extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the buffer.
      * @param value
      *            Compact buffer
      */
@@ -132,6 +134,7 @@ public class GXDLMSCompactData extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the capture objects.
      * @return Capture objects.
      */
     public final List<Entry<GXDLMSObject, GXDLMSCaptureObject>> getCaptureObjects() {
@@ -139,6 +142,7 @@ public class GXDLMSCompactData extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the template ID.
      * @return Template ID.
      */
     public final short getTemplateId() {
@@ -146,6 +150,7 @@ public class GXDLMSCompactData extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the template ID.
      * @param value
      *            Template ID.
      */
@@ -154,6 +159,7 @@ public class GXDLMSCompactData extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the template description.
      * @return Template description.
      */
     public final byte[] getTemplateDescription() {
@@ -161,6 +167,7 @@ public class GXDLMSCompactData extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the template description.
      * @param value
      *            Template description.
      */
@@ -169,6 +176,7 @@ public class GXDLMSCompactData extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the capture method.
      * @return Capture method.
      */
     public final CaptureMethod getCaptureMethod() {
@@ -176,6 +184,7 @@ public class GXDLMSCompactData extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the capture method.
      * @param value
      *            Capture method.
      */
@@ -248,19 +257,36 @@ public class GXDLMSCompactData extends GXDLMSObject implements IGXDLMSBase {
         return 2;
     }
 
+    /**
+     * Returns the data types.
+     * @param value Value to process.
+     * @return Data types.
+     */
     public static List<Object> getDataTypes(byte[] value) {
         if (value == null || value.length == 0) {
             return new ArrayList<Object>();
         }
         GXDataInfo info = new GXDataInfo();
-        Object ret = GXCommon.getCompactArray(null, new GXByteBuffer(value), info, true);
-        return ((List<Object>) ret);
+        return GXCommon.getCompactArrayList(null, new GXByteBuffer(value), info, true);
     }
 
+    /**
+     * Returns the data.
+     * @param columns Columns.
+     * @param value Value to process.
+     * @return Data.
+     */
     public static List<Object> getData(byte[] columns, byte[] value) {
         return getData(columns, value, false);
     }
 
+    /**
+     * Returns the data.
+     * @param columns Columns.
+     * @param value Value to process.
+     * @param AppendAA Append aa.
+     * @return Data.
+     */
     public static List<Object> getData(byte[] columns, byte[] value, boolean AppendAA) {
         if (columns == null || columns.length == 0 || value == null || value.length == 0) {
             return new GXArray();
@@ -271,7 +297,7 @@ public class GXDLMSCompactData extends GXDLMSObject implements IGXDLMSBase {
         bb.set(columns);
         GXCommon.setObjectCount(value.length, bb);
         bb.set(value);
-        return (List<Object>) GXCommon.getCompactArray(null, bb, info, false);
+        return GXCommon.getCompactArrayList(null, bb, info, false);
     }
 
     @Override
@@ -484,9 +510,11 @@ public class GXDLMSCompactData extends GXDLMSObject implements IGXDLMSBase {
         }
     }
 
-    /*
+    /**
      * Copies the values of the objects to capture into the buffer by reading
      * capture objects.
+     * @param server Server supplying the captured values.
+     * @throws Exception if the operation cannot be completed.
      */
     public final void capture(final Object server) throws Exception {
         synchronized (this) {

@@ -42,6 +42,12 @@ import gurux.dlms.enums.RequestTypes;
  */
 public class GXDLMSTranslatorMessage {
     /**
+     * Creates a {@code GXDLMSTranslatorMessage} with default values.
+     */
+    public GXDLMSTranslatorMessage() {
+    }
+
+    /**
      * Message to convert to XML.
      */
     private GXByteBuffer message;
@@ -86,15 +92,24 @@ public class GXDLMSTranslatorMessage {
      */
     private RuntimeException exception;
 
+    /**
+     * Returns the message.
+     * @return Message.
+     */
     public final GXByteBuffer getMessage() {
         return message;
     }
 
+    /**
+     * Sets the message.
+     * @param value New message.
+     */
     public final void setMessage(GXByteBuffer value) {
         message = value;
     }
 
     /**
+     * Returns the XML.
      * @return Converted XML.
      */
     public final String getXml() {
@@ -102,6 +117,7 @@ public class GXDLMSTranslatorMessage {
     }
 
     /**
+     * Sets the XML.
      * @param value
      *            Converted XML.
      */
@@ -110,6 +126,7 @@ public class GXDLMSTranslatorMessage {
     }
 
     /**
+     * Returns the command.
      * @return Executed Command.
      */
     public final int getCommand() {
@@ -117,6 +134,7 @@ public class GXDLMSTranslatorMessage {
     }
 
     /**
+     * Sets the command.
      * @param value
      *            Executed Command.
      */
@@ -125,6 +143,7 @@ public class GXDLMSTranslatorMessage {
     }
 
     /**
+     * Returns the system title.
      * @return System title from AARQ or AARE messages.
      */
     public final byte[] getSystemTitle() {
@@ -132,6 +151,7 @@ public class GXDLMSTranslatorMessage {
     }
 
     /**
+     * Sets the system title.
      * @param value
      *            System title from AARQ or AARE messages.
      */
@@ -140,6 +160,7 @@ public class GXDLMSTranslatorMessage {
     }
 
     /**
+     * Returns the dedicated key.
      * @return Dedicated key from AARQ messages.
      */
     public final byte[] getDedicatedKey() {
@@ -147,6 +168,7 @@ public class GXDLMSTranslatorMessage {
     }
 
     /**
+     * Sets the dedicated key.
      * @param value
      *            Dedicated key from AARQ messages.
      */
@@ -155,6 +177,7 @@ public class GXDLMSTranslatorMessage {
     }
 
     /**
+     * Returns the interface type.
      * @return Interface type.
      */
     public final InterfaceType getInterfaceType() {
@@ -162,6 +185,7 @@ public class GXDLMSTranslatorMessage {
     }
 
     /**
+     * Sets the interface type.
      * @param value
      *            Interface type.
      */
@@ -170,6 +194,7 @@ public class GXDLMSTranslatorMessage {
     }
 
     /**
+     * Returns the source address.
      * @return Source address.
      */
     public final int getSourceAddress() {
@@ -177,6 +202,7 @@ public class GXDLMSTranslatorMessage {
     }
 
     /**
+     * Sets the source address.
      * @param value
      *            Source address.
      */
@@ -185,6 +211,7 @@ public class GXDLMSTranslatorMessage {
     }
 
     /**
+     * Returns the target address.
      * @return Target address.
      */
     public final int getTargetAddress() {
@@ -192,6 +219,7 @@ public class GXDLMSTranslatorMessage {
     }
 
     /**
+     * Sets the target address.
      * @param value
      *            Target address.
      */
@@ -200,6 +228,7 @@ public class GXDLMSTranslatorMessage {
     }
 
     /**
+     * Returns the more data.
      * @return Is more data available. Return None if more data is not available
      *         or Frame or Block type.
      */
@@ -208,6 +237,7 @@ public class GXDLMSTranslatorMessage {
     }
 
     /**
+     * Sets the more data.
      * @param value
      *            Is more data available. Return None if more data is not
      *            available or Frame or Block type.
@@ -217,6 +247,7 @@ public class GXDLMSTranslatorMessage {
     }
 
     /**
+     * Returns the exception.
      * @return Occurred exception.
      */
     public final RuntimeException getException() {
@@ -224,6 +255,7 @@ public class GXDLMSTranslatorMessage {
     }
 
     /**
+     * Sets the exception.
      * @param value
      *            Occurred exception.
      */

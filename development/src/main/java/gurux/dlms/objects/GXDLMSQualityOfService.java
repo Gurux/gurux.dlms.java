@@ -34,49 +34,98 @@
 
 package gurux.dlms.objects;
 
+/**
+ * Stores the cellular quality of service parameters for a packet data connection
+ */
 public class GXDLMSQualityOfService {
+    /**
+     * Creates a {@code GXDLMSQualityOfService} with default values.
+     */
+    public GXDLMSQualityOfService() {
+    }
+
     private int precedence;
     private int delay;
     private int reliability;
     private int peakThroughput;
     private int meanThroughput;
 
+    /**
+     * Returns the precedence.
+     * @return Precedence.
+     */
     public final int getPrecedence() {
         return precedence;
     }
 
+    /**
+     * Sets the precedence.
+     * @param value New precedence.
+     */
     public final void setPrecedence(final int value) {
         precedence = value;
     }
 
+    /**
+     * Returns the delay.
+     * @return Delay.
+     */
     public final int getDelay() {
         return delay;
     }
 
+    /**
+     * Sets the delay.
+     * @param value New delay.
+     */
     public final void setDelay(final int value) {
         delay = value;
     }
 
+    /**
+     * Returns the reliability.
+     * @return Reliability.
+     */
     public final int getReliability() {
         return reliability;
     }
 
+    /**
+     * Sets the reliability.
+     * @param value New reliability.
+     */
     public final void setReliability(final int value) {
         reliability = value;
     }
 
+    /**
+     * Returns the peak throughput.
+     * @return Peak throughput.
+     */
     public final int getPeakThroughput() {
         return peakThroughput;
     }
 
+    /**
+     * Sets the peak throughput.
+     * @param value New peak throughput.
+     */
     public final void setPeakThroughput(final int value) {
         peakThroughput = value;
     }
 
+    /**
+     * Returns the mean throughput.
+     * @return Mean throughput.
+     */
     public final int getMeanThroughput() {
         return meanThroughput;
     }
 
+    /**
+     * Sets the mean throughput.
+     * @param value New mean throughput.
+     */
     public final void setMeanThroughput(final int value) {
         meanThroughput = value;
     }

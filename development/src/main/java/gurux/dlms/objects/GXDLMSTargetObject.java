@@ -49,6 +49,7 @@ public class GXDLMSTargetObject {
     private int attributeIndex;
 
     /**
+     * Returns the target.
      * @return Target object.
      */
     public final GXDLMSObject getTarget() {
@@ -56,6 +57,7 @@ public class GXDLMSTargetObject {
     }
 
     /**
+     * Sets the target.
      * @param value
      *            Target object.
      */
@@ -64,6 +66,7 @@ public class GXDLMSTargetObject {
     }
 
     /**
+     * Returns the attribute index.
      * @return Attribute Index of DLMS object.
      */
     public final int getAttributeIndex() {
@@ -71,6 +74,7 @@ public class GXDLMSTargetObject {
     }
 
     /**
+     * Sets the attribute index.
      * @param value
      *            Attribute Index of DLMS object.
      */

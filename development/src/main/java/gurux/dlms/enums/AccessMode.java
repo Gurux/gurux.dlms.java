@@ -104,6 +104,7 @@ public enum AccessMode {
 
     /**
      * Get integer value for enum.
+     * @return Numeric code.
      */
     public final int getValue() {
         return value;
@@ -111,6 +112,8 @@ public enum AccessMode {
 
     /**
      * Convert integer for enum value.
+     * @param value Numeric code.
+     * @return Constant matching the numeric code.
      */
     public static AccessMode forValue(final int value) {
         return getMappings().get(value);

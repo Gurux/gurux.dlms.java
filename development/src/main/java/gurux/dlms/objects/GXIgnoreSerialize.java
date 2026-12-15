@@ -52,6 +52,7 @@ public class GXIgnoreSerialize {
 	private int[] attributes;
 
 	/**
+	 * Returns the object type.
 	 * 
 	 * @return Object types that are not serialized.
 	 */
@@ -60,6 +61,7 @@ public class GXIgnoreSerialize {
 	}
 
 	/**
+	 * Sets the object type.
 	 * 
 	 * @param value Object types that are not serialized.
 	 */
@@ -68,6 +70,7 @@ public class GXIgnoreSerialize {
 	}
 
 	/**
+	 * Returns the attributes.
 	 * 
 	 * @return Attributes that are not serialized.
 	 */
@@ -76,6 +79,7 @@ public class GXIgnoreSerialize {
 	}
 
 	/**
+	 * Sets the attributes.
 	 * 
 	 * @param value Attributes that are not serialized.
 	 */
@@ -83,10 +87,18 @@ public class GXIgnoreSerialize {
 		attributes = value;
 	}
 
+	/**
+	 * Creates a new instance with the default settings.
+	 */
 	public GXIgnoreSerialize() {
 
 	}
 
+	/**
+	 * Creates a new instance from the supplied ignore serialize parameters.
+	 * @param ot COSEM class to exclude from serialization.
+	 * @param index Index of the requested item.
+	 */
 	public GXIgnoreSerialize(ObjectType ot, int index) {
 		objectType = ot;
 		attributes = new int[] { index };

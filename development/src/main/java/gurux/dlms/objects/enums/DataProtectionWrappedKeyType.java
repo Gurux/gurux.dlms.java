@@ -43,15 +43,18 @@ public enum DataProtectionWrappedKeyType {
      */
     MASTER_KEY;
 
-    /*
-     * Get integer value for enum.
+    /**
+     * Returns the numeric code.
+     * @return Encoded value.
      */
     public int getValue() {
         return this.ordinal();
     }
 
-    /*
-     * Convert integer for enum value.
+    /**
+     * Looks up the data protection wrapped key type constant by its encoded value.
+     * @param value Encoded value to look up.
+     * @return Matching data protection wrapped key type constant.
      */
     public static DataProtectionWrappedKeyType forValue(int value) {
         return values()[value];

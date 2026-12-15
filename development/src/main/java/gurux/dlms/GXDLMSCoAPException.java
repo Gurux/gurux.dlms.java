@@ -46,6 +46,7 @@ public class GXDLMSCoAPException extends RuntimeException {
     }
 
     /**
+     * Returns the client error.
      * @return CoAP client error.
      */
     public final CoAPClientError getClientError() {
@@ -53,6 +54,7 @@ public class GXDLMSCoAPException extends RuntimeException {
     }
 
     /**
+     * Returns the server error.
      * @return CoAP server error.
      */
     public final CoAPServerError getServerError() {

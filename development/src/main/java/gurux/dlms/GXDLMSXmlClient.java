@@ -86,6 +86,7 @@ public class GXDLMSXmlClient extends GXDLMSSecureClient {
     }
 
     /**
+     * Returns the throw exceptions.
      * @return XML client don't throw exceptions. It serializes them as a
      *         default. Set value to true, if exceptions are thrown.
      */
@@ -103,6 +104,12 @@ public class GXDLMSXmlClient extends GXDLMSSecureClient {
         throwExceptions = value;
     }
 
+    /**
+     * Removes matching nodes from the XML tree.
+     * @param node Node.
+     * @param nodeType Node type.
+     * @param name Element name.
+     */
     public static void removeRecursively(final Node node, final short nodeType, final String name) {
         if (node.getNodeType() == nodeType && (name == null || node.getNodeName().equals(name))) {
             node.getParentNode().removeChild(node);

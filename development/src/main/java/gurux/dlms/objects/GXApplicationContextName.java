@@ -61,58 +61,114 @@ public class GXApplicationContextName {
         contextId = ApplicationContextName.LOGICAL_NAME;
     }
 
+    /**
+     * Returns the joint ISO/ITU-T identifier.
+     * @return Joint iso CTT.
+     */
     public final int getJointIsoCtt() {
         return jointIsoCtt;
     }
 
+    /**
+     * Sets the joint ISO/ITU-T identifier.
+     * @param value New joint iso CTT.
+     */
     public final void setJointIsoCtt(final int value) {
         jointIsoCtt = value;
     }
 
+    /**
+     * Returns the country.
+     * @return Country.
+     */
     public final int getCountry() {
         return country;
     }
 
+    /**
+     * Sets the country.
+     * @param value New country.
+     */
     public final void setCountry(final int value) {
         country = value;
     }
 
+    /**
+     * Returns the country name.
+     * @return Country name.
+     */
     public final int getCountryName() {
         return countryName;
     }
 
+    /**
+     * Sets the country name.
+     * @param value New country name.
+     */
     public final void setCountryName(final int value) {
         countryName = value;
     }
 
+    /**
+     * Returns the identified organization.
+     * @return Identified organization.
+     */
     public final int getIdentifiedOrganization() {
         return identifiedOrganization;
     }
 
+    /**
+     * Sets the identified organization.
+     * @param value New identified organization.
+     */
     public final void setIdentifiedOrganization(final int value) {
         identifiedOrganization = value;
     }
 
+    /**
+     * Returns the DLMS UA.
+     * @return DLMS UA.
+     */
     public final int getDlmsUA() {
         return dlmsUA;
     }
 
+    /**
+     * Sets the DLMS UA.
+     * @param value New DLMS UA.
+     */
     public final void setDlmsUA(final int value) {
         dlmsUA = value;
     }
 
+    /**
+     * Returns the application context.
+     * @return Application context.
+     */
     public final int getApplicationContext() {
         return applicationContext;
     }
 
+    /**
+     * Sets the application context.
+     * @param value New application context.
+     */
     public final void setApplicationContext(final int value) {
         applicationContext = value;
     }
 
+    /**
+     * Returns the context ID.
+     * @return Context ID.
+     */
     public final ApplicationContextName getContextId() {
         return contextId;
     }
 
+    /**
+     * Sets the context ID.
+     * @param value New context ID.
+     */
     public final void setContextId(final ApplicationContextName value) {
         contextId = value;
     }

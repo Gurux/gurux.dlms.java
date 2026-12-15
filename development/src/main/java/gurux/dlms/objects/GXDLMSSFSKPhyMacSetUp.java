@@ -160,6 +160,7 @@ public class GXDLMSSFSKPhyMacSetUp extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the initiator electrical phase.
      * @return Initiator electrical phase.
      */
     public final InitiatorElectricalPhase getInitiatorElectricalPhase() {
@@ -167,6 +168,7 @@ public class GXDLMSSFSKPhyMacSetUp extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the initiator electrical phase.
      * @param value
      *            Initiator electrical phase.
      */
@@ -176,6 +178,7 @@ public class GXDLMSSFSKPhyMacSetUp extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the delta electrical phase.
      * @return Delta electrical phase.
      */
     public final DeltaElectricalPhase getDeltaElectricalPhase() {
@@ -183,6 +186,7 @@ public class GXDLMSSFSKPhyMacSetUp extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the delta electrical phase.
      * @param value
      *            Delta electrical phase.
      */
@@ -192,6 +196,7 @@ public class GXDLMSSFSKPhyMacSetUp extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the max receiving gain.
      * @return Corresponds to the maximum allowed gain bound to be used by the
      *         server system in the receiving mode. The default unit is dB.
      */
@@ -200,6 +205,7 @@ public class GXDLMSSFSKPhyMacSetUp extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the max receiving gain.
      * @param value
      *            Corresponds to the maximum allowed gain bound to be used by
      *            the server system in the receiving mode. The default unit is
@@ -210,6 +216,7 @@ public class GXDLMSSFSKPhyMacSetUp extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the max transmitting gain.
      * @return Corresponds to the maximum attenuation bound to be used by the
      *         server system in the transmitting mode.The default unit is dB.
      */
@@ -218,6 +225,7 @@ public class GXDLMSSFSKPhyMacSetUp extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the max transmitting gain.
      * @param value
      *            Corresponds to the maximum attenuation bound to be used by the
      *            server system in the transmitting mode.The default unit is dB.
@@ -227,6 +235,7 @@ public class GXDLMSSFSKPhyMacSetUp extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the search initiator threshold.
      * @return Intelligent search initiator process. If the value of the
      *         initiator signal is above the value of this attribute, a fast
      *         synchronization process is possible.
@@ -236,6 +245,7 @@ public class GXDLMSSFSKPhyMacSetUp extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the search initiator threshold.
      * @param value
      *            Intelligent search initiator process. If the value of the
      *            initiator signal is above the value of this attribute, a fast
@@ -246,6 +256,7 @@ public class GXDLMSSFSKPhyMacSetUp extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the mark frequency.
      * @return Mark frequency required for S-FSK modulation.
      */
     public final long getMarkFrequency() {
@@ -253,6 +264,7 @@ public class GXDLMSSFSKPhyMacSetUp extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the mark frequency.
      * @param value
      *            Mark frequency required for S-FSK modulation.
      */
@@ -261,6 +273,7 @@ public class GXDLMSSFSKPhyMacSetUp extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the space frequency.
      * @return Space frequency required for S-FSK modulation.
      */
     public final long getSpaceFrequency() {
@@ -268,6 +281,7 @@ public class GXDLMSSFSKPhyMacSetUp extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the space frequency.
      * @param value
      *            Space frequency required for S-FSK modulation.
      */
@@ -276,6 +290,7 @@ public class GXDLMSSFSKPhyMacSetUp extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the MAC address.
      * @return Mac Address.
      */
     public final int getMacAddress() {
@@ -283,6 +298,7 @@ public class GXDLMSSFSKPhyMacSetUp extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the MAC address.
      * @param value
      *            Mac Address.
      */
@@ -291,6 +307,7 @@ public class GXDLMSSFSKPhyMacSetUp extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the MAC group addresses.
      * @return MAC group addresses.
      */
     public final int[] getMacGroupAddresses() {
@@ -298,6 +315,7 @@ public class GXDLMSSFSKPhyMacSetUp extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the MAC group addresses.
      * @param value
      *            MAC group addresses.
      */
@@ -306,6 +324,7 @@ public class GXDLMSSFSKPhyMacSetUp extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the repeater.
      * @return Specifies are all frames repeated.
      */
     public final Repeater getRepeater() {
@@ -313,6 +332,7 @@ public class GXDLMSSFSKPhyMacSetUp extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the repeater.
      * @param value
      *            Specifies are all frames repeated.
      */
@@ -321,6 +341,7 @@ public class GXDLMSSFSKPhyMacSetUp extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the repeater status.
      * @return Repeater status.
      */
     public final boolean getRepeaterStatus() {
@@ -328,6 +349,7 @@ public class GXDLMSSFSKPhyMacSetUp extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the repeater status.
      * @param value
      *            Repeater status.
      */
@@ -336,6 +358,7 @@ public class GXDLMSSFSKPhyMacSetUp extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the min delta credit.
      * @return Min delta credit.
      */
     public final byte getMinDeltaCredit() {
@@ -343,6 +366,7 @@ public class GXDLMSSFSKPhyMacSetUp extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the min delta credit.
      * @param value
      *            Min delta credit.
      */
@@ -351,6 +375,7 @@ public class GXDLMSSFSKPhyMacSetUp extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the initiator MAC address.
      * @return Initiator MAC address.
      */
     public final int getInitiatorMacAddress() {
@@ -358,6 +383,7 @@ public class GXDLMSSFSKPhyMacSetUp extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the initiator MAC address.
      * @param value
      *            Initiator MAC address.
      */
@@ -366,6 +392,7 @@ public class GXDLMSSFSKPhyMacSetUp extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the synchronization locked.
      * @return Synchronization locked/unlocked state.
      */
     public final boolean getSynchronizationLocked() {
@@ -373,6 +400,7 @@ public class GXDLMSSFSKPhyMacSetUp extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the synchronization locked.
      * @param value
      *            Synchronization locked/unlocked state.
      */
@@ -381,6 +409,7 @@ public class GXDLMSSFSKPhyMacSetUp extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the transmission speed.
      * @return Transmission speed supported by the physical device.
      */
     public final BaudRate getTransmissionSpeed() {
@@ -388,6 +417,7 @@ public class GXDLMSSFSKPhyMacSetUp extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the transmission speed.
      * @param value
      *            Transmission speed supported by the physical device.
      */

@@ -104,6 +104,7 @@ public class GXDLMSDemandRegister extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the current average value.
      * @return Current average value of COSEM Data object.
      */
     public final Object getCurrentAverageValue() {
@@ -111,6 +112,7 @@ public class GXDLMSDemandRegister extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the current average value.
      * @param value
      *            Current average value of COSEM Data object.
      */
@@ -119,6 +121,7 @@ public class GXDLMSDemandRegister extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the last average value.
      * @return Last average value of COSEM Data object.
      */
     public final Object getLastAverageValue() {
@@ -126,6 +129,7 @@ public class GXDLMSDemandRegister extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the last average value.
      * @param value
      *            Last average value of COSEM Data object.
      */
@@ -134,6 +138,7 @@ public class GXDLMSDemandRegister extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the scaler.
      * @return Scaler of COSEM Register object.
      */
     public final double getScaler() {
@@ -141,6 +146,7 @@ public class GXDLMSDemandRegister extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the scaler.
      * @param value
      *            Scaler of COSEM Register object.
      */
@@ -149,6 +155,7 @@ public class GXDLMSDemandRegister extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the unit.
      * @return Unit of COSEM Register object.
      */
     public final Unit getUnit() {
@@ -156,6 +163,7 @@ public class GXDLMSDemandRegister extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the unit.
      * @param value
      *            Unit of COSEM Register object.
      */
@@ -164,6 +172,7 @@ public class GXDLMSDemandRegister extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the status.
      * @return Status of COSEM Register object.
      */
     public final Object getStatus() {
@@ -171,6 +180,7 @@ public class GXDLMSDemandRegister extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the status.
      * @param value
      *            Status of COSEM Register object.
      */
@@ -179,6 +189,7 @@ public class GXDLMSDemandRegister extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the capture time.
      * @return Capture time of COSEM Register object.
      */
     public final GXDateTime getCaptureTime() {
@@ -186,6 +197,7 @@ public class GXDLMSDemandRegister extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the capture time.
      * @param value
      *            Capture time of COSEM Register object.
      */
@@ -194,6 +206,7 @@ public class GXDLMSDemandRegister extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the start time current.
      * @return Current start time of COSEM Register object.
      */
     public final GXDateTime getStartTimeCurrent() {
@@ -201,6 +214,7 @@ public class GXDLMSDemandRegister extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the start time current.
      * @param value
      *            Current start time of COSEM Register object.
      */
@@ -208,25 +222,41 @@ public class GXDLMSDemandRegister extends GXDLMSObject implements IGXDLMSBase {
         startTimeCurrent = value;
     }
 
+    /**
+     * Returns the period.
+     * @return Period.
+     */
     public final long getPeriod() {
         return period;
     }
 
+    /**
+     * Sets the period.
+     * @param value New period.
+     */
     public final void setPeriod(final long value) {
         period = value;
     }
 
+    /**
+     * Returns the number of periods.
+     * @return Number of periods.
+     */
     public final long getNumberOfPeriods() {
         return numberOfPeriods;
     }
 
+    /**
+     * Sets the number of periods.
+     * @param value New number of periods.
+     */
     public final void setNumberOfPeriods(final long value) {
         numberOfPeriods = value;
     }
 
     /**
      * Reset value.
-     * 
+     *
      * @param client
      *            DLMS client.
      * @return Action bytes.
@@ -242,6 +272,7 @@ public class GXDLMSDemandRegister extends GXDLMSObject implements IGXDLMSBase {
      *             Bad padding exception.
      * @throws IllegalBlockSizeException
      *             Illegal block size exception.
+     * @throws java.security.SignatureException if the message signature cannot be generated or verified.
      */
     public final byte[][] reset(final GXDLMSClient client) throws InvalidKeyException,
             NoSuchAlgorithmException, NoSuchPaddingException, InvalidAlgorithmParameterException,
@@ -251,7 +282,7 @@ public class GXDLMSDemandRegister extends GXDLMSObject implements IGXDLMSBase {
 
     /**
      * Next period.
-     * 
+     *
      * @param client
      *            DLMS client.
      * @return Action bytes.
@@ -267,6 +298,7 @@ public class GXDLMSDemandRegister extends GXDLMSObject implements IGXDLMSBase {
      *             Bad padding exception.
      * @throws IllegalBlockSizeException
      *             Illegal block size exception.
+     * @throws java.security.SignatureException if the message signature cannot be generated or verified.
      */
     public final byte[][] nextPeriod(final GXDLMSClient client) throws InvalidKeyException,
             NoSuchAlgorithmException, NoSuchPaddingException, InvalidAlgorithmParameterException,

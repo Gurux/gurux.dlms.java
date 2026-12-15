@@ -101,6 +101,7 @@ public class GXDLMSCoAPSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the UDP reference.
      * @return TCP-UDP setup object.
      */
     public final GXDLMSTcpUdpSetup getUdpReference() {
@@ -108,6 +109,7 @@ public class GXDLMSCoAPSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the UDP reference.
      * @param value
      *            TCP-UDP setup object.
      */
@@ -116,6 +118,7 @@ public class GXDLMSCoAPSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the ACK timeout.
      * @return The minimum initial ACK timeout in milliseconds.
      */
     public final int getAckTimeout() {
@@ -123,6 +126,7 @@ public class GXDLMSCoAPSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the ACK timeout.
      * @param value
      *            The minimum initial ACK timeout in milliseconds.
      */
@@ -131,6 +135,7 @@ public class GXDLMSCoAPSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the ACK random factor.
      * @return The random factor to apply for randomness of the initial ACK
      *         timeout.
      */
@@ -139,6 +144,7 @@ public class GXDLMSCoAPSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the ACK random factor.
      * @param value
      *            The random factor to apply for randomness of the initial ACK
      *            timeout.
@@ -148,6 +154,7 @@ public class GXDLMSCoAPSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the max retransmit.
      * @return The maximum number of retransmissions for a confirmable message.
      */
     public final int getMaxRetransmit() {
@@ -155,6 +162,7 @@ public class GXDLMSCoAPSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the max retransmit.
      * @param value
      *            The maximum number of retransmissions for a confirmable
      *            message.
@@ -164,6 +172,7 @@ public class GXDLMSCoAPSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the n start.
      * @return The amount of simultaneous outstanding CoAP request messages.
      */
     public final int getNStart() {
@@ -171,6 +180,7 @@ public class GXDLMSCoAPSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the n start.
      * @param value
      *            The amount of simultaneous outstanding CoAP request messages.
      */
@@ -179,6 +189,7 @@ public class GXDLMSCoAPSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the delay ACK timeout.
      * @return Delay acknowledge timeout in milliseconds.
      */
     public final int getDelayAckTimeout() {
@@ -186,6 +197,7 @@ public class GXDLMSCoAPSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the delay ACK timeout.
      * @param value
      *            Delay acknowledge timeout in milliseconds.
      */
@@ -194,6 +206,7 @@ public class GXDLMSCoAPSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the exponential back off.
      * @return Exponential back off.
      */
     public final int getExponentialBackOff() {
@@ -201,6 +214,7 @@ public class GXDLMSCoAPSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the exponential back off.
      * @param value
      *            Exponential back off.
      */
@@ -209,6 +223,7 @@ public class GXDLMSCoAPSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the probing rate.
      * @return Probing rate.
      */
     public final int getProbingRate() {
@@ -216,6 +231,7 @@ public class GXDLMSCoAPSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the probing rate.
      * @param value
      *            Probing rate.
      */
@@ -224,6 +240,7 @@ public class GXDLMSCoAPSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the co ap uri path.
      * @return CoAP Uri path.
      */
     public final String getCoAPUriPath() {
@@ -231,6 +248,7 @@ public class GXDLMSCoAPSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the co ap uri path.
      * @param value
      *            CoAP Uri path.
      */
@@ -239,6 +257,7 @@ public class GXDLMSCoAPSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the transport mode.
      * @return CoAP transport mode.
      */
     public final TransportMode getTransportMode() {
@@ -246,6 +265,7 @@ public class GXDLMSCoAPSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the transport mode.
      * @param value
      *            CoAP transport mode.
      */
@@ -254,6 +274,7 @@ public class GXDLMSCoAPSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the wrapper version.
      * @return The version of the DLMS/COSEM CoAP wrapper.
      */
     public final Object getWrapperVersion() {
@@ -261,6 +282,7 @@ public class GXDLMSCoAPSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the wrapper version.
      * @param value
      *            The version of the DLMS/COSEM CoAP wrapper.
      */
@@ -269,6 +291,7 @@ public class GXDLMSCoAPSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the token length.
      * @return The length of the Token.
      */
     public final short getTokenLength() {
@@ -276,6 +299,7 @@ public class GXDLMSCoAPSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the token length.
      * @param value
      *            The length of the Token.
      */

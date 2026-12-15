@@ -97,6 +97,7 @@ public class GXDLMSIec8802LlcType3Setup extends GXDLMSObject implements IGXDLMSB
 	}
 
 	/**
+	 * Returns the maximum octets a cn PDU.
 	 * @return Maximum number of octets in an ACn command PDU, N3.
 	 */
 	public final int getMaximumOctetsACnPdu() {
@@ -104,6 +105,7 @@ public class GXDLMSIec8802LlcType3Setup extends GXDLMSObject implements IGXDLMSB
 	}
 
 	/**
+	 * Sets the maximum octets a cn PDU.
 	 * @param value Maximum number of octets in an ACn command PDU, N3.
 	 */
 	public final void setMaximumOctetsACnPdu(int value) {
@@ -111,6 +113,7 @@ public class GXDLMSIec8802LlcType3Setup extends GXDLMSObject implements IGXDLMSB
 	}
 
 	/**
+	 * Returns the maximum transmissions.
 	 * @return Maximum number of times in transmissions N4.
 	 */
 	public final byte getMaximumTransmissions() {
@@ -118,6 +121,7 @@ public class GXDLMSIec8802LlcType3Setup extends GXDLMSObject implements IGXDLMSB
 	}
 
 	/**
+	 * Sets the maximum transmissions.
 	 * @param value Maximum number of times in transmissions N4.
 	 */
 	public final void setMaximumTransmissions(final byte value) {
@@ -125,6 +129,7 @@ public class GXDLMSIec8802LlcType3Setup extends GXDLMSObject implements IGXDLMSB
 	}
 
 	/**
+	 * Returns the acknowledgement time.
 	 * @return Acknowledgement time, T1.
 	 */
 	public final int getAcknowledgementTime() {
@@ -132,6 +137,7 @@ public class GXDLMSIec8802LlcType3Setup extends GXDLMSObject implements IGXDLMSB
 	}
 
 	/**
+	 * Sets the acknowledgement time.
 	 * @param value Acknowledgement time, T1.
 	 */
 	public final void setAcknowledgementTime(final int value) {
@@ -139,6 +145,7 @@ public class GXDLMSIec8802LlcType3Setup extends GXDLMSObject implements IGXDLMSB
 	}
 
 	/**
+	 * Returns the receive lifetime.
 	 * @return Receive lifetime variable, T2.
 	 */
 	public final int getReceiveLifetime() {
@@ -146,6 +153,7 @@ public class GXDLMSIec8802LlcType3Setup extends GXDLMSObject implements IGXDLMSB
 	}
 
 	/**
+	 * Sets the receive lifetime.
 	 * @param value Receive lifetime variable, T2.
 	 */
 	public final void setReceiveLifetime(final int value) {
@@ -153,6 +161,7 @@ public class GXDLMSIec8802LlcType3Setup extends GXDLMSObject implements IGXDLMSB
 	}
 
 	/**
+	 * Returns the transmit lifetime.
 	 * @return Transmit lifetime variable, T3.
 	 */
 	public final int getTransmitLifetime() {
@@ -160,6 +169,7 @@ public class GXDLMSIec8802LlcType3Setup extends GXDLMSObject implements IGXDLMSB
 	}
 
 	/**
+	 * Sets the transmit lifetime.
 	 * @param value Transmit lifetime variable, T3.
 	 */
 	public final void setTransmitLifetime(final int value) {

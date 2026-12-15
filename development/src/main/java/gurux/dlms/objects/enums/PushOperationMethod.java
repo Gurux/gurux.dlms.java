@@ -51,15 +51,18 @@ public enum PushOperationMethod {
      */
     CONFIRMED;
 
-    /*
-     * Get integer value for enumerator.
+    /**
+     * Returns the numeric code.
+     * @return Encoded value.
      */
     public int getValue() {
         return this.ordinal();
     }
 
-    /*
-     * Convert integer for enumerator value.
+    /**
+     * Looks up the push operation method constant by its encoded value.
+     * @param value Encoded value to look up.
+     * @return Matching push operation method constant.
      */
     public static PushOperationMethod forValue(int value) {
         return values()[value];

@@ -216,7 +216,7 @@ public class GXDLMSAccount extends GXDLMSObject implements IGXDLMSBase {
      *             Bad padding exception.
      * @throws IllegalBlockSizeException
      *             Illegal block size exception.
-     * @throws SignatureException
+     * @throws SignatureException if the message signature cannot be generated or verified.
      */
     public final byte[][] activate(final GXDLMSClient client)
             throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,
@@ -242,7 +242,7 @@ public class GXDLMSAccount extends GXDLMSObject implements IGXDLMSBase {
      *             Bad padding exception.
      * @throws IllegalBlockSizeException
      *             Illegal block size exception.
-     * @throws SignatureException
+     * @throws SignatureException if the message signature cannot be generated or verified.
      */
     public final byte[][] close(final GXDLMSClient client)
             throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,
@@ -268,7 +268,7 @@ public class GXDLMSAccount extends GXDLMSObject implements IGXDLMSBase {
      *             Bad padding exception.
      * @throws IllegalBlockSizeException
      *             Illegal block size exception.
-     * @throws SignatureException
+     * @throws SignatureException if the message signature cannot be generated or verified.
      */
     public final byte[][] reset(final GXDLMSClient client)
             throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,
@@ -450,6 +450,7 @@ public class GXDLMSAccount extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the clearance threshold.
      * @param value
      *            Clearance threshold.
      */

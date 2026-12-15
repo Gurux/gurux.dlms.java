@@ -38,8 +38,10 @@ import java.util.Map;
 
 /**
  * Java ME is not implementing SimpleEntry.
- * 
+ *
  * @author Gurux Ltd.
+ * @param <K> Type of the entry key.
+ * @param <V> Type of the entry value.
  */
 public final class GXSimpleEntry<K, V> implements Map.Entry<K, V> {
     private final K key;

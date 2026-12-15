@@ -107,8 +107,9 @@ public enum ClockStatus {
         getMappings().put(forValue, this);
     }
 
-    /*
-     * Get integer value for enumeration.
+    /**
+     * Returns the numeric code.
+     * @return Encoded value.
      */
     public int getValue() {
         return value;

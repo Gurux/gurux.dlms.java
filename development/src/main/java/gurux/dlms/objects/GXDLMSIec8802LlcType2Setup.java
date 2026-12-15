@@ -112,6 +112,7 @@ public class GXDLMSIec8802LlcType2Setup extends GXDLMSObject implements IGXDLMSB
 	}
 
 	/**
+	 * Returns the transmit window size k.
 	 * @return Transmit Window Size K.
 	 */
 	public final byte getTransmitWindowSizeK() {
@@ -119,6 +120,7 @@ public class GXDLMSIec8802LlcType2Setup extends GXDLMSObject implements IGXDLMSB
 	}
 
 	/**
+	 * Sets the transmit window size k.
 	 * @param value Transmit Window Size K.
 	 */
 	public final void setTransmitWindowSizeK(byte value) {
@@ -126,6 +128,7 @@ public class GXDLMSIec8802LlcType2Setup extends GXDLMSObject implements IGXDLMSB
 	}
 
 	/**
+	 * Returns the transmit window size rw.
 	 * @return Transmit Window Size RW.
 	 */
 	public final byte getTransmitWindowSizeRW() {
@@ -133,6 +136,7 @@ public class GXDLMSIec8802LlcType2Setup extends GXDLMSObject implements IGXDLMSB
 	}
 
 	/**
+	 * Sets the transmit window size rw.
 	 * @param value Transmit Window Size RW.
 	 */
 	public final void setTransmitWindowSizeRW(final byte value) {
@@ -140,6 +144,7 @@ public class GXDLMSIec8802LlcType2Setup extends GXDLMSObject implements IGXDLMSB
 	}
 
 	/**
+	 * Returns the maximum octets PDU.
 	 * @return Maximum octets in I Pdu N1.
 	 */
 	public final int getMaximumOctetsPdu() {
@@ -147,6 +152,7 @@ public class GXDLMSIec8802LlcType2Setup extends GXDLMSObject implements IGXDLMSB
 	}
 
 	/**
+	 * Sets the maximum octets PDU.
 	 * @param value Maximum octets in I Pdu N1.
 	 */
 	public final void setMaximumOctetsPdu(final int value) {
@@ -154,6 +160,7 @@ public class GXDLMSIec8802LlcType2Setup extends GXDLMSObject implements IGXDLMSB
 	}
 
 	/**
+	 * Returns the maximum number transmissions.
 	 * @return Maximum number of transmissions, N2.
 	 */
 	public final byte getMaximumNumberTransmissions() {
@@ -161,6 +168,7 @@ public class GXDLMSIec8802LlcType2Setup extends GXDLMSObject implements IGXDLMSB
 	}
 
 	/**
+	 * Sets the maximum number transmissions.
 	 * @param value Maximum number of transmissions, N2.
 	 */
 	public final void setMaximumNumberTransmissions(final byte value) {
@@ -168,6 +176,7 @@ public class GXDLMSIec8802LlcType2Setup extends GXDLMSObject implements IGXDLMSB
 	}
 
 	/**
+	 * Returns the acknowledgement timer.
 	 * @return Acknowledgement timer in seconds.
 	 */
 	public final int getAcknowledgementTimer() {
@@ -175,6 +184,7 @@ public class GXDLMSIec8802LlcType2Setup extends GXDLMSObject implements IGXDLMSB
 	}
 
 	/**
+	 * Sets the acknowledgement timer.
 	 * @param value Acknowledgement timer in seconds.
 	 */
 	public final void setAcknowledgementTimer(final int value) {
@@ -182,6 +192,7 @@ public class GXDLMSIec8802LlcType2Setup extends GXDLMSObject implements IGXDLMSB
 	}
 
 	/**
+	 * Returns the bit timer.
 	 * @return P-bit timer in seconds.
 	 */
 	public final int getBitTimer() {
@@ -189,6 +200,7 @@ public class GXDLMSIec8802LlcType2Setup extends GXDLMSObject implements IGXDLMSB
 	}
 
 	/**
+	 * Sets the bit timer.
 	 * @param value P-bit timer in seconds.
 	 */
 	public final void setBitTimer(final int value) {
@@ -196,6 +208,7 @@ public class GXDLMSIec8802LlcType2Setup extends GXDLMSObject implements IGXDLMSB
 	}
 
 	/**
+	 * Returns the reject timer.
 	 * @return Reject timer.
 	 */
 	public final int getRejectTimer() {
@@ -203,6 +216,7 @@ public class GXDLMSIec8802LlcType2Setup extends GXDLMSObject implements IGXDLMSB
 	}
 
 	/**
+	 * Sets the reject timer.
 	 * @param value Reject timer.
 	 */
 	public final void setRejectTimer(final int value) {
@@ -210,6 +224,7 @@ public class GXDLMSIec8802LlcType2Setup extends GXDLMSObject implements IGXDLMSB
 	}
 
 	/**
+	 * Returns the busy state timer.
 	 * @return Busy state timer.
 	 */
 	public final int getBusyStateTimer() {
@@ -217,6 +232,7 @@ public class GXDLMSIec8802LlcType2Setup extends GXDLMSObject implements IGXDLMSB
 	}
 
 	/**
+	 * Sets the busy state timer.
 	 * @param value Busy state timer.
 	 */
 	public final void setBusyStateTimer(final int value) {

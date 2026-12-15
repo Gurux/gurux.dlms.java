@@ -34,6 +34,9 @@
 
 package gurux.dlms.objects.enums;
 
+/**
+ * Defines the auto answer mode constants.
+ */
 public enum AutoAnswerMode {
     /**
      * Line dedicated to the device.

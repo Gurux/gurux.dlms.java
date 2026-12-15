@@ -106,6 +106,7 @@ public class GXDLMSLimiter extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the monitored value.
      * @return Defines an attribute of an object to be monitored.
      */
     public final GXDLMSObject getMonitoredValue() {
@@ -113,6 +114,7 @@ public class GXDLMSLimiter extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the monitored value.
      * @param value
      *            Defines an attribute of an object to be monitored.
      */
@@ -120,15 +122,24 @@ public class GXDLMSLimiter extends GXDLMSObject implements IGXDLMSBase {
         monitoredValue = value;
     }
 
+    /**
+     * Getmonitored attribute index.
+     * @return Getmonitored attribute index.
+     */
     public final int getmonitoredAttributeIndex() {
         return monitoredAttributeIndex;
     }
 
+    /**
+     * Setmonitored attribute index.
+     * @param value New setmonitored attribute index.
+     */
     public final void setmonitoredAttributeIndex(final int value) {
         monitoredAttributeIndex = value;
     }
 
     /**
+     * Returns the threshold active.
      * @return Provides the active threshold value to which the attribute
      *         monitored is compared.
      */
@@ -137,6 +148,7 @@ public class GXDLMSLimiter extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the threshold active.
      * @param value
      *            Provides the active threshold value to which the attribute
      *            monitored is compared.
@@ -146,6 +158,7 @@ public class GXDLMSLimiter extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the threshold normal.
      * @return Provides the threshold value to which the attribute monitored is
      *         compared when in normal operation.
      */
@@ -154,6 +167,7 @@ public class GXDLMSLimiter extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the threshold normal.
      * @param value
      *            Provides the threshold value to which the attribute monitored
      *            is compared when in normal operation.
@@ -163,6 +177,7 @@ public class GXDLMSLimiter extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the threshold emergency.
      * @return Provides the threshold value to which the attribute monitored is
      *         compared when an emergency profile is active.
      */
@@ -171,6 +186,7 @@ public class GXDLMSLimiter extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the threshold emergency.
      * @param value
      *            Provides the threshold value to which the attribute monitored
      *            is compared when an emergency profile is active.
@@ -180,6 +196,7 @@ public class GXDLMSLimiter extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the min over threshold duration.
      * @return Defines minimal over threshold duration in seconds required to
      *         execute the over threshold action.
      */
@@ -188,6 +205,7 @@ public class GXDLMSLimiter extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the min over threshold duration.
      * @param value
      *            Defines minimal over threshold duration in seconds required to
      *            execute the over threshold action.
@@ -197,6 +215,7 @@ public class GXDLMSLimiter extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the min under threshold duration.
      * @return Defines minimal under threshold duration in seconds required to
      *         execute the under threshold action.
      */
@@ -205,6 +224,7 @@ public class GXDLMSLimiter extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the min under threshold duration.
      * @param value
      *            Defines minimal under threshold duration in seconds required
      *            to execute the under threshold action.
@@ -214,6 +234,7 @@ public class GXDLMSLimiter extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the emergency profile.
      * @return Emergency profile.
      */
     public final GXDLMSEmergencyProfile getEmergencyProfile() {
@@ -221,6 +242,7 @@ public class GXDLMSLimiter extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the emergency profile.
      * @param value
      *            Emergency profile.
      */
@@ -229,6 +251,7 @@ public class GXDLMSLimiter extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the emergency profile group i ds.
      * @return Emergency profile group IDs.
      */
     public final int[] getEmergencyProfileGroupIDs() {
@@ -236,6 +259,7 @@ public class GXDLMSLimiter extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the emergency profile group i ds.
      * @param value
      *            Emergency profile group IDs.
      */
@@ -244,6 +268,7 @@ public class GXDLMSLimiter extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the emergency profile active.
      * @return Is Emergency Profile active.
      */
     public final boolean getEmergencyProfileActive() {
@@ -251,6 +276,7 @@ public class GXDLMSLimiter extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the emergency profile active.
      * @param value
      *            Is Emergency Profile active.
      */
@@ -259,6 +285,7 @@ public class GXDLMSLimiter extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the action over threshold.
      * @return Defines the scripts to be executed when the monitored value
      *         crosses the threshold for minimal duration time.
      */
@@ -267,6 +294,7 @@ public class GXDLMSLimiter extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the action over threshold.
      * @param value
      *            Defines the scripts to be executed when the monitored value
      *            crosses the threshold for minimal duration time.
@@ -276,6 +304,7 @@ public class GXDLMSLimiter extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the action under threshold.
      * @return Defines the scripts to be executed when the monitored value
      *         crosses the threshold for minimal duration time.
      */
@@ -284,6 +313,7 @@ public class GXDLMSLimiter extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the action under threshold.
      * @param value
      *            Defines the scripts to be executed when the monitored value
      *            crosses the threshold for minimal duration time.

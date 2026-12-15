@@ -39,6 +39,12 @@ package gurux.dlms.objects;
  */
 public class GXRepetitionDelay {
     /**
+     * Creates a {@code GXRepetitionDelay} with default values.
+     */
+    public GXRepetitionDelay() {
+    }
+
+    /**
      * The minimum delay until a next push attempt is started in seconds.
      */
     private int min;
@@ -54,6 +60,7 @@ public class GXRepetitionDelay {
     private int max;
 
     /**
+     * Returns the min.
      * @return The minimum delay until a next push attempt is started in
      *         seconds.
      */
@@ -62,6 +69,7 @@ public class GXRepetitionDelay {
     }
 
     /**
+     * Sets the min.
      * @param value
      *            The minimum delay until a next push attempt is started in
      *            seconds.
@@ -71,6 +79,7 @@ public class GXRepetitionDelay {
     }
 
     /**
+     * Returns the exponent.
      * @return Calculating the next delay.
      */
     public final int getExponent() {
@@ -78,6 +87,7 @@ public class GXRepetitionDelay {
     }
 
     /**
+     * Sets the exponent.
      * @param value
      *            Calculating the next delay.
      */
@@ -86,6 +96,7 @@ public class GXRepetitionDelay {
     }
 
     /**
+     * Returns the max.
      * @return The maximum delay until a next push attempt is started in
      *         seconds.
      */
@@ -94,6 +105,7 @@ public class GXRepetitionDelay {
     }
 
     /**
+     * Sets the max.
      * @param value
      *            The maximum delay until a next push attempt is started in
      *            seconds.

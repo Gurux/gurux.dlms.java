@@ -124,6 +124,7 @@ public class GXDLMSClock extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the time.
      * @return Time of COSEM Clock object.
      */
     public final GXDateTime getTime() {
@@ -131,6 +132,7 @@ public class GXDLMSClock extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the time.
      * @param value
      *            Time of COSEM Clock object.
      */
@@ -139,6 +141,7 @@ public class GXDLMSClock extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the time.
      * @param value
      *            Time of COSEM Clock object.
      */
@@ -147,6 +150,7 @@ public class GXDLMSClock extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the time.
      * @param value
      *            Time of COSEM Clock object.
      */
@@ -155,6 +159,7 @@ public class GXDLMSClock extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the time zone.
      * @return TimeZone of COSEM Clock object.
      */
     public final int getTimeZone() {
@@ -162,6 +167,7 @@ public class GXDLMSClock extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the time zone.
      * @param value
      *            TimeZone of COSEM Clock object.
      */
@@ -170,6 +176,7 @@ public class GXDLMSClock extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the status.
      * @return Status of COSEM Clock object.
      */
     public final java.util.Set<ClockStatus> getStatus() {
@@ -177,6 +184,7 @@ public class GXDLMSClock extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the status.
      * @param value
      *            Status of COSEM Clock object.
      */
@@ -184,39 +192,72 @@ public class GXDLMSClock extends GXDLMSObject implements IGXDLMSBase {
         status = value;
     }
 
+    /**
+     * Returns the begin.
+     * @return Begin.
+     */
     public final GXDateTime getBegin() {
         return begin;
     }
 
+    /**
+     * Sets the begin.
+     * @param value New begin.
+     */
     public final void setBegin(final GXDateTime value) {
         begin = value;
     }
 
+    /**
+     * Returns the end.
+     * @return End.
+     */
     public final GXDateTime getEnd() {
         return end;
     }
 
+    /**
+     * Sets the end.
+     * @param value New end.
+     */
     public final void setEnd(final GXDateTime value) {
         end = value;
     }
 
+    /**
+     * Returns the deviation.
+     * @return Deviation.
+     */
     public final int getDeviation() {
         return deviation;
     }
 
+    /**
+     * Sets the deviation.
+     * @param value New deviation.
+     */
     public final void setDeviation(final int value) {
         deviation = value;
     }
 
+    /**
+     * Returns whether daylight saving time is enabled.
+     * @return Enabled.
+     */
     public final boolean getEnabled() {
         return enabled;
     }
 
+    /**
+     * Sets whether daylight saving time is enabled.
+     * @param value New enabled.
+     */
     public final void setEnabled(final boolean value) {
         enabled = value;
     }
 
     /**
+     * Returns the clock base.
      * @return Clock base of COSEM Clock object.
      */
     public final ClockBase getClockBase() {
@@ -224,6 +265,7 @@ public class GXDLMSClock extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the clock base.
      * @param value
      *            Clock base of COSEM Clock object.
      */
@@ -238,6 +280,7 @@ public class GXDLMSClock extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the current meter time.
      * @return Returns current time.
      */
     public GXDateTime now() {
@@ -334,9 +377,18 @@ public class GXDLMSClock extends GXDLMSObject implements IGXDLMSBase {
         return null;
     }
 
-    /*
+    /**
      * Sets the meter's time to the nearest (+/-) quarter of an hour value
      * (*:00, *:15, *:30, *:45).
+     * @param client Client that builds the request.
+     * @return Encoded request frames to send to the meter.
+     * @throws InvalidKeyException if the key is invalid for the selected algorithm.
+     * @throws NoSuchAlgorithmException if the requested algorithm is unavailable.
+     * @throws NoSuchPaddingException if the requested padding scheme is unavailable.
+     * @throws InvalidAlgorithmParameterException if the algorithm parameters are invalid.
+     * @throws IllegalBlockSizeException if the input length is invalid for the block cipher.
+     * @throws BadPaddingException if the decrypted data has invalid padding.
+     * @throws SignatureException if the message signature cannot be generated or verified.
      */
     public final byte[][] adjustToQuarter(final GXDLMSClient client) throws InvalidKeyException,
             NoSuchAlgorithmException, NoSuchPaddingException, InvalidAlgorithmParameterException,
@@ -344,9 +396,18 @@ public class GXDLMSClock extends GXDLMSObject implements IGXDLMSBase {
         return client.method(this, 1, 0, DataType.INT8);
     }
 
-    /*
+    /**
      * Sets the meter's time to the nearest (+/-) starting point of a measuring
      * period.
+     * @param client Client that builds the request.
+     * @return Encoded request frames to send to the meter.
+     * @throws InvalidKeyException if the key is invalid for the selected algorithm.
+     * @throws NoSuchAlgorithmException if the requested algorithm is unavailable.
+     * @throws NoSuchPaddingException if the requested padding scheme is unavailable.
+     * @throws InvalidAlgorithmParameterException if the algorithm parameters are invalid.
+     * @throws IllegalBlockSizeException if the input length is invalid for the block cipher.
+     * @throws BadPaddingException if the decrypted data has invalid padding.
+     * @throws SignatureException if the message signature cannot be generated or verified.
      */
     public final byte[][] adjustToMeasuringPeriod(final GXDLMSClient client)
             throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,
@@ -355,11 +416,20 @@ public class GXDLMSClock extends GXDLMSObject implements IGXDLMSBase {
         return client.method(this, 2, 0, DataType.INT8);
     }
 
-    /*
-     * Sets the meter's time to the nearest minute. If second_counter < 30 s, so
+    /**
+     * Sets the meter's time to the nearest minute. If {@code second_counter < 30} s, so
      * second_counter is set to 0. If second_counter ³ 30 s, so second_counter
      * is set to 0, and minute_counter and all depending clock values are
      * incremented if necessary.
+     * @param client Client that builds the request.
+     * @return Encoded request frames to send to the meter.
+     * @throws InvalidKeyException if the key is invalid for the selected algorithm.
+     * @throws NoSuchAlgorithmException if the requested algorithm is unavailable.
+     * @throws NoSuchPaddingException if the requested padding scheme is unavailable.
+     * @throws InvalidAlgorithmParameterException if the algorithm parameters are invalid.
+     * @throws IllegalBlockSizeException if the input length is invalid for the block cipher.
+     * @throws BadPaddingException if the decrypted data has invalid padding.
+     * @throws SignatureException if the message signature cannot be generated or verified.
      */
     public final byte[][] adjustToMinute(final GXDLMSClient client) throws InvalidKeyException,
             NoSuchAlgorithmException, NoSuchPaddingException, InvalidAlgorithmParameterException,
@@ -367,10 +437,19 @@ public class GXDLMSClock extends GXDLMSObject implements IGXDLMSBase {
         return client.method(this, 3, 0, DataType.INT8);
     }
 
-    /*
+    /**
      * This method is used in conjunction with the preset_adjusting_time method.
      * If the meter's time lies between validity_interval_start and
      * validity_interval_end, then time is set to preset_time.
+     * @param client Client that builds the request.
+     * @return Encoded request frames to send to the meter.
+     * @throws InvalidKeyException if the key is invalid for the selected algorithm.
+     * @throws NoSuchAlgorithmException if the requested algorithm is unavailable.
+     * @throws NoSuchPaddingException if the requested padding scheme is unavailable.
+     * @throws InvalidAlgorithmParameterException if the algorithm parameters are invalid.
+     * @throws IllegalBlockSizeException if the input length is invalid for the block cipher.
+     * @throws BadPaddingException if the decrypted data has invalid padding.
+     * @throws SignatureException if the message signature cannot be generated or verified.
      */
     public final byte[][] adjustToPresetTime(final GXDLMSClient client) throws InvalidKeyException,
             NoSuchAlgorithmException, NoSuchPaddingException, InvalidAlgorithmParameterException,
@@ -378,9 +457,21 @@ public class GXDLMSClock extends GXDLMSObject implements IGXDLMSBase {
         return client.method(this, 4, 0, DataType.INT8);
     }
 
-    /*
+    /**
      * Presets the time to a new value (preset_time) and defines a
      * validity_interval within which the new time can be activated.
+     * @param client Client that builds the request.
+     * @param presetTime Preset time.
+     * @param validityIntervalStart Validity interval start.
+     * @param validityIntervalEnd Validity interval end.
+     * @return Encoded request frames to send to the meter.
+     * @throws InvalidKeyException if the key is invalid for the selected algorithm.
+     * @throws NoSuchAlgorithmException if the requested algorithm is unavailable.
+     * @throws NoSuchPaddingException if the requested padding scheme is unavailable.
+     * @throws InvalidAlgorithmParameterException if the algorithm parameters are invalid.
+     * @throws IllegalBlockSizeException if the input length is invalid for the block cipher.
+     * @throws BadPaddingException if the decrypted data has invalid padding.
+     * @throws SignatureException if the message signature cannot be generated or verified.
      */
     public final byte[][] presetAdjustingTime(final GXDLMSClient client, final Date presetTime,
             final Date validityIntervalStart, final Date validityIntervalEnd)
@@ -396,8 +487,18 @@ public class GXDLMSClock extends GXDLMSObject implements IGXDLMSBase {
         return client.method(this, 5, buff.array(), DataType.ARRAY);
     }
 
-    /*
-     * Shifts the time by n (-900 <= n <= 900) s.
+    /**
+     * Shifts the time by n ({@code -900 <= n <= 900}) s.
+     * @param client Client that builds the request.
+     * @param forTime For time.
+     * @return Encoded request frames to send to the meter.
+     * @throws InvalidKeyException if the key is invalid for the selected algorithm.
+     * @throws NoSuchAlgorithmException if the requested algorithm is unavailable.
+     * @throws NoSuchPaddingException if the requested padding scheme is unavailable.
+     * @throws InvalidAlgorithmParameterException if the algorithm parameters are invalid.
+     * @throws IllegalBlockSizeException if the input length is invalid for the block cipher.
+     * @throws BadPaddingException if the decrypted data has invalid padding.
+     * @throws SignatureException if the message signature cannot be generated or verified.
      */
     public final byte[][] shiftTime(final GXDLMSClient client, final int forTime)
             throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,

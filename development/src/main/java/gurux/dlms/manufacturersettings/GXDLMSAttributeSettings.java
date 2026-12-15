@@ -40,6 +40,9 @@ import gurux.dlms.enums.DataType;
 import gurux.dlms.enums.MethodAccessMode;
 import gurux.dlms.enums.MethodAccessMode3;
 
+/**
+ * Describes the data type and access rights of a COSEM attribute
+ */
 public class GXDLMSAttributeSettings {
 	private int minimumVersion;
 	private GXObisValueItemCollection values = new GXObisValueItemCollection();
@@ -73,8 +76,9 @@ public class GXDLMSAttributeSettings {
 		setIndex(forIndex);
 	}
 
-	/*
+	/**
 	 * Copy settings.
+	 * @param target Target object.
 	 */
 	public final void copyTo(final GXDLMSAttributeSettings target) {
 		target.setName(this.getName());
@@ -90,6 +94,7 @@ public class GXDLMSAttributeSettings {
 	}
 
 	/**
+	 * Returns the name.
 	 * @return Attribute name.
 	 */
 	public final String getName() {
@@ -97,6 +102,7 @@ public class GXDLMSAttributeSettings {
 	}
 
 	/**
+	 * Sets the name.
 	 * @param value Attribute name.
 	 */
 	public final void setName(final String value) {
@@ -104,6 +110,7 @@ public class GXDLMSAttributeSettings {
 	}
 
 	/**
+	 * Returns the index.
 	 * @return Attribute Index.
 	 */
 	public final int getIndex() {
@@ -111,24 +118,31 @@ public class GXDLMSAttributeSettings {
 	}
 
 	/**
+	 * Sets the index.
 	 * @param value Attribute Index.
 	 */
 	public final void setIndex(final int value) {
 		index = value;
 	}
 
-	/*
+	/**
 	 * Parent collection.
+	 * @return Parent.
 	 */
 	public final GXAttributeCollection getParent() {
 		return parent;
 	}
 
+	/**
+	 * Sets the parent.
+	 * @param value New parent.
+	 */
 	public final void setParent(final GXAttributeCollection value) {
 		parent = value;
 	}
 
 	/**
+	 * Returns the type.
 	 * @return Attribute data type.
 	 */
 	public final gurux.dlms.enums.DataType getType() {
@@ -136,6 +150,7 @@ public class GXDLMSAttributeSettings {
 	}
 
 	/**
+	 * Sets the type.
 	 * @param value Attribute data type.
 	 */
 	public final void setType(final DataType value) {
@@ -143,6 +158,7 @@ public class GXDLMSAttributeSettings {
 	}
 
 	/**
+	 * Returns the UI type.
 	 * @return Data type that user ẃant's to see.
 	 */
 	public final DataType getUIType() {
@@ -150,68 +166,95 @@ public class GXDLMSAttributeSettings {
 	}
 
 	/**
+	 * Sets the UI type.
 	 * @param value Data type that user ẃant's to see.
 	 */
 	public final void setUIType(final DataType value) {
 		uiType = value;
 	}
 
-	/*
+	/**
 	 * Attribute access mode.
+	 * @return Access.
 	 */
 	public final AccessMode getAccess() {
 		return access;
 	}
 
+	/**
+	 * Sets the access.
+	 * @param value New access.
+	 */
 	public final void setAccess(final AccessMode value) {
 		access = value;
 	}
 
-	/*
+	/**
 	 * Attribute access mode.
+	 * @return Access3.
 	 */
 	public final java.util.Set<AccessMode3> getAccess3() {
 		return access3;
 	}
 
+	/**
+	 * Sets the access3.
+	 * @param value New access3.
+	 */
 	public final void setAccess3(final java.util.Set<AccessMode3> value) {
 		access3 = value;
 	}
 
-	/*
+	/**
 	 * Method access mode.
+	 * @return Method access.
 	 */
 	public final MethodAccessMode getMethodAccess() {
 		return methodAccess;
 	}
 
+	/**
+	 * Sets the method access.
+	 * @param value New method access.
+	 */
 	public final void setMethodAccess(final MethodAccessMode value) {
 		methodAccess = value;
 	}
 
-	/*
+	/**
 	 * Method access mode.
+	 * @return Method access3.
 	 */
 	public final java.util.Set<MethodAccessMode3> getMethodAccess3() {
 		return methodAccess3;
 	}
 
+	/**
+	 * Sets the method access3.
+	 * @param value New method access3.
+	 */
 	public final void setMethodAccess3(final java.util.Set<MethodAccessMode3> value) {
 		methodAccess3 = value;
 	}
 
-	/*
+	/**
 	 * Is attribute static. If it is static it is needed to read only once.
+	 * @return Static.
 	 */
 	public final boolean getStatic() {
 		return staticValue;
 	}
 
+	/**
+	 * Sets the static.
+	 * @param value New static.
+	 */
 	public final void setStatic(final boolean value) {
 		staticValue = value;
 	}
 
 	/**
+	 * Returns the values.
 	 * @return Attribute values.
 	 */
 	public final GXObisValueItemCollection getValues() {
@@ -219,6 +262,7 @@ public class GXDLMSAttributeSettings {
 	}
 
 	/**
+	 * Sets the values.
 	 * @param value Attribute values.
 	 */
 	public final void setValues(final GXObisValueItemCollection value) {
@@ -226,6 +270,7 @@ public class GXDLMSAttributeSettings {
 	}
 
 	/**
+	 * Returns the order.
 	 * @return Read order. User read order to set read order of attributes.
 	 */
 	public final int getOrder() {
@@ -233,6 +278,7 @@ public class GXDLMSAttributeSettings {
 	}
 
 	/**
+	 * Sets the order.
 	 * @param value Read order. User read order to set read order of attributes.
 	 */
 	public final void setOrder(final int value) {
@@ -240,6 +286,7 @@ public class GXDLMSAttributeSettings {
 	}
 
 	/**
+	 * Returns the minimum version.
 	 * @return Minimum version where this attribute is implemented.
 	 */
 	public final int getMinimumVersion() {
@@ -247,6 +294,7 @@ public class GXDLMSAttributeSettings {
 	}
 
 	/**
+	 * Sets the minimum version.
 	 * @param value Minimum version where this attribute is implemented.
 	 */
 	public final void setMinimumVersion(final int value) {

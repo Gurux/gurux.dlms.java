@@ -48,6 +48,9 @@ import gurux.dlms.objects.enums.Weekdays;
  */
 public class GXDLMSScheduleEntry {
 
+    /**
+     * Creates a new instance with the default settings.
+     */
     public GXDLMSScheduleEntry() {
         execWeekdays = new HashSet<Weekdays>();
     }
@@ -150,6 +153,10 @@ public class GXDLMSScheduleEntry {
         return logicalName;
     }
 
+    /**
+     * Sets the logical name.
+     * @param value New logical name.
+     */
     public final void setLogicalName(final String value) {
         logicalName = value;
     }
@@ -174,6 +181,7 @@ public class GXDLMSScheduleEntry {
     }
 
     /**
+     * Returns the switch time.
      * @return Switch time.
      */
     public final GXTime getSwitchTime() {
@@ -181,6 +189,7 @@ public class GXDLMSScheduleEntry {
     }
 
     /**
+     * Sets the switch time.
      * @param value
      *            Switch time.
      */

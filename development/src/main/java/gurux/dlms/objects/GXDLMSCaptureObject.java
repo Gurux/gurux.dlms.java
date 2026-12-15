@@ -38,7 +38,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map.Entry;
 
-/*
+/**
  * Capture Object.
  */
 public class GXDLMSCaptureObject {
@@ -59,7 +59,7 @@ public class GXDLMSCaptureObject {
      */
     private List<Entry<GXDLMSObject, GXDLMSCaptureObject>> columns;
 
-    /*
+    /**
      * Constructor.
      */
     public GXDLMSCaptureObject() {
@@ -83,6 +83,7 @@ public class GXDLMSCaptureObject {
     }
 
     /**
+     * Returns the attribute index.
      * @return Index of DLMS object in the profile generic table.
      */
     public final int getAttributeIndex() {
@@ -90,6 +91,7 @@ public class GXDLMSCaptureObject {
     }
 
     /**
+     * Sets the attribute index.
      * @param value
      *            Index of DLMS object in the profile generic table.
      */
@@ -98,6 +100,7 @@ public class GXDLMSCaptureObject {
     }
 
     /**
+     * Returns the data index.
      * @return Data index of DLMS object in the profile generic table.
      */
     public final int getDataIndex() {
@@ -105,6 +108,7 @@ public class GXDLMSCaptureObject {
     }
 
     /**
+     * Sets the data index.
      * @param value
      *            Data index of DLMS object in the profile generic table.
      */
@@ -113,6 +117,7 @@ public class GXDLMSCaptureObject {
     }
 
     /**
+     * Returns the restriction.
      * @return Restriction element for compact or push data.
      */
     public final GXDLMSRestriction getRestriction() {
@@ -120,6 +125,7 @@ public class GXDLMSCaptureObject {
     }
 
     /**
+     * Sets the restriction.
      * @param value
      *            Restriction element for compact or push data.
      */
@@ -128,6 +134,7 @@ public class GXDLMSCaptureObject {
     }
 
     /**
+     * Returns the columns.
      * @return Push data columns.
      */
     public final List<Entry<GXDLMSObject, GXDLMSCaptureObject>> getColumns() {
@@ -135,6 +142,7 @@ public class GXDLMSCaptureObject {
     }
 
     /**
+     * Sets the columns.
      * @param value
      *            Push data columns.
      */

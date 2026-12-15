@@ -52,6 +52,9 @@ import gurux.dlms.objects.enums.AssociationStatus;
 import gurux.dlms.objects.enums.BaudRate;
 import gurux.dlms.secure.GXSecure;
 
+/**
+ * Processes requests and maintains association state for a DLMS server
+ */
 public class GXDLMSServerBase {
     private static final Logger LOGGER = Logger.getLogger(GXDLMSServer.class.getName());
 
@@ -73,7 +76,7 @@ public class GXDLMSServerBase {
     private String flaID;
     private GXDLMSIECLocalPortSetup localPortSetup;
 
-    /*
+    /**
      * Client system title is optional and it's used when Pre-established
      * Application Associations is used.
      * @return Client system title.
@@ -82,7 +85,7 @@ public class GXDLMSServerBase {
         return settings.getPreEstablishedSystemTitle();
     }
 
-    /*
+    /**
      * Client system title is optional and it's used when Pre-established
      * Application Associations is used.
      * @param value Client system title.
@@ -91,7 +94,7 @@ public class GXDLMSServerBase {
         settings.setPreEstablishedSystemTitle(value);
     }
 
-    /*
+    /**
      * Server is using push client address when sending push messages. Client
      * address is used if PushAddress is zero.
      * @return Push client address.
@@ -100,7 +103,7 @@ public class GXDLMSServerBase {
         return settings.getPushClientAddress();
     }
 
-    /*
+    /**
      * Server is using push client address when sending push messages. Client
      * address is used if PushAddress is zero.
      * @param value Push client address.
@@ -109,14 +112,16 @@ public class GXDLMSServerBase {
         settings.setPushClientAddress(value);
     }
 
-    /*
+    /**
+     * Returns the fla ID.
      * @return FLAG ID.
      */
     public String getFlaID() {
         return flaID;
     }
 
-    /*
+    /**
+     * Sets the fla ID.
      * @param value FLAG ID.
      */
     public void setFlaID(final String value) {
@@ -126,7 +131,7 @@ public class GXDLMSServerBase {
         flaID = value;
     }
 
-    /*
+    /**
      * Local port setup is used when communicating with optical probe.
      * @return Local port setup object.
      */
@@ -134,7 +139,7 @@ public class GXDLMSServerBase {
         return localPortSetup;
     }
 
-    /*
+    /**
      * Local port setup is used when communicating with optical probe.
      * @param value Local port setup object.
      */
@@ -142,7 +147,8 @@ public class GXDLMSServerBase {
         localPortSetup = value;
     }
 
-    /*
+    /**
+     * Returns the connection state.
      * @return Client connection state.
      */
     public byte getConnectionState() {
@@ -170,7 +176,8 @@ public class GXDLMSServerBase {
     private long dataReceived = 0;
     private long lastHdlcOctet;
 
-    /*
+    /**
+     * Sets the cipher.
      * @param value Cipher interface that is used to cipher PDU.
      */
     protected final void setCipher(final GXICipher value) {
@@ -193,28 +200,31 @@ public class GXDLMSServerBase {
         return transaction;
     }
 
-    /*
+    /**
+     * Returns the client-to-server challenge.
      * @return Client to Server challenge.
      */
     public final byte[] getCtoSChallenge() {
         return settings.getCtoSChallenge();
     }
 
-    /*
+    /**
+     * Returns the server-to-client challenge.
      * @return Server to Client challenge.
      */
     public final byte[] getStoCChallenge() {
         return settings.getStoCChallenge();
     }
 
-    /*
+    /**
+     * Returns the interface type.
      * @return Interface type.
      */
     public final InterfaceType getInterfaceType() {
         return settings.getInterfaceType();
     }
 
-    /*
+    /**
      * Server to Client custom challenge. This is for debugging purposes. Reset
      * custom challenge settings StoCChallenge to null.
      * @param value Server to Client challenge.
@@ -224,7 +234,7 @@ public class GXDLMSServerBase {
         settings.setStoCChallenge(value);
     }
 
-    /*
+    /**
      * Set starting packet index. Default is One based, but some meters use Zero
      * based value. Usually this is not used.
      * @param value Zero based starting index.
@@ -233,49 +243,56 @@ public class GXDLMSServerBase {
         settings.setBlockIndex(value);
     }
 
-    /*
+    /**
+     * Returns the invoke ID.
      * @return Invoke ID.
      */
     public final int getInvokeID() {
         return settings.getInvokeID();
     }
 
-    /*
+    /**
+     * Sets the invoke ID.
      * @param value Invoke ID.
      */
     public final void setInvokeID(final int value) {
         settings.setInvokeID(value);
     }
 
-    /*
+    /**
+     * Returns the service class.
      * @return Used service class.
      */
     public final ServiceClass getServiceClass() {
         return settings.getServiceClass();
     }
 
-    /*
+    /**
+     * Sets the service class.
      * @param value Used service class.
      */
     public final void setServiceClass(final ServiceClass value) {
         settings.setServiceClass(value);
     }
 
-    /*
+    /**
+     * Returns the priority.
      * @return Used priority.
      */
     public final Priority getPriority() {
         return settings.getPriority();
     }
 
-    /*
+    /**
+     * Sets the priority.
      * @param value Used priority.
      */
     public final void setPriority(final Priority value) {
         settings.setPriority(value);
     }
 
-    /*
+    /**
+     * Sets the assigned association.
      * @param value Current association of the server.
      */
     public final void setAssignedAssociation(final GXDLMSAssociationLogicalName value) {
@@ -283,22 +300,23 @@ public class GXDLMSServerBase {
     }
 
     /**
+     * Returns the assigned association.
      * @return Current server association.
      */
     public final GXDLMSAssociationLogicalName getAssignedAssociation() {
         return settings.getAssignedAssociation();
     }
 
-    /*
+    /**
      * Constructor.
      * @param forOwner Owner.
      * @param logicalNameReferencing Is logical name referencing used.
      * @param type Interface type.
      */
     public GXDLMSServerBase(final Object forOwner, final boolean logicalNameReferencing, final InterfaceType type) {
-        IGXCryptoNotifier notifier1 = this instanceof IGXCryptoNotifier ? (IGXCryptoNotifier) this : null;
+        IGXCryptoNotifier notifier1 = forOwner instanceof IGXCryptoNotifier ? (IGXCryptoNotifier) forOwner : null;
         IGXCustomObjectNotifier notifier2 =
-                this instanceof IGXCustomObjectNotifier ? (IGXCustomObjectNotifier) this : null;
+                forOwner instanceof IGXCustomObjectNotifier ? (IGXCustomObjectNotifier) forOwner : null;
         IGXCompressionNotifier notifier3 =
                 forOwner instanceof IGXCompressionNotifier ? (IGXCompressionNotifier) forOwner : null;
         settings = new GXDLMSSettings(true, notifier1, notifier2, notifier3);
@@ -308,14 +326,16 @@ public class GXDLMSServerBase {
         reset();
     }
 
-    /*
+    /**
+     * Returns the items.
      * @return List of objects that meter supports.
      */
     public final GXDLMSObjectCollection getItems() {
         return settings.getObjects();
     }
 
-    /*
+    /**
+     * Returns the limits.
      * @return HDLC connection settings.
      * @deprecated use {@link getHdlcSettings} instead.
      */
@@ -323,14 +343,15 @@ public class GXDLMSServerBase {
         return (GXDLMSLimits) settings.getHdlcSettings();
     }
 
-    /*
+    /**
+     * Returns the HDLC settings.
      * @return HDLC connection settings.
      */
     public final GXHdlcSettings getHdlcSettings() {
         return settings.getHdlcSettings();
     }
 
-    /*
+    /**
      * Standard says that Time zone is from normal time to UTC in minutes. If
      * meter is configured to use UTC time (UTC to normal time) set this to
      * true.
@@ -340,7 +361,7 @@ public class GXDLMSServerBase {
         return settings.getUseUtc2NormalTime();
     }
 
-    /*
+    /**
      * Standard says that Time zone is from normal time to UTC in minutes. If
      * meter is configured to use UTC time (UTC to normal time) set this to
      * true.
@@ -350,7 +371,8 @@ public class GXDLMSServerBase {
         settings.setUseUtc2NormalTime(value);
     }
 
-    /*
+    /**
+     * Returns the date time skips.
      * @return Skipped date time fields. This value can be used if meter can't
      * handle deviation or status.
      */
@@ -358,7 +380,8 @@ public class GXDLMSServerBase {
         return settings.getDateTimeSkips();
     }
 
-    /*
+    /**
+     * Sets the date time skips.
      * @param value Skipped date time fields. This value can be used if meter
      * can't handle deviation or status.
      */
@@ -366,7 +389,7 @@ public class GXDLMSServerBase {
         settings.setDateTimeSkips(value);
     }
 
-    /*
+    /**
      * Retrieves the maximum size of received PDU. PDU size tells maximum size
      * of PDU packet. Value can be from 0 to 0xFFFF. By default the value is
      * 0xFFFF.
@@ -376,14 +399,15 @@ public class GXDLMSServerBase {
         return settings.getMaxServerPDUSize();
     }
 
-    /*
+    /**
+     * Sets the max receive PDU size.
      * @param value Maximum size of received PDU.
      */
     public final void setMaxReceivePDUSize(final int value) {
         settings.setMaxServerPDUSize(value);
     }
 
-    /*
+    /**
      * Determines, whether Logical, or Short name, referencing is used.
      * Referencing depends on the device to communicate with. Normally, a device
      * supports only either Logical or Short name referencing. The referencing
@@ -396,14 +420,16 @@ public class GXDLMSServerBase {
         return settings.getUseLogicalNameReferencing();
     }
 
-    /*
+    /**
+     * Sets whether to use logical name referencing.
      * @param value Is Logical Name referencing used.
      */
     public final void setUseLogicalNameReferencing(final boolean value) {
         settings.setUseLogicalNameReferencing(value);
     }
 
-    /*
+    /**
+     * Returns the settings.
      * @return Get settings.
      */
     public final GXDLMSSettings getSettings() {
@@ -422,7 +448,7 @@ public class GXDLMSServerBase {
         }
     }
 
-    /*
+    /**
      * Initialize server. This must call after server objects are set.
      */
     public final void initialize() {
@@ -819,7 +845,7 @@ public class GXDLMSServerBase {
 
     }
 
-    /*
+    /**
      * Reset after connection is closed.
      */
     public final void reset() {
@@ -1475,9 +1501,10 @@ public class GXDLMSServerBase {
         }
     }
 
-    /*
+    /**
      * Action is occurred.
      * @param args Handled action requests.
+     * @throws Exception if the operation cannot be completed.
      */
     public final void notifyAction(final ValueEventArgs[] args) throws Exception {
         if (owner instanceof GXDLMSServer) {
@@ -1513,6 +1540,12 @@ public class GXDLMSServerBase {
         }
     }
 
+    /**
+     * Invokes the server callback for get attribute access.
+     * @param arg Arg.
+     * @return Access granted by the server.
+     * @throws Exception if the operation cannot be completed.
+     */
     public final int notifyGetAttributeAccess(final ValueEventArgs arg) throws Exception {
         if (owner instanceof GXDLMSServer) {
             GXAttributeCollection attributes = arg.getTarget().getAttributes();
@@ -1535,6 +1568,12 @@ public class GXDLMSServerBase {
         return ((GXDLMSServer2) owner).onGetAttributeAccess(arg).getValue();
     }
 
+    /**
+     * Invokes the server callback for get method access.
+     * @param arg Arg.
+     * @return Access granted by the server.
+     * @throws Exception if the operation cannot be completed.
+     */
     public final int notifyGetMethodAccess(final ValueEventArgs arg) throws Exception {
         if (owner instanceof GXDLMSServer) {
             GXAttributeCollection attributes = arg.getTarget().getMethodAttributes();
@@ -1574,9 +1613,10 @@ public class GXDLMSServerBase {
         }
     }
 
-    /*
+    /**
      * Action is occurred.
      * @param args Handled action requests.
+     * @throws Exception if the operation cannot be completed.
      */
     public final void notifyPostAction(final ValueEventArgs[] args) throws Exception {
         if (owner instanceof GXDLMSServer2) {
@@ -1584,6 +1624,11 @@ public class GXDLMSServerBase {
         }
     }
 
+    /**
+     * Invokes the server callback for pre get.
+     * @param args Args.
+     * @throws Exception if the operation cannot be completed.
+     */
     public final void notifyPreGet(final ValueEventArgs[] args) throws Exception {
         if (owner instanceof GXDLMSServer2) {
             ((GXDLMSServer2) owner).onPreGet(args);
@@ -1592,6 +1637,11 @@ public class GXDLMSServerBase {
         }
     }
 
+    /**
+     * Invokes the server callback for post get.
+     * @param args Args.
+     * @throws Exception if the operation cannot be completed.
+     */
     public final void notifyPostGet(final ValueEventArgs[] args) throws Exception {
         if (owner instanceof GXDLMSServer2) {
             ((GXDLMSServer2) owner).onPostGet(args);
@@ -1599,6 +1649,7 @@ public class GXDLMSServerBase {
     }
 
     /**
+     * Returns the HDLC.
      * @return HDLC settings.
      */
     public GXDLMSHdlcSetup getHdlc() {
@@ -1606,6 +1657,7 @@ public class GXDLMSServerBase {
     }
 
     /**
+     * Sets the HDLC.
      * @param value
      *            HDLC settings.
      */

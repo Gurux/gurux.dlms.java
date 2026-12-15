@@ -92,6 +92,7 @@ public class GXPkcs8 {
 
     /**
      * Constructor.
+     * @param keys Key pair to encode.
      */
     public GXPkcs8(final KeyPair keys) {
         this();
@@ -111,9 +112,10 @@ public class GXPkcs8 {
 
     /**
      * Constructor.
-     * 
-     * @throws NoSuchAlgorithmException
-     * @throws InvalidKeySpecException
+     *
+     * @throws NoSuchAlgorithmException if the requested algorithm is unavailable.
+     * @throws InvalidKeySpecException if the key specification cannot be decoded.
+     * @param priv Private key to encode.
      */
     public GXPkcs8(final PrivateKey priv) throws NoSuchAlgorithmException, InvalidKeySpecException {
         this();
@@ -245,6 +247,7 @@ public class GXPkcs8 {
     }
 
     /**
+     * Returns the version.
      * @return Certificate version.
      */
     public final CertificateVersion getVersion() {
@@ -252,6 +255,7 @@ public class GXPkcs8 {
     }
 
     /**
+     * Sets the version.
      * @param value
      *            Certificate version.
      */
@@ -260,6 +264,7 @@ public class GXPkcs8 {
     }
 
     /**
+     * Returns the algorithm.
      * @return Algorithm
      */
     public final GXOid getAlgorithm() {
@@ -267,6 +272,7 @@ public class GXPkcs8 {
     }
 
     /**
+     * Sets the algorithm.
      * @param value
      *            Algorithm
      */
@@ -291,6 +297,7 @@ public class GXPkcs8 {
     }
 
     /**
+     * Returns the private key.
      * @return Private key.
      */
     public PrivateKey getPrivateKey() {
@@ -298,6 +305,7 @@ public class GXPkcs8 {
     }
 
     /**
+     * Returns the public key.
      * @return Public key.
      */
     public PublicKey getPublicKey() {
@@ -331,6 +339,7 @@ public class GXPkcs8 {
     }
 
     /**
+     * To pem.
      * @return Private key in PEM format.
      */
     public String toPem() {
@@ -348,6 +357,7 @@ public class GXPkcs8 {
     }
 
     /**
+     * To der.
      * @return Private key in DER format.
      */
     public String toDer() {

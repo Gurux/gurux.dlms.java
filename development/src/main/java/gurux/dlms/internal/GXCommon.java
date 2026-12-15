@@ -77,7 +77,7 @@ import gurux.dlms.objects.GXDLMSObjectCollection;
 import gurux.dlms.objects.enums.CertificateType;
 import gurux.dlms.objects.enums.SecuritySuite;
 
-/*
+/**
  * <b> This class is for internal use only and is subject to changes or removal
  * in future versions of the API. Don't use it. </b>
  */
@@ -98,11 +98,22 @@ public final class GXCommon {
 
     }
 
+    /**
+     * LLC send bytes.
+     */
     @SuppressWarnings("squid:S2386")
     public static final byte[] LLC_SEND_BYTES = { (byte) 0xE6, (byte) 0xE6, 0x00 };
+    /**
+     * LLC reply bytes.
+     */
     @SuppressWarnings("squid:S2386")
     public static final byte[] LLC_REPLY_BYTES = { (byte) 0xE6, (byte) 0xE7, 0x00 };
 
+    /**
+     * Converts text to camel case.
+     * @param value Value to process.
+     * @return Converted text.
+     */
     public static String toCamelCase(final String value) {
         String name = value.toLowerCase();
         StringBuilder camelCaseName = new StringBuilder();
@@ -131,7 +142,7 @@ public final class GXCommon {
         return value == null || value.isEmpty();
     }
 
-    /*
+    /**
      * Convert string to byte array.
      * @param value String value.
      * @return String as bytes.
@@ -217,15 +228,20 @@ public final class GXCommon {
         return tmp;
     }
 
-    /*
+    /**
      * Convert byte array to hex string.
+     * @param bytes Input bytes.
+     * @return Hexadecimal representation of the bytes.
      */
     public static String toHex(final byte[] bytes) {
         return toHex(bytes, true);
     }
 
-    /*
+    /**
      * Convert byte array to hex string.
+     * @param bytes Input bytes.
+     * @param addSpace Add space.
+     * @return Hexadecimal representation of the bytes.
      */
     public static String toHex(final byte[] bytes, final boolean addSpace) {
         if (bytes == null) {
@@ -234,8 +250,13 @@ public final class GXCommon {
         return toHex(bytes, addSpace, 0, bytes.length);
     }
 
-    /*
+    /**
      * Convert byte array to hex string.
+     * @param bytes Input bytes.
+     * @param addSpace Add space.
+     * @param index Index of the requested item.
+     * @param count Number of elements.
+     * @return Hexadecimal representation of the bytes.
      */
     public static String toHex(final byte[] bytes, final boolean addSpace, final int index, final int count) {
         if (bytes == null || bytes.length == 0 || count == 0) {
@@ -389,6 +410,11 @@ public final class GXCommon {
         return decoded;
     }
 
+    /**
+     * Converts a numeric value to an integer.
+     * @param value Value to process.
+     * @return Integer representation.
+     */
     public static int intValue(final Object value) {
         if (value instanceof Byte) {
             return ((Byte) value).intValue() & 0xFF;
@@ -432,7 +458,7 @@ public final class GXCommon {
         }
     }
 
-    /*
+    /**
      * Get object count. If first byte is 0x80 or higger it will tell bytes
      * count.
      * @param data received data.
@@ -493,10 +519,11 @@ public final class GXCommon {
         }
     }
 
-    /*
-     * Set item count.
-     * @param count
-     * @param buff
+    /**
+     * Writes the item count using the DLMS variable-length encoding.
+     * @param count Number of items.
+     * @param buff Destination buffer.
+     * @return Number of bytes written.
      */
     public static byte setObjectCount(final int count, final GXByteBuffer buff) {
         if (count < 0x80) {
@@ -517,10 +544,9 @@ public final class GXCommon {
         }
     }
 
-    /*
+    /**
      * Compares, whether two given arrays are similar.
      * @param arr1 First array to compare.
-     * @param index Starting index of table, for first array.
      * @param arr2 Second array to compare.
      * @return True, if arrays are similar. False, if the arrays differ.
      */
@@ -537,8 +563,11 @@ public final class GXCommon {
         return true;
     }
 
-    /*
+    /**
      * Reserved for internal use.
+     * @param sb Destination text buffer.
+     * @param value Value to process.
+     * @param count Number of elements.
      */
     public static void toBitString(final StringBuilder sb, final byte value, final int count) {
         int count2 = count;
@@ -683,11 +712,11 @@ public final class GXCommon {
         return value;
     }
 
-    /*
-     * Convert value to hex string.
-     * @param value value to convert.
-     * @param desimals Amount of decimals.
-     * @return
+    /**
+     * Formats an integer in hexadecimal notation.
+     * @param value Number to format.
+     * @param desimals Requested width in digits.
+     * @return Formatted number with leading zeros as needed.
      */
     public static String integerToHex(final Object value, final int desimals) {
         long number=((Number)value).longValue();
@@ -697,11 +726,11 @@ public final class GXCommon {
         while (result.length()+text.length()<desimals) {result.append('0');}
         return result.append(text).toString();
     }
-    /*
-     * Convert value to hex string.
-     * @param value value to convert.
-     * @param desimals Amount of decimals.
-     * @return
+    /**
+     * Formats an integer in decimal notation.
+     * @param value Number to format.
+     * @param desimals Requested width in digits.
+     * @return Formatted number with leading zeros as needed.
      */
     public static String integerString(final Object value, final int desimals) {
         String str = Long.toString(((Number) value).longValue());
@@ -1317,15 +1346,30 @@ public final class GXCommon {
 
     /**
      * Get compact array value from DLMS data.
-     * 
+     *
      * @param buff
      *            Received DLMS data.
      * @param info
      *            Data info.
-     * @return parsed UInt16 value.
+     * @return Decoded values or types, or null for incomplete input.
+     * @param settings DLMS session settings.
+     * @param onlyDataTypes Whether to decode only the column types.
      */
     public static Object getCompactArray(final GXDLMSSettings settings, final GXByteBuffer buff, final GXDataInfo info,
             boolean onlyDataTypes) {
+        return getCompactArrayList(settings, buff, info, onlyDataTypes);
+    }
+
+    /**
+     * Decodes compact array data while preserving the original list type.
+     * @param settings DLMS settings, if available.
+     * @param buff Received DLMS data.
+     * @param info Data info.
+     * @param onlyDataTypes Whether to return only column types.
+     * @return Decoded values or types, or null for incomplete input.
+     */
+    public static List<Object> getCompactArrayList(final GXDLMSSettings settings, final GXByteBuffer buff,
+            final GXDataInfo info, boolean onlyDataTypes) {
         // If there is not enough data available.
         if (buff.size() - buff.position() < 2) {
             info.setComplete(false);
@@ -1839,7 +1883,7 @@ public final class GXCommon {
         throw new IllegalArgumentException("Wrong size.");
     }
 
-    /*
+    /**
      * Convert object to DLMS bytes.
      * @param settings DLMS settings.
      * @param buff Byte buffer where data is write.
@@ -1916,7 +1960,7 @@ public final class GXCommon {
                 setTime(settings, buff, value);
             } else if (value instanceof GXDateTime || value instanceof java.util.Date
                     || value instanceof java.util.Calendar) {
-                // Date an calendar are always written as date time.
+                // Date an calendar are always written as a date and time.
                 buff.setUInt8(12);
                 setDateTime(settings, buff, value);
             } else {
@@ -2079,6 +2123,11 @@ public final class GXCommon {
         }
     }
 
+    /**
+     * Returns the date time.
+     * @param value Value to process.
+     * @return Date time.
+     */
     public static GXDateTime getDateTime(final Object value) {
         GXDateTime dt;
         if (value instanceof GXDateTime) {
@@ -2440,7 +2489,7 @@ public final class GXCommon {
         } else if (value == null) {
             buff.setUInt8(0);
         } else {
-            throw new IllegalArgumentException("BitString must give as string.");
+            throw new IllegalArgumentException("BitString must give as text.");
         }
     }
 
@@ -2596,6 +2645,11 @@ public final class GXCommon {
         return ret;
     }
 
+    /**
+     * Returns the generalized time.
+     * @param dateString Date string.
+     * @return Generalized time.
+     */
     public static Date getGeneralizedTime(final String dateString) {
         int year, month, day, hour, minute, second = 0;
         Calendar calendar;
@@ -2628,6 +2682,11 @@ public final class GXCommon {
         return calendar.getTime();
     }
 
+    /**
+     * Converts the time to ASN.1 GeneralizedTime format.
+     * @param date Date.
+     * @return Formatted time.
+     */
     public static String generalizedTime(final GXDateTime date) {
         Calendar calendar = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
         calendar.setTimeInMillis(date.getMeterCalendar().getTimeInMillis());
@@ -2655,6 +2714,11 @@ public final class GXCommon {
     }
 
     // Reserved for internal use.
+    /**
+     * Reverses the bit order in a byte.
+     * @param value Value to process.
+     * @return Byte in reversed bit order.
+     */
     public static short swapBits(short value) {
         short ret = 0;
         for (int pos = 0; pos != 8; ++pos) {
@@ -2664,6 +2728,11 @@ public final class GXCommon {
         return ret;
     }
 
+    /**
+     * Appends the decoded data to the XML output.
+     * @param value Value to process.
+     * @param xml XML output.
+     */
     public static void datatoXml(Object value, GXDLMSTranslatorStructure xml) {
         if (value == null) {
             xml.appendEmptyTag(xml.getDataType(DataType.NONE));
@@ -2887,6 +2956,11 @@ public final class GXCommon {
         return dlmsSystemTitleToString(st, addComments);
     }
 
+    /**
+     * Checks whether the ciphered flag is set.
+     * @param cmd Cmd.
+     * @return Whether the check succeeds.
+     */
     public static boolean isCiphered(final short cmd) {
         switch (cmd) {
         case Command.GLO_READ_REQUEST:
@@ -2923,7 +2997,7 @@ public final class GXCommon {
 
     /**
      * Encrypt or decrypt the data using external Hardware Security Module.
-     * 
+     *
      * @param certificateType
      *            Certificate type.
      * @param Data
@@ -2932,12 +3006,17 @@ public final class GXCommon {
      *            Is data encrypted or decrypted.
      * @param keyType
      *            Key type.
-     * @return
+     * @return Processed bytes, or null if no external handler provides a result.
+     * @param settings DLMS session settings.
+     * @param command DLMS command code.
+     * @param security Protection level for the message.
+     * @param securitySuite Security suite used by the association.
+     * @param invocationCounter Invocation counter for this message.
      */
     public static byte[] crypt(final GXDLMSSettings settings, final CertificateType certificateType, final byte[] Data,
             final boolean encrypt, final CryptoKeyType keyType, final int command, final Security security,
             final SecuritySuite securitySuite, final long invocationCounter) {
-        if (settings.getCryptoNotifier() != null) {
+        if (settings.getOnCrypto() != null) {
             GXCryptoKeyParameter args = new GXCryptoKeyParameter();
             args.setEncrypt(encrypt);
             args.setKeyType(keyType);
@@ -2961,7 +3040,7 @@ public final class GXCommon {
             } else {
                 args.setBlockCipherKey(settings.getCipher().getBlockCipherKey());
             }
-            settings.getCryptoNotifier().onCrypto(settings.getCryptoNotifier(), args);
+            settings.getOnCrypto().onCrypto(settings.getOnCrypto(), args);
             if (encrypt) {
                 return args.getEncrypted();
             } else {

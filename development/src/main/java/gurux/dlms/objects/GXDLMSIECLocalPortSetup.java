@@ -95,66 +95,130 @@ public class GXDLMSIECLocalPortSetup extends GXDLMSObject implements IGXDLMSBase
         setVersion(1);
     }
 
+    /**
+     * Returns the default mode.
+     * @return Default mode.
+     */
     public final OpticalProtocolMode getDefaultMode() {
         return defaultMode;
     }
 
+    /**
+     * Sets the default mode.
+     * @param value New default mode.
+     */
     public final void setDefaultMode(final OpticalProtocolMode value) {
         defaultMode = value;
     }
 
+    /**
+     * Returns the default baud rate.
+     * @return Default baud rate.
+     */
     public final BaudRate getDefaultBaudrate() {
         return defaultBaudrate;
     }
 
+    /**
+     * Sets the default baud rate.
+     * @param value New default baud rate.
+     */
     public final void setDefaultBaudrate(final BaudRate value) {
         defaultBaudrate = value;
     }
 
+    /**
+     * Returns the proposed baud rate.
+     * @return Proposed baud rate.
+     */
     public final BaudRate getProposedBaudrate() {
         return proposedBaudrate;
     }
 
+    /**
+     * Sets the proposed baud rate.
+     * @param value New proposed baud rate.
+     */
     public final void setProposedBaudrate(final BaudRate value) {
         proposedBaudrate = value;
     }
 
+    /**
+     * Returns the response time.
+     * @return Response time.
+     */
     public final LocalPortResponseTime getResponseTime() {
         return responseTime;
     }
 
+    /**
+     * Sets the response time.
+     * @param value New response time.
+     */
     public final void setResponseTime(final LocalPortResponseTime value) {
         responseTime = value;
     }
 
+    /**
+     * Returns the device address.
+     * @return Device address.
+     */
     public final String getDeviceAddress() {
         return deviceAddress;
     }
 
+    /**
+     * Sets the device address.
+     * @param value New device address.
+     */
     public final void setDeviceAddress(final String value) {
         deviceAddress = value;
     }
 
+    /**
+     * Returns the password1.
+     * @return Password1.
+     */
     public final String getPassword1() {
         return password1;
     }
 
+    /**
+     * Sets the password1.
+     * @param value New password1.
+     */
     public final void setPassword1(final String value) {
         password1 = value;
     }
 
+    /**
+     * Returns the password2.
+     * @return Password2.
+     */
     public final String getPassword2() {
         return password2;
     }
 
+    /**
+     * Sets the password2.
+     * @param value New password2.
+     */
     public final void setPassword2(final String value) {
         password2 = value;
     }
 
+    /**
+     * Returns the password5.
+     * @return Password5.
+     */
     public final String getPassword5() {
         return password5;
     }
 
+    /**
+     * Sets the password5.
+     * @param value New password5.
+     */
     public final void setPassword5(final String value) {
         password5 = value;
     }

@@ -16,15 +16,22 @@ import gurux.dlms.asn.enums.Ecc;
  * ECDSA asynchronous ciphering.
  */
 final public class GXEcdsa {
+    /**
+     * Creates a {@code GXEcdsa} with default values.
+     */
+    public GXEcdsa() {
+    }
+
 
     /**
      * Generates new key pair.
-     * 
+     *
      * @return New Key pair.
      * @throws NoSuchAlgorithmException
      *             No such algorithm.
      * @throws InvalidAlgorithmParameterException
      *             Invalid algorithm parameter.
+     * @param ecc Elliptic curve for the key pair.
      */
     public static KeyPair generateKeyPair(final Ecc ecc)
             throws NoSuchAlgorithmException,

@@ -51,10 +51,19 @@ public enum RestrictionType {
      */
     ENTRY;
 
+    /**
+     * Returns the numeric code.
+     * @return Encoded value.
+     */
     public int getValue() {
         return this.ordinal();
     }
 
+    /**
+     * Looks up the restriction type constant by its encoded value.
+     * @param value Encoded value to look up.
+     * @return Matching restriction type constant.
+     */
     public static RestrictionType forValue(int value) {
         return values()[value];
     }

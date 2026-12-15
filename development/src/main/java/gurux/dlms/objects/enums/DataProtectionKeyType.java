@@ -51,10 +51,19 @@ public enum DataProtectionKeyType {
      */
     AGREED;
 
+    /**
+     * Returns the numeric code.
+     * @return Encoded value.
+     */
     public int getValue() {
         return this.ordinal();
     }
 
+    /**
+     * Looks up the data protection key type constant by its encoded value.
+     * @param value Encoded value to look up.
+     * @return Matching data protection key type constant.
+     */
     public static DataProtectionKeyType forValue(int value) {
         return values()[value];
     }

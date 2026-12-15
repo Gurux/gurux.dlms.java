@@ -403,6 +403,11 @@ public final class Command {
      */
     public static final int REPEAT_CALL_REQUEST = 0x1F;
 
+    /**
+     * Returns the name of the command.
+     * @param value Value to process.
+     * @return Command name.
+     */
     public static String toString(final int value) {
         String str;
         switch (value) {
@@ -589,6 +594,11 @@ public final class Command {
         return str;
     }
 
+    /**
+     * Converts the supplied value.
+     * @param value Value to process.
+     * @return Corresponding value.
+     */
     public static int valueOf(final String value) {
         int ret;
         if ("None".equalsIgnoreCase(value)) {

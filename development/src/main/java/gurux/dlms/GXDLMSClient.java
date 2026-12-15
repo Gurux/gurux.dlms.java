@@ -91,7 +91,7 @@ import gurux.dlms.secure.GXSecure;
 /**
  * GXDLMS implements methods to communicate with DLMS/COSEM metering devices.
  */
-public class GXDLMSClient {
+public class GXDLMSClient extends GXDLMSNotifierBase {
 
     /**
      * If protected release is used release is including a ciphered xDLMS
@@ -219,6 +219,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Returns the version.
      * @return The version can be used for backward compatibility.
      */
     public int getVersion() {
@@ -226,6 +227,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Sets the version.
      * @param value
      *            The version can be used for backward compatibility.
      */
@@ -234,6 +236,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Sets the cipher.
      * @param value
      *            Cipher interface that is used to cipher PDU.
      */
@@ -249,6 +252,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Returns the objects.
      * @return Get list of meter's objects.
      */
     public final GXDLMSObjectCollection getObjects() {
@@ -267,6 +271,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Sets the OBIS codes.
      * @param value
      *            This list is used when Association view is read from the meter
      *            and description of the object is needed. If collection is not
@@ -312,6 +317,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Returns the client address.
      * @return Client address.
      */
     public final int getClientAddress() {
@@ -319,6 +325,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Sets the client address.
      * @param value
      *            Client address
      */
@@ -327,6 +334,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Returns the server address.
      * @return Server Address.
      */
     public final int getServerAddress() {
@@ -334,6 +342,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Sets the server address.
      * @param value
      *            Server address.
      */
@@ -342,6 +351,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Returns the server address size.
      * @return Server address size in bytes. If it is Zero it is counted
      *         automatically.
      */
@@ -350,6 +360,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Sets the server address size.
      * @param value
      *            Server address size in bytes. If it is Zero it is counted
      *            automatically.
@@ -369,6 +380,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Returns the GBT window size.
      * @return GBT window size.
      */
     public final byte getGbtWindowSize() {
@@ -376,6 +388,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Sets the GBT window size.
      * @param value
      *            GBT window size.
      */
@@ -398,6 +411,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Sets the max receive PDU size.
      * @param value
      *            Maximum size of received PDU.
      */
@@ -419,6 +433,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Sets whether to use logical name referencing.
      * @param value
      *            Is Logical Name referencing used.
      */
@@ -479,6 +494,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Returns whether to increment the invocation counter for GMAC authentication.
      * @return Some meters expect that Invocation Counter is increased for
      *         Authentication when connection is established.
      */
@@ -487,6 +503,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Specifies whether to increment the invocation counter for GMAC authentication.
      * @param value
      *            Some meters expect that Invocation Counter is increased for
      *            Authentication when connection is established.
@@ -496,6 +513,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Returns the date time skips.
      * @return Skipped date time fields. This value can be used if meter can't
      *         handle deviation or status.
      */
@@ -504,6 +522,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Sets the date time skips.
      * @param value
      *            Skipped date time fields. This value can be used if meter
      *            can't handle deviation or status.
@@ -513,6 +532,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Returns the date time skips on read.
      * @return Skipped date time fields on read. This value can be used if meter
      *         returns invalid deviation on read.
      */
@@ -521,6 +541,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Sets the date time skips on read.
      * @param value
      *            Skipped date time fields on read. This value can be used if
      *            meter returns invalid deviation on read.
@@ -530,6 +551,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Returns the standard.
      * @return Used standard.
      */
     public Standard getStandard() {
@@ -537,6 +559,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Sets the standard.
      * @param value
      *            Used standard.
      */
@@ -556,6 +579,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Sets the password.
      * @param value
      *            Used password as byte array.
      */
@@ -564,6 +588,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Sets the password.
      * @param value
      *            Used password as string value.
      */
@@ -572,6 +597,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Returns the negotiated conformance.
      * @return Functionality what server offers.
      */
     public final java.util.Set<Conformance> getNegotiatedConformance() {
@@ -579,6 +605,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Returns the proposed conformance.
      * @return When connection is made client tells what kind of services it
      *         want's to use.
      */
@@ -587,6 +614,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Sets the proposed conformance.
      * @param value
      *            When connection is made client tells what kind of services it
      *            want's to use.
@@ -609,6 +637,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Sets the authentication.
      * @param value
      *            Used authentication.
      */
@@ -617,6 +646,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Returns the priority.
      * @return Used Priority.
      */
     public final Priority getPriority() {
@@ -624,6 +654,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Sets the priority.
      * @param value
      *            Used Priority.
      */
@@ -632,6 +663,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Returns the service class.
      * @return Used service class.
      */
     public final ServiceClass getServiceClass() {
@@ -639,6 +671,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Sets the service class.
      * @param value
      *            Used service class.
      */
@@ -646,7 +679,18 @@ public class GXDLMSClient {
         settings.setServiceClass(value);
     }
 
+    /** @return Whether outgoing protected messages use broadcast security. */
+    public final boolean isBroadcast() {
+        return settings.isBroadcast();
+    }
+
+    /** @param value Whether to use broadcast security for outgoing protected messages. */
+    public final void setBroadcast(final boolean value) {
+        settings.setBroadcast(value);
+    }
+
     /**
+     * Returns the invoke ID.
      * @return Invoke ID.
      */
     public final int getInvokeID() {
@@ -654,6 +698,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Sets the invoke ID.
      * @param value
      *            Invoke ID.
      */
@@ -662,6 +707,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Returns whether to increment the invoke ID automatically.
      * @return Auto increase Invoke ID.
      */
     public final boolean getAutoIncreaseInvokeID() {
@@ -669,6 +715,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Specifies whether to increment the invoke ID automatically.
      * @param value
      *            Auto increase Invoke ID.
      */
@@ -677,6 +724,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Returns the interface type.
      * @return Interface type.
      */
     public final InterfaceType getInterfaceType() {
@@ -684,6 +732,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Sets the interface type.
      * @param value
      *            Interface type.
      */
@@ -700,6 +749,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Returns the HDLC settings.
      * @return HDLC connection settings.
      */
     public final GXHdlcSettings getHdlcSettings() {
@@ -707,6 +757,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Returns the PLC settings.
      * @return PLC settings.
      */
     public final GXPlcSettings getPlc() {
@@ -714,6 +765,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Returns the M-Bus settings.
      * @return M-Bus settings.
      */
     public final GXMBusSettings getMbus() {
@@ -721,6 +773,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Returns the CoAP settings.
      * @return CoAP settings.
      */
     public final GXCoAPSettings getCoap() {
@@ -728,6 +781,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Returns the gateway.
      * @return Gateway settings.
      */
     public final GXDLMSGateway getGateway() {
@@ -735,6 +789,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Sets the gateway.
      * @param value
      *            Gateway settings.
      */
@@ -743,6 +798,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Returns the protocol version.
      * @return Protocol version.
      */
     public final String getProtocolVersion() {
@@ -750,6 +806,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Sets the protocol version.
      * @param value
      *            Protocol version.
      */
@@ -872,6 +929,7 @@ public class GXDLMSClient {
      */
     public final void parseUAResponse(final GXByteBuffer data) {
         GXDLMS.parseSnrmUaResponse(data, settings);
+        settings.setConnected(ConnectionState.HDLC);
     }
 
     /**
@@ -971,6 +1029,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Returns whether authentication is required.
      * @return Is authentication Required.
      */
     public final boolean getIsAuthenticationRequired() {
@@ -978,6 +1037,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Returns the application association request.
      * @return Get challenge request if HLS authentication is used.
      * @throws NoSuchPaddingException
      *             No such padding exception.
@@ -1186,6 +1246,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Release request.
      * @return Release request, as byte array.
      * @throws NoSuchPaddingException
      *             No such padding exception.
@@ -3661,6 +3722,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Returns whether release requests are protected.
      * @return If protected release is used, release is including a ciphered
      *         xDLMS Initiate request.
      */
@@ -3669,6 +3731,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Returns the manufacturer ID.
      * @return Manufacturer ID (FLAG ID) is used for manufacturer depending
      *         functionality.
      */
@@ -3677,6 +3740,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Sets the manufacturer ID.
      * @param value
      *            Manufacturer ID (FLAG ID) is used for manufacturer depending
      *            functionality.
@@ -3715,6 +3779,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Returns whether to overwrite attribute access rights.
      * @return Overwrite attribute access rights if association view tells wrong
      *         access rights and they need to be overwritten.
      */
@@ -3723,6 +3788,7 @@ public class GXDLMSClient {
     }
 
     /**
+     * Specifies whether to overwrite attribute access rights.
      * @param value
      *            Overwrite attribute access rights if association view tells
      *            wrong access rights and they need to be overwritten.
@@ -3881,18 +3947,25 @@ public class GXDLMSClient {
     }
 
     /**
+     * Checks whether the pre established connection flag is set.
      * @return Is pre-established connection used.
      */
     public boolean isPreEstablishedConnection() {
         return settings.getPreEstablishedSystemTitle() != null;
     }
 
-    /** @return Compression settings for protected messages. */
+    /**
+     * Returns the compression options.
+     * @return Compression settings for protected messages.
+     */
     public GXCompressionOptions getCompressionOptions() {
         return getSettings().getCompressionOptions();
     }
 
-    /** Sets the compression settings for protected messages. */
+    /**
+     * Sets the compression settings for protected messages.
+     * @param value New compression options.
+     */
     public void setCompressionOptions(final GXCompressionOptions value) {
         getSettings().setCompressionOptions(value);
     }

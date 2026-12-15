@@ -103,74 +103,146 @@ public class GXDLMSActivityCalendar extends GXDLMSObject implements IGXDLMSBase 
         super(ObjectType.ACTIVITY_CALENDAR, ln, sn);
     }
 
+    /**
+     * Returns the calendar name active.
+     * @return Calendar name active.
+     */
     public final String getCalendarNameActive() {
         return calendarNameActive;
     }
 
+    /**
+     * Sets the calendar name active.
+     * @param value New calendar name active.
+     */
     public final void setCalendarNameActive(final String value) {
         calendarNameActive = value;
     }
 
+    /**
+     * Returns the season profile active.
+     * @return Season profile active.
+     */
     public final GXDLMSSeasonProfile[] getSeasonProfileActive() {
         return seasonProfileActive;
     }
 
+    /**
+     * Sets the season profile active.
+     * @param value New season profile active.
+     */
     public final void setSeasonProfileActive(final GXDLMSSeasonProfile[] value) {
         seasonProfileActive = value;
     }
 
+    /**
+     * Returns the week profile table active.
+     * @return Week profile table active.
+     */
     public final GXDLMSWeekProfile[] getWeekProfileTableActive() {
         return weekProfileTableActive;
     }
 
+    /**
+     * Sets the week profile table active.
+     * @param value New week profile table active.
+     */
     public final void setWeekProfileTableActive(final GXDLMSWeekProfile[] value) {
         weekProfileTableActive = value;
     }
 
+    /**
+     * Returns the day profile table active.
+     * @return Day profile table active.
+     */
     public final GXDLMSDayProfile[] getDayProfileTableActive() {
         return dayProfileTableActive;
     }
 
+    /**
+     * Sets the day profile table active.
+     * @param value New day profile table active.
+     */
     public final void setDayProfileTableActive(final GXDLMSDayProfile[] value) {
         dayProfileTableActive = value;
     }
 
+    /**
+     * Returns the calendar name passive.
+     * @return Calendar name passive.
+     */
     public final String getCalendarNamePassive() {
         return calendarNamePassive;
     }
 
+    /**
+     * Sets the calendar name passive.
+     * @param value New calendar name passive.
+     */
     public final void setCalendarNamePassive(final String value) {
         calendarNamePassive = value;
     }
 
+    /**
+     * Returns the season profile passive.
+     * @return Season profile passive.
+     */
     public final GXDLMSSeasonProfile[] getSeasonProfilePassive() {
         return seasonProfilePassive;
     }
 
+    /**
+     * Sets the season profile passive.
+     * @param value New season profile passive.
+     */
     public final void setSeasonProfilePassive(final GXDLMSSeasonProfile[] value) {
         seasonProfilePassive = value;
     }
 
+    /**
+     * Returns the week profile table passive.
+     * @return Week profile table passive.
+     */
     public final GXDLMSWeekProfile[] getWeekProfileTablePassive() {
         return weekProfileTablePassive;
     }
 
+    /**
+     * Sets the week profile table passive.
+     * @param value New week profile table passive.
+     */
     public final void setWeekProfileTablePassive(final GXDLMSWeekProfile[] value) {
         weekProfileTablePassive = value;
     }
 
+    /**
+     * Returns the day profile table passive.
+     * @return Day profile table passive.
+     */
     public final GXDLMSDayProfile[] getDayProfileTablePassive() {
         return dayProfileTablePassive;
     }
 
+    /**
+     * Sets the day profile table passive.
+     * @param value New day profile table passive.
+     */
     public final void setDayProfileTablePassive(final GXDLMSDayProfile[] value) {
         dayProfileTablePassive = value;
     }
 
+    /**
+     * Returns the time.
+     * @return Time.
+     */
     public final GXDateTime getTime() {
         return time;
     }
 
+    /**
+     * Sets the time.
+     * @param value New time.
+     */
     public final void setTime(final GXDateTime value) {
         time = value;
     }

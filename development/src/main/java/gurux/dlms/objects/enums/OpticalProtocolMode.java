@@ -76,10 +76,19 @@ public enum OpticalProtocolMode {
         getMappings().put(value, this);
     }
 
+    /**
+     * Returns the numeric code.
+     * @return Encoded value.
+     */
     public int getValue() {
         return intValue;
     }
 
+    /**
+     * Looks up the optical protocol mode constant by its encoded value.
+     * @param value Encoded value to look up.
+     * @return Matching optical protocol mode constant.
+     */
     public static OpticalProtocolMode forValue(final int value) {
         OpticalProtocolMode ret = getMappings().get(value);
         if (ret == null) {

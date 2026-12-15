@@ -95,6 +95,7 @@ public class GXDLMSParameterMonitor extends GXDLMSObject implements IGXDLMSBase 
     }
 
     /**
+     * Returns the changed parameter.
      * @return Changed parameter.
      */
     public final GXDLMSTarget getChangedParameter() {
@@ -102,6 +103,7 @@ public class GXDLMSParameterMonitor extends GXDLMSObject implements IGXDLMSBase 
     }
 
     /**
+     * Sets the changed parameter.
      * @param value
      *            Changed parameter.
      */
@@ -110,6 +112,7 @@ public class GXDLMSParameterMonitor extends GXDLMSObject implements IGXDLMSBase 
     }
 
     /**
+     * Returns the capture time.
      * @return Capture time.
      */
     public final Date getCaptureTime() {
@@ -117,6 +120,7 @@ public class GXDLMSParameterMonitor extends GXDLMSObject implements IGXDLMSBase 
     }
 
     /**
+     * Sets the capture time.
      * @param value
      *            Capture time.
      */
@@ -125,6 +129,7 @@ public class GXDLMSParameterMonitor extends GXDLMSObject implements IGXDLMSBase 
     }
 
     /**
+     * Returns the parameters.
      * @return Changed Parameter
      */
     public final List<GXDLMSTarget> getParameters() {
@@ -132,6 +137,7 @@ public class GXDLMSParameterMonitor extends GXDLMSObject implements IGXDLMSBase 
     }
 
     /**
+     * Sets the parameters.
      * @param value
      *            Changed Parameter
      */

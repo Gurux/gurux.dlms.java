@@ -78,6 +78,9 @@ public final class BerType {
      */
     public static final short UTF8STRING = 12;
 
+    /**
+     * Set.
+     */
     public static final short SET = 0x11;
 
     /**

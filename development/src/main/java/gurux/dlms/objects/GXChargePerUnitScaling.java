@@ -40,6 +40,12 @@ package gurux.dlms.objects;
  */
 public class GXChargePerUnitScaling {
     /**
+     * Creates a {@code GXChargePerUnitScaling} with default values.
+     */
+    public GXChargePerUnitScaling() {
+    }
+
+    /**
      * Commodity scale.<br>
      * Online help:<br>
      * https://www.gurux.fi/Gurux.DLMS.Objects.GXDLMSCharge

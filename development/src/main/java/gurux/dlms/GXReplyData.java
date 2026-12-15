@@ -209,6 +209,7 @@ public class GXReplyData {
     }
 
     /**
+     * Returns the value type.
      * @return Value type.
      */
     public final DataType getValueType() {
@@ -216,6 +217,7 @@ public class GXReplyData {
     }
 
     /**
+     * Sets the value type.
      * @param value
      *            Value type.
      */
@@ -224,6 +226,7 @@ public class GXReplyData {
     }
 
     /**
+     * Returns the value.
      * @return Value that meter returned.
      */
     public final Object getValue() {
@@ -231,6 +234,7 @@ public class GXReplyData {
     }
 
     /**
+     * Sets the value.
      * @param value
      *            Value that meter returned.
      */
@@ -239,6 +243,7 @@ public class GXReplyData {
     }
 
     /**
+     * Returns the read position.
      * @return Read position.
      */
     public final int getReadPosition() {
@@ -246,6 +251,7 @@ public class GXReplyData {
     }
 
     /**
+     * Sets the read position.
      * @param value
      *            Read position.
      */
@@ -254,6 +260,7 @@ public class GXReplyData {
     }
 
     /**
+     * Returns the packet length.
      * @return Packet length.
      */
     public final int getPacketLength() {
@@ -261,6 +268,7 @@ public class GXReplyData {
     }
 
     /**
+     * Sets the packet length.
      * @param value
      *            Packet length.
      */
@@ -269,6 +277,7 @@ public class GXReplyData {
     }
 
     /**
+     * Sets the command.
      * @param value
      *            Received command.
      */
@@ -277,6 +286,7 @@ public class GXReplyData {
     }
 
     /**
+     * Sets the data.
      * @param value
      *            Received data from the meter.
      */
@@ -285,6 +295,7 @@ public class GXReplyData {
     }
 
     /**
+     * Sets the complete.
      * @param value
      *            is reply compleate.
      */
@@ -293,6 +304,7 @@ public class GXReplyData {
     }
 
     /**
+     * Sets the error.
      * @param value
      *            Received error.
      */
@@ -301,6 +313,7 @@ public class GXReplyData {
     }
 
     /**
+     * Sets the total count.
      * @param value
      *            Total items count.
      */
@@ -317,6 +330,7 @@ public class GXReplyData {
     }
 
     /**
+     * Checks whether the echo flag is set.
      * @return Is received frame echo.
      */
     public final boolean isEcho() {
@@ -347,6 +361,7 @@ public class GXReplyData {
     }
 
     /**
+     * Checks whether the more data flag is set.
      * @return Is more data available.
      */
     public final boolean isMoreData() {
@@ -354,6 +369,7 @@ public class GXReplyData {
     }
 
     /**
+     * Checks whether the notify flag is set.
      * @return Is notify message.
      */
     public boolean isNotify() {
@@ -407,6 +423,7 @@ public class GXReplyData {
     }
 
     /**
+     * Returns the error message.
      * @return Error message in a string format.
      */
     public final String getErrorMessage() {
@@ -461,6 +478,7 @@ public class GXReplyData {
     }
 
     /**
+     * Returns the cipher index.
      * @return Cipher index is position where data is decrypted.
      */
     public final int getCipherIndex() {
@@ -468,6 +486,7 @@ public class GXReplyData {
     }
 
     /**
+     * Sets the cipher index.
      * @param value
      *            Cipher index is position where data is decrypted.
      */
@@ -476,6 +495,7 @@ public class GXReplyData {
     }
 
     /**
+     * Returns the time.
      * @return Data notification date time.
      */
     public final GXDateTime getTime() {
@@ -483,6 +503,7 @@ public class GXReplyData {
     }
 
     /**
+     * Sets the time.
      * @param value
      *            Data notification date time.
      */
@@ -491,6 +512,7 @@ public class GXReplyData {
     }
 
     /**
+     * Returns the command type.
      * @return Received command type.
      */
     public final int getCommandType() {
@@ -498,6 +520,7 @@ public class GXReplyData {
     }
 
     /**
+     * Sets the command type.
      * @param value
      *            Received command type.
      */
@@ -513,6 +536,7 @@ public class GXReplyData {
     }
 
     /**
+     * Sets the XML.
      * @param value
      *            XML settings.
      */
@@ -521,6 +545,7 @@ public class GXReplyData {
     }
 
     /**
+     * Returns the frame ID.
      * @return HDLC frame ID.
      */
     public final short getFrameId() {
@@ -528,6 +553,7 @@ public class GXReplyData {
     }
 
     /**
+     * Sets the frame ID.
      * @param value
      *            HDLC frame ID.
      */
@@ -536,6 +562,7 @@ public class GXReplyData {
     }
 
     /**
+     * Returns the invoke ID.
      * @return Invoke ID.
      */
     public final long getInvokeId() {
@@ -543,6 +570,7 @@ public class GXReplyData {
     }
 
     /**
+     * Sets the invoke ID.
      * @param value
      *            Invoke ID.
      */
@@ -551,6 +579,7 @@ public class GXReplyData {
     }
 
     /**
+     * Returns the block number.
      * @return GBT block number.
      */
     public final int getBlockNumber() {
@@ -566,6 +595,7 @@ public class GXReplyData {
     }
 
     /**
+     * Returns the block number ACK.
      * @return GBT block number ACK.
      */
     public final int getBlockNumberAck() {
@@ -581,6 +611,7 @@ public class GXReplyData {
     }
 
     /**
+     * Returns the streaming.
      * @return Is GBT streaming in use.
      */
     public final boolean getStreaming() {
@@ -596,6 +627,7 @@ public class GXReplyData {
     }
 
     /**
+     * Returns the window size.
      * @return GBT Window size. This is for internal use.
      */
     public final byte getWindowSize() {
@@ -603,6 +635,7 @@ public class GXReplyData {
     }
 
     /**
+     * Sets the window size.
      * @param value
      *            GBT Window size. This is for internal use.
      */
@@ -620,6 +653,7 @@ public class GXReplyData {
     }
 
     /**
+     * Checks whether the streaming flag is set.
      * @return Is GBT streaming.
      */
     public final boolean isStreaming() {
@@ -627,6 +661,7 @@ public class GXReplyData {
     }
 
     /**
+     * Returns the client address.
      * @return Client address of the notification message. Notification message
      *         sets this.
      */
@@ -635,6 +670,7 @@ public class GXReplyData {
     }
 
     /**
+     * Sets the client address.
      * @param value
      *            Client address of the notification message. Notification
      *            message sets this.
@@ -644,6 +680,7 @@ public class GXReplyData {
     }
 
     /**
+     * Returns the target address.
      * @return Client address of the notification message.<br>
      *         Notification message sets this. This is also used with XML
      *         parser.
@@ -653,6 +690,7 @@ public class GXReplyData {
     }
 
     /**
+     * Sets the target address.
      * @param value
      *            Client address of the notification message.<br>
      *            Notification message sets this. This is also used with XML
@@ -663,6 +701,7 @@ public class GXReplyData {
     }
 
     /**
+     * Returns the source address.
      * @return Server address of the notification message.<br>
      *         Notification message sets this. This is also used with XML
      *         parser.
@@ -672,6 +711,7 @@ public class GXReplyData {
     }
 
     /**
+     * Sets the source address.
      * @param value
      *            Server address of the notification message.<br>
      *            Notification message sets this. This is also used with XML
@@ -682,6 +722,7 @@ public class GXReplyData {
     }
 
     /**
+     * Returns the server address.
      * @return Server address of the notification message. Notification message
      *         sets this.
      */
@@ -690,6 +731,7 @@ public class GXReplyData {
     }
 
     /**
+     * Sets the server address.
      * @param value
      *            Server address of the notification message. Notification
      *            message sets this.
@@ -699,6 +741,7 @@ public class GXReplyData {
     }
 
     /**
+     * Returns the gateway.
      * @return Gateway information.
      */
     public final GXDLMSGateway getGateway() {
@@ -706,6 +749,7 @@ public class GXReplyData {
     }
 
     /**
+     * Sets the gateway.
      * @param value
      *            Gateway information.
      */
@@ -725,6 +769,7 @@ public class GXReplyData {
     }
 
     /**
+     * Returns the ciphered command.
      * @return Received ciphered command.
      */
     public int getCipheredCommand() {
@@ -732,6 +777,7 @@ public class GXReplyData {
     }
 
     /**
+     * Sets the ciphered command.
      * @param value
      *            Received ciphered command.
      */

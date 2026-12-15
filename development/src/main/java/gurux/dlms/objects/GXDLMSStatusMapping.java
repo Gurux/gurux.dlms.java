@@ -163,7 +163,7 @@ public class GXDLMSStatusMapping extends GXDLMSObject implements IGXDLMSBase {
     /** {@inheritDoc} */
     @Override
     public DataType getUIDataType(final int index) {
-        return getDataType(index);
+        return index == 1 ? DataType.NONE : getDataType(index);
     }
 
     /** {@inheritDoc} */

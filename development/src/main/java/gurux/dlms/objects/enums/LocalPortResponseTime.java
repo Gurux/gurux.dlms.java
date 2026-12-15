@@ -67,10 +67,19 @@ public enum LocalPortResponseTime {
         getMappings().put(value, this);
     }
 
+    /**
+     * Returns the numeric code.
+     * @return Encoded value.
+     */
     public int getValue() {
         return intValue;
     }
 
+    /**
+     * Looks up the local port response time constant by its encoded value.
+     * @param value Encoded value to look up.
+     * @return Matching local port response time constant.
+     */
     public static LocalPortResponseTime forValue(final int value) {
         LocalPortResponseTime ret = getMappings().get(value);
         if (ret == null) {

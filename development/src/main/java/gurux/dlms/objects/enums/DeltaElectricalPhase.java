@@ -47,13 +47,28 @@ public enum DeltaElectricalPhase {
      */
     SAME,
 
+    /**
+     * Degrees 60.
+     */
     DEGREES_60,
 
+    /**
+     * Degrees 120.
+     */
     DEGREES_120,
 
+    /**
+     * Degrees 180.
+     */
     DEGREES_180,
 
+    /**
+     * Degrees minus 120.
+     */
     DEGREES_MINUS_120,
 
+    /**
+     * Degrees minus 60.
+     */
     DEGREES_MINUS_60;
 }

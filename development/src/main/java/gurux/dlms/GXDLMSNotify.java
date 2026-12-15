@@ -111,6 +111,7 @@ public class GXDLMSNotify {
     }
 
     /**
+     * Sets the conformance.
      * @param value
      *            What kind of services are used.
      */
@@ -119,6 +120,7 @@ public class GXDLMSNotify {
     }
 
     /**
+     * Sets the cipher.
      * @param value
      *            Cipher interface that is used to cipher PDU.
      */
@@ -127,6 +129,7 @@ public class GXDLMSNotify {
     }
 
     /**
+     * Returns the objects.
      * @return Get list of meter's objects.
      */
     public final GXDLMSObjectCollection getObjects() {
@@ -142,6 +145,7 @@ public class GXDLMSNotify {
     }
 
     /**
+     * Returns the HDLC settings.
      * @return HDLC connection settings.
      */
     public final GXHdlcSettings getHdlcSettings() {
@@ -163,6 +167,7 @@ public class GXDLMSNotify {
     }
 
     /**
+     * Sets the max receive PDU size.
      * @param value
      *            Maximum size of received PDU.
      */
@@ -184,6 +189,7 @@ public class GXDLMSNotify {
     }
 
     /**
+     * Sets whether to use logical name referencing.
      * @param value
      *            Is Logical Name referencing used.
      */
@@ -192,6 +198,7 @@ public class GXDLMSNotify {
     }
 
     /**
+     * Returns the priority.
      * @return Used Priority.
      */
     public final Priority getPriority() {
@@ -199,6 +206,7 @@ public class GXDLMSNotify {
     }
 
     /**
+     * Sets the priority.
      * @param value
      *            Used Priority.
      */
@@ -207,6 +215,7 @@ public class GXDLMSNotify {
     }
 
     /**
+     * Returns the service class.
      * @return Used service class.
      */
     public final ServiceClass getServiceClass() {
@@ -214,6 +223,7 @@ public class GXDLMSNotify {
     }
 
     /**
+     * Sets the service class.
      * @param value
      *            Used service class.
      */
@@ -222,6 +232,7 @@ public class GXDLMSNotify {
     }
 
     /**
+     * Returns the invoke ID.
      * @return Invoke ID.
      */
     public final int getInvokeID() {
@@ -229,6 +240,7 @@ public class GXDLMSNotify {
     }
 
     /**
+     * Sets the invoke ID.
      * @param value
      *            Invoke ID.
      */

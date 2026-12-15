@@ -59,8 +59,9 @@ public enum ExtendedKeyUsage {
 		value = forValue;
 	}
 
-	/*
-	 * Get integer value for enumerator.
+	/**
+	 * Returns the numeric code.
+	 * @return Encoded value.
 	 */
 	public int getValue() {
 		return value;

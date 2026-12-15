@@ -107,74 +107,146 @@ public class GXDLMSIp6Setup extends GXDLMSObject implements IGXDLMSBase {
         addressConfigMode = AddressConfigMode.AUTO;
     }
 
+    /**
+     * Returns the data link layer reference.
+     * @return Data link layer reference.
+     */
     public final String getDataLinkLayerReference() {
         return dataLinkLayerReference;
     }
 
+    /**
+     * Sets the data link layer reference.
+     * @param value New data link layer reference.
+     */
     public final void setDataLinkLayerReference(final String value) {
         dataLinkLayerReference = value;
     }
 
+    /**
+     * Returns the address config mode.
+     * @return Address config mode.
+     */
     public final AddressConfigMode getAddressConfigMode() {
         return addressConfigMode;
     }
 
+    /**
+     * Sets the address config mode.
+     * @param value New address config mode.
+     */
     public final void setAddressConfigMode(final AddressConfigMode value) {
         addressConfigMode = value;
     }
 
+    /**
+     * Returns the unicast IP address.
+     * @return Unicast IP address.
+     */
     public final InetAddress[] getUnicastIPAddress() {
         return unicastIPAddress;
     }
 
+    /**
+     * Sets the unicast IP address.
+     * @param value New unicast IP address.
+     */
     public final void setUnicastIPAddress(final InetAddress[] value) {
         unicastIPAddress = value;
     }
 
+    /**
+     * Returns the multicast IP address.
+     * @return Multicast IP address.
+     */
     public final InetAddress[] getMulticastIPAddress() {
         return multicastIPAddress;
     }
 
+    /**
+     * Sets the multicast IP address.
+     * @param value New multicast IP address.
+     */
     public final void setMulticastIPAddress(final InetAddress[] value) {
         multicastIPAddress = value;
     }
 
+    /**
+     * Returns the gateway IP address.
+     * @return Gateway IP address.
+     */
     public final InetAddress[] getGatewayIPAddress() {
         return gatewayIPAddress;
     }
 
+    /**
+     * Sets the gateway IP address.
+     * @param value New gateway IP address.
+     */
     public final void setGatewayIPAddress(final InetAddress[] value) {
         gatewayIPAddress = value;
     }
 
+    /**
+     * Returns the primary DNS address.
+     * @return Primary DNS address.
+     */
     public final InetAddress getPrimaryDNSAddress() {
         return primaryDNSAddress;
     }
 
+    /**
+     * Sets the primary DNS address.
+     * @param value New primary DNS address.
+     */
     public final void setPrimaryDNSAddress(final InetAddress value) {
         primaryDNSAddress = value;
     }
 
+    /**
+     * Returns the secondary DNS address.
+     * @return Secondary DNS address.
+     */
     public final InetAddress getSecondaryDNSAddress() {
         return secondaryDNSAddress;
     }
 
+    /**
+     * Sets the secondary DNS address.
+     * @param value New secondary DNS address.
+     */
     public final void setSecondaryDNSAddress(final InetAddress value) {
         secondaryDNSAddress = value;
     }
 
+    /**
+     * Returns the traffic class.
+     * @return Traffic class.
+     */
     public final byte getTrafficClass() {
         return trafficClass;
     }
 
+    /**
+     * Sets the traffic class.
+     * @param value New traffic class.
+     */
     public final void setTrafficClass(final byte value) {
         trafficClass = value;
     }
 
+    /**
+     * Returns the neighbor discovery setup.
+     * @return Neighbor discovery setup.
+     */
     public final GXNeighborDiscoverySetup[] getNeighborDiscoverySetup() {
         return neighborDiscoverySetup;
     }
 
+    /**
+     * Sets the neighbor discovery setup.
+     * @param value New neighbor discovery setup.
+     */
     public final void
             setNeighborDiscoverySetup(final GXNeighborDiscoverySetup[] value) {
         neighborDiscoverySetup = value;
@@ -248,7 +320,7 @@ public class GXDLMSIp6Setup extends GXDLMSObject implements IGXDLMSBase {
      *             Illegal block size exception.
      * @throws InvalidAlgorithmParameterException
      *             Invalid algorithm parameter exception.
-     * @throws SignatureException
+     * @throws SignatureException if the message signature cannot be generated or verified.
      */
     public byte[][] removeAddress(final GXDLMSClient client,
             final IPv6AddressType type, final InetAddress address)

@@ -91,6 +91,7 @@ public class GXDLMSArrayManager extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the elements.
      * @return Elements.
      */
     public final java.util.ArrayList<GXDLMSArrayManagerItem> getElements() {
@@ -98,6 +99,7 @@ public class GXDLMSArrayManager extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the elements.
      * @param value
      *            Elements.
      */

@@ -39,6 +39,12 @@ package gurux.dlms.plc;
  */
 public class GXDLMSPlcMeterInfo {
     /**
+     * Creates a {@code GXDLMSPlcMeterInfo} with default values.
+     */
+    public GXDLMSPlcMeterInfo() {
+    }
+
+    /**
      * Source Address.
      */
     private int sourceAddress;
@@ -56,15 +62,24 @@ public class GXDLMSPlcMeterInfo {
      */
     private short alarmDescriptor;
 
+    /**
+     * Returns the source address.
+     * @return Source address.
+     */
     public final int getSourceAddress() {
         return sourceAddress;
     }
 
+    /**
+     * Sets the source address.
+     * @param value New source address.
+     */
     public final void setSourceAddress(final int value) {
         sourceAddress = value;
     }
 
     /**
+     * Returns the destination address.
      * @return Destination Address.
      */
     public final int getDestinationAddress() {
@@ -72,6 +87,7 @@ public class GXDLMSPlcMeterInfo {
     }
 
     /**
+     * Sets the destination address.
      * @param value
      *            Destination Address.
      */
@@ -80,6 +96,7 @@ public class GXDLMSPlcMeterInfo {
     }
 
     /**
+     * Returns the system title.
      * @return System title.
      */
     public final byte[] getSystemTitle() {
@@ -87,6 +104,7 @@ public class GXDLMSPlcMeterInfo {
     }
 
     /**
+     * Sets the system title.
      * @param value
      *            System title.
      */
@@ -95,6 +113,7 @@ public class GXDLMSPlcMeterInfo {
     }
 
     /**
+     * Returns the alarm descriptor.
      * @return Alarm descriptor.
      */
     public final short getAlarmDescriptor() {
@@ -102,6 +121,7 @@ public class GXDLMSPlcMeterInfo {
     }
 
     /**
+     * Sets the alarm descriptor.
      * @param value
      *            Alarm descriptor.
      */

@@ -83,18 +83,34 @@ public class GXDLMSTcpUdpSetup extends GXDLMSObject implements IGXDLMSBase {
 		maximumSegmentSize = 576;
 	}
 
+	/**
+	 * Returns the port.
+	 * @return Port.
+	 */
 	public final int getPort() {
 		return port;
 	}
 
+	/**
+	 * Sets the port.
+	 * @param value New port.
+	 */
 	public final void setPort(final int value) {
 		port = value;
 	}
 
+	/**
+	 * Returns the IP reference.
+	 * @return IP reference.
+	 */
 	public final String getIPReference() {
 		return ipReference;
 	}
 
+	/**
+	 * Sets the IP reference.
+	 * @param value New IP reference.
+	 */
 	public final void setIPReference(final String value) {
 		// Check that IP reference is OBIS code.
 		if (value != null && value.length() != 0) {
@@ -103,18 +119,34 @@ public class GXDLMSTcpUdpSetup extends GXDLMSObject implements IGXDLMSBase {
 		ipReference = value;
 	}
 
+	/**
+	 * Returns the maximum segment size.
+	 * @return Maximum segment size.
+	 */
 	public final int getMaximumSegmentSize() {
 		return maximumSegmentSize;
 	}
 
+	/**
+	 * Sets the maximum segment size.
+	 * @param value New maximum segment size.
+	 */
 	public final void setMaximumSegmentSize(final int value) {
 		maximumSegmentSize = value;
 	}
 
+	/**
+	 * Returns the maximum simultaneous connections.
+	 * @return Maximum simultaneous connections.
+	 */
 	public final int getMaximumSimultaneousConnections() {
 		return maximumSimultaneousConnections;
 	}
 
+	/**
+	 * Sets the maximum simultaneous connections.
+	 * @param value New maximum simultaneous connections.
+	 */
 	public final void setMaximumSimultaneousConnections(final int value) {
 		if (value < 0) {
 			throw new IllegalArgumentException("Invalid value");
@@ -122,10 +154,18 @@ public class GXDLMSTcpUdpSetup extends GXDLMSObject implements IGXDLMSBase {
 		maximumSimultaneousConnections = value;
 	}
 
+	/**
+	 * Returns the inactivity timeout.
+	 * @return Inactivity timeout.
+	 */
 	public final int getInactivityTimeout() {
 		return inactivityTimeout;
 	}
 
+	/**
+	 * Sets the inactivity timeout.
+	 * @param value New inactivity timeout.
+	 */
 	public final void setInactivityTimeout(final int value) {
 		inactivityTimeout = value;
 	}

@@ -13,6 +13,12 @@ import gurux.dlms.objects.enums.SecuritySuite;
  * Crypto key parameter is used to get public or private key.
  */
 public class GXCryptoKeyParameter {
+    /**
+     * Creates a {@code GXCryptoKeyParameter} with default values.
+     */
+    public GXCryptoKeyParameter() {
+    }
+
 
     private int command;
     /**
@@ -96,6 +102,7 @@ public class GXCryptoKeyParameter {
     private PublicKey publicKey;
 
     /**
+     * Returns the encrypt.
      * @return Is data encrypted or decrypted.
      */
     public final boolean getEncrypt() {
@@ -103,6 +110,7 @@ public class GXCryptoKeyParameter {
     }
 
     /**
+     * Sets the encrypt.
      * @param value
      *            Is data encrypted or decrypted.
      */
@@ -111,6 +119,7 @@ public class GXCryptoKeyParameter {
     }
 
     /**
+     * Returns the security suite.
      * @return Used security suite.
      */
     public final SecuritySuite getSecuritySuite() {
@@ -118,6 +127,7 @@ public class GXCryptoKeyParameter {
     }
 
     /**
+     * Sets the security suite.
      * @param value
      *            Used security suite.
      */
@@ -126,6 +136,7 @@ public class GXCryptoKeyParameter {
     }
 
     /**
+     * Returns the certificate type.
      * @return Used certificate type.
      */
     public final CertificateType getCertificateType() {
@@ -133,6 +144,7 @@ public class GXCryptoKeyParameter {
     }
 
     /**
+     * Sets the certificate type.
      * @param value
      *            Used certificate type.
      */
@@ -141,6 +153,7 @@ public class GXCryptoKeyParameter {
     }
 
     /**
+     * Returns the system title.
      * @return System title
      */
     public final byte[] getSystemTitle() {
@@ -148,6 +161,7 @@ public class GXCryptoKeyParameter {
     }
 
     /**
+     * Sets the system title.
      * @param value
      *            System title
      */
@@ -156,6 +170,7 @@ public class GXCryptoKeyParameter {
     }
 
     /**
+     * Returns the private key.
      * @return Private key to used to encrypt the data.
      */
     public final PrivateKey getPrivateKey() {
@@ -163,6 +178,7 @@ public class GXCryptoKeyParameter {
     }
 
     /**
+     * Sets the private key.
      * @param value
      *            Private key to used to encrypt the data.
      */
@@ -171,6 +187,7 @@ public class GXCryptoKeyParameter {
     }
 
     /**
+     * Returns the public key.
      * @return Public key to used to decrypt the data.
      */
     public final PublicKey getPublicKey() {
@@ -178,6 +195,7 @@ public class GXCryptoKeyParameter {
     }
 
     /**
+     * Sets the public key.
      * @param value
      *            Public key to used to decrypt the data.
      */
@@ -186,6 +204,7 @@ public class GXCryptoKeyParameter {
     }
 
     /**
+     * Returns the plain text.
      * @return Decrypted data.
      */
     public byte[] getPlainText() {
@@ -193,6 +212,7 @@ public class GXCryptoKeyParameter {
     }
 
     /**
+     * Sets the plain text.
      * @param value
      *            Decrypted data.
      */
@@ -201,6 +221,7 @@ public class GXCryptoKeyParameter {
     }
 
     /**
+     * Returns the encrypted.
      * @return Encrypted data.
      */
     public byte[] getEncrypted() {
@@ -208,6 +229,7 @@ public class GXCryptoKeyParameter {
     }
 
     /**
+     * Sets the encrypted.
      * @param value
      *            Encrypted data.
      */
@@ -216,6 +238,7 @@ public class GXCryptoKeyParameter {
     }
 
     /**
+     * Returns the security policy.
      * @return Used security policy.
      */
     public java.util.Set<SecurityPolicy> getSecurityPolicy() {
@@ -223,6 +246,7 @@ public class GXCryptoKeyParameter {
     }
 
     /**
+     * Sets the security policy.
      * @param value
      *            Used security policy.
      */
@@ -231,6 +255,7 @@ public class GXCryptoKeyParameter {
     }
 
     /**
+     * Returns the recipient system title.
      * @return Recipient system title.
      */
     public byte[] getRecipientSystemTitle() {
@@ -238,6 +263,7 @@ public class GXCryptoKeyParameter {
     }
 
     /**
+     * Sets the recipient system title.
      * @param value
      *            Recipient system title.
      */
@@ -246,6 +272,7 @@ public class GXCryptoKeyParameter {
     }
 
     /**
+     * Returns the block cipher key.
      * @return Block cipher key.
      */
     public byte[] getBlockCipherKey() {
@@ -253,6 +280,7 @@ public class GXCryptoKeyParameter {
     }
 
     /**
+     * Sets the block cipher key.
      * @param value
      *            Block cipher key.
      */
@@ -261,6 +289,7 @@ public class GXCryptoKeyParameter {
     }
 
     /**
+     * Returns the authentication key.
      * @return Authentication key.
      */
     public byte[] getAuthenticationKey() {
@@ -268,6 +297,7 @@ public class GXCryptoKeyParameter {
     }
 
     /**
+     * Sets the authentication key.
      * @param value
      *            Authentication key.
      */
@@ -276,6 +306,7 @@ public class GXCryptoKeyParameter {
     }
 
     /**
+     * Returns the invocation counter.
      * @return Frame counter. Invocation counter.
      */
     public long getInvocationCounter() {
@@ -283,6 +314,7 @@ public class GXCryptoKeyParameter {
     }
 
     /**
+     * Sets the invocation counter.
      * @param value
      *            Frame counter. Invocation counter.
      */
@@ -291,6 +323,7 @@ public class GXCryptoKeyParameter {
     }
 
     /**
+     * Returns the transaction ID.
      * @return Transaction Id.
      */
     public byte[] getTransactionId() {
@@ -298,6 +331,7 @@ public class GXCryptoKeyParameter {
     }
 
     /**
+     * Sets the transaction ID.
      * @param value
      *            Transaction Id.
      */
@@ -306,6 +340,7 @@ public class GXCryptoKeyParameter {
     }
 
     /**
+     * Returns the key type.
      * @return Crypto key type.
      */
     public CryptoKeyType getKeyType() {
@@ -313,6 +348,7 @@ public class GXCryptoKeyParameter {
     }
 
     /**
+     * Sets the key type.
      * @param value
      *            Crypto key type.
      */
@@ -321,6 +357,7 @@ public class GXCryptoKeyParameter {
     }
 
     /**
+     * Returns the command.
      * @return Command.
      */
     public int getCommand() {
@@ -328,6 +365,7 @@ public class GXCryptoKeyParameter {
     }
 
     /**
+     * Sets the command.
      * @param value
      *            Command.
      */
@@ -336,6 +374,7 @@ public class GXCryptoKeyParameter {
     }
 
     /**
+     * Returns the security.
      * @return Used security
      */
     public Security getSecurity() {
@@ -343,6 +382,7 @@ public class GXCryptoKeyParameter {
     }
 
     /**
+     * Sets the security.
      * @param value
      *            Used security
      */

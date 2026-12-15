@@ -48,6 +48,9 @@ import gurux.dlms.enums.ErrorCode;
 import gurux.dlms.enums.ObjectType;
 import gurux.dlms.enums.Unit;
 
+/**
+ * Stores a register value with its status and capture time.
+ */
 public class GXDLMSExtendedRegister extends GXDLMSRegister {
     private GXDateTime captureTime = new GXDateTime();
     private Object status;
@@ -82,6 +85,7 @@ public class GXDLMSExtendedRegister extends GXDLMSRegister {
     }
 
     /**
+     * Returns the status.
      * @return Status of COSEM Extended Register object.
      */
     public final Object getStatus() {
@@ -89,6 +93,7 @@ public class GXDLMSExtendedRegister extends GXDLMSRegister {
     }
 
     /**
+     * Sets the status.
      * @param value
      *            Status of COSEM Extended Register object.
      */
@@ -97,6 +102,7 @@ public class GXDLMSExtendedRegister extends GXDLMSRegister {
     }
 
     /**
+     * Returns the capture time.
      * @return Capture time of COSEM Extended Register object.
      */
     public final GXDateTime getCaptureTime() {
@@ -104,6 +110,7 @@ public class GXDLMSExtendedRegister extends GXDLMSRegister {
     }
 
     /**
+     * Sets the capture time.
      * @param value
      *            Capture time of COSEM Extended Register object.
      */

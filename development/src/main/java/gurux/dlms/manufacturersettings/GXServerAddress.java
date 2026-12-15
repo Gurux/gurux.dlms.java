@@ -34,6 +34,9 @@
 
 package gurux.dlms.manufacturersettings;
 
+/**
+ * Describes the physical and logical addresses of a meter
+ */
 public class GXServerAddress {
     private int physicalAddress;
     private HDLCAddressType hdlcAddress = HDLCAddressType.DEFAULT;
@@ -61,6 +64,7 @@ public class GXServerAddress {
     }
 
     /**
+     * Returns the selected.
      * @return Is server address enabled.
      */
     public final boolean getSelected() {
@@ -68,6 +72,7 @@ public class GXServerAddress {
     }
 
     /**
+     * Sets the selected.
      * @param value
      *            Is server address enabled.
      */
@@ -75,34 +80,66 @@ public class GXServerAddress {
         selected = value;
     }
 
+    /**
+     * Returns the HDLC address.
+     * @return HDLC address.
+     */
     public final HDLCAddressType getHDLCAddress() {
         return hdlcAddress;
     }
 
+    /**
+     * Sets the HDLC address.
+     * @param value New HDLC address.
+     */
     public final void setHDLCAddress(final HDLCAddressType value) {
         hdlcAddress = value;
     }
 
+    /**
+     * Returns the formula.
+     * @return Formula.
+     */
     public final String getFormula() {
         return formula;
     }
 
+    /**
+     * Sets the formula.
+     * @param value New formula.
+     */
     public final void setFormula(final String value) {
         formula = value;
     }
 
+    /**
+     * Returns the physical address.
+     * @return Physical address.
+     */
     public final int getPhysicalAddress() {
         return physicalAddress;
     }
 
+    /**
+     * Sets the physical address.
+     * @param value New physical address.
+     */
     public final void setPhysicalAddress(final int value) {
         physicalAddress = value;
     }
 
+    /**
+     * Returns the logical address.
+     * @return Logical address.
+     */
     public final int getLogicalAddress() {
         return logicalAddress;
     }
 
+    /**
+     * Sets the logical address.
+     * @param value New logical address.
+     */
     public final void setLogicalAddress(final int value) {
         logicalAddress = value;
     }

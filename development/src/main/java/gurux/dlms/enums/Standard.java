@@ -79,15 +79,18 @@ public enum Standard {
         getMappings().put(mode, this);
     }
 
-    /*
+    /**
      * Get integer value from enumerated value.
+     * @return Encoded value.
      */
     public final int getValue() {
         return value;
     }
 
-    /*
-     * Convert integer for enumerated value.
+    /**
+     * Looks up the standard constant by its encoded value.
+     * @param value Encoded value to look up.
+     * @return Matching standard constant.
      */
     public static Standard forValue(final int value) {
         return getMappings().get(value);
@@ -119,6 +122,11 @@ public enum Standard {
         return str;
     }
 
+    /**
+     * Parses the symbolic name.
+     * @param value Value to process.
+     * @return Constant corresponding to the name.
+     */
     public static Standard valueOfString(final String value) {
         Standard v;
         if ("DLMS".equalsIgnoreCase(value)) {

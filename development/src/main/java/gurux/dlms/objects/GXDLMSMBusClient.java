@@ -110,6 +110,7 @@ public class GXDLMSMBusClient extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the m bus port reference.
      * @return Provides reference to an "M-Bus master port setup" object, used
      *         to configure an M-Bus port, each interface allowing to exchange
      *         data with one or more M-Bus slave devices
@@ -119,6 +120,7 @@ public class GXDLMSMBusClient extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the m bus port reference.
      * @param value
      *            Provides reference to an "M-Bus master port setup" object,
      *            used to configure an M-Bus port, each interface allowing to
@@ -128,98 +130,187 @@ public class GXDLMSMBusClient extends GXDLMSObject implements IGXDLMSBase {
         mBusPortReference = value;
     }
 
+    /**
+     * Returns the capture definition.
+     * @return Capture definition.
+     */
     public final List<java.util.Map.Entry<String, String>> getCaptureDefinition() {
         return captureDefinition;
     }
 
+    /**
+     * Returns the capture period.
+     * @return Capture period.
+     */
     public final long getCapturePeriod() {
         return capturePeriod;
     }
 
+    /**
+     * Sets the capture period.
+     * @param value New capture period.
+     */
     public final void setCapturePeriod(final long value) {
         capturePeriod = value;
     }
 
+    /**
+     * Returns the primary address.
+     * @return Primary address.
+     */
     public final int getPrimaryAddress() {
         return primaryAddress;
     }
 
+    /**
+     * Sets the primary address.
+     * @param value New primary address.
+     */
     public final void setPrimaryAddress(final int value) {
         primaryAddress = value;
     }
 
+    /**
+     * Returns the identification number.
+     * @return Identification number.
+     */
     public final long getIdentificationNumber() {
         return identificationNumber;
     }
 
+    /**
+     * Sets the identification number.
+     * @param value New identification number.
+     */
     public final void setIdentificationNumber(final long value) {
         identificationNumber = value;
     }
 
+    /**
+     * Returns the manufacturer ID.
+     * @return Manufacturer ID.
+     */
     public final int getManufacturerID() {
         return manufacturerID;
     }
 
+    /**
+     * Sets the manufacturer ID.
+     * @param value New manufacturer ID.
+     */
     public final void setManufacturerID(final int value) {
         manufacturerID = value;
     }
 
-    /*
+    /**
      * Carries the Version element of the data header as specified in EN 13757-3
      * sub-clause 5.6.
+     * @return Data header version.
      */
     public final int getDataHeaderVersion() {
         return dataHeaderVersion;
     }
 
+    /**
+     * Sets the data header version.
+     * @param value New data header version.
+     */
     public final void setDataHeaderVersion(final int value) {
         dataHeaderVersion = value;
     }
 
+    /**
+     * Returns the device type.
+     * @return Device type.
+     */
     public final int getDeviceType() {
         return deviceType;
     }
 
+    /**
+     * Sets the device type.
+     * @param value New device type.
+     */
     public final void setDeviceType(final int value) {
         deviceType = value;
     }
 
+    /**
+     * Returns the access number.
+     * @return Access number.
+     */
     public final int getAccessNumber() {
         return accessNumber;
     }
 
+    /**
+     * Sets the access number.
+     * @param value New access number.
+     */
     public final void setAccessNumber(final int value) {
         accessNumber = value;
     }
 
+    /**
+     * Returns the status.
+     * @return Status.
+     */
     public final int getStatus() {
         return status;
     }
 
+    /**
+     * Sets the status.
+     * @param value New status.
+     */
     public final void setStatus(final int value) {
         status = value;
     }
 
+    /**
+     * Returns the alarm.
+     * @return Alarm.
+     */
     public final int getAlarm() {
         return alarm;
     }
 
+    /**
+     * Sets the alarm.
+     * @param value New alarm.
+     */
     public final void setAlarm(final int value) {
         alarm = value;
     }
 
+    /**
+     * Returns the configuration.
+     * @return Configuration.
+     */
     public int getConfiguration() {
         return configuration;
     }
 
+    /**
+     * Sets the configuration.
+     * @param value New configuration.
+     */
     public void setConfiguration(final int value) {
         configuration = value;
     }
 
+    /**
+     * Returns the encryption key status.
+     * @return Encryption key status.
+     */
     public MBusEncryptionKeyStatus getEncryptionKeyStatus() {
         return encryptionKeyStatus;
     }
 
+    /**
+     * Sets the encryption key status.
+     * @param value New encryption key status.
+     */
     public void setEncryptionKeyStatus(final MBusEncryptionKeyStatus value) {
         encryptionKeyStatus = value;
     }
@@ -244,7 +335,7 @@ public class GXDLMSMBusClient extends GXDLMSObject implements IGXDLMSBase {
      *             Bad padding exception.
      * @throws IllegalBlockSizeException
      *             Illegal block size exception.
-     * @throws SignatureException
+     * @throws SignatureException if the message signature cannot be generated or verified.
      */
     public final byte[][] slaveInstall(final GXDLMSClient client, byte primaryAddress)
             throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,
@@ -271,7 +362,7 @@ public class GXDLMSMBusClient extends GXDLMSObject implements IGXDLMSBase {
      *             Bad padding exception.
      * @throws IllegalBlockSizeException
      *             Illegal block size exception.
-     * @throws SignatureException
+     * @throws SignatureException if the message signature cannot be generated or verified.
      */
     public final byte[][] slaveDeInstall(final GXDLMSClient client) throws InvalidKeyException,
             NoSuchAlgorithmException, NoSuchPaddingException, InvalidAlgorithmParameterException,
@@ -297,7 +388,7 @@ public class GXDLMSMBusClient extends GXDLMSObject implements IGXDLMSBase {
      *             Bad padding exception.
      * @throws IllegalBlockSizeException
      *             Illegal block size exception.
-     * @throws SignatureException
+     * @throws SignatureException if the message signature cannot be generated or verified.
      */
     public final byte[][] capture(final GXDLMSClient client) throws InvalidKeyException,
             NoSuchAlgorithmException, NoSuchPaddingException, InvalidAlgorithmParameterException,
@@ -323,7 +414,7 @@ public class GXDLMSMBusClient extends GXDLMSObject implements IGXDLMSBase {
      *             Bad padding exception.
      * @throws IllegalBlockSizeException
      *             Illegal block size exception.
-     * @throws SignatureException
+     * @throws SignatureException if the message signature cannot be generated or verified.
      */
     public final byte[][] resetAlarm(final GXDLMSClient client) throws InvalidKeyException,
             NoSuchAlgorithmException, NoSuchPaddingException, InvalidAlgorithmParameterException,
@@ -349,7 +440,7 @@ public class GXDLMSMBusClient extends GXDLMSObject implements IGXDLMSBase {
      *             Bad padding exception.
      * @throws IllegalBlockSizeException
      *             Illegal block size exception.
-     * @throws SignatureException
+     * @throws SignatureException if the message signature cannot be generated or verified.
      */
     public final byte[][] synchronizeClock(final GXDLMSClient client) throws InvalidKeyException,
             NoSuchAlgorithmException, NoSuchPaddingException, InvalidAlgorithmParameterException,
@@ -377,7 +468,7 @@ public class GXDLMSMBusClient extends GXDLMSObject implements IGXDLMSBase {
      *             Bad padding exception.
      * @throws IllegalBlockSizeException
      *             Illegal block size exception.
-     * @throws SignatureException
+     * @throws SignatureException if the message signature cannot be generated or verified.
      */
     public final byte[][] sendData(final GXDLMSClient client, final GXMBusClientData[] data)
             throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,
@@ -422,7 +513,7 @@ public class GXDLMSMBusClient extends GXDLMSObject implements IGXDLMSBase {
      *             Bad padding exception.
      * @throws IllegalBlockSizeException
      *             Illegal block size exception.
-     * @throws SignatureException
+     * @throws SignatureException if the message signature cannot be generated or verified.
      */
     public final byte[][] setEncryptionKey(GXDLMSClient client, byte[] encryptionKey)
             throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,
@@ -459,7 +550,7 @@ public class GXDLMSMBusClient extends GXDLMSObject implements IGXDLMSBase {
      *             Bad padding exception.
      * @throws IllegalBlockSizeException
      *             Illegal block size exception.
-     * @throws SignatureException
+     * @throws SignatureException if the message signature cannot be generated or verified.
      */
     public final byte[][] transferKey(GXDLMSClient client, byte[] encryptionKey)
             throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,

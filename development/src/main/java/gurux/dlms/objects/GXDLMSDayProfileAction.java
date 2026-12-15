@@ -69,6 +69,7 @@ public class GXDLMSDayProfileAction {
     }
 
     /**
+     * Returns the start time.
      * @return Defines the time when the script is to be executed.
      */
     public final GXTime getStartTime() {
@@ -76,6 +77,7 @@ public class GXDLMSDayProfileAction {
     }
 
     /**
+     * Sets the start time.
      * @param value
      *            Defines the time when the script is to be executed.
      */
@@ -84,6 +86,7 @@ public class GXDLMSDayProfileAction {
     }
 
     /**
+     * Returns the script logical name.
      * @return Defines the logical name of the "Script table" object.
      */
     public final String getScriptLogicalName() {
@@ -91,6 +94,7 @@ public class GXDLMSDayProfileAction {
     }
 
     /**
+     * Sets the script logical name.
      * @param value
      *            Defines the logical name of the "Script table" object.
      */
@@ -99,6 +103,7 @@ public class GXDLMSDayProfileAction {
     }
 
     /**
+     * Returns the script selector.
      * @return Defines the script_identifier of the script to be executed.
      */
     public final int getScriptSelector() {
@@ -106,6 +111,7 @@ public class GXDLMSDayProfileAction {
     }
 
     /**
+     * Sets the script selector.
      * @param value
      *            Defines the script_identifier of the script to be executed.
      */

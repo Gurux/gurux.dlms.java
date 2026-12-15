@@ -158,31 +158,56 @@ public class GXDLMSPushSetup extends GXDLMSObject implements IGXDLMSBase {
         pushOperationMethod = PushOperationMethod.UNCONFIRMED_FAILURE;
     }
 
+    /**
+     * Returns the service.
+     * @return Service.
+     */
     public final ServiceType getService() {
         return service;
     }
 
+    /**
+     * Sets the service.
+     * @param value New service.
+     */
     public final void setService(final ServiceType value) {
         service = value;
     }
 
+    /**
+     * Returns the destination.
+     * @return Destination.
+     */
     public final String getDestination() {
         return destination;
     }
 
+    /**
+     * Sets the destination.
+     * @param value New destination.
+     */
     public final void setDestination(final String value) {
         destination = value;
     }
 
+    /**
+     * Returns the message.
+     * @return Message.
+     */
     public final MessageType getMessage() {
         return message;
     }
 
+    /**
+     * Sets the message.
+     * @param value New message.
+     */
     public final void setMessage(final MessageType value) {
         message = value;
     }
 
     /**
+     * Returns the push object list.
      * @return Defines the list of attributes or objects to be pushed. Upon a
      *         call of the push (data) method the selected attributes are sent
      *         to the destination defined in getSendDestinationAndMethod.
@@ -192,6 +217,7 @@ public class GXDLMSPushSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the communication window.
      * @return Contains the start and end date/time stamp when the communication
      *         window(s) for the push become active (for the start instant), or
      *         inactive (for the end instant).
@@ -201,6 +227,7 @@ public class GXDLMSPushSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the randomisation start interval.
      * @return To avoid simultaneous network connections of a lot of devices at
      *         ex-actly the same point in time, a randomisation interval in
      *         seconds can be defined. This means that the push operation is not
@@ -211,11 +238,16 @@ public class GXDLMSPushSetup extends GXDLMSObject implements IGXDLMSBase {
         return randomisationStartInterval;
     }
 
+    /**
+     * Sets the randomisation start interval.
+     * @param value New randomisation start interval.
+     */
     public final void setRandomisationStartInterval(final int value) {
         randomisationStartInterval = value;
     }
 
     /**
+     * Returns the number of retries.
      * @return The maximum number of re-trials in case of unsuccessful push
      *         attempts. After a successful push no further push attempts are
      *         made until the push setup is triggered again. A value of 0 means
@@ -226,6 +258,7 @@ public class GXDLMSPushSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the number of retries.
      * @param value
      *            The maximum number of re-trials in case of unsuccessful push
      *            attempts. After a successful push no further push attempts are
@@ -238,6 +271,7 @@ public class GXDLMSPushSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the repetition delay.
      * @return Repetition delay is used for versions zero and one.
      */
     public final int getRepetitionDelay() {
@@ -245,6 +279,7 @@ public class GXDLMSPushSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the repetition delay.
      * @param value
      *            Repetition delay is used for versions zero and one.
      */
@@ -306,8 +341,17 @@ public class GXDLMSPushSetup extends GXDLMSObject implements IGXDLMSBase {
         return null;
     }
 
-    /*
+    /**
      * Activates the push process.
+     * @param client Client that builds the request.
+     * @return Encoded request frames to send to the meter.
+     * @throws InvalidKeyException if the key is invalid for the selected algorithm.
+     * @throws NoSuchAlgorithmException if the requested algorithm is unavailable.
+     * @throws NoSuchPaddingException if the requested padding scheme is unavailable.
+     * @throws InvalidAlgorithmParameterException if the algorithm parameters are invalid.
+     * @throws IllegalBlockSizeException if the input length is invalid for the block cipher.
+     * @throws BadPaddingException if the decrypted data has invalid padding.
+     * @throws SignatureException if the message signature cannot be generated or verified.
      */
     public final byte[][] activate(final GXDLMSClient client)
             throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,
@@ -315,8 +359,17 @@ public class GXDLMSPushSetup extends GXDLMSObject implements IGXDLMSBase {
         return client.method(getName(), getObjectType(), 1, 0, DataType.INT8);
     }
 
-    /*
+    /**
      * Reset the push process.
+     * @param client Client that builds the request.
+     * @return Encoded request frames to send to the meter.
+     * @throws InvalidKeyException if the key is invalid for the selected algorithm.
+     * @throws NoSuchAlgorithmException if the requested algorithm is unavailable.
+     * @throws NoSuchPaddingException if the requested padding scheme is unavailable.
+     * @throws InvalidAlgorithmParameterException if the algorithm parameters are invalid.
+     * @throws IllegalBlockSizeException if the input length is invalid for the block cipher.
+     * @throws BadPaddingException if the decrypted data has invalid padding.
+     * @throws SignatureException if the message signature cannot be generated or verified.
      */
     public final byte[][] reset(final GXDLMSClient client)
             throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,
@@ -1014,58 +1067,114 @@ public class GXDLMSPushSetup extends GXDLMSObject implements IGXDLMSBase {
         return new String[] { "Push", "Reset" };
     }
 
+    /**
+     * Returns the repetition delay2.
+     * @return Repetition delay2.
+     */
     public GXRepetitionDelay getRepetitionDelay2() {
         return repetitionDelay2;
     }
 
+    /**
+     * Sets the repetition delay2.
+     * @param value New repetition delay2.
+     */
     public void setRepetitionDelay2(final GXRepetitionDelay value) {
         repetitionDelay2 = value;
     }
 
+    /**
+     * Returns the port reference.
+     * @return Port reference.
+     */
     public GXDLMSObject getPortReference() {
         return portReference;
     }
 
+    /**
+     * Sets the port reference.
+     * @param value New port reference.
+     */
     public void setPortReference(final GXDLMSObject value) {
         portReference = value;
     };
 
+    /**
+     * Returns the push client SAP.
+     * @return Push client SAP.
+     */
     public byte getPushClientSAP() {
         return pushClientSAP;
     }
 
+    /**
+     * Sets the push client SAP.
+     * @param value New push client SAP.
+     */
     public void setPushClientSAP(final byte value) {
         pushClientSAP = value;
     }
 
+    /**
+     * Returns the push protection parameters.
+     * @return Push protection parameters.
+     */
     public GXPushProtectionParameters[] getPushProtectionParameters() {
         return pushProtectionParameters;
     }
 
+    /**
+     * Sets the push protection parameters.
+     * @param value New push protection parameters.
+     */
     public void setPushProtectionParameters(final GXPushProtectionParameters[] value) {
         pushProtectionParameters = value;
     }
 
+    /**
+     * Returns the push operation method.
+     * @return Push operation method.
+     */
     public PushOperationMethod getPushOperationMethod() {
         return pushOperationMethod;
     }
 
+    /**
+     * Sets the push operation method.
+     * @param value New push operation method.
+     */
     public void setPushOperationMethod(final PushOperationMethod value) {
         pushOperationMethod = value;
     }
 
+    /**
+     * Returns the confirmation parameters.
+     * @return Confirmation parameters.
+     */
     public GXPushConfirmationParameter getConfirmationParameters() {
         return confirmationParameters;
     }
 
+    /**
+     * Sets the confirmation parameters.
+     * @param value New confirmation parameters.
+     */
     public void setConfirmationParameters(final GXPushConfirmationParameter value) {
         confirmationParameters = value;
     }
 
+    /**
+     * Returns the last confirmation date time.
+     * @return Last confirmation date time.
+     */
     public GXDateTime getLastConfirmationDateTime() {
         return lastConfirmationDateTime;
     }
 
+    /**
+     * Sets the last confirmation date time.
+     * @param value New last confirmation date time.
+     */
     public void setLastConfirmationDateTime(final GXDateTime value) {
         lastConfirmationDateTime = value;
     }

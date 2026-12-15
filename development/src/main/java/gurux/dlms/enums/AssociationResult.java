@@ -69,15 +69,18 @@ public enum AssociationResult {
         getMappings().put(value, this);
     }
 
-    /*
-     * Get integer value for enumerator.
+    /**
+     * Returns the numeric code.
+     * @return Encoded value.
      */
     public int getValue() {
         return intValue;
     }
 
-    /*
-     * Convert integer for enum value.
+    /**
+     * Looks up the association result constant by its encoded value.
+     * @param value Encoded value to look up.
+     * @return Matching association result constant.
      */
     public static AssociationResult forValue(final int value) {
         return getMappings().get(value);

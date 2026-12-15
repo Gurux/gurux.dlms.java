@@ -39,6 +39,12 @@ package gurux.dlms.objects;
  */
 public class GXMacAvailableSwitch {
     /**
+     * Creates a {@code GXMacAvailableSwitch} with default values.
+     */
+    public GXMacAvailableSwitch() {
+    }
+
+    /**
      * EUI-48 of the subnetwork.
      */
     private byte[] sna;
@@ -63,6 +69,7 @@ public class GXMacAvailableSwitch {
     private byte rxSnr;
 
     /**
+     * Returns the sna.
      * @return EUI-48 of the subnetwork.
      */
     public final byte[] getSna() {
@@ -70,6 +77,7 @@ public class GXMacAvailableSwitch {
     }
 
     /**
+     * Sets the sna.
      * @param value
      *            EUI-48 of the subnetwork.
      */
@@ -78,6 +86,7 @@ public class GXMacAvailableSwitch {
     }
 
     /**
+     * Returns the ls ID.
      * @return SID of this switch.
      */
     public final short getLsId() {
@@ -85,6 +94,7 @@ public class GXMacAvailableSwitch {
     }
 
     /**
+     * Sets the ls ID.
      * @param value
      *            SID of this switch.
      */
@@ -93,6 +103,7 @@ public class GXMacAvailableSwitch {
     }
 
     /**
+     * Returns the level.
      * @return Level of this switch in subnetwork hierarchy.
      */
     public final byte getLevel() {
@@ -100,6 +111,7 @@ public class GXMacAvailableSwitch {
     }
 
     /**
+     * Sets the level.
      * @param value
      *            Level of this switch in subnetwork hierarchy.
      */
@@ -108,6 +120,7 @@ public class GXMacAvailableSwitch {
     }
 
     /**
+     * Returns the RX level.
      * @return The received signal level for this switch;
      */
     public final byte getRxLevel() {
@@ -115,6 +128,7 @@ public class GXMacAvailableSwitch {
     }
 
     /**
+     * Sets the RX level.
      * @param value
      *            The received signal level for this switch;
      */
@@ -123,6 +137,7 @@ public class GXMacAvailableSwitch {
     }
 
     /**
+     * Returns the RX snr.
      * @return The signal to noise ratio for this switch.
      */
     public final byte getRxSnr() {
@@ -130,6 +145,7 @@ public class GXMacAvailableSwitch {
     }
 
     /**
+     * Sets the RX snr.
      * @param value
      *            The signal to noise ratio for this switch.
      */

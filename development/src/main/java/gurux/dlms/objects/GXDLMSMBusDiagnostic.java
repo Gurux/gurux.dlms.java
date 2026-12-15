@@ -130,6 +130,7 @@ public class GXDLMSMBusDiagnostic extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the received signal strength.
      * @return Received signal strength in dBm.
      */
     public final short getReceivedSignalStrength() {
@@ -137,6 +138,7 @@ public class GXDLMSMBusDiagnostic extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the received signal strength.
      * @param value
      *            Received signal strength in dBm.
      */
@@ -145,6 +147,7 @@ public class GXDLMSMBusDiagnostic extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the channel ID.
      * @return Currently used channel ID.
      */
     public final short getChannelId() {
@@ -152,6 +155,7 @@ public class GXDLMSMBusDiagnostic extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the channel ID.
      * @param value
      *            Currently used channel ID.
      */
@@ -160,6 +164,7 @@ public class GXDLMSMBusDiagnostic extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the link status.
      * @return Link status.
      */
     public final MBusLinkStatus getLinkStatus() {
@@ -167,6 +172,7 @@ public class GXDLMSMBusDiagnostic extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the link status.
      * @param value
      *            Link status.
      */
@@ -175,6 +181,7 @@ public class GXDLMSMBusDiagnostic extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the broadcast frames.
      * @return Broadcast frame counters.
      */
     public final java.util.ArrayList<GXBroadcastFrameCounter> getBroadcastFrames() {
@@ -182,6 +189,7 @@ public class GXDLMSMBusDiagnostic extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the broadcast frames.
      * @param value
      *            Broadcast frame counters.
      */
@@ -190,6 +198,7 @@ public class GXDLMSMBusDiagnostic extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the transmissions.
      * @return Transmitted frames.
      */
     public final long getTransmissions() {
@@ -197,6 +206,7 @@ public class GXDLMSMBusDiagnostic extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the transmissions.
      * @param value
      *            Transmitted frames.
      */
@@ -205,6 +215,7 @@ public class GXDLMSMBusDiagnostic extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the received frames.
      * @return Received frames with a correct checksum.
      */
     public final long getReceivedFrames() {
@@ -212,6 +223,7 @@ public class GXDLMSMBusDiagnostic extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the received frames.
      * @param value
      *            Received frames with a correct checksum.
      */
@@ -220,6 +232,7 @@ public class GXDLMSMBusDiagnostic extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the failed received frames.
      * @return Received frames with a incorrect checksum.
      */
     public final long getFailedReceivedFrames() {
@@ -227,6 +240,7 @@ public class GXDLMSMBusDiagnostic extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the failed received frames.
      * @param value
      *            Received frames with a incorrect checksum.
      */

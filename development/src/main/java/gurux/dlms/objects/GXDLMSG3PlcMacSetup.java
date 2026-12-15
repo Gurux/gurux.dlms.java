@@ -251,6 +251,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the short address.
      * @return The 16-bit address the device is using to communicate through the
      *         PAN. PIB attribute 0x53.
      */
@@ -259,6 +260,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the short address.
      * @param value
      *            The 16-bit address the device is using to communicate through
      *            the PAN. PIB attribute 0x53.
@@ -268,6 +270,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the rc coord.
      * @return Route cost to coordinator. PIB attribute 0x10F.
      */
     public final int getRcCoord() {
@@ -275,6 +278,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the rc coord.
      * @param value
      *            Route cost to coordinator. PIB attribute 0x10F.
      */
@@ -283,6 +287,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the PAN ID.
      * @return The 16-bit identifier of the PAN through which the device is
      *         operating. PIB attribute 0x50.
      */
@@ -291,6 +296,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the PAN ID.
      * @param value
      *            The 16-bit identifier of the PAN through which the device is
      *            operating. PIB attribute 0x50.
@@ -300,6 +306,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the key table.
      * @return This attribute holds GMK keys required for MAC layer ciphering.
      *         PIB attribute 0x71.
      */
@@ -308,6 +315,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the key table.
      * @param value
      *            This attribute holds GMK keys required for MAC layer
      *            ciphering. PIB attribute 0x71.
@@ -317,6 +325,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the frame counter.
      * @return The outgoing frame counter for this device, used when ciphering
      *         frames at MAC layer. PIB attribute 0x77.
      */
@@ -325,6 +334,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the frame counter.
      * @param value
      *            The outgoing frame counter for this device, used when
      *            ciphering frames at MAC layer. PIB attribute 0x77.
@@ -334,6 +344,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the tone mask.
      * @return Defines the tone mask to use during symbol formation. PIB
      *         attribute 0x110.
      */
@@ -342,6 +353,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the tone mask.
      * @param value
      *            Defines the tone mask to use during symbol formation. PIB
      *            attribute 0x110.
@@ -351,6 +363,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the tmr TTL.
      * @return Maximum time to live of tone map parameters entry in the
      *         neighbour table in minutes. PIB attribute 0x10D.
      */
@@ -359,6 +372,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the tmr TTL.
      * @param value
      *            Maximum time to live of tone map parameters entry in the
      *            neighbour table in minutes. PIB attribute 0x10D.
@@ -368,6 +382,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the max frame retries.
      * @return Maximum number of retransmissions. PIB attribute 0x59.
      */
     public final short getMaxFrameRetries() {
@@ -375,6 +390,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the max frame retries.
      * @param value
      *            Maximum number of retransmissions. PIB attribute 0x59.
      */
@@ -383,6 +399,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the neighbour table entry TTL.
      * @return Maximum time to live for an entry in the neighbour table in
      *         minutes PIB attribute 0x10E.
      */
@@ -391,6 +408,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the neighbour table entry TTL.
      * @param value
      *            Maximum time to live for an entry in the neighbour table in
      *            minutes PIB attribute 0x10E.
@@ -400,6 +418,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the neighbour table.
      * @return The neighbour table contains information about all the devices
      *         within the POS of the device PIB attribute 0x010A.
      */
@@ -408,6 +427,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the neighbour table.
      * @param value
      *            The neighbour table contains information about all the devices
      *            within the POS of the device PIB attribute 0x010A.
@@ -417,6 +437,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the high priority window size.
      * @return The high priority contention window size in number of slots. PIB
      *         attribute 0x0100.
      */
@@ -425,6 +446,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the high priority window size.
      * @param value
      *            The high priority contention window size in number of slots.
      *            PIB attribute 0x0100.
@@ -434,6 +456,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the cscm fairness limit.
      * @return Channel access fairness limit. PIB attribute 0x10C.
      */
     public final short getCscmFairnessLimit() {
@@ -441,6 +464,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the cscm fairness limit.
      * @param value
      *            Channel access fairness limit. PIB attribute 0x10C.
      */
@@ -449,6 +473,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the beacon randomization window length.
      * @return Duration time in seconds for the beacon randomization. PIB
      *         attribute 0x111.
      */
@@ -457,6 +482,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the beacon randomization window length.
      * @param value
      *            Duration time in seconds for the beacon randomization. PIB
      *            attribute 0x111.
@@ -466,6 +492,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the linear decrease parameter for the adaptive contention window.
      * @return This parameter controls the adaptive CW linear decrease. PIB
      *         attribute 0x0112.
      */
@@ -474,6 +501,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the linear decrease parameter for the adaptive contention window.
      * @param value
      *            This parameter controls the adaptive CW linear decrease. PIB
      *            attribute 0x0112.
@@ -483,6 +511,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the rate adaptation factor for channel access fairness.
      * @return Rate adaptation factor for channel access fairness limit. PIB
      *         attribute 0x113.
      */
@@ -491,6 +520,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the rate adaptation factor for channel access fairness.
      * @param value
      *            Rate adaptation factor for channel access fairness limit. PIB
      *            attribute 0x113.
@@ -500,6 +530,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the min cw attempts.
      * @return Number of consecutive attempts while using minimum CW. PIB
      *         attribute 0x114.
      */
@@ -508,6 +539,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the min cw attempts.
      * @param value
      *            Number of consecutive attempts while using minimum CW. PIB
      *            attribute 0x114.
@@ -517,6 +549,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the cenelec legacy mode.
      * @return This read only attribute indicates the capability of the node.
      *         PIB attribute 0x115.
      */
@@ -525,6 +558,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the cenelec legacy mode.
      * @param value
      *            This read only attribute indicates the capability of the node.
      *            PIB attribute 0x115.
@@ -534,6 +568,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the fcc legacy mode.
      * @return This read only attribute indicates the capability of the node.
      *         PIB attribute 0x116.
      */
@@ -542,6 +577,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the fcc legacy mode.
      * @param value
      *            This read only attribute indicates the capability of the node.
      *            PIB attribute 0x116.
@@ -551,6 +587,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the max be.
      * @return Maximum value of backoff exponent. PIB attribute 0x47.
      */
     public final short getMaxBe() {
@@ -558,6 +595,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the max be.
      * @param value
      *            Maximum value of backoff exponent. PIB attribute 0x47.
      */
@@ -566,6 +604,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the max csma backoffs.
      * @return Maximum number of backoff attempts. PIB attribute 0x4E.
      */
     public final short getMaxCsmaBackoffs() {
@@ -573,6 +612,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the max csma backoffs.
      * @param value
      *            Maximum number of backoff attempts. PIB attribute 0x4E.
      */
@@ -581,6 +621,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the min be.
      * @return Minimum value of backoff exponent. PIB attribute 0x4F.
      */
     public final short getMinBe() {
@@ -588,6 +629,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the min be.
      * @param value
      *            Minimum value of backoff exponent. PIB attribute 0x4F.
      */
@@ -596,6 +638,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the MAC broadcast max cw enabled.
      * @return If true, MAC uses maximum contention window.
      */
     public final boolean getMacBroadcastMaxCwEnabled() {
@@ -603,6 +646,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the MAC broadcast max cw enabled.
      * @param value
      *            If true, MAC uses maximum contention window.
      */
@@ -611,6 +655,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the MAC transmit atten.
      * @return Attenuation of the output level in dB.
      */
     public final short getMacTransmitAtten() {
@@ -618,6 +663,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the MAC transmit atten.
      * @param value
      *            Attenuation of the output level in dB.
      */
@@ -626,6 +672,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the MAC pos table.
      * @return The neighbour table contains some information about all the
      *         devices within the POS of the device.
      */
@@ -634,6 +681,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the MAC pos table.
      * @param value
      *            The neighbour table contains some information about all the
      *            devices within the POS of the device.
@@ -643,6 +691,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the MAC duplicate detection TTL.
      * @return Duplicate frame detection time in seconds.
      */
     public final short getMacDuplicateDetectionTtl() {
@@ -650,6 +699,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the MAC duplicate detection TTL.
      * @param value
      *            Duplicate frame detection time in seconds.
      */
@@ -829,15 +879,15 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
             attributes.add(22);
         }
         // MacBroadcastMaxCwEnabled
-        if (all || canRead(23)) {
+        if (getVersion() >= 2 && (all || canRead(23))) {
             attributes.add(23);
         }
         // MacTransmitAtten
-        if (all || canRead(24)) {
+        if (getVersion() >= 2 && (all || canRead(24))) {
             attributes.add(24);
         }
         // MacPosTable
-        if (all || canRead(25)) {
+        if (getVersion() >= 2 && (all || canRead(25))) {
             attributes.add(25);
         }
         // MacDuplicateDetectionTtl
@@ -869,7 +919,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
      *             Bad padding exception.
      * @throws IllegalBlockSizeException
      *             Illegal block size exception.
-     * @throws SignatureException
+     * @throws SignatureException if the message signature cannot be generated or verified.
      */
     public final byte[][] getNeighbourTableEntry(GXDLMSClient client, short address)
             throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,
@@ -880,7 +930,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     private static GXDLMSNeighbourTable[] parseNeighbourTableEntry(Object value) {
         ArrayList<GXDLMSNeighbourTable> list = new ArrayList<GXDLMSNeighbourTable>();
         if (value != null) {
-            for (Object tmp : (Iterable<Object>) value) {
+            for (Object tmp : (Iterable<?>) value) {
                 GXStructure arr = (GXStructure) tmp;
                 GXDLMSNeighbourTable it = new GXDLMSNeighbourTable();
                 it.setShortAddress(((GXUInt16) arr.get(0)).intValue());
@@ -933,7 +983,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
      *             Bad padding exception.
      * @throws IllegalBlockSizeException
      *             Illegal block size exception.
-     * @throws SignatureException
+     * @throws SignatureException if the message signature cannot be generated or verified.
      */
     public final byte[][] getPosTableEntry(GXDLMSClient client, int address)
             throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,
@@ -944,7 +994,7 @@ public class GXDLMSG3PlcMacSetup extends GXDLMSObject implements IGXDLMSBase {
     private static GXDLMSMacPosTable[] parsePosTableEntry(Object value) {
         ArrayList<GXDLMSMacPosTable> list = new ArrayList<GXDLMSMacPosTable>();
         if (value != null) {
-            for (Object tmp : (Iterable<Object>) value) {
+            for (Object tmp : (Iterable<?>) value) {
                 GXStructure arr = (GXStructure) tmp;
                 GXDLMSMacPosTable it = new GXDLMSMacPosTable();
                 it.setShortAddress(((GXUInt16) arr.get(0)).intValue());

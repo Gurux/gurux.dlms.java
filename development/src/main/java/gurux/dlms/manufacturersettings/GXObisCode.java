@@ -36,6 +36,9 @@ package gurux.dlms.manufacturersettings;
 
 import gurux.dlms.enums.ObjectType;
 
+/**
+ * Associates an OBIS identifier with a COSEM class and description
+ */
 public class GXObisCode {
     private int version;
     private int attributeIndex;
@@ -93,6 +96,7 @@ public class GXObisCode {
     }
 
     /**
+     * Returns the attribute index.
      * @return Attribute index.
      */
     public final int getAttributeIndex() {
@@ -100,6 +104,7 @@ public class GXObisCode {
     }
 
     /**
+     * Sets the attribute index.
      * @param value
      *            Attribute index.
      */
@@ -108,6 +113,7 @@ public class GXObisCode {
     }
 
     /**
+     * Returns the logical name.
      * @return Logical name of the OBIS item.
      */
     public final String getLogicalName() {
@@ -115,6 +121,7 @@ public class GXObisCode {
     }
 
     /**
+     * Sets the logical name.
      * @param value
      *            Logical name of the OBIS item.
      */
@@ -123,6 +130,7 @@ public class GXObisCode {
     }
 
     /**
+     * Returns the description.
      * @return Description of the OBIS item.
      */
     public final String getDescription() {
@@ -130,6 +138,7 @@ public class GXObisCode {
     }
 
     /**
+     * Sets the description.
      * @param value
      *            Description of the OBIS item.
      */
@@ -138,6 +147,7 @@ public class GXObisCode {
     }
 
     /**
+     * Returns the object type.
      * @return Object type.
      */
     public final ObjectType getObjectType() {
@@ -145,6 +155,7 @@ public class GXObisCode {
     }
 
     /**
+     * Sets the object type.
      * @param value
      *            Object type.
      */
@@ -153,6 +164,7 @@ public class GXObisCode {
     }
 
     /**
+     * Returns the version.
      * @return Version number.
      */
     public final int getVersion() {
@@ -160,6 +172,7 @@ public class GXObisCode {
     }
 
     /**
+     * Sets the version.
      * @param value
      *            Version number.
      */
@@ -168,6 +181,7 @@ public class GXObisCode {
     }
 
     /**
+     * Returns the attributes.
      * @return Object attributes collection.
      */
     public final GXAttributeCollection getAttributes() {
@@ -175,6 +189,7 @@ public class GXObisCode {
     }
 
     /**
+     * Sets the attributes.
      * @param value
      *            Object attributes collection.
      */
@@ -183,12 +198,17 @@ public class GXObisCode {
     }
 
     /**
+     * Returns the UI data type.
      * @return Standard data types.
      */
     public final String getUIDataType() {
         return uiDataType;
     }
 
+    /**
+     * Sets the UI data type.
+     * @param value New UI data type.
+     */
     public final void setUIDataType(final String value) {
         uiDataType = value;
     }

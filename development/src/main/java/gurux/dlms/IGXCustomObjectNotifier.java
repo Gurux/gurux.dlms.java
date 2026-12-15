@@ -39,15 +39,17 @@ import gurux.dlms.objects.GXDLMSObject;
 /**
  * This interface is used to create meter custom objects.
  */
+@FunctionalInterface
 public interface IGXCustomObjectNotifier {
     /**
      * This event handler is called when meter uses custom object and it's needs
      * to be created.
-     * 
+     *
      * @param type
      *            Object type.
      * @param version
      *            Object Version.
+     * @return Custom object, or null to use the generic implementation.
      */
     GXDLMSObject onObjectCreate(int type, int version);
 };

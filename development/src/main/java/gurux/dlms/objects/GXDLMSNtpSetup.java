@@ -123,6 +123,7 @@ public class GXDLMSNtpSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the activated.
      * @return Is NTP time synchronisation active.
      */
     public final boolean getActivated() {
@@ -130,6 +131,7 @@ public class GXDLMSNtpSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the activated.
      * @param value
      *            Is NTP time synchronisation active.
      */
@@ -138,6 +140,7 @@ public class GXDLMSNtpSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the server address.
      * @return NTP server address.
      */
     public final String getServerAddress() {
@@ -145,6 +148,7 @@ public class GXDLMSNtpSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the server address.
      * @param value
      *            NTP server address.
      */
@@ -153,6 +157,7 @@ public class GXDLMSNtpSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the port.
      * @return UDP port related to this protocol.
      */
     public final int getPort() {
@@ -160,6 +165,7 @@ public class GXDLMSNtpSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the port.
      * @param value
      *            UDP port related to this protocol.
      */
@@ -168,6 +174,7 @@ public class GXDLMSNtpSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the authentication.
      * @return Authentication method.
      */
     public final NtpAuthenticationMethod getAuthentication() {
@@ -175,6 +182,7 @@ public class GXDLMSNtpSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the authentication.
      * @param value
      *            Authentication method.
      */
@@ -183,6 +191,7 @@ public class GXDLMSNtpSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the keys.
      * @return Symmetric keys for authentication.
      */
     public final Map<Long, byte[]> getKeys() {
@@ -190,6 +199,7 @@ public class GXDLMSNtpSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the keys.
      * @param value
      *            Symmetric keys for authentication.
      */
@@ -198,6 +208,7 @@ public class GXDLMSNtpSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the client key.
      * @return Client key (NTP server public key).
      */
     public final byte[] getClientKey() {
@@ -205,6 +216,7 @@ public class GXDLMSNtpSetup extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the client key.
      * @param value
      *            Client key (NTP server public key).
      */
@@ -223,13 +235,13 @@ public class GXDLMSNtpSetup extends GXDLMSObject implements IGXDLMSBase {
      * @param client
      *            DLMS client.
      * @return Action bytes.
-     * @throws SignatureException
-     * @throws BadPaddingException
-     * @throws IllegalBlockSizeException
-     * @throws InvalidAlgorithmParameterException
-     * @throws NoSuchPaddingException
-     * @throws NoSuchAlgorithmException
-     * @throws InvalidKeyException
+     * @throws SignatureException if the message signature cannot be generated or verified.
+     * @throws BadPaddingException if the decrypted data has invalid padding.
+     * @throws IllegalBlockSizeException if the input length is invalid for the block cipher.
+     * @throws InvalidAlgorithmParameterException if the algorithm parameters are invalid.
+     * @throws NoSuchPaddingException if the requested padding scheme is unavailable.
+     * @throws NoSuchAlgorithmException if the requested algorithm is unavailable.
+     * @throws InvalidKeyException if the key is invalid for the selected algorithm.
      */
     public final byte[][] synchronize(GXDLMSClient client)
             throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,
@@ -247,13 +259,13 @@ public class GXDLMSNtpSetup extends GXDLMSObject implements IGXDLMSBase {
      * @param key
      *            authentication Key.
      * @return Action bytes.
-     * @throws SignatureException
-     * @throws BadPaddingException
-     * @throws IllegalBlockSizeException
-     * @throws InvalidAlgorithmParameterException
-     * @throws NoSuchPaddingException
-     * @throws NoSuchAlgorithmException
-     * @throws InvalidKeyException
+     * @throws SignatureException if the message signature cannot be generated or verified.
+     * @throws BadPaddingException if the decrypted data has invalid padding.
+     * @throws IllegalBlockSizeException if the input length is invalid for the block cipher.
+     * @throws InvalidAlgorithmParameterException if the algorithm parameters are invalid.
+     * @throws NoSuchPaddingException if the requested padding scheme is unavailable.
+     * @throws NoSuchAlgorithmException if the requested algorithm is unavailable.
+     * @throws InvalidKeyException if the key is invalid for the selected algorithm.
      */
     public final byte[][] addAuthenticationKey(GXDLMSClient client, int id, byte[] key)
             throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,
@@ -277,13 +289,13 @@ public class GXDLMSNtpSetup extends GXDLMSObject implements IGXDLMSBase {
      * @param id
      *            Authentication key Id.
      * @return Action bytes.
-     * @throws SignatureException
-     * @throws BadPaddingException
-     * @throws IllegalBlockSizeException
-     * @throws InvalidAlgorithmParameterException
-     * @throws NoSuchPaddingException
-     * @throws NoSuchAlgorithmException
-     * @throws InvalidKeyException
+     * @throws SignatureException if the message signature cannot be generated or verified.
+     * @throws BadPaddingException if the decrypted data has invalid padding.
+     * @throws IllegalBlockSizeException if the input length is invalid for the block cipher.
+     * @throws InvalidAlgorithmParameterException if the algorithm parameters are invalid.
+     * @throws NoSuchPaddingException if the requested padding scheme is unavailable.
+     * @throws NoSuchAlgorithmException if the requested algorithm is unavailable.
+     * @throws InvalidKeyException if the key is invalid for the selected algorithm.
      */
     public final byte[][] deleteAuthenticationKey(GXDLMSClient client, int id)
             throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,

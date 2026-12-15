@@ -7,6 +7,12 @@ import gurux.dlms.objects.enums.LteCoverageEnhancement;
  */
 public class GXLteQualityOfService {
     /**
+     * Creates a {@code GXLteQualityOfService} with default values.
+     */
+    public GXLteQualityOfService() {
+    }
+
+    /**
      * Signal quality.
      */
     private byte signalQuality;
@@ -24,6 +30,7 @@ public class GXLteQualityOfService {
     private LteCoverageEnhancement coverageEnhancement = LteCoverageEnhancement.LEVEL0;
 
     /**
+     * Returns the signal quality.
      * @return Signal quality.
      */
     public final byte getSignalQuality() {
@@ -31,6 +38,7 @@ public class GXLteQualityOfService {
     }
 
     /**
+     * Sets the signal quality.
      * @param value
      *            Signal quality.
      */
@@ -39,6 +47,7 @@ public class GXLteQualityOfService {
     }
 
     /**
+     * Returns the signal level.
      * @return Signal level.
      */
     public final byte getSignalLevel() {
@@ -46,6 +55,7 @@ public class GXLteQualityOfService {
     }
 
     /**
+     * Sets the signal level.
      * @param value
      *            Signal level.
      */
@@ -54,6 +64,7 @@ public class GXLteQualityOfService {
     }
 
     /**
+     * Returns the signal to noise ratio.
      * @return Signal to noise ratio.
      */
     public final byte getSignalToNoiseRatio() {
@@ -61,6 +72,7 @@ public class GXLteQualityOfService {
     }
 
     /**
+     * Sets the signal to noise ratio.
      * @param value
      *            Signal to noise ratio.
      */
@@ -69,6 +81,7 @@ public class GXLteQualityOfService {
     }
 
     /**
+     * Returns the coverage enhancement.
      * @return Coverage enhancement.
      */
     public final LteCoverageEnhancement getCoverageEnhancement() {
@@ -76,6 +89,7 @@ public class GXLteQualityOfService {
     }
 
     /**
+     * Sets the coverage enhancement.
      * @param value
      *            Coverage enhancement.
      */

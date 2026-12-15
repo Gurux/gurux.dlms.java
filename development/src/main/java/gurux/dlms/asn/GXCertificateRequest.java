@@ -65,6 +65,7 @@ public class GXCertificateRequest {
 	}
 
 	/**
+	 * Creates a new instance from the supplied certificate request parameters.
 	 * 
 	 * @param certificateType Certificate type.
 	 * @param certificate     PKCS 10 certificate.
@@ -76,6 +77,7 @@ public class GXCertificateRequest {
 	}
 
 	/**
+	 * Returns the certificate type.
 	 * 
 	 * @return Certificate type.
 	 */
@@ -84,6 +86,7 @@ public class GXCertificateRequest {
 	}
 
 	/**
+	 * Sets the certificate type.
 	 * 
 	 * @param value Certificate type.
 	 */
@@ -92,6 +95,7 @@ public class GXCertificateRequest {
 	}
 
 	/**
+	 * Returns the extended key usage.
 	 * 
 	 * @return Indicates the purpose for which the certified public key is used.
 	 */
@@ -100,6 +104,7 @@ public class GXCertificateRequest {
 	}
 
 	/**
+	 * Sets the extended key usage.
 	 * 
 	 * @param value Indicates the purpose for which the certified public key is
 	 *              used.
@@ -109,6 +114,7 @@ public class GXCertificateRequest {
 	}
 
 	/**
+	 * Returns the certificate.
 	 * 
 	 * @return Certificate Signing Request.
 	 */
@@ -117,6 +123,7 @@ public class GXCertificateRequest {
 	}
 
 	/**
+	 * Sets the certificate.
 	 * 
 	 * @param value Certificate Signing Request.
 	 */

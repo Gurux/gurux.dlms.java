@@ -113,6 +113,7 @@ public class GXDLMSArbitrator extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the actions.
      * @return Requested actions.
      */
     public final GXDLMSActionItem[] getActions() {
@@ -120,6 +121,7 @@ public class GXDLMSArbitrator extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the actions.
      * @param value
      *            Requested actions.
      */
@@ -128,6 +130,7 @@ public class GXDLMSArbitrator extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the permissions table.
      * @return Permissions for each actor to request actions.
      */
     public final String[] getPermissionsTable() {
@@ -135,6 +138,7 @@ public class GXDLMSArbitrator extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the permissions table.
      * @param value
      *            Permissions for each actor to request actions.
      */
@@ -143,6 +147,7 @@ public class GXDLMSArbitrator extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the weightings table.
      * @return Weight allocated for each actor and to each possible action of
      *         that actor.
      */
@@ -151,6 +156,7 @@ public class GXDLMSArbitrator extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the weightings table.
      * @param value
      *            Weight allocated for each actor and to each possible action of
      *            that actor.
@@ -160,6 +166,7 @@ public class GXDLMSArbitrator extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the most recent requests table.
      * @return The most recent requests of each actor.
      */
     public final String[] getMostRecentRequestsTable() {
@@ -167,6 +174,7 @@ public class GXDLMSArbitrator extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the most recent requests table.
      * @param value
      *            The most recent requests of each actor.
      */
@@ -175,6 +183,7 @@ public class GXDLMSArbitrator extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Returns the last outcome.
      * @return The number identifies a bit in the Actions.
      */
     public final byte getLastOutcome() {
@@ -182,6 +191,7 @@ public class GXDLMSArbitrator extends GXDLMSObject implements IGXDLMSBase {
     }
 
     /**
+     * Sets the last outcome.
      * @param value
      *            The number identifies a bit in the Actions.
      */
@@ -259,7 +269,7 @@ public class GXDLMSArbitrator extends GXDLMSObject implements IGXDLMSBase {
      *             Bad padding exception.
      * @throws IllegalBlockSizeException
      *             Illegal block size exception.
-     * @throws SignatureException
+     * @throws SignatureException if the message signature cannot be generated or verified.
      */
     public byte[][] requestAction(GXDLMSClient client, byte actor,
             String actions)
@@ -293,7 +303,7 @@ public class GXDLMSArbitrator extends GXDLMSObject implements IGXDLMSBase {
      *             Bad padding exception.
      * @throws IllegalBlockSizeException
      *             Illegal block size exception.
-     * @throws SignatureException
+     * @throws SignatureException if the message signature cannot be generated or verified.
      */
     public byte[][] reset(GXDLMSClient client)
             throws InvalidKeyException, NoSuchAlgorithmException,

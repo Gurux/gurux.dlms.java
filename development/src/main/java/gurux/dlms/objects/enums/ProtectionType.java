@@ -55,10 +55,19 @@ public enum ProtectionType {
      */
     DIGITAL_SIGNATURE;
 
+    /**
+     * Returns the numeric code.
+     * @return Encoded value.
+     */
     public int getValue() {
         return this.ordinal();
     }
 
+    /**
+     * Looks up the protection type constant by its encoded value.
+     * @param value Encoded value to look up.
+     * @return Matching protection type constant.
+     */
     public static ProtectionType forValue(int value) {
         return values()[value];
     }

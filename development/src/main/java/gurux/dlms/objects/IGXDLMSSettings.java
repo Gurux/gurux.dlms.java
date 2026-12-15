@@ -36,8 +36,12 @@ package gurux.dlms.objects;
 
 import gurux.dlms.GXDLMSSettings;
 
+/**
+ * Exposes connection settings shared by DLMS participants
+ */
 public interface IGXDLMSSettings {
 	/**
+	 * Sets the settings.
 	 * 
 	 * @param settings Update settings for the COSEM objects.
 	 */

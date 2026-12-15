@@ -68,6 +68,10 @@ public class GXXmlReader implements AutoCloseable {
      */
     private GXDLMSObjectCollection privateObjects;
 
+    /**
+     * Returns the objects.
+     * @return Objects.
+     */
     public final GXDLMSObjectCollection getObjects() {
         return privateObjects;
     }
@@ -124,6 +128,7 @@ public class GXXmlReader implements AutoCloseable {
     }
 
     /**
+     * Returns the name.
      * @return Name of current tag.
      */
     public String getName() {
@@ -142,15 +147,30 @@ public class GXXmlReader implements AutoCloseable {
         }
     }
 
+    /**
+     * Checks whether the eof flag is set.
+     * @return Whether the check succeeds.
+     * @throws XMLStreamException if the XML stream cannot be processed.
+     */
     public final boolean isEOF() throws XMLStreamException {
         return !reader.hasNext();
     }
 
+    /**
+     * Advances to the next XML event.
+     * @return Whether the check succeeds.
+     * @throws XMLStreamException if the XML stream cannot be processed.
+     */
     public final boolean read() throws XMLStreamException {
         reader.next();
         return reader.hasNext();
     }
 
+    /**
+     * Consumes the closing XML element.
+     * @param name Element name.
+     * @throws XMLStreamException if the XML stream cannot be processed.
+     */
     public final void readEndElement(final String name) throws XMLStreamException {
         getNext();
         if (reader.getEventType() == XMLStreamConstants.END_ELEMENT && name.equalsIgnoreCase(getName())) {
@@ -159,6 +179,13 @@ public class GXXmlReader implements AutoCloseable {
         }
     }
 
+    /**
+     * Checks whether the start element flag is set.
+     * @param name Element name.
+     * @param getNext Get next.
+     * @return Whether the check succeeds.
+     * @throws XMLStreamException if the XML stream cannot be processed.
+     */
     public final boolean isStartElement(final String name, final boolean getNext) throws XMLStreamException {
         getNext();
         boolean ret = reader.getEventType() == XMLStreamConstants.START_ELEMENT && name.equalsIgnoreCase(getName());
@@ -178,18 +205,40 @@ public class GXXmlReader implements AutoCloseable {
         return ret;
     }
 
+    /**
+     * Checks whether the start element flag is set.
+     * @return Whether the check succeeds.
+     */
     public final boolean isStartElement() {
         return reader.isStartElement();
     }
 
+    /**
+     * Returns the attribute.
+     * @param index Index of the requested item.
+     * @return Attribute.
+     */
     public final String getAttribute(final int index) {
         return reader.getAttributeValue(index);
     }
 
+    /**
+     * Reads the named XML element as an integer.
+     * @param name Element name.
+     * @return Decoded element value.
+     * @throws XMLStreamException if the XML stream cannot be processed.
+     */
     public final int readElementContentAsInt(final String name) throws XMLStreamException {
         return readElementContentAsInt(name, 0);
     }
 
+    /**
+     * Reads the named XML element as an integer.
+     * @param name Element name.
+     * @param defaultValue Value used when the element is absent.
+     * @return Decoded element value.
+     * @throws XMLStreamException if the XML stream cannot be processed.
+     */
     public final int readElementContentAsInt(final String name, final int defaultValue) throws XMLStreamException {
         getNext();
         if (name.compareToIgnoreCase(getName()) == 0) {
@@ -200,10 +249,23 @@ public class GXXmlReader implements AutoCloseable {
         return defaultValue;
     }
 
+    /**
+     * Reads the named XML element as a long integer.
+     * @param name Element name.
+     * @return Decoded element value.
+     * @throws XMLStreamException if the XML stream cannot be processed.
+     */
     public final long readElementContentAsLong(final String name) throws XMLStreamException {
         return readElementContentAsLong(name, 0);
     }
 
+    /**
+     * Reads the named XML element as a long integer.
+     * @param name Element name.
+     * @param defaultValue Value used when the element is absent.
+     * @return Decoded element value.
+     * @throws XMLStreamException if the XML stream cannot be processed.
+     */
     public final long readElementContentAsLong(final String name, final long defaultValue) throws XMLStreamException {
         getNext();
         if (name.compareToIgnoreCase(getName()) == 0) {
@@ -214,10 +276,23 @@ public class GXXmlReader implements AutoCloseable {
         return defaultValue;
     }
 
+    /**
+     * Reads the named XML element as an unsigned long integer.
+     * @param name Element name.
+     * @return Decoded element value.
+     * @throws XMLStreamException if the XML stream cannot be processed.
+     */
     public final long readElementContentAsULong(final String name) throws XMLStreamException {
         return readElementContentAsULong(name, 0);
     }
 
+    /**
+     * Reads the named XML element as an unsigned long integer.
+     * @param name Element name.
+     * @param defaultValue Value used when the element is absent.
+     * @return Decoded element value.
+     * @throws XMLStreamException if the XML stream cannot be processed.
+     */
     public final long readElementContentAsULong(final String name, final long defaultValue) throws XMLStreamException {
         getNext();
         if (name.compareToIgnoreCase(getName()) == 0) {
@@ -228,6 +303,13 @@ public class GXXmlReader implements AutoCloseable {
         return defaultValue;
     }
 
+    /**
+     * Reads the named XML element as double.
+     * @param name Element name.
+     * @param defaultValue Value used when the element is absent.
+     * @return Decoded element value.
+     * @throws XMLStreamException if the XML stream cannot be processed.
+     */
     public final double readElementContentAsDouble(final String name, final double defaultValue)
             throws XMLStreamException {
         getNext();
@@ -254,6 +336,15 @@ public class GXXmlReader implements AutoCloseable {
         return list;
     }
 
+    /**
+     * Reads the named XML element as a typed value.
+     * @param name Element name.
+     * @param defaultValue Value used when the element is absent.
+     * @param obj COSEM object.
+     * @param index Index of the requested item.
+     * @return Decoded element value.
+     * @throws XMLStreamException if the XML stream cannot be processed.
+     */
     public final Object readElementContentAsObject(final String name, final Object defaultValue, final GXDLMSObject obj,
             final int index) throws XMLStreamException {
         getNext();
@@ -337,10 +428,22 @@ public class GXXmlReader implements AutoCloseable {
         return defaultValue;
     }
 
+    /**
+     * Reads the named XML element as text.
+     * @param name Element name.
+     * @return Decoded element value.
+     * @throws XMLStreamException if the XML stream cannot be processed.
+     */
     public final String readElementContentAsString(final String name) throws XMLStreamException {
         return readElementContentAsString(name, null);
     }
 
+    /**
+     * Reads the named XML element as a date and time.
+     * @param name Element name.
+     * @return Decoded element value.
+     * @throws XMLStreamException if the XML stream cannot be processed.
+     */
     public final GXDateTime readElementContentAsDateTime(final String name) throws XMLStreamException {
         String str = readElementContentAsString(name, null);
         GXDateTime it = null;
@@ -350,6 +453,12 @@ public class GXXmlReader implements AutoCloseable {
         return it;
     }
 
+    /**
+     * Reads the named XML element as date.
+     * @param name Element name.
+     * @return Decoded element value.
+     * @throws XMLStreamException if the XML stream cannot be processed.
+     */
     public final GXDate readElementContentAsDate(final String name) throws XMLStreamException {
         String str = readElementContentAsString(name, null);
         GXDate it = null;
@@ -359,6 +468,12 @@ public class GXXmlReader implements AutoCloseable {
         return it;
     }
 
+    /**
+     * Reads the named XML element as time.
+     * @param name Element name.
+     * @return Decoded element value.
+     * @throws XMLStreamException if the XML stream cannot be processed.
+     */
     public final GXTime readElementContentAsTime(final String name) throws XMLStreamException {
         String str = readElementContentAsString(name, null);
         GXTime it = null;
@@ -376,6 +491,13 @@ public class GXXmlReader implements AutoCloseable {
         return ret;
     }
 
+    /**
+     * Reads the named XML element as text.
+     * @param name Element name.
+     * @param defaultValue Value used when the element is absent.
+     * @return Decoded element value.
+     * @throws XMLStreamException if the XML stream cannot be processed.
+     */
     public final String readElementContentAsString(final String name, final String defaultValue)
             throws XMLStreamException {
         getNext();

@@ -87,6 +87,7 @@ public class GXDLMSSFSKReportingSystemList extends GXDLMSObject implements IGXDL
 	}
 
 	/**
+	 * Returns the reporting system list.
 	 * @return Contains the system titles of the server systems which have made a
 	 *         DiscoverReport request and which have not already been registered.
 	 */
@@ -95,6 +96,7 @@ public class GXDLMSSFSKReportingSystemList extends GXDLMSObject implements IGXDL
 	}
 
 	/**
+	 * Sets the reporting system list.
 	 * @param value Contains the system titles of the server systems which have made
 	 *              a DiscoverReport request and which have not already been
 	 *              registered.

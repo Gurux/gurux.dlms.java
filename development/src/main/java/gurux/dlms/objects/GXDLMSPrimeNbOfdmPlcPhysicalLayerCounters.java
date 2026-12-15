@@ -108,6 +108,7 @@ public class GXDLMSPrimeNbOfdmPlcPhysicalLayerCounters extends GXDLMSObject
     }
 
     /**
+     * CRC incorrect count.
      * @return Number of bursts received on the physical layer for which the CRC
      *         was incorrect.
      */
@@ -116,6 +117,7 @@ public class GXDLMSPrimeNbOfdmPlcPhysicalLayerCounters extends GXDLMSObject
     }
 
     /**
+     * Sets the CRC incorrect count.
      * @param value
      *            Number of bursts received on the physical layer for which the
      *            CRC was incorrect.
@@ -125,6 +127,7 @@ public class GXDLMSPrimeNbOfdmPlcPhysicalLayerCounters extends GXDLMSObject
     }
 
     /**
+     * Returns the CRC failed count.
      * @return Number of bursts received on the physical layer for which the CRC
      *         was correct, but the Protocol field of PHY header had invalid
      *         value.
@@ -134,6 +137,7 @@ public class GXDLMSPrimeNbOfdmPlcPhysicalLayerCounters extends GXDLMSObject
     }
 
     /**
+     * Sets the CRC failed count.
      * @param value
      *            Number of bursts received on the physical layer for which the
      *            CRC was correct, but the Protocol field of PHY header had
@@ -144,6 +148,7 @@ public class GXDLMSPrimeNbOfdmPlcPhysicalLayerCounters extends GXDLMSObject
     }
 
     /**
+     * Returns the TX drop count.
      * @return Number of times when PHY layer received new data to transmit.
      */
     public final int getTxDropCount() {
@@ -151,6 +156,7 @@ public class GXDLMSPrimeNbOfdmPlcPhysicalLayerCounters extends GXDLMSObject
     }
 
     /**
+     * Sets the TX drop count.
      * @param value
      *            Number of times when PHY layer received new data to transmit.
      */
@@ -159,6 +165,7 @@ public class GXDLMSPrimeNbOfdmPlcPhysicalLayerCounters extends GXDLMSObject
     }
 
     /**
+     * Returns the RX drop count.
      * @return Number of times when the PHY layer received new data on the
      *         channel.
      */
@@ -167,6 +174,7 @@ public class GXDLMSPrimeNbOfdmPlcPhysicalLayerCounters extends GXDLMSObject
     }
 
     /**
+     * Sets the RX drop count.
      * @param value
      *            Number of times when the PHY layer received new data on the
      *            channel.

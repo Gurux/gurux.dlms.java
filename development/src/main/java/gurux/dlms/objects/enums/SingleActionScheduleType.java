@@ -36,6 +36,9 @@ package gurux.dlms.objects.enums;
 
 import java.util.HashMap;
 
+/**
+ * Defines the single action schedule type constants.
+ */
 public enum SingleActionScheduleType {
     /**
      * Size of execution_time = 1. Wildcard in date allowed.
@@ -80,10 +83,19 @@ public enum SingleActionScheduleType {
         getMappings().put(value, this);
     }
 
+    /**
+     * Returns the numeric code.
+     * @return Encoded value.
+     */
     public int getValue() {
         return intValue;
     }
 
+    /**
+     * Looks up the single action schedule type constant by its encoded value.
+     * @param value Encoded value to look up.
+     * @return Matching single action schedule type constant.
+     */
     public static SingleActionScheduleType forValue(final int value) {
         SingleActionScheduleType ret = getMappings().get(value);
         if (ret == null) {

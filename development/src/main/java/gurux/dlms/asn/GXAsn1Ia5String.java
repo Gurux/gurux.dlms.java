@@ -34,6 +34,9 @@
 
 package gurux.dlms.asn;
 
+/**
+ * Represents an ASN.1 IA5String restricted to ASCII characters.
+ */
 public class GXAsn1Ia5String {
 
     private String ia5String;
@@ -55,10 +58,18 @@ public class GXAsn1Ia5String {
         ia5String = str;
     }
 
+    /**
+     * Returns the string identifier.
+     * @return Encoded value.
+     */
     public final String getValue() {
         return ia5String;
     }
 
+    /**
+     * Sets the value.
+     * @param value New value.
+     */
     public final void setValue(final String value) {
         ia5String = value;
     }

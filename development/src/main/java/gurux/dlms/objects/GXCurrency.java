@@ -63,6 +63,7 @@ public class GXCurrency {
     }
 
     /**
+     * Returns the name.
      * @return Currency name.
      */
     public final String getName() {
@@ -70,6 +71,7 @@ public class GXCurrency {
     }
 
     /**
+     * Sets the name.
      * @param value
      *            Currency name.
      */
@@ -78,6 +80,7 @@ public class GXCurrency {
     }
 
     /**
+     * Returns the scale.
      * @return Currency scale.
      */
     public final short getScale() {
@@ -85,6 +88,7 @@ public class GXCurrency {
     }
 
     /**
+     * Sets the scale.
      * @param value
      *            Currency scale.
      */
@@ -93,6 +97,7 @@ public class GXCurrency {
     }
 
     /**
+     * Returns the unit.
      * @return Currency unit.
      */
     public final Currency getUnit() {
@@ -100,6 +105,7 @@ public class GXCurrency {
     }
 
     /**
+     * Sets the unit.
      * @param value
      *            Currency unit.
      */

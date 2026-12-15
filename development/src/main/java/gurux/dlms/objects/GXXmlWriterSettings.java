@@ -77,6 +77,7 @@ public class GXXmlWriterSettings {
 	}
 
 	/**
+	 * Returns the values.
 	 * @return Are attribute values also serialized.
 	 */
 	public final boolean getValues() {
@@ -84,6 +85,7 @@ public class GXXmlWriterSettings {
 	}
 
 	/**
+	 * Sets the values.
 	 * @param value Are attribute values also serialized.
 	 */
 	public final void setValues(final boolean value) {
@@ -91,6 +93,7 @@ public class GXXmlWriterSettings {
 	}
 
 	/**
+	 * Returns the old.
 	 * @return Are values saved in old way.
 	 */
 	public final boolean getOld() {
@@ -98,6 +101,7 @@ public class GXXmlWriterSettings {
 	}
 
 	/**
+	 * Sets the old.
 	 * @param value Are Are values saved in old way.
 	 */
 	public final void setOld(final boolean value) {
@@ -105,6 +109,7 @@ public class GXXmlWriterSettings {
 	}
 
 	/**
+	 * Checks whether the ignore default values flag is set.
 	 * @return Are default values serialized.
 	 */
 	public boolean isIgnoreDefaultValues() {
@@ -112,6 +117,7 @@ public class GXXmlWriterSettings {
 	}
 
 	/**
+	 * Specifies whether to skip default values.
 	 * @param value Are default values serialized.
 	 */
 	public void setIgnoreDefaultValues(final boolean value) {
@@ -119,6 +125,7 @@ public class GXXmlWriterSettings {
 	}
 
 	/**
+	 * Checks whether the use meter time flag is set.
 	 * @return GXDateTime values are serialised using meter time, not local time.
 	 */
 	public boolean isUseMeterTime() {
@@ -126,6 +133,7 @@ public class GXXmlWriterSettings {
 	}
 
 	/**
+	 * Specifies whether to use meter time.
 	 * @param value GXDateTime values are serialised using meter time, not local
 	 *              time.
 	 */
@@ -134,6 +142,7 @@ public class GXXmlWriterSettings {
 	}
 
 	/**
+	 * Returns the attributes excluded from XML output.
 	 * 
 	 * @return List of attributes that are not serialized.
 	 */
@@ -142,6 +151,7 @@ public class GXXmlWriterSettings {
 	}
 
 	/**
+	 * Sets the attributes excluded from XML output.
 	 * 
 	 * @param value List of attributes that are not serialized.
 	 */

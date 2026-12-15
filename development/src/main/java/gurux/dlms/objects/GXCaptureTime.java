@@ -41,6 +41,12 @@ import gurux.dlms.GXDateTime;
  */
 public class GXCaptureTime {
     /**
+     * Creates a {@code GXCaptureTime} with default values.
+     */
+    public GXCaptureTime() {
+    }
+
+    /**
      * Attribute ID.
      */
     private short attributeId;
@@ -51,6 +57,7 @@ public class GXCaptureTime {
     private GXDateTime timeStamp;
 
     /**
+     * Returns the attribute ID.
      * @return Attribute ID.
      */
     public final short getAttributeId() {
@@ -58,6 +65,7 @@ public class GXCaptureTime {
     }
 
     /**
+     * Sets the attribute ID.
      * @param value
      *            Attribute ID.
      */
@@ -66,6 +74,7 @@ public class GXCaptureTime {
     }
 
     /**
+     * Returns the time stamp.
      * @return Time stamp.
      */
     public final GXDateTime getTimeStamp() {
@@ -73,6 +82,7 @@ public class GXCaptureTime {
     }
 
     /**
+     * Sets the time stamp.
      * @param value
      *            Time stamp.
      */
