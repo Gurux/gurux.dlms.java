@@ -103,6 +103,8 @@ public class GXDLMSTranslator {
      * Sending data in multiple frames.
      */
     private boolean multipleFrames = false;
+    private int firstSource = -1;
+    private final int[] lastInformation = { -1, -1 };
     /**
      * If only PDUs are shown and PDU is received on parts.
      */
@@ -851,6 +853,8 @@ list.put(16,type==TranslatorOutputType.SIMPLE_XML?"DataNotificationConfirm":"dat
      * Clear {@link #messageToXml(byte[])} internal settings.
      */
     public void clear() {
+        firstSource = -1;
+        lastInformation[0] = lastInformation[1] = -1;
         multipleFrames = false;
         pduFrames.clear();
     }
@@ -882,26 +886,40 @@ list.put(16,type==TranslatorOutputType.SIMPLE_XML?"DataNotificationConfirm":"dat
         return messageToXml(new GXByteBuffer(value));
     }
 
-    private void checkFrame(final short frame, final GXDLMSTranslatorStructure xml) {
+    private void checkFrame(final short frame, final int source, final GXDLMSTranslatorStructure xml) {
+        if (frame == 0x93 || frame == 0x73) {
+            firstSource = -1;
+            lastInformation[0] = lastInformation[1] = -1;
+        }
         if (frame == 0x93) {
             xml.appendComment("SNRM frame.");
         } else if (frame == 0x73) {
             xml.appendComment("UA frame.");
-        } else if ((frame & HdlcFrameType.S_FRAME.getValue()) == HdlcFrameType.S_FRAME.getValue()) {
-            // If S -frame.
-            xml.appendComment("S frame.");
-        } else if ((frame & 1) == HdlcFrameType.U_FRAME.getValue()) {
-            // Handle U-frame.
-            xml.appendComment("U frame.");
-        } else {
-            // I-frame.
-            if (frame == 0x10) {
-                xml.appendComment("AARQ frame.");
-            } else if (frame == 0x30) {
-                xml.appendComment("AARE frame.");
+        } else if ((frame & 3) == HdlcFrameType.S_FRAME.getValue()) {
+            final String[] types = { "RR", "RNR", "REJ", "SREJ" };
+            xml.appendComment(types[(frame >> 2) & 3] + " N(R): " + (frame >> 5));
+        } else if ((frame & 3) == HdlcFrameType.U_FRAME.getValue()) {
+            if (frame == Command.DISCONNECT_REQUEST) {
+                xml.appendComment("Disconnect Request frame.");
+            } else if (frame == Command.DISCONNECT_MODE) {
+                xml.appendComment("Disconnect mode.");
             } else {
-                xml.appendComment("I frame.");
+                xml.appendComment(frame == 0x13 ? "Notification frame." : "U frame.");
             }
+        } else {
+            if (firstSource == -1) {
+                firstSource = source;
+            }
+            int direction = firstSource == source ? 0 : 1;
+            if (lastInformation[direction] == frame) {
+                xml.appendComment("Repeated I frame.");
+            } else if (lastInformation[direction] == -1 && frame == 0x10) {
+                xml.appendComment("AARQ frame.");
+            } else if (lastInformation[direction] == -1 && frame == 0x30) {
+                xml.appendComment("AARE frame.");
+            }
+            lastInformation[direction] = frame;
+            xml.appendComment("N(S): " + ((frame >> 1) & 7) + " N(R): " + (frame >> 5));
         }
     }
 
@@ -1081,7 +1099,7 @@ list.put(16,type==TranslatorOutputType.SIMPLE_XML?"DataNotificationConfirm":"dat
                                 "<SourceAddress Value=\"" + xml.integerToHex(settings.getClientAddress(), 0,true) + "\" />");
                         // Check frame.
                         if (comments) {
-                            checkFrame(data.getFrameId(), xml);
+                            checkFrame(data.getFrameId(), frameSource[0], xml);
                         }
                         xml.appendLine("<FrameType Value=\"" + xml.integerToHex(data.getFrameId(), 2, true) + "\" />");
                     }
@@ -1097,9 +1115,9 @@ list.put(16,type==TranslatorOutputType.SIMPLE_XML?"DataNotificationConfirm":"dat
                             xml.appendEndTag(data.getCommand());
                         }
                     } else {
-                        if (multipleFrames || data.isMoreData()) {
+                        if (multipleFrames || data.getMoreData().contains(RequestTypes.FRAME)) {
                             if (getCompletePdu()) {
-                                pduFrames.set(data.getData().getData());
+                                pduFrames.set(data.getData().getData(), data.getData().position(), data.getData().available());
                                 if (data.getMoreData().isEmpty()) {
                                     xml.appendLine(pduToXml(pduFrames, true, true, msg));
                                     pduFrames.clear();
@@ -1109,15 +1127,14 @@ list.put(16,type==TranslatorOutputType.SIMPLE_XML?"DataNotificationConfirm":"dat
                                         data.getData().position(), data.getData().size() - data.getData().position())
                                         + "\" />");
                             }
-                            if (data.getMoreData().contains(RequestTypes.DATABLOCK)) {
-                                multipleFrames = false;
-                            }
+                            // Remember a continuation even when the last segment has no Frame flag.
+                            multipleFrames = data.getMoreData().contains(RequestTypes.FRAME);
                         } else {
                             if (!getPduOnly()) {
                                 xml.appendLine("<PDU>");
                             }
                             if (pduFrames.size() != 0) {
-                                pduFrames.set(data.getData().getData());
+                                pduFrames.set(data.getData().getData(), data.getData().position(), data.getData().available());
                                 xml.appendLine(pduToXml(pduFrames, true, true, msg));
                                 pduFrames.clear();
                             } else {
