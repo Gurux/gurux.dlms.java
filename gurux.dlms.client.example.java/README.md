@@ -1,254 +1,53 @@
-See An [Gurux](http://www.gurux.org/ "Gurux") for an overview.
+# Gurux DLMS Java client
 
-Join the Gurux Community or follow [@Gurux](https://twitter.com/guruxorg "@Gurux") for project updates.
+The example uses Gurux.DLMS.DeviceAccess.Java for connection setup, packet exchange,
+meter reads, certificate operations and V.44 compression. It follows the command-line
+options of Gurux.DLMS.Client.Example.Net. See [all options](resources/help.txt).
 
-Gurux.DLMS library for Java is a high-performance Java component that helps you to read DLMS/COSEM compatible electricity, gas or water meters. We have try to make component so easy to use that you do not need understand protocol at all.
+## Build
 
-For more info check out [Gurux.DLMS](http://www.gurux.fi/index.php?q=Gurux.DLMS "Gurux.DLMS").
+Use JDK 17 or newer and Maven. The example uses local snapshots of gurux.net,
+gurux.dlms and gurux.dlms.deviceaccess. With the Gurux projects checked out
+side by side, run these commands from this directory.
 
-We are updating documentation on Gurux web page. 
+~~~sh
+mvn -f ../../../GXMedias/gurux.net.java/development/pom.xml install
+mvn -f ../development/pom.xml install
+mvn -f ../../Gurux.DLMS.DeviceAccess.Java/pom.xml install
+mvn clean package
+java -jar target/client.jar --help
+~~~
 
-Read should read [DLMS/COSEM FAQ](http://www.gurux.org/index.php?q=DLMSCOSEMFAQ) first to get started. Read Instructions for making your own [meter reading application](http://www.gurux.org/index.php?q=DLMSIntro) or build own 
-DLMS/COSEM [meter/simulator/proxy](http://www.gurux.org/index.php?q=OwnDLMSMeter).
+## Read a meter
 
-If you have problems you can ask your questions in Gurux [Forum](http://www.gurux.org/forum).
+Read ordinary attributes through TCP using WRAPPER framing.
 
+~~~sh
+java -jar target/client.jar -h localhost -p 4063 -i WRAPPER -z 0
+~~~
 
-You do not necessary need to use Gurux media component like gurux.net.java or gurux.serial.java 
-You can use any connection library you want to.
-Gurux.DLMS classes only parse the data.
+Read selected attributes and store the association view in a meter-specific XML file.
+Later reads can reuse this file. Remove it to discover the objects again.
 
-You can get source codes from http://www.github.com/gurux/gurux.dlms.java or if you use Maven add this to your POM-file:
-```java
-<dependency>
-  <groupId>org.gurux</groupId>
-  <artifactId>gurux.dlms</artifactId>
-  <version>2.0.1</version>
-</dependency>
-```
-Simple example
-=========================== 
-Before use you must set following device parameters. 
-Parameters are manufacturer specific.
+~~~sh
+java -jar target/client.jar -h localhost -p 4063 -i WRAPPER -g "0.0.1.0.0.255:2;1.0.1.8.0.255:2" -o meter.xml
+~~~
 
+Use a serial port with explicit framing or negotiate the optical baud rate with Mode E.
 
-```Java
+~~~sh
+java -jar target/client.jar -S COM1:9600:8None1 -c 16 -s 1
+java -jar target/client.jar -S COM1 -i HdlcWithModeE
+~~~
 
-GXDLMSClient client = new GXDLMSClient();
+Use -u for UDP. CoAP selects UDP automatically. The previous Java-only MQTT option
+-q is no longer available. Use -t Verbose to show transmitted and received frames.
 
-// Is used Logical Name or Short Name referencing.
-client.setUseLogicalNameReferencing(true);
+## Security
 
-// Is used HDLC or COSEM transport layers for IPv4 networks (WRAPPER).
-client.setInterfaceType(InterfaceType.HDLC);
+Protected broadcasts (-R) use the broadcast block cipher key (-b). Use 16-byte
+keys with Suite0 and Suite1 or 32-byte keys with Suite2. When a private key or
+certificate is needed, enter its PEM file path at the prompt.
 
-// Read http://www.gurux.org/dlmsAddress
-// to find out how Client and Server addresses are counted.
-// Some manufacturers might use own Server and Client addresses.
-
-client.setClientID(16);
-client.setServerID(1);
-
-```
-
-
-After you have set parameters you can try to connect to the meter.
-First you should send SNRM request and handle UA response.
-After that you will send AARQ request and handle AARE response.
-
-
-```Java
-
-byte[] data, reply = null;
-data = client.SNRMRequest();
-if (data != null)
-{
-    reply = readDLMSPacket(data);
-    //Has server accepted client.
-    client.parseUAResponse(reply);
-}
-
-//Generate AARQ request.
-//Split requests to multiple packets if needed. 
-//If password is used all data might not fit to one packet.
-for (byte[] it : client.AARQRequest(null))
-{
-    reply = readDLMSPacket(it);
-}
-//Parse reply.
-client.parseAAREResponse(reply);
-
-```
-
-If parameters are right connection is made.
-Next you can read Association view and show all objects that meter can offer.
-
-```Java
-/// Read Association View from the meter.
-byte[] reply = readDataBlock(client.getObjects());
-GXDLMSObjectCollection objects = client.parseObjects(reply, true);
-
-```
-Now you can read wanted objects. After read you must close the connection by sending
-disconnecting request.
-
-```Java
-readDLMSPacket(client.disconnectRequest());
-Media.close();
-
-```
-
-```Java
-
-/*
- * Read DLMS Data from the device.
- * If access is denied return null.
- */
- public void readDLMSPacket(byte[] data, GXReplyData reply)
-        throws Exception {
-    if (data == null || data.length == 0) {
-        return;
-    }
-    Object eop = (byte) 0x7E;
-    // In network connection terminator is not used.
-    if (dlms.getInterfaceType() == InterfaceType.WRAPPER
-            && Media instanceof GXNet) {
-        eop = null;
-    }
-    Integer pos = 0;
-    boolean succeeded = false;
-    ReceiveParameters<byte[]> p =
-            new ReceiveParameters<byte[]>(byte[].class);
-    p.setAllData(true);
-    p.setEop(eop);
-    p.setCount(5);
-    p.setWaitTime(WaitTime);
-    synchronized (Media.getSynchronous()) {
-        while (!succeeded) {
-            Media.send(data, null);
-            if (p.getEop() == null) {
-                p.setCount(1);
-            }
-            succeeded = Media.receive(p);
-            if (!succeeded) {
-                // Try to read again...
-                if (pos++ != 3) {
-                    System.out.println("Data send failed. Try to resend "
-                            + pos.toString() + "/3");
-                    continue;
-                }
-                throw new RuntimeException(
-                        "Failed to receive reply from the device in given time.");
-            }
-        }
-        dlms.getData(p.getReply(), reply);
-        // Loop until whole DLMS packet is received.
-        while (!reply.isComplete()) {
-            if (p.getEop() == null) {
-                p.setCount(1);
-            }
-            if (!Media.receive(p)) {
-                throw new Exception(
-                        "Failed to receive reply from the device in given time.");
-            }
-        }
-    }
-    writeTrace("-> " + now() + "\t" + GXCommon.toHex(p.getReply()));
-    if (reply.getError() != 0) {
-        throw new GXDLMSException(reply.getError());
-    }
-}
-
-
-```
-
-Using authentication
-
-
-When authentication (Access security) is used server(meter) can allow different rights to  the client.
-Example without authentication (None) only read is allowed.
-Gurux DLMS component supports five different authentication level:
-
-+ None
-+ Low
-+ High
-+ HighMD5
-+ HighSHA1
-
-In default Authentication level None is used. If other level is used password or secret must also give.
-Used password depends from the meter.
-
-```Java
-client.setAuthentication(Authentication.HighMD5);
-client.setPassword("12345678".getBytes("ASCII"));
-``` 
-
-When authentication is High or above High Level security (HLS) is used.
-After connection is made client must send challenge to the server and server must accept this challenge.
-This is done checking is Is Authentication Required after AARE message is parsed.
-If authentication is required client sends challenge to the server and if everything succeeded
-server returns own challenge that client checks.
-
-```Java
-//Parse reply.
-Client.parseAAREResponse(reply);
-//Get challenge Is HSL authentication is used.
-if (Client.getIsAuthenticationRequired())
-{
-    reply = readDLMSPacket(Client.getApplicationAssociationRequest());
-    Client.parseApplicationAssociationResponse(reply);
-}
-``` 
-
-Writing values
-
-Writing values to the meter is very simple. There are two ways to do this. 
-First is using write -method of GXDLMSClient.
-
-```Java
-readDLMSPacket(Client.write("0.0.1.0.0.255", java.util.Calendar.getInstance().getTime(), DataType.OctetString, ObjectType.CLOCK, 2));
-``` 
-
-
-Note!
- Data type must be correct or meter returns usually error.
- If you are reading byte value you can't write UIn16.
-
-It is easy to write simple data types like this. If you want to write complex data types like arrays there
-is also another way to do this. You can Update Object's propery and then write it.
-In this example we want to update listening window of GXDLMSAutoAnswer object.
-
-```Java
-//Read Association view and find GXDLMSAutoAnswer object first.
-GXDLMSAutoAnswer item = Client.Object.findByLN("0.0.2.2.0.255", ObjectType.AUTOANSWER);
-//Window time is from 6am to 8am.
-item.getListeningWindow().add(new AbstractMap.SimpleEntry<GXDateTime, 
-    GXDateTime>(new GXDateTime(-1, -1, -1, 6, -1, -1, -1), 
-    new GXDateTime(-1, -1, -1, 8, -1, -1, -1)));
-readDLMSPacket(Client.write(item, 3));
-``` 
-
-Transport security
-
-DLMS supports tree different transport security. When transport security is used each packet is secured using GMAC security. Security level are:
-* Authentication
-* Encryption
-* AuthenticationEncryption
-
-Using secured messages is easy. Before security can be used following properties must set:
-* Security
-* SystemTitle
-* AuthenticationKey
-* BlockCipherKey
-* FrameCounter
-
-If we want communicate with Gurux DLMS server you just need to set the following settings.
-Note! You must use GXDLMSSecureClient not GXDLMSClient.
-
-```Java
-GXDLMSSecureClient sc = new GXDLMSSecureClient();
-sc.getCiphering().setSecurity(Security.ENCRYPTION);
-//Default security when using Gurux test server.
-sc.getCiphering().setSystemTitle("GRX12345".GetBytes("ASCII");
-
-```
+-E exports meter certificates. -N generates and imports certificates and changes
+the meter configuration. Run these operations separately from a writable directory.

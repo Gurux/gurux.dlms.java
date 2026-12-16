@@ -33,168 +33,193 @@
 //---------------------------------------------------------------------------
 package gurux.dlms.client;
 
-import java.io.File;
 import java.io.IOException;
-import java.math.BigInteger;
-import java.security.InvalidAlgorithmParameterException;
-import java.security.InvalidKeyException;
-import java.security.NoSuchAlgorithmException;
-import java.security.SignatureException;
-import java.util.Map;
+import java.io.InputStream;
+import java.io.UncheckedIOException;
+import java.util.Scanner;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Arrays;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 
-import javax.crypto.BadPaddingException;
-import javax.crypto.IllegalBlockSizeException;
-import javax.crypto.NoSuchPaddingException;
-import javax.xml.stream.XMLStreamException;
-
+import gurux.common.GXCommon;
+import gurux.common.ReceiveParameters;
+import gurux.common.enums.TraceLevel;
+import gurux.dlms.asn.GXPkcs8;
+import gurux.dlms.asn.GXx509Certificate;
+import gurux.dlms.deviceaccess.GXDLMSConnectOptions;
+import gurux.dlms.deviceaccess.GXDLMSReader;
+import gurux.dlms.deviceaccess.GXDLMSReaderOptions;
 import gurux.dlms.enums.InterfaceType;
 import gurux.dlms.enums.ObjectType;
-import gurux.dlms.internal.CoAPContentType;
-import gurux.dlms.objects.GXDLMSObjectCollection;
+import gurux.dlms.objects.GXDLMSSecuritySetup;
 import gurux.dlms.objects.GXXmlWriterSettings;
-import gurux.mqtt.GXMqtt;
-import gurux.net.GXNet;
-import gurux.net.enums.NetworkType;
+import gurux.io.Parity;
+import gurux.io.StopBits;
 import gurux.serial.GXSerial;
 
 public class sampleclient {
-
-    /**
-     * @param args
-     *             the command line arguments
-     * @throws IOException
-     * @throws XMLStreamException
-     * @throws SignatureException
-     * @throws BadPaddingException
-     * @throws IllegalBlockSizeException
-     * @throws InvalidAlgorithmParameterException
-     * @throws NoSuchPaddingException
-     * @throws NoSuchAlgorithmException
-     * @throws InvalidKeyException
-     */
-    public static void main(String[] args) throws XMLStreamException, IOException, InvalidKeyException,
-            NoSuchAlgorithmException, NoSuchPaddingException, InvalidAlgorithmParameterException,
-            IllegalBlockSizeException, BadPaddingException, SignatureException {
-        Settings settings = new Settings();
-        GXDLMSReader reader = null;
+    public static void main(String[] args) {
         try {
-            ////////////////////////////////////////
-            // Handle command line parameters.
-            int ret = Settings.getParameters(args, settings);
-            if (ret != 0) {
-                System.exit(1);
-                return;
-            }
-            ////////////////////////////////////////
-            // Initialize connection settings.
-            if (settings.media instanceof GXSerial) {
-                System.out.println("Connect using serial port connection " + settings.media.toString());
-            } else if (settings.media instanceof GXNet) {
-                System.out.println("Connect using network connection " + settings.media.toString());
-            } else if (settings.media instanceof GXMqtt) {
-                System.out.println("Connect using MQTT connection " + settings.media.getName());
-            } else {
-                throw new Exception("Unknown media type.");
-            }
-            ////////////////////////////////////////
-            reader = new GXDLMSReader(settings.client, settings.media, settings.trace, settings.invocationCounter);
-
-            // Enable Compression:
-            // Add compression package to onCompression event handler when compression is
-            // needed.
-            // settings.client.getCompressionOptions().setEnableCompression(true);
-            try {
-                settings.media.open();
-            } catch (Exception ex) {
-                if (settings.media instanceof GXSerial) {
-                    System.out.println("----------------------------------------------------------");
-                    System.out.println(ex.getMessage());
-                    System.out.println("Available ports:");
-                    StringBuilder sb = new StringBuilder();
-                    for (String it : GXSerial.getPortNames()) {
-                        if (sb.length() != 0) {
-                            sb.append(", ");
-                        }
-                        sb.append(it);
-                    }
-                    System.out.println(sb.toString());
+            if (args.length == 0 || Arrays.stream(args).anyMatch(a -> a.equals("--help")
+                    || a.equals("-?") || a.equals("/?"))) {
+                try (InputStream help = sampleclient.class.getResourceAsStream("/help.txt")) {
+                    help.transferTo(System.out);
                 }
-                throw ex;
+                System.exit(args.length == 0 ? 1 : 0);
             }
-
-            if (settings.client.getInterfaceType() == InterfaceType.COAP && settings.media instanceof GXNet) {
-                // Default CoAP settings.
-                GXNet net = (GXNet) settings.media;
-                net.setProtocol(NetworkType.UDP);
-                settings.client.getCoap().setContentFormat(CoAPContentType.APPLICATION_OSCORE);
-                // Set token.
-                BigInteger token = BigInteger.valueOf((int) (Math.random() * 100));
-                settings.client.getCoap().setToken(token);
-                // Set message ID.
-                settings.client.getCoap().setMessageId(1);
-                settings.client.getCoap().setHost(net.getHostName());
-                settings.client.getCoap().setPort(net.getPort());
-                ///////////////////////////////////
-                // Manufacturer depended settings.
-                // Example settings are for Kamstrup e-meter.
-                // Get correct settings from the meter's documentation.
-                // DLMS version.
-                settings.client.getCoap().getOptions().put(65001, (byte) 1);
-                // Client SAP.
-                settings.client.getCoap().getOptions().put(65003, (byte) settings.client.getClientAddress());
-                // Server SAP
-                settings.client.getCoap().getOptions().put(65005, (byte) settings.client.getServerAddress());
-                ///////////////////////////////////
-            }
-            // Export client and server certificates from the meter.
-            if (settings.exportSecuritySetupLN != null) {
-                reader.exportMeterCertificates(settings.exportSecuritySetupLN);
-            }
-            // Generate new client and server certificates and import them to
-            // the server.
-            else if (settings.generateSecuritySetupLN != null) {
-                reader.generateCertificates(settings.generateSecuritySetupLN);
-            } else if (!settings.readObjects.isEmpty()) {
-                reader.initializeConnection();
-                boolean read = false;
-                if (settings.outputFile != null && new File(settings.outputFile).exists()) {
-                    try {
-                        GXDLMSObjectCollection c = GXDLMSObjectCollection.load(settings.outputFile);
-                        settings.client.getObjects().addAll(c);
-                        read = true;
-                    } catch (Exception ex) {
-                        // It's OK if this fails.
-                        System.out.print(ex.getMessage());
-                    }
-                }
-                if (!read) {
-                    reader.getAssociationView();
-                    if (settings.outputFile != null) {
-                        settings.client.getObjects().save(settings.outputFile, new GXXmlWriterSettings());
-                    }
-                }
-                for (Map.Entry<String, Integer> it : settings.readObjects) {
-                    Object val = reader.read(settings.client.getObjects().findByLN(ObjectType.NONE, it.getKey()),
-                            it.getValue());
-                    reader.showValue(it.getValue(), val);
-                }
-            } else {
-                reader.readAll(settings.outputFile);
-            }
+            Settings settings = new Settings();
+            settings.parse(args);
+            run(settings);
+        } catch (java.util.concurrent.CancellationException ex) {
+            System.exit(130);
         } catch (Exception ex) {
-            System.out.println(ex.getMessage());
-            ex.printStackTrace();
+            System.err.println(ex.getMessage() == null ? ex.toString() : ex.getMessage());
             System.exit(1);
-        } finally {
-            if (reader != null) {
-                try {
-                    reader.close();
-                } catch (Exception e) {
-                    System.out.println(e.getMessage());
-                    System.exit(1);
+        }
+    }
+
+    static void run(Settings settings) throws Exception {
+        GXDLMSReaderOptions options = new GXDLMSReaderOptions();
+        options.setWaitTime(settings.waitTime);
+        options.setTraceLevel(settings.trace);
+        try (GXDLMSReader reader = new GXDLMSReader(settings.client, settings.media, options)) {
+            Thread shutdown = new Thread(() -> reader.disposeAsync().join());
+            Runtime.getRuntime().addShutdownHook(shutdown);
+            try {
+                reader.setOnNotification(System.out::println);
+                reader.setOnTrace(line -> {
+                    if (settings.trace == TraceLevel.VERBOSE || settings.trace == TraceLevel.INFO
+                            && !line.startsWith("TX: ") && !line.startsWith("RX: ")) {
+                        System.out.println(line);
+                    }
+                });
+                Scanner input = new Scanner(System.in);
+                reader.setOnKeyPathRequested(request -> {
+                    String title = request.getSystemTitle() == null ? "unknown"
+                            : GXCommon.bytesToHex(request.getSystemTitle());
+                    System.out.printf("%s PEM path (%s, %s, %s, %s): ",
+                            request.getEncrypt() ? "Private key" : "Certificate", request.getSecuritySuite(),
+                            request.getCertificateType(), request.getKeyType(), title);
+                    String path = input.hasNextLine() ? input.nextLine().trim() : "";
+                    if (path.isEmpty()) {
+                        throw new java.util.concurrent.CancellationException("Key selection cancelled");
+                    }
+                    return Path.of(path);
+                });
+                settings.client.setOnKey((sender, args) -> {
+                    Path path = reader.requestKeyPath(args);
+                    try {
+                        if (args.getEncrypt()) {
+                            args.setPrivateKey(GXPkcs8.load(path).getPrivateKey());
+                        } else {
+                            args.setPublicKey(GXx509Certificate.load(path).getPublicKey());
+                        }
+                    } catch (IOException ex) {
+                        throw new UncheckedIOException(ex);
+                    }
+                });
+                if (settings.client.getInterfaceType() == InterfaceType.HDLC_WITH_MODE_E) {
+                    configureOpticalHead(reader, settings);
                 }
+                try {
+                    settings.media.openAsync().get(settings.waitTime, TimeUnit.MILLISECONDS);
+                } catch (TimeoutException ex) {
+                    throw new TimeoutException("Transport open timed out after " + settings.waitTime + " ms");
+                }
+                Thread.sleep(settings.startupDelay);
+                GXDLMSConnectOptions connection = new GXDLMSConnectOptions();
+                connection.setWaitTime(settings.waitTime);
+                connection.setInvocationCounter(settings.invocationCounter);
+                connection.setReadAssociationView(false);
+                reader.connect(connection);
+                if (settings.exportLN != null) {
+                    reader.exportMeterCertificates(new GXDLMSSecuritySetup(settings.exportLN), Path.of("."));
+                } else if (settings.generateLN != null) {
+                    reader.generateCertificates(new GXDLMSSecuritySetup(settings.generateLN), Path.of("."));
+                } else {
+                    read(settings, reader);
+                }
+            } finally {
+                Runtime.getRuntime().removeShutdownHook(shutdown);
             }
-            System.out.println("Ended. Press any key to continue.");
+        }
+    }
+
+    private static void configureOpticalHead(GXDLMSReader reader, Settings settings) {
+        if (!(settings.media instanceof GXSerial serial)) {
+            throw new IllegalArgumentException("HdlcWithModeE requires -S");
+        }
+        Settings.framing(serial, 300, 7, Parity.EVEN, StopBits.ONE);
+        reader.setOnModeE((media, operation, speed, token) -> {
+            switch (operation) {
+            case INIT_MODE_E -> Settings.framing(serial, 300, 7, Parity.EVEN, StopBits.ONE);
+            case SWITCH_MODE_E -> {
+                return media.closeAsync().thenCompose(unused -> {
+                    Settings.framing(serial, speed, 8, Parity.NONE, StopBits.ONE);
+                    return media.openAsync();
+                });
+            }
+            case RECOVER_MODE_E -> {
+                serial.setDtrEnable(false);
+                serial.setRtsEnable(false);
+                Settings.framing(serial, 9600, 8, Parity.NONE, StopBits.ONE);
+                serial.setDtrEnable(true);
+                serial.setRtsEnable(true);
+            }
+            case DISCONNECT_MODE_E -> {
+                ReceiveParameters<byte[]> reply = new ReceiveParameters<>(byte[].class);
+                reply.setEop((byte) '\n');
+                reply.setCount(1);
+                reply.setAllData(true);
+                reply.setWaitTime(settings.waitTime);
+                return media.sendAsync(new byte[] {1, 'B', '0', 3, 13, 10})
+                        .thenCompose(unused -> media.receiveAsync(reply)).thenAccept(received -> { });
+            }
+            }
+            return CompletableFuture.completedFuture(null);
+        });
+    }
+
+    private static void read(Settings settings, GXDLMSReader reader) throws Exception {
+        boolean cached = false;
+        if (settings.outputFile != null && Files.exists(settings.outputFile)) {
+            try {
+                cached = !reader.getAssociationView(settings.outputFile);
+            } catch (Exception ex) {
+                System.err.println("Cannot load association cache " + settings.outputFile + ": " + ex.getMessage());
+            }
+        }
+        if (!cached) {
+            reader.getAssociationView();
+        }
+        if (settings.readObjects.isEmpty()) {
+            if (!cached) {
+                reader.getScalersAndUnits();
+                reader.getProfileGenericColumns();
+            }
+            reader.getReadOut();
+        } else {
+            for (var item : settings.readObjects) {
+                var target = settings.client.getObjects().findByLN(ObjectType.NONE, item.getKey());
+                if (target == null) {
+                    throw new IllegalArgumentException("Object not found: " + item.getKey());
+                }
+                reader.showValue(reader.read(target, item.getValue()), item.getValue());
+            }
+        }
+        if (settings.outputFile != null) {
+            GXXmlWriterSettings xml = new GXXmlWriterSettings();
+            xml.setUseMeterTime(true);
+            xml.setIgnoreDefaultValues(false);
+            xml.setValues(!settings.readObjects.isEmpty());
+            try {
+                settings.client.getObjects().save(settings.outputFile.toString(), xml);
+            } catch (Exception ex) {
+                System.err.println("Cannot save association cache " + settings.outputFile + ": " + ex.getMessage());
+            }
         }
     }
 }
