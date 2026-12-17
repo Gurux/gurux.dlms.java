@@ -29,10 +29,10 @@
 .SYNOPSIS
 Atomically reserves a Maven version and an annotated tag for an exact push SHA.
 .DESCRIPTION
-Run in an isolated CI checkout of SourceSha. A separate worktree updates the
-branch POM without replacing newer source files. The tag targets a child of the
-original source commit whose only changed file is the release POM. Both refs
-are pushed atomically. Reruns verify and reuse that recorded release.
+Run in an isolated CI checkout of SourceSha. The branch and annotated tag
+advance atomically to the same release commit. If newer pushes have arrived,
+merge the release into the newer tree while keeping the tagged build exact.
+Reruns verify and reuse both current and legacy release records.
 .PARAMETER Branch
 Publication branch, for example master or main.
 .PARAMETER SourceSha
@@ -136,8 +136,7 @@ function Get-ReleasePom {
     if ($groupId -notmatch '^[A-Za-z0-9_.-]+$' -or $artifactId -notmatch '^[A-Za-z0-9_.-]+$') {
         throw 'Unsupported Maven coordinates.'
     }
-    $developmentSuffix = '-SNAPSHOT'
-    return [pscustomobject]@{ Version = $value; DevelopmentSuffix = $developmentSuffix;
+    return [pscustomobject]@{ Version = $value;
         Group = $groupId; Artifact = $artifactId;
         ScmTag = $scmTag; Line = (($value -split '\.')[0..1] -join '.') }
 }
@@ -226,16 +225,18 @@ try {
     for ($attempt = 1; $attempt -le 5; $attempt++) {
         Invoke-ReleaseGit -Arguments @('fetch','--tags','origin',"refs/heads/$Branch") | Out-Null
         $tip = (Invoke-ReleaseGit -Arguments @('rev-parse','FETCH_HEAD')).Text
-        Invoke-ReleaseGit -Arguments @('checkout','--detach',$tip) -At $counter | Out-Null
+        Invoke-ReleaseGit -Arguments @('checkout','--detach','--force',$tip) -At $counter | Out-Null
         $record = (Invoke-ReleaseGit -Arguments @('log',$tip,'--format=%H','--fixed-strings',"--grep=$marker",'-1')).Text
         if ($record) {
             $message = (Invoke-ReleaseGit -Arguments @('show','-s','--format=%B',$record)).Text
             $commit = [regex]::Match($message,'(?m)^Maven-Release-Commit: ([0-9a-f]{40,64})$')
             $version = [regex]::Match($message,'(?m)^Maven-Release-Version: ([0-9.]+)$')
-            if (-not $commit.Success -or -not $version.Success) {
-                throw 'An older reservation exists without a verified tag mapping; reconcile it manually.'
+            if (-not $version.Success) {
+                throw 'Missing release version in the recorded commit.'
             }
-            $result = Get-PreparedRelease $commit.Groups[1].Value $version.Groups[1].Value $sourcePom
+            # Older workflows stored a separate release SHA on the branch.
+            $releaseCommit = if ($commit.Success) { $commit.Groups[1].Value } else { $record }
+            $result = Get-PreparedRelease $releaseCommit $version.Groups[1].Value $sourcePom
             if (-not $result.Published) {
                 Invoke-ReleaseBuild
             }
@@ -261,11 +262,10 @@ try {
             throw 'No unused release found within 100 patch increments.'
         }
         $tag = "v$version"
-        $next = & $versionScript -PomPath (Join-Path $counter $PomPath) -DryRun
-        & $versionScript -PomPath (Join-Path $counter $PomPath) -SetVersion "$next$($counterPom.DevelopmentSuffix)" -ScmTag HEAD | Out-Null
+        $recordMessage = "$marker`nMaven-Release-Version: $version"
         & $versionScript -PomPath (Join-Path $repository $PomPath) -SetVersion $version -ScmTag $tag | Out-Null
         Invoke-ReleaseGit -Arguments @('add','--',$PomPath) | Out-Null
-        Invoke-ReleaseGit -Arguments @('commit','-m',"chore(release): $version",'-m',$marker,'--',$PomPath) | Out-Null
+        Invoke-ReleaseGit -Arguments @('commit','-m',"chore(release): $version",'-m',$recordMessage,'--',$PomPath) | Out-Null
         $releaseCommit = (Invoke-ReleaseGit -Arguments @('rev-parse','HEAD')).Text
         Invoke-ReleaseGit -Arguments @('tag','-a',$tag,'-m',"Release $version",'-m',$marker) | Out-Null
         $createdTag = $tag
@@ -274,11 +274,17 @@ try {
             throw 'The version became published during preparation; retry this run.'
         }
         Invoke-ReleaseBuild
-        Invoke-ReleaseGit -Arguments @('add','--',$PomPath) -At $counter | Out-Null
-        $recordMessage = "$marker`nMaven-Release-Commit: $releaseCommit`nMaven-Release-Version: $version"
-        Invoke-ReleaseGit -Arguments @('commit','-m',"chore: reserve Maven release $version",'-m',$recordMessage,'--',$PomPath) -At $counter | Out-Null
-        $counterCommit = (Invoke-ReleaseGit -Arguments @('rev-parse','HEAD') -At $counter).Text
-        $push = Invoke-ReleaseGit -Arguments @('push','--atomic','origin',"${counterCommit}:refs/heads/$Branch","refs/tags/$tag") -AllowFailure
+        $branchCommit = $releaseCommit
+        if ($tip -cne $SourceSha) {
+            # Never reintroduce a source removed by a branch rewrite.
+            Invoke-ReleaseGit -Arguments @('merge-base','--is-ancestor',$SourceSha,$tip) | Out-Null
+            & $versionScript -PomPath (Join-Path $counter $PomPath) -SetVersion $version -ScmTag $tag | Out-Null
+            Invoke-ReleaseGit -Arguments @('add','--',$PomPath) -At $counter | Out-Null
+            $tree = (Invoke-ReleaseGit -Arguments @('write-tree') -At $counter).Text
+            $branchCommit = (Invoke-ReleaseGit -Arguments @('commit-tree',$tree,'-p',$tip,'-p',$releaseCommit,
+                '-m',"Merge release $tag into $Branch")).Text
+        }
+        $push = Invoke-ReleaseGit -Arguments @('push','--atomic','origin',"${branchCommit}:refs/heads/$Branch","refs/tags/$tag") -AllowFailure
         if ($push.Code -eq 0) {
             $createdTag = $null
             $prepared = $true

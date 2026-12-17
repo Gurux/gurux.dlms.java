@@ -102,6 +102,7 @@ function Invoke-TestRelease {
         throw 'Release output does not match the push.'
     }
     $tagCommit = Invoke-TestGit $remote @('rev-parse',"refs/tags/$($result.Tag)^{commit}")
+    Invoke-TestGit $remote @('merge-base','--is-ancestor',$tagCommit,$branch) | Out-Null
     $parent = Invoke-TestGit $remote @('rev-parse',"$tagCommit^")
     $changed = Invoke-TestGit $remote @('diff-tree','--no-commit-id','--name-only','-r',$Sha,$tagCommit)
     if ($result.Commit -cne $tagCommit -or $parent -cne $Sha -or $changed -cne 'development/pom.xml') {
@@ -182,8 +183,8 @@ try {
         if ($branch -eq 'main') {
             $developmentTag = [string] $development.project.properties.'scm.tag'
         }
-        if ([string] $development.project.version -cne "2.0.2$developmentSuffix" -or $developmentTag -cne 'HEAD') {
-            throw 'The branch must retain a development SNAPSHOT and SCM HEAD.'
+        if ([string] $development.project.version -cne $one.Version -or $developmentTag -cne $one.Tag) {
+            throw 'The branch POM must record the release version and tag.'
         }
         $releasedFiles = Invoke-TestGit $remote @('ls-tree','--name-only',$one.Commit)
         if (($releasedFiles -split '\r?\n') -contains 'newer-code.txt' -or
@@ -216,6 +217,13 @@ try {
         Invoke-TestGit $seed @('push','origin','refs/tags/v2.0.10') | Out-Null
         $state.Published.Add('2.0.11') | Out-Null
         $three = Invoke-TestRelease $third 'tag-floor-job'
+        if ((Invoke-TestGit $remote @('rev-parse',$branch)) -cne $three.Commit) {
+            throw 'The branch and tag must point to the same release commit.'
+        }
+        $retry = Invoke-TestRelease $third 'direct-rerun'
+        if ($retry.Commit -cne $three.Commit -or $retry.Published) {
+            throw 'An unpublished release must reuse the tagged branch commit.'
+        }
         if ($three.Version -cne '2.0.12') {
             throw 'Tags or published Central versions were not respected.'
         }
