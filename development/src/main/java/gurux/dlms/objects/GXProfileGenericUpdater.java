@@ -49,9 +49,11 @@ final class GXProfileGenericUpdater extends Thread {
     private GXDLMSProfileGeneric target;
 
     private AutoResetEvent receivedEvent;
+    private volatile boolean stopping;
 
-    public AutoResetEvent getReceivedEvent() {
-        return receivedEvent;
+    void requestStop() {
+        stopping = true;
+        receivedEvent.set();
     }
 
     /*
@@ -65,13 +67,16 @@ final class GXProfileGenericUpdater extends Thread {
     }
 
     public void run() {
-        do {
+        while (!stopping) {
             try {
                 target.capture(server);
             } catch (Exception ex) {
                 Logger.getLogger(GXDLMSServer.class.getName()).log(Level.SEVERE,
                         ex.getMessage());
             }
-        } while (!receivedEvent.waitOne(target.getCapturePeriod() * 1000));
+            if (stopping || receivedEvent.waitOne(target.getCapturePeriod() * 1000)) {
+                break;
+            }
+        }
     }
 }

@@ -190,6 +190,9 @@ final class GXLpwanCodec {
      * @throws XMLStreamException For XML errors.
      * @throws IllegalArgumentException For malformed AXDR. */
     static Object readChoiceXml(GXXmlReader reader, String name) throws XMLStreamException {
+        if (reader.isStartElement(name, false) && reader.hasValueType()) {
+            return reader.readElementContentAsObject(name, null, null, 0);
+        }
         GXByteBuffer data = new GXByteBuffer(GXCommon.hexToBytes(reader.readElementContentAsString(name)));
         Object result = readValue(data);
         if (data.position() != data.size()) { throw invalid(); }

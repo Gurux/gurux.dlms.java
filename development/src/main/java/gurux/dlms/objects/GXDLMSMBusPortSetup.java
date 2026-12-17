@@ -525,14 +525,14 @@ public class GXDLMSMBusPortSetup extends GXDLMSObject implements IGXDLMSBase {
         setPrimaryAddress((short) reader.readElementContentAsInt("PrimaryAddress"));
         setIdentificationNumber(reader.readElementContentAsLong("IdentificationNumber"));
         setManufacturerId(reader.readElementContentAsInt("ManufacturerId"));
-        mBusVersion = (short) reader.readElementContentAsInt("Version");
+        mBusVersion = (short) reader.readElementContentAsInt("MBusVersion");
         deviceType = MBusDeviceType.forValue(reader.readElementContentAsInt("DeviceType"));
         setMaxPduSize(reader.readElementContentAsInt("MaxPduSize"));
         listeningWindow.clear();
         if (reader.isStartElement("ListeningWindow", true)) {
             while (reader.isStartElement("Item", true)) {
-                GXDateTime start = new GXDateTime(reader.readElementContentAsString("Start"));
-                GXDateTime end = new GXDateTime(reader.readElementContentAsString("End"));
+                GXDateTime start = reader.readElementContentAsDateTime("Start");
+                GXDateTime end = reader.readElementContentAsDateTime("End");
                 listeningWindow.add(new GXSimpleEntry<GXDateTime, GXDateTime>(start, end));
             }
             reader.readEndElement("ListeningWindow");
@@ -547,7 +547,7 @@ public class GXDLMSMBusPortSetup extends GXDLMSObject implements IGXDLMSBase {
         writer.writeElementString("PrimaryAddress", getPrimaryAddress());
         writer.writeElementString("IdentificationNumber", getIdentificationNumber());
         writer.writeElementString("ManufacturerId", getManufacturerId());
-        writer.writeElementString("Version", mBusVersion);
+        writer.writeElementString("MBusVersion", mBusVersion);
         writer.writeElementString("DeviceType", deviceType.getValue());
         writer.writeElementString("MaxPduSize", maxPduSize);
         writer.writeStartElement("ListeningWindow");

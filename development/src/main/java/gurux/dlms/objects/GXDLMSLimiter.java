@@ -580,6 +580,7 @@ public class GXDLMSLimiter extends GXDLMSObject implements IGXDLMSBase {
                     monitoredValue.setLogicalName(ln);
                 }
             }
+            monitoredAttributeIndex = reader.readElementContentAsInt("Index");
             reader.readEndElement("MonitoredValue");
         }
         thresholdActive = reader.readElementContentAsObject("ThresholdActive", null, this, 3);
@@ -620,6 +621,7 @@ public class GXDLMSLimiter extends GXDLMSObject implements IGXDLMSBase {
             writer.writeStartElement("MonitoredValue");
             writer.writeElementString("ObjectType", monitoredValue.getObjectType().getValue());
             writer.writeElementString("LN", monitoredValue.getLogicalName());
+            writer.writeElementString("Index", monitoredAttributeIndex);
             writer.writeEndElement();
         }
         writer.writeElementObject("ThresholdActive", thresholdActive, getDataType(3), getUIDataType(3));

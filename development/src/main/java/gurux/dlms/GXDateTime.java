@@ -384,7 +384,7 @@ public class GXDateTime {
                 extra.add(DateTimeExtraInfo.LAST_DAY2);
                 v = v.replace("LASTDAY2", "01");
             }
-            if (value.indexOf("LASTDAY") != -1) {
+            else if (value.indexOf("LASTDAY") != -1) {
                 extra.add(DateTimeExtraInfo.LAST_DAY);
                 v = v.replace("LASTDAY", "01");
             }

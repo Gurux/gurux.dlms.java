@@ -110,6 +110,7 @@ public class GXDLMSClock extends GXDLMSObject implements IGXDLMSBase {
         java.util.Set<DateTimeSkips> value = new HashSet<DateTimeSkips>();
         value.add(DateTimeSkips.MONTH);
         value.add(DateTimeSkips.DAY);
+        value.add(DateTimeSkips.MILLISECOND);
         begin.setSkip(value);
         end.setSkip(begin.getSkip());
         clockBase = ClockBase.NONE;

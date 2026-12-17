@@ -381,6 +381,9 @@ public class GXDLMSAutoAnswer extends GXDLMSObject implements IGXDLMSBase {
                 reader.readElementContentAsInt("NumberOfRingsInListeningWindow");
         numberOfRingsOutListeningWindow =
                 reader.readElementContentAsInt("NumberOfRingsOutListeningWindow");
+        if (reader.isStartElement("AllowedCallers", true)) {
+            reader.readEndElement("AllowedCallers");
+        }
     }
 
     @Override

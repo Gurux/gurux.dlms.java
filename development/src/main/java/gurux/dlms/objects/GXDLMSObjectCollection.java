@@ -304,7 +304,7 @@ public class GXDLMSObjectCollection extends ArrayList<GXDLMSObject> implements j
                     String tmp = reader.readElementContentAsString("Access3");
                     if (tmp != null) {
                         for (int pos = 0; pos != tmp.length() / 4; ++pos) {
-                            obj.getAccess3(pos).addAll(
+                            obj.setAccess3(pos + 1,
                                     AccessMode3.forValue(Integer.parseInt(tmp.substring(4 * pos, 4 * pos + 4), 16)));
                         }
                     }
@@ -323,11 +323,14 @@ public class GXDLMSObjectCollection extends ArrayList<GXDLMSObject> implements j
                     String tmp = reader.readElementContentAsString("MethodAccess3");
                     if (tmp != null) {
                         for (int pos = 0; pos != tmp.length() / 4; ++pos) {
-                            obj.getMethodAccess3(pos).addAll(MethodAccessMode3
+                            obj.setMethodAccess3(pos + 1, MethodAccessMode3
                                     .forValue(Integer.parseInt(tmp.substring(4 * pos, 4 * pos + 4), 16)));
                         }
                     }
                 } else {
+                    if (obj == null) {
+                        throw new XMLStreamException("Unexpected COSEM element " + target);
+                    }
                     ((IGXDLMSBase) obj).load(reader);
                     obj = null;
                 }
@@ -394,6 +397,12 @@ public class GXDLMSObjectCollection extends ArrayList<GXDLMSObject> implements j
             writer.writeStartDocument();
             writer.writeStartElement("Objects");
             int lnVersion = 2;
+            for (GXDLMSObject candidate : this) {
+                if (candidate.getObjectType() == ObjectType.ASSOCIATION_LOGICAL_NAME) {
+                    lnVersion = candidate.getVersion();
+                    break;
+                }
+            }
             for (GXDLMSObject it : this) {
                 if (settings == null || !settings.getOld()) {
                     ObjectType ot = it.getObjectType();
@@ -421,7 +430,7 @@ public class GXDLMSObjectCollection extends ArrayList<GXDLMSObject> implements j
                     writer.writeElementString("Description", d);
                 }
                 // Add access rights.
-                if (lnVersion < 3) {
+                if (lnVersion < 3 || it.getObjectType() == ObjectType.ASSOCIATION_SHORT_NAME) {
                     StringBuilder sb = new StringBuilder();
                     for (int pos = 1; pos != it.getAttributeCount() + 1; ++pos) {
                         sb.append(String.valueOf(it.getAccess(pos).getValue()));

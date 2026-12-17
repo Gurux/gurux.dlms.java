@@ -505,9 +505,11 @@ public class GXDLMSNtpSetup extends GXDLMSObject implements IGXDLMSBase {
                 long id = reader.readElementContentAsLong("ID");
                 byte[] key = GXCommon.hexToBytes(reader.readElementContentAsString("Key"));
                 keys.put(id, key);
+                reader.readEndElement("Item");
             }
+            reader.readEndElement("Keys");
         }
-        clientKey = GXCommon.hexToBytes(reader.readElementContentAsString("ServerAddress", null));
+        clientKey = GXCommon.hexToBytes(reader.readElementContentAsString("ClientKey", null));
     }
 
     @Override

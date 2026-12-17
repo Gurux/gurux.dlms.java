@@ -73,6 +73,17 @@ public class GXDLMSNotify {
     /**
      * DLMS settings.
      */
+    /** Frame a captured notification without changing its invoke ID. */
+    public static byte[][] confirmedFrames(final GXDLMSSettings settings, final long id,
+            final Date date, final byte[] body)
+            throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,
+            InvalidAlgorithmParameterException, IllegalBlockSizeException, BadPaddingException, SignatureException {
+        GXDLMSLNParameters p = new GXDLMSLNParameters(settings, id, Command.DATA_NOTIFICATION, 0,
+                null, new GXByteBuffer(body), 0xff, Command.NONE);
+        p.setTime(date == null ? null : new GXDateTime(date));
+        return GXDLMS.getLnMessages(p).toArray(new byte[0][]);
+    }
+
     private final GXDLMSSettings settings;
 
     /**
@@ -432,6 +443,13 @@ public class GXDLMSNotify {
         return generateDataNotificationMessages(date, buff);
     }
 
+    /** Poll on the original connection and send any returned frames. */
+    public final byte[][] retryPush(final GXDLMSPushSetup push, final long timeoutSeconds)
+            throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,
+            InvalidAlgorithmParameterException, IllegalBlockSizeException, BadPaddingException, SignatureException {
+        return push.confirmedFrames(settings, null, null, timeoutSeconds);
+    }
+
     /**
      * Generates push setup message.
      * 
@@ -467,7 +485,17 @@ public class GXDLMSNotify {
         for (Entry<GXDLMSObject, GXDLMSCaptureObject> it : push.getPushObjectList()) {
             addData(it.getKey(), it.getValue().getAttributeIndex(), buff);
         }
-        return generateDataNotificationMessages(date, buff);
+        if (push.getVersion() >= 2 && push.getPushOperationMethod()
+                == gurux.dlms.objects.enums.PushOperationMethod.CONFIRMED) {
+            return push.confirmedFrames(settings, date, buff.array(), 0);
+        }
+        ServiceClass previous = settings.getServiceClass();
+        try {
+            settings.setServiceClass(ServiceClass.UN_CONFIRMED);
+            return generateDataNotificationMessages(date, buff);
+        } finally {
+            settings.setServiceClass(previous);
+        }
     }
 
     /**

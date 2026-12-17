@@ -1,5 +1,7 @@
 package gurux.dlms;
 
+import java.time.Duration;
+import java.time.Instant;
 import java.security.InvalidAlgorithmParameterException;
 import java.security.InvalidKeyException;
 import java.security.NoSuchAlgorithmException;
@@ -459,7 +461,9 @@ public class GXDLMSServerBase {
             if (it.getLogicalName() == null) {
                 throw new IllegalArgumentException("Invalid Logical Name.");
             }
-            it.start(this);
+            if (scheduler == null || !(it instanceof gurux.dlms.objects.GXDLMSProfileGeneric)) {
+                it.start(this);
+            }
             if (it instanceof GXDLMSAssociationShortName && !this.getUseLogicalNameReferencing()) {
                 if (((GXDLMSAssociationShortName) it).getObjectList().isEmpty()) {
                     ((GXDLMSAssociationShortName) it).getObjectList().addAll(getItems());
@@ -1070,6 +1074,18 @@ public class GXDLMSServerBase {
                     return;
                 }
                 // Update command if transaction and next frame is asked.
+                if (info.isComplete() && info.getCommand() == Command.DATA_NOTIFICATION_CONFIRM
+                        && info.getMoreData().isEmpty()) {
+                    for (GXDLMSObject item : settings.getObjects()) {
+                        if (item instanceof gurux.dlms.objects.GXDLMSPushSetup
+                                && ((gurux.dlms.objects.GXDLMSPushSetup) item).handlePushConfirmation(info)) {
+                            break;
+                        }
+                    }
+                    info.clear();
+                    sr.setReply(null);
+                    return;
+                }
                 if (info.getCommand() == Command.NONE) {
                     if (transaction != null) {
                         info.setCommand(transaction.getCommand());
@@ -1664,4 +1680,55 @@ public class GXDLMSServerBase {
     public void setHdlc(final GXDLMSHdlcSetup value) {
         settings.setHdlc(value);
     }
+
+    /**
+     * Executes due server tasks synchronously. Serialize calls with request
+     * handling. The first call replaces background profile capture. Call
+     * before initialize to avoid starting profile capture threads.
+     *
+     * @param now Current instant. Scheduled tasks use UTC and second precision.
+     * @return Delay until the next task, or {@code null} if no deadline is known.
+     * @throws Exception If stopping a profile thread or disconnecting fails.
+     */
+    public final Duration run(final Instant now) throws Exception {
+        java.util.Objects.requireNonNull(now, "now");
+        if (scheduler == null) {
+            for (GXDLMSObject item : getItems()) {
+                if (item instanceof gurux.dlms.objects.GXDLMSProfileGeneric) {
+                    item.stop(this);
+                }
+            }
+            scheduler = new GXDLMSScheduler(this);
+        }
+        Instant next = scheduler.run(now);
+        if (dataReceived != 0 && ((settings.getConnected() & ConnectionState.DLMS) != 0
+                || settings.getPreEstablishedSystemTitle() != null)) {
+            int timeout = 0;
+            if (GXDLMS.useHdlc(settings.getInterfaceType()) && settings.getHdlc() != null) {
+                timeout = settings.getHdlc().getInactivityTimeout();
+            } else if (settings.getInterfaceType() == InterfaceType.WRAPPER && settings.getWrapper() != null) {
+                timeout = settings.getWrapper().getInactivityTimeout();
+            }
+            if (timeout > 0) {
+                Instant deadline = Instant.ofEpochMilli(dataReceived).plusSeconds(timeout);
+                if (!now.isBefore(deadline)) {
+                    try {
+                        GXDLMSConnectionEventArgs args = new GXDLMSConnectionEventArgs();
+                        if (owner instanceof GXDLMSServer) {
+                            ((GXDLMSServer) owner).disconnected(args);
+                        } else {
+                            ((GXDLMSServer2) owner).onDisconnected(args);
+                        }
+                    } finally {
+                        reset();
+                    }
+                } else if (next == null || deadline.isBefore(next)) {
+                    next = deadline;
+                }
+            }
+        }
+        return next == null ? null : Duration.between(now, next);
+    }
+
+    private GXDLMSScheduler scheduler;
 }

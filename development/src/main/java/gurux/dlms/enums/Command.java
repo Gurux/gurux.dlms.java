@@ -183,6 +183,8 @@ public final class Command {
      * Data Notification request.
      */
     public static final int DATA_NOTIFICATION = 0x0F;
+    /** Application confirmation of a data notification. */
+    public static final int DATA_NOTIFICATION_CONFIRM = 0x10;
 
     /**
      * Glo get request.
@@ -489,6 +491,9 @@ public final class Command {
         case Command.ACCESS_RESPONSE:
             str = "AccessResponse";
             break;
+        case Command.DATA_NOTIFICATION_CONFIRM:
+            str = "DataNotificationConfirm";
+            break;
         case Command.DATA_NOTIFICATION:
             str = "DataNotification";
             break;
@@ -655,6 +660,8 @@ public final class Command {
             ret = Command.ACCESS_REQUEST;
         } else if ("AccessResponse".equalsIgnoreCase(value)) {
             ret = Command.ACCESS_RESPONSE;
+        } else if ("DataNotificationConfirm".equalsIgnoreCase(value)) {
+            ret = Command.DATA_NOTIFICATION_CONFIRM;
         } else if ("DataNotification".equalsIgnoreCase(value)) {
             ret = Command.DATA_NOTIFICATION;
         } else if ("GloGetRequest".equalsIgnoreCase(value)) {

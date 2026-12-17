@@ -222,6 +222,10 @@ public class GXXmlReader implements AutoCloseable {
         return reader.getAttributeValue(index);
     }
 
+    boolean hasValueType() {
+        return reader.isStartElement() && reader.getAttributeValue(null, "Type") != null;
+    }
+
     /**
      * Reads the named XML element as an integer.
      * @param name Element name.
@@ -447,7 +451,7 @@ public class GXXmlReader implements AutoCloseable {
     public final GXDateTime readElementContentAsDateTime(final String name) throws XMLStreamException {
         String str = readElementContentAsString(name, null);
         GXDateTime it = null;
-        if (str != null) {
+        if (str != null && !str.trim().isEmpty()) {
             it = new GXDateTime(str, Locale.ROOT);
         }
         return it;

@@ -1366,6 +1366,7 @@ public class GXDLMSAssociationLogicalName extends GXDLMSObject implements IGXDLM
                             obj.setLogicalName(ln);
                             reader.getObjects().add(obj);
                         }
+                        obj.setVersion(reader.readElementContentAsInt("Version", obj.getVersion()));
                         objectList.add(obj);
                         // methodAccessRights
                         String access = reader.readElementContentAsString("Access");
@@ -1415,7 +1416,9 @@ public class GXDLMSAssociationLogicalName extends GXDLMSObject implements IGXDLM
             }
             reader.readEndElement("ObjectList");
             // Add logical name association object to the object list.
-            objectList.add(this);
+            if (!objectList.contains(this)) {
+                objectList.add(this);
+            }
         }
         clientSAP = (byte) reader.readElementContentAsInt("ClientSAP");
         serverSAP = (byte) reader.readElementContentAsInt("ServerSAP");
@@ -1496,13 +1499,21 @@ public class GXDLMSAssociationLogicalName extends GXDLMSObject implements IGXDLM
             writer.writeStartElement("ObjectList");
             StringBuilder sb = new StringBuilder();
             for (GXDLMSObject it : objectList) {
-                // Default association view is not saved.
+                if (it == this) {
+                    writer.writeStartElement("GXDLMSAssociationLogicalName");
+                    writer.writeElementString("LN", getLogicalName());
+                    writer.writeEndElement();
+                    continue;
+                }
                 if (!(it.getObjectType() == ObjectType.ASSOCIATION_LOGICAL_NAME
                         && (it == this || it.getLogicalName().equals("0.0.40.0.0.255")))) {
                     if (multipleAssociationViews || it.getObjectType() != ObjectType.ASSOCIATION_LOGICAL_NAME) {
                         writer.writeStartElement("GXDLMS" + getObjectName(it.getObjectType()));
                         // Add LN
                         writer.writeElementString("LN", it.getLogicalName());
+                        if (it.getVersion() != 0) {
+                            writer.writeElementString("Version", it.getVersion());
+                        }
 
                         if (!accessRights.containsKey(it)) {
                             if (getVersion() < 3) {

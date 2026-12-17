@@ -467,10 +467,46 @@ public class GXDLMSCompactData extends GXDLMSObject implements IGXDLMSBase {
 
     @Override
     public final void load(final GXXmlReader reader) throws XMLStreamException {
+        buffer = GXCommon.hexToBytes(reader.readElementContentAsString("Buffer"));
+        captureObjects.clear();
+        if (reader.isStartElement("CaptureObjects", true)) {
+            while (reader.isStartElement("Item", true)) {
+                ObjectType type = ObjectType.forValue(reader.readElementContentAsInt("ObjectType"));
+                String ln = reader.readElementContentAsString("LN");
+                GXDLMSObject obj = reader.getObjects().findByLN(type, ln);
+                if (obj == null) {
+                    obj = gurux.dlms.GXDLMSClient.createObject(type);
+                    obj.setLogicalName(ln);
+                }
+                int attribute = reader.readElementContentAsInt("Attribute");
+                int data = reader.readElementContentAsInt("Data");
+                captureObjects.add(new GXSimpleEntry<GXDLMSObject, GXDLMSCaptureObject>(obj,
+                        new GXDLMSCaptureObject(attribute, data)));
+                reader.readEndElement("Item");
+            }
+            reader.readEndElement("CaptureObjects");
+        }
+        templateId = (short) reader.readElementContentAsInt("TemplateId");
+        templateDescription = GXCommon.hexToBytes(reader.readElementContentAsString("TemplateDescription"));
+        captureMethod = CaptureMethod.values()[reader.readElementContentAsInt("CaptureMethod")];
     }
 
     @Override
     public final void save(final GXXmlWriter writer) throws XMLStreamException {
+        writer.writeElementString("Buffer", GXCommon.toHex(buffer, false));
+        writer.writeStartElement("CaptureObjects");
+        for (Entry<GXDLMSObject, GXDLMSCaptureObject> item : captureObjects) {
+            writer.writeStartElement("Item");
+            writer.writeElementString("ObjectType", item.getKey().getObjectType().getValue());
+            writer.writeElementString("LN", item.getKey().getLogicalName());
+            writer.writeElementString("Attribute", item.getValue().getAttributeIndex());
+            writer.writeElementString("Data", item.getValue().getDataIndex());
+            writer.writeEndElement();
+        }
+        writer.writeEndElement();
+        writer.writeElementString("TemplateId", templateId);
+        writer.writeElementString("TemplateDescription", GXCommon.toHex(templateDescription, false));
+        writer.writeElementString("CaptureMethod", captureMethod.ordinal());
     }
 
     @Override

@@ -81,6 +81,72 @@ public class GXDLMSPushSetup extends GXDLMSObject implements IGXDLMSBase {
     private List<Entry<GXDLMSObject, GXDLMSCaptureObject>> pushObjectList;
     private List<Map.Entry<GXDateTime, GXDateTime>> communicationWindow;
     private int randomisationStartInterval;
+    private transient byte[] pendingBody;
+    private transient java.util.Date pendingDate;
+    private transient long pendingId, sent;
+    private transient int retries;
+    private transient boolean protectedPush;
+
+    public final boolean isConfirmationPending() {
+        return pendingBody != null;
+    }
+
+    /** Complete a matching push once, using the local receipt time. */
+    public final boolean handlePushConfirmation(final gurux.dlms.GXReplyData reply) {
+        if (pendingBody == null || reply == null || !reply.isComplete() || reply.getError() != 0
+                || !reply.getMoreData().isEmpty() || reply.getCommand() != gurux.dlms.enums.Command.DATA_NOTIFICATION_CONFIRM
+                || (reply.getInvokeId() & 0x40FFFFFFL) != (pendingId & 0x40FFFFFFL)
+                || (protectedPush && reply.getCipheredCommand() == gurux.dlms.enums.Command.NONE)) {
+            return false;
+        }
+        lastConfirmationDateTime = new GXDateTime(new java.util.Date());
+        pendingBody = null;
+        return true;
+    }
+
+    /** Used by notification and server senders to preserve the original capture on retries. */
+    public final byte[][] confirmedFrames(final GXDLMSSettings settings, final java.util.Date date,
+            final byte[] body, final long timeout) throws java.security.InvalidKeyException, java.security.NoSuchAlgorithmException, javax.crypto.NoSuchPaddingException,
+            java.security.InvalidAlgorithmParameterException, javax.crypto.IllegalBlockSizeException, javax.crypto.BadPaddingException, java.security.SignatureException {
+        if (body != null) {
+            if (pendingBody != null || !settings.getUseLogicalNameReferencing()) {
+                throw new IllegalStateException("Confirmed push pending or logical names disabled.");
+            }
+            pendingId = (settings.getLongInvokeID() & 0xFFFFFFL)
+                    | (settings.getPriority() == gurux.dlms.enums.Priority.HIGH ? 0xC0000000L : 0x40000000L);
+            pendingDate = date == null ? null : new java.util.Date(date.getTime());
+            protectedPush = settings.isCiphered(false);
+            retries = 0;
+        } else {
+            double elapsed = (System.nanoTime() - sent) / 1e9;
+            if (pendingBody == null || elapsed < timeout) {
+                return new byte[0][];
+            }
+            if (retries >= (numberOfRetries & 0xFF)) {
+                pendingBody = null;
+                return new byte[0][];
+            }
+            double delay = Math.min(repetitionDelay2.getMax(), repetitionDelay2.getMin()
+                    * Math.pow(repetitionDelay2.getExponent() / 100.0, retries));
+            if (elapsed < timeout + Math.ceil(delay)) {
+                return new byte[0][];
+            }
+            if (protectedPush != settings.isCiphered(false)) {
+                throw new IllegalStateException("Push protection changed.");
+            }
+        }
+        byte[][] frames = gurux.dlms.GXDLMSNotify.confirmedFrames(settings, pendingId,
+                pendingDate, body == null ? pendingBody : body);
+        if (body == null) {
+            ++retries;
+        } else {
+            pendingBody = body.clone();
+            settings.setLongInvokeID((settings.getLongInvokeID() + 1) & 0xFFFFFF);
+        }
+        sent = System.nanoTime();
+        return frames;
+    }
+
     private int numberOfRetries;
     /**
      * Repetition delay.
@@ -905,15 +971,18 @@ public class GXDLMSPushSetup extends GXDLMSObject implements IGXDLMSBase {
                 repetitionDelay2.setMin(reader.readElementContentAsInt("Min"));
                 repetitionDelay2.setExponent(reader.readElementContentAsInt("Exponent"));
                 repetitionDelay2.setMax(reader.readElementContentAsInt("Max"));
+                reader.readEndElement("RepetitionDelay");
             }
         }
         if (version > 0) {
             portReference = null;
-            String ln = reader.readElementContentAsString("LN");
-            portReference = reader.getObjects().findByLN(ObjectType.NONE, ln);
-            if (portReference == null) {
-                portReference = GXDLMSClient.createObject(ObjectType.IEC_HDLC_SETUP);
-                portReference.setLogicalName(ln);
+            String ln = reader.readElementContentAsString(reader.isStartElement("PortReference", false) ? "PortReference" : "LN");
+            if (ln != null && !ln.isEmpty()) {
+                portReference = reader.getObjects().findByLN(ObjectType.NONE, ln);
+                if (portReference == null) {
+                    portReference = GXDLMSClient.createObject(ObjectType.IEC_HDLC_SETUP);
+                    portReference.setLogicalName(ln);
+                }
             }
             pushClientSAP = (byte) reader.readElementContentAsInt("PushClientSAP");
             if (reader.isStartElement("PushProtectionParameters", true)) {
@@ -992,9 +1061,9 @@ public class GXDLMSPushSetup extends GXDLMSObject implements IGXDLMSBase {
             writer.writeElementString("RepetitionDelay", repetitionDelay);
         } else {
             writer.writeStartElement("RepetitionDelay");
-            writer.writeElementString("Min", repetitionDelay2.getMin(), 0);
-            writer.writeElementString("Exponent", repetitionDelay2.getExponent(), 0);
-            writer.writeElementString("Max", repetitionDelay2.getMax(), 0);
+            writer.writeElementString("Min", repetitionDelay2.getMin());
+            writer.writeElementString("Exponent", repetitionDelay2.getExponent());
+            writer.writeElementString("Max", repetitionDelay2.getMax());
             writer.writeEndElement();
         }
         if (version > 0) {

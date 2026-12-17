@@ -356,7 +356,13 @@ public class GXDLMSScriptTable extends GXDLMSObject implements IGXDLMSBase {
                         a.setTarget(t);
                         a.setIndex(reader.readElementContentAsInt("Index"));
                         DataType dt2 = DataType.forValue(reader.readElementContentAsInt("ParameterDataType"));
-                        a.setParameter(reader.readElementContentAsObject("Parameter", null, null, 0), dt2);
+                        if (reader.isStartElement("Parameter", false) && !reader.hasValueType()) {
+                            String text = reader.readElementContentAsString("Parameter");
+                            Object parameter = dt2 == DataType.NONE ? null : GXDLMSConverter.changeType(text, dt2);
+                            a.setParameter(parameter, dt2);
+                        } else {
+                            a.setParameter(reader.readElementContentAsObject("Parameter", null, null, 0), dt2);
+                        }
                         it.getActions().add(a);
                     }
                     reader.readEndElement("Actions");

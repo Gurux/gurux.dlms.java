@@ -985,6 +985,19 @@ public class GXDLMSProfileGeneric extends GXDLMSObject implements IGXDLMSBase {
      * @throws Exception if the operation cannot be completed.
      */
     public final void capture(final Object server) throws Exception {
+        capture(server, true);
+    }
+
+    /**
+     * Captures a row when the scheduler already dispatches the action callbacks.
+     * @param server Server supplying the captured values.
+     * @throws Exception if a capture callback or a read fails.
+     */
+    public final void captureScheduled(final GXDLMSServerBase server) throws Exception {
+        capture(server, false);
+    }
+
+    private void capture(final Object server, final boolean notifyActions) throws Exception {
         synchronized (this) {
             GXDLMSServerBase srv = (GXDLMSServerBase) server;
             Object[] values = new Object[captureObjects.size()];
@@ -1009,8 +1022,10 @@ public class GXDLMSProfileGeneric extends GXDLMSObject implements IGXDLMSBase {
                 }
             }
             srv.notifyPostGet(args);
-            srv.notifyAction(args);
-            srv.notifyPostAction(args);
+            if (notifyActions) {
+                srv.notifyAction(args);
+                srv.notifyPostAction(args);
+            }
         }
     }
 
@@ -1022,11 +1037,21 @@ public class GXDLMSProfileGeneric extends GXDLMSObject implements IGXDLMSBase {
         }
     }
 
+    /**
+     * Requests shutdown of background capture and waits up to ten seconds.
+     * @param server Server owning this profile.
+     * @throws InterruptedException if interrupted while waiting.
+     * @throws IllegalStateException if the worker has not stopped in time.
+     */
     @Override
     public final void stop(final GXDLMSServerBase server) throws InterruptedException {
         if (updater != null) {
-            updater.getReceivedEvent().set();
+            updater.requestStop();
             updater.join(10000);
+            if (updater.isAlive()) {
+                throw new IllegalStateException("Profile capture thread is still running.");
+            }
+            updater = null;
         }
     }
 

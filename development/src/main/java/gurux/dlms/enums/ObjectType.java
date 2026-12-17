@@ -604,7 +604,7 @@ public enum ObjectType {
      * @throws NullPointerException If {@code value} is null.
      */
     public static ObjectType getEnum(final String value) {
-        String tmp = value.toUpperCase();
+        String tmp = value.toUpperCase(java.util.Locale.ROOT).replace("_", "");
         Iterator<Entry<Integer, ObjectType>> it = mappings.entrySet().iterator();
         while (it.hasNext()) {
             Map.Entry<Integer, ObjectType> pair = (Map.Entry<Integer, ObjectType>) it.next();

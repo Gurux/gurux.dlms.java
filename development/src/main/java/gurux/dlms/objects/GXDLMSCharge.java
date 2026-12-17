@@ -709,7 +709,38 @@ public class GXDLMSCharge extends GXDLMSObject implements IGXDLMSBase {
         }
     }
 
-    private static void loadUnitChargeActive(GXXmlReader reader, String name, GXUnitCharge charge) {
+    private static void loadUnitChargeActive(GXXmlReader reader, String name, GXUnitCharge charge)
+            throws XMLStreamException {
+        if (!reader.isStartElement(name, true)) {
+            return;
+        }
+        charge.getChargePerUnitScaling().setCommodityScale((short) reader.readElementContentAsInt("Scale"));
+        charge.getChargePerUnitScaling().setPriceScale((short) reader.readElementContentAsInt("PriceScale"));
+        ObjectType type = ObjectType.forValue(reader.readElementContentAsInt("Type"));
+        String ln = reader.readElementContentAsString("Ln");
+        GXDLMSObject target = null;
+        if (type != ObjectType.NONE) {
+            target = reader.getObjects().findByLN(type, ln);
+            if (target == null) {
+                target = GXDLMSClient.createObject(type);
+                target.setLogicalName(ln);
+            }
+        }
+        charge.getCommodity().setTarget(target);
+        charge.getCommodity().setIndex(reader.readElementContentAsInt("Index"));
+        java.util.List<GXChargeTable> tables = new java.util.ArrayList<>();
+        if (reader.isStartElement("ChargeTables", true)) {
+            while (reader.isStartElement("Item", true)) {
+                GXChargeTable item = new GXChargeTable();
+                item.setIndex(reader.readElementContentAsString("Index"));
+                item.setChargePerUnit((short) reader.readElementContentAsInt("ChargePerUnit"));
+                tables.add(item);
+                reader.readEndElement("Item");
+            }
+            reader.readEndElement("ChargeTables");
+        }
+        charge.setChargeTables(tables.toArray(new GXChargeTable[0]));
+        reader.readEndElement(name);
 
     }
 
@@ -729,7 +760,29 @@ public class GXDLMSCharge extends GXDLMSObject implements IGXDLMSBase {
         proportion = reader.readElementContentAsInt("Proportion");
     }
 
-    private static void saveUnitChargeActive(GXXmlWriter writer, String name, GXUnitCharge charge) {
+    private static void saveUnitChargeActive(GXXmlWriter writer, String name, GXUnitCharge charge)
+            throws XMLStreamException {
+        if (charge == null) {
+            return;
+        }
+        writer.writeStartElement(name);
+        writer.writeElementString("Scale", charge.getChargePerUnitScaling().getCommodityScale());
+        writer.writeElementString("PriceScale", charge.getChargePerUnitScaling().getPriceScale());
+        GXDLMSObject target = charge.getCommodity().getTarget();
+        writer.writeElementString("Type", target == null ? 0 : target.getObjectType().getValue());
+        writer.writeElementString("Ln", target == null ? "0.0.0.0.0.0" : target.getLogicalName());
+        writer.writeElementString("Index", charge.getCommodity().getIndex());
+        writer.writeStartElement("ChargeTables");
+        if (charge.getChargeTables() != null) {
+            for (GXChargeTable item : charge.getChargeTables()) {
+                writer.writeStartElement("Item");
+                writer.writeElementString("Index", item.getIndex());
+                writer.writeElementString("ChargePerUnit", item.getChargePerUnit());
+                writer.writeEndElement();
+            }
+        }
+        writer.writeEndElement();
+        writer.writeEndElement();
 
     }
 

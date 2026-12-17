@@ -242,8 +242,8 @@ public class GXDLMSUtilityTables extends GXDLMSObject implements IGXDLMSBase {
 
 	@Override
 	public final void load(final GXXmlReader reader) throws XMLStreamException {
-		tableId = reader.readElementContentAsInt("Value", 0);
-		buffer = GXCommon.hexToBytes(reader.readElementContentAsString("Value", null));
+		tableId = reader.readElementContentAsInt(reader.isStartElement("Id", false) ? "Id" : "Value", 0);
+		buffer = GXCommon.hexToBytes(reader.readElementContentAsString(reader.isStartElement("Buffer", false) ? "Buffer" : "Value", null));
 	}
 
 	@Override

@@ -352,7 +352,7 @@ public class GXDLMSActionSchedule extends GXDLMSObject implements IGXDLMSBase {
     @Override
     public final void load(final GXXmlReader reader) throws XMLStreamException {
         ObjectType ot = ObjectType.forValue(reader.readElementContentAsInt("ObjectType"));
-        String ln = reader.readElementContentAsString("LN");
+        String ln = reader.readElementContentAsString(reader.isStartElement("TargetLN", false) ? "TargetLN" : "LN");
         if (ot != ObjectType.NONE && ln != null) {
             target = (GXDLMSScriptTable) reader.getObjects().findByLN(ot, ln);
             // if object is not load yet.

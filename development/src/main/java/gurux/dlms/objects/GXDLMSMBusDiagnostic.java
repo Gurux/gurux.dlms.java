@@ -552,7 +552,7 @@ public class GXDLMSMBusDiagnostic extends GXDLMSObject implements IGXDLMSBase {
                 if (str == null) {
                     item.setTimeStamp(null);
                 } else {
-                    item.setTimeStamp(new GXDateTime(str));
+                    item.setTimeStamp(new GXDateTime(str, java.util.Locale.ROOT));
                 }
                 getBroadcastFrames().add(item);
             }
@@ -567,7 +567,7 @@ public class GXDLMSMBusDiagnostic extends GXDLMSObject implements IGXDLMSBase {
             if (str == null) {
                 getCaptureTime().setTimeStamp(null);
             } else {
-                getCaptureTime().setTimeStamp(new GXDateTime(str));
+                getCaptureTime().setTimeStamp(new GXDateTime(str, java.util.Locale.ROOT));
             }
             reader.readEndElement("CaptureTime");
         }

@@ -753,6 +753,7 @@ abstract class GXDLMS {
         case Command.METHOD_RESPONSE:
             cmd = Command.GLO_METHOD_RESPONSE;
             break;
+        case Command.DATA_NOTIFICATION_CONFIRM:
         case Command.DATA_NOTIFICATION:
             cmd = Command.GENERAL_GLO_CIPHERING;
             break;
@@ -796,6 +797,7 @@ abstract class GXDLMS {
         case Command.METHOD_RESPONSE:
             cmd = Command.DED_METHOD_RESPONSE;
             break;
+        case Command.DATA_NOTIFICATION_CONFIRM:
         case Command.DATA_NOTIFICATION:
             cmd = Command.GENERAL_DED_CIPHERING;
             break;
@@ -920,6 +922,7 @@ abstract class GXDLMS {
                 reply.setUInt8(p.getCommand());
             }
             if (p.getCommand() == Command.EVENT_NOTIFICATION || p.getCommand() == Command.DATA_NOTIFICATION
+                    || p.getCommand() == Command.DATA_NOTIFICATION_CONFIRM
                     || p.getCommand() == Command.ACCESS_REQUEST || p.getCommand() == Command.ACCESS_RESPONSE) {
                 // Add Long-Invoke-Id-And-Priority
                 if (p.getCommand() != Command.EVENT_NOTIFICATION) {
@@ -4368,6 +4371,7 @@ if (standardXml) {data.getXml().appendEndTag(TranslatorTags.SINGLE_RESPONSE);}
         int start = reply.getData().position() - 1;
         // Get invoke id.
         long invokeId = reply.getData().getUInt32();
+        reply.setInvokeId(invokeId);
         // Get date time.
         reply.setTime(null);
         int len = reply.getData().getUInt8();
@@ -4964,6 +4968,16 @@ if (standardXml) {data.getXml().appendEndTag(TranslatorTags.SINGLE_RESPONSE);}
                     handleGloDedResponse(settings, data, index);
                 }
                 break;
+            case Command.DATA_NOTIFICATION_CONFIRM:
+                if (data.getMoreData().isEmpty()) {
+                    data.setInvokeId(data.getData().getUInt32());
+                    int size = data.getData().getUInt8();
+                    if ((size != 0 && size != 12) || data.getData().available() != size) {
+                        throw new IllegalArgumentException("Invalid notification confirmation.");
+                    }
+                    data.getData().position(data.getData().size());
+                }
+                break;
             case Command.DATA_NOTIFICATION:
                 handleDataNotification(settings, data);
                 break;
@@ -5177,7 +5191,8 @@ if (standardXml) {data.getXml().appendEndTag(TranslatorTags.SINGLE_RESPONSE);}
                 // Get command.
                 data.setCipheredCommand(data.getCommand());
                 data.setCommand(data.getData().getUInt8());
-                if (data.getCommand() == Command.DATA_NOTIFICATION || data.getCommand() == Command.INFORMATION_REPORT) {
+                if (data.getCommand() == Command.DATA_NOTIFICATION_CONFIRM || data.getCommand() == Command.DATA_NOTIFICATION
+                        || data.getCommand() == Command.INFORMATION_REPORT) {
                     data.setCommand(Command.NONE);
                     data.getData().position(data.getData().position() - 1);
                     getPdu(settings, data);
@@ -5479,6 +5494,8 @@ if (standardXml) {data.getXml().appendEndTag(TranslatorTags.SINGLE_RESPONSE);}
                 notify.getMoreData().addAll(data.getMoreData());
                 data.getMoreData().clear();
                 notify.setCommand(data.getCommand());
+                notify.setInvokeId(data.getInvokeId());
+                notify.setCipheredCommand(data.getCipheredCommand());
                 data.setCommand(Command.NONE);
                 notify.setTime(data.getTime());
                 data.setTime(null);

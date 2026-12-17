@@ -572,11 +572,11 @@ public class GXDLMSCoAPSetup extends GXDLMSObject implements IGXDLMSBase {
         writer.writeElementString("ProbingRate", getProbingRate());
         writer.writeElementString("CoAPUriPath", getCoAPUriPath());
         writer.writeElementString("TransportMode", getTransportMode().getValue());
-        DataType dt = getDataType(2);
+        DataType dt = getDataType(12);
         if (getWrapperVersion() != null && dt == DataType.NONE) {
             dt = GXDLMSConverter.getDLMSDataType(getWrapperVersion());
         }
-        writer.writeElementObject("WrapperVersion", getWrapperVersion(), dt, getUIDataType(2));
+        writer.writeElementObject("WrapperVersion", getWrapperVersion(), dt, getUIDataType(12));
         writer.writeElementString("TokenLength", getTokenLength());
     }
 

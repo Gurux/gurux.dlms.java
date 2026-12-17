@@ -34,6 +34,8 @@
 
 package gurux.dlms;
 
+import java.time.Duration;
+import java.time.Instant;
 import java.security.InvalidAlgorithmParameterException;
 import java.security.InvalidKeyException;
 import java.security.NoSuchAlgorithmException;
@@ -924,6 +926,13 @@ public abstract class GXDLMSServer2 extends GXDLMSNotifierBase {
         return reply.toArray(new byte[0][0]);
     }
 
+    /** Poll on the original connection and send any returned frames. */
+    public final byte[][] retryPush(final GXDLMSPushSetup push, final long timeoutSeconds)
+            throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,
+            InvalidAlgorithmParameterException, IllegalBlockSizeException, BadPaddingException, SignatureException {
+        return push.confirmedFrames(getSettings(), null, null, timeoutSeconds);
+    }
+
     /**
      * Generates push setup message.
      * 
@@ -959,7 +968,17 @@ public abstract class GXDLMSServer2 extends GXDLMSNotifierBase {
         for (Entry<GXDLMSObject, GXDLMSCaptureObject> it : push.getPushObjectList()) {
             addData(it.getKey(), it.getValue().getAttributeIndex(), buff);
         }
-        return generateDataNotificationMessages(date, buff);
+        if (push.getVersion() >= 2 && push.getPushOperationMethod()
+                == gurux.dlms.objects.enums.PushOperationMethod.CONFIRMED) {
+            return push.confirmedFrames(getSettings(), date, buff.array(), 0);
+        }
+        ServiceClass previous = getSettings().getServiceClass();
+        try {
+            getSettings().setServiceClass(ServiceClass.UN_CONFIRMED);
+            return generateDataNotificationMessages(date, buff);
+        } finally {
+            getSettings().setServiceClass(previous);
+        }
     }
 
     /**
@@ -1018,5 +1037,18 @@ public abstract class GXDLMSServer2 extends GXDLMSNotifierBase {
      */
     public void setCompressionOptions(final GXCompressionOptions value) {
         getSettings().setCompressionOptions(value);
+    }
+
+    /**
+     * Executes due server tasks synchronously. Serialize calls with request
+     * handling. The first call replaces background profile capture. Call
+     * before initialize to avoid starting profile capture threads.
+     *
+     * @param now Current instant. Scheduled tasks use UTC and second precision.
+     * @return Delay until the next task, or {@code null} if no deadline is known.
+     * @throws Exception If stopping a profile thread or disconnecting fails.
+     */
+    public final Duration run(final Instant now) throws Exception {
+        return base.run(now);
     }
 }

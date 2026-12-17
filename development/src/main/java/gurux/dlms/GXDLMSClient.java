@@ -3121,6 +3121,22 @@ public class GXDLMSClient extends GXDLMSNotifierBase {
         return GXDLMS.createObject(settings, null, type, 0);
     }
 
+    /** Acknowledge a complete confirmed data notification (Push Setup v2). */
+    public final byte[][] dataNotificationConfirm(final GXReplyData notify)
+            throws InvalidKeyException, NoSuchAlgorithmException, NoSuchPaddingException,
+            InvalidAlgorithmParameterException, IllegalBlockSizeException, BadPaddingException, SignatureException {
+        if (notify == null || !settings.getUseLogicalNameReferencing() || !notify.isComplete()
+                || !notify.getMoreData().isEmpty() || notify.getError() != 0
+                || notify.getCommand() != Command.DATA_NOTIFICATION || (notify.getInvokeId() & 0x40000000L) == 0) {
+            throw new IllegalArgumentException("Expected a complete confirmed data notification.");
+        }
+        if (notify.getCipheredCommand() != Command.NONE && !settings.isCiphered(false)) {
+            throw new IllegalStateException("Protected notification requires a protected confirmation.");
+        }
+        return GXDLMS.getLnMessages(new GXDLMSLNParameters(settings, notify.getInvokeId() & 0x40FFFFFFL,
+                Command.DATA_NOTIFICATION_CONFIRM, 0, null, null, 0xFF, Command.NONE)).toArray(new byte[0][]);
+    }
+
     /**
      * Generates an acknowledgment message, with which the server is informed to
      * send next packets.

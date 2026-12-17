@@ -372,8 +372,11 @@ public class GXDLMSRegister extends GXDLMSObject implements IGXDLMSBase {
     public void save(final GXXmlWriter writer) throws XMLStreamException {
         writer.writeElementString("Unit", unit);
         writer.writeElementString("Scaler", getScaler(), 1);
-        writer.writeElementObject("Value", getValue(), getDataType(2),
-                getUIDataType(2));
+        DataType type = getDataType(2);
+        if (type == DataType.NONE && getValue() != null) {
+            type = gurux.dlms.GXDLMSConverter.getDLMSDataType(getValue());
+        }
+        writer.writeElementObject("Value", getValue(), type, getUIDataType(2));
     }
 
     @Override
