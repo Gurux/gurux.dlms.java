@@ -1,36 +1,29 @@
-//
 // --------------------------------------------------------------------------
-//  Gurux Ltd
-// 
+// Gurux Ltd
 //
+// Copyright (c) Gurux Ltd.
 //
-// Filename:        $HeadURL$
+// This file is part of Gurux Device Framework.
 //
-// Version:         $Revision$,
-//                  $Date$
-//                  $Author$
+// Commit: $Format:%H$
+// Date:   $Format:%cI$
 //
-// Copyright (c) Gurux Ltd
+// This software is available under either of the following licenses:
 //
-//---------------------------------------------------------------------------
+// 1. GNU General Public License, version 2 only (GPL-2.0-only).
+//    See the LICENSE file included with this distribution.
 //
-//  DESCRIPTION
+// 2. A commercial license granted by Gurux Ltd under a separate written
+//    agreement. Use under this option requires a valid commercial license
+//    and is governed by the terms of that agreement.
 //
-// This file is a part of Gurux Device Framework.
+// If you have not obtained a commercial license from Gurux Ltd,
+// use of this software is governed by GPL-2.0-only.
 //
-// Gurux Device Framework is Open Source software; you can redistribute it
-// and/or modify it under the terms of the GNU General Public License 
-// as published by the Free Software Foundation; version 2 of the License.
-// Gurux Device Framework is distributed in the hope that it will be useful,
-// but WITHOUT ANY WARRANTY; without even the implied warranty of 
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. 
-// See the GNU General Public License for more details.
+// Commercial licensing: https://www.gurux.fi/
 //
-// More information of Gurux products: https://www.gurux.org
-//
-// This code is licensed under the GNU General Public License v2. 
-// Full text may be retrieved at http://www.gnu.org/licenses/gpl-2.0.txt
-//---------------------------------------------------------------------------
+// SPDX-License-Identifier: GPL-2.0-only OR LicenseRef-Gurux-Commercial
+// --------------------------------------------------------------------------
 
 package gurux.dlms.secure;
 
@@ -42,13 +35,13 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.security.PrivateKey;
 import java.security.PublicKey;
-import java.security.Signature;
+import gurux.dlms.ecdsa.GXEcdsa;
 import java.security.SignatureException;
 import java.security.interfaces.ECPrivateKey;
 import java.security.spec.ECParameterSpec;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
+import java.security.SecureRandom;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -56,9 +49,7 @@ import javax.crypto.AEADBadTagException;
 import javax.crypto.BadPaddingException;
 import javax.crypto.Cipher;
 import javax.crypto.IllegalBlockSizeException;
-import javax.crypto.KeyAgreement;
 import javax.crypto.NoSuchPaddingException;
-import javax.crypto.spec.GCMParameterSpec;
 import javax.crypto.spec.IvParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
 
@@ -70,7 +61,6 @@ import gurux.dlms.GXDLMSSettings;
 import gurux.dlms.GXDLMSTranslator;
 import gurux.dlms.GXICipher;
 import gurux.dlms.asn.GXAsn1Converter;
-import gurux.dlms.asn.GXAsn1Integer;
 import gurux.dlms.asn.GXAsn1Sequence;
 import gurux.dlms.enums.Authentication;
 import gurux.dlms.enums.Command;
@@ -110,10 +100,17 @@ public final class GXSecure {
         return data.length + (16 - data.length % 16);
     }
 
-    /*
-     * Encrypt data using AES.
-     * @param data Encrypted data.
-     * @param secret Secret.
+    /**
+     * Encrypt a zero-padded HIGH challenge using AES-CBC with a zero IV.
+     * @param data challenge bytes
+     * @param secret authentication secret of at most 16 bytes
+     * @return encrypted challenge in complete blocks
+     * @throws NoSuchAlgorithmException if AES is unavailable
+     * @throws NoSuchPaddingException if the provider cannot disable padding
+     * @throws InvalidKeyException if the provider rejects the AES key
+     * @throws IllegalBlockSizeException if the input does not contain whole blocks
+     * @throws BadPaddingException if the provider rejects the final block
+     * @throws InvalidAlgorithmParameterException if the provider rejects the IV
      */
     static byte[] aes1Encrypt(final byte[] data, final byte[] secret)
             throws NoSuchAlgorithmException, NoSuchPaddingException, InvalidKeyException, IllegalBlockSizeException,
@@ -122,17 +119,22 @@ public final class GXSecure {
         byte[] s = new byte[16];
         System.arraycopy(data, 0, d, 0, data.length);
         System.arraycopy(secret, 0, s, 0, secret.length);
-        IvParameterSpec ivspec = new IvParameterSpec(new byte[16]);
-        SecretKeySpec keyToBeWrapped2 = new SecretKeySpec(s, "AES");
         Cipher cipher = Cipher.getInstance("AES/CBC/NoPadding");
-        cipher.init(Cipher.ENCRYPT_MODE, keyToBeWrapped2, ivspec);
+        cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(s, "AES"), new IvParameterSpec(new byte[16]));
         return cipher.doFinal(d);
     }
 
-    /*
-     * Decrypt data using AES.
-     * @param data Encrypted data.
-     * @param secret Secret.
+    /**
+     * Decrypt the HIGH challenge using AES-CBC with a zero IV.
+     * @param data encrypted challenge
+     * @param secret authentication secret of at most 16 bytes
+     * @return decrypted blocks with padding retained
+     * @throws NoSuchAlgorithmException if AES is unavailable
+     * @throws NoSuchPaddingException if the provider cannot disable padding
+     * @throws InvalidKeyException if the provider rejects the AES key
+     * @throws IllegalBlockSizeException if the input does not contain whole blocks
+     * @throws BadPaddingException if the provider rejects the final block
+     * @throws InvalidAlgorithmParameterException if the provider rejects the IV
      */
     static byte[] aes1Decrypt(final byte[] data, final byte[] secret)
             throws NoSuchAlgorithmException, NoSuchPaddingException, InvalidKeyException, IllegalBlockSizeException,
@@ -142,16 +144,21 @@ public final class GXSecure {
         System.arraycopy(data, 0, d, 0, data.length);
         System.arraycopy(secret, 0, s, 0, secret.length);
 
-        IvParameterSpec ivspec = new IvParameterSpec(new byte[16]);
-        SecretKeySpec keyToBeWrapped2 = new SecretKeySpec(s, "AES");
         Cipher cipher = Cipher.getInstance("AES/CBC/NoPadding");
-        cipher.init(Cipher.DECRYPT_MODE, keyToBeWrapped2, ivspec);
+        cipher.init(Cipher.DECRYPT_MODE, new SecretKeySpec(s, "AES"), new IvParameterSpec(new byte[16]));
         return cipher.doFinal(d);
     }
 
-    /*
-     * Encrypt data using AES RFC3394 key-wrapping.
-     * @param data Encrypted data.
+    /**
+     * Wrap key material using the RFC 3394 AES block operation.
+     * @param data key material in eight-byte units
+     * @param kek AES key encryption key
+     * @return wrapped key with the integrity register prepended
+     * @throws NoSuchAlgorithmException if AES is unavailable
+     * @throws NoSuchPaddingException if the provider cannot disable padding
+     * @throws InvalidKeyException if the provider rejects the AES key
+     * @throws IllegalBlockSizeException if the input does not contain whole blocks
+     * @throws BadPaddingException if the provider rejects the final block
      */
     static byte[] encryptAesKeyWrapping(final byte[] data, final byte[] kek) throws InvalidKeyException,
             NoSuchAlgorithmException, NoSuchPaddingException, IllegalBlockSizeException, BadPaddingException {
@@ -168,9 +175,8 @@ public final class GXSecure {
 
         System.arraycopy(IV, 0, block, 0, IV.length);
         System.arraycopy(data, 0, block, IV.length, data.length);
-        SecretKeySpec keyToBeWrapped2 = new SecretKeySpec(kek, "AES");
         Cipher cipher = Cipher.getInstance("AES/ECB/NoPadding");
-        cipher.init(Cipher.ENCRYPT_MODE, keyToBeWrapped2);
+        cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(kek, "AES"));
         for (int j = 0; j != 6; j++) {
             for (int i = 1; i <= n; i++) {
                 System.arraycopy(block, 0, buf, 0, IV.length);
@@ -189,10 +195,12 @@ public final class GXSecure {
         return block;
     }
 
-    /*
-     * Decrypt data using AES RFC3394 key-wrapping.
-     * @param input Decrypted data.
-     * @param kek KEK.
+    /**
+     * Unwrap key material and check the RFC 3394 integrity register.
+     * @param input wrapped key and integrity register
+     * @param kek AES key encryption key
+     * @return unwrapped key material
+     * @throws ArithmeticException if the integrity check fails
      */
     static byte[] decryptAesKeyWrapping(final byte[] input, final byte[] kek) {
         if (kek == null || kek.length % 8 != 0) {
@@ -220,9 +228,8 @@ public final class GXSecure {
             n = 1;
         }
         try {
-            SecretKeySpec keyToBeWrapped2 = new SecretKeySpec(kek, "AES");
             Cipher cipher = Cipher.getInstance("AES/ECB/NoPadding");
-            cipher.init(Cipher.DECRYPT_MODE, keyToBeWrapped2);
+            cipher.init(Cipher.DECRYPT_MODE, new SecretKeySpec(kek, "AES"));
             for (int j = 5; j >= 0; j--) {
                 for (int i = n; i >= 1; i--) {
                     System.arraycopy(a, 0, buf, 0, IV.length);
@@ -284,19 +291,15 @@ public final class GXSecure {
                 challenge.set(secret);
             }
             d = challenge.array();
-            MessageDigest md;
             switch (settings.getAuthentication()) {
             case HIGH_MD5:
-                md = MessageDigest.getInstance("MD5");
-                d = md.digest(d);
+                d = MessageDigest.getInstance("MD5").digest(d);
                 break;
             case HIGH_SHA1:
-                md = MessageDigest.getInstance("SHA-1");
-                d = md.digest(d);
+                d = MessageDigest.getInstance("SHA-1").digest(d);
                 break;
             case HIGH_SHA256:
-                md = MessageDigest.getInstance("SHA-256");
-                d = md.digest(d);
+                d = MessageDigest.getInstance("SHA-256").digest(d);
                 break;
             case HIGH_GMAC:
                 // SC is always Security.Authentication.
@@ -311,42 +314,11 @@ public final class GXSecure {
                 d = challenge.array();
                 break;
             case HIGH_ECDSA:
-                Signature sig;
-                if (settings.getCipher().getSecuritySuite() == SecuritySuite.SUITE_1) {
-                    sig = Signature.getInstance("SHA256withECDSA");
-                } else if (settings.getCipher().getSecuritySuite() == SecuritySuite.SUITE_2) {
-                    sig = Signature.getInstance("SHA384withECDSA");
-                } else {
-                    throw new IllegalArgumentException("Invalid security suite.");
-                }
                 if (cipher.getSigningKeyPair() == null) {
                     throw new IllegalArgumentException("SigningKeyPair is empty.");
                 }
-                sig.initSign(cipher.getSigningKeyPair().getPrivate());
-                sig.update(secret);
-                d = sig.sign();
-                GXAsn1Sequence seq = (GXAsn1Sequence) GXAsn1Converter.fromByteArray(d);
-                GXByteBuffer bb = new GXByteBuffer();
-                bb.set(((GXAsn1Integer) seq.get(0)).getByteArray());
-                if (settings.getCipher().getSecuritySuite() == SecuritySuite.SUITE_1) {
-                    if (bb.size() != 32) {
-                        bb.move(1, 0, 32);
-                    }
-                    bb.set(((GXAsn1Integer) seq.get(1)).getByteArray());
-                    if (bb.size() != 64) {
-                        bb.move(33, 32, 32);
-                    }
-                } else {
-                    // Security Suite 2.
-                    if (bb.size() != 48) {
-                        bb.move(1, 0, 48);
-                    }
-                    bb.set(((GXAsn1Integer) seq.get(1)).getByteArray());
-                    if (bb.size() != 96) {
-                        bb.move(49, 48, 48);
-                    }
-                }
-                d = bb.array();
+                d = GXEcdsa.signRaw(cipher.getSigningKeyPair().getPrivate(),
+                        GXEcdsa.signatureWidth(settings.getCipher().getSecuritySuite()), secret);
                 break;
             default:
             }
@@ -364,7 +336,7 @@ public final class GXSecure {
      */
     public static byte[] generateChallenge(final Authentication authentication, final byte size) {
         // Random challenge is 8 to 64 bytes.
-        Random r = new Random();
+        SecureRandom r = new SecureRandom();
         int len = size;
         if (size == 0 || (size == 16 && authentication == Authentication.HIGH_ECDSA)) {
             if (authentication == Authentication.HIGH_ECDSA) {
@@ -374,9 +346,7 @@ public final class GXSecure {
             }
         }
         byte[] result = new byte[len];
-        for (int pos = 0; pos != len; ++pos) {
-            result[pos] = (byte) r.nextInt(0x7A);
-        }
+        r.nextBytes(result);
         return result;
     }
 
@@ -408,43 +378,38 @@ public final class GXSecure {
         return generateKDF(hashAlg, z, keyDataLen, bb.array());
     }
 
-    /*
-     * Generate KDF.
-     * @param hashAlg Hash Algorithm. (SHA-256 or SHA-384 )
-     * @param z Shared Secret.
-     * @param keyDataLen Key data length in bits.
-     * @param otherInfo OtherInfo
-     * @return Generated KDF.
+    /**
+     * Derive key bytes using the DLMS four-byte big-endian counter.
+     * @param hashAlg SHA-256 or SHA-384
+     * @param z shared secret
+     * @param keyDataLen desired length in bits
+     * @param otherInfo encoded algorithm and party information
+     * @return derived key bytes
      */
     private static byte[] generateKDF(final String hashAlg, final byte[] z, final int keyDataLen,
             final byte[] otherInfo) {
-        byte[] key = new byte[keyDataLen / 8];
-        try {
-            MessageDigest md = MessageDigest.getInstance(hashAlg);
-            int hashLen = md.getDigestLength();
-            int cnt = key.length / hashLen;
-            byte[] v = new byte[4];
-            for (int pos = 1; pos <= cnt; pos++) {
-                md.reset();
-                getBytes(v, pos);
-                md.update(v);
-                md.update(z);
-                md.update(otherInfo);
-                byte[] hash = md.digest();
-                if (pos < cnt) {
-                    System.arraycopy(hash, 0, key, hashLen * (pos - 1), hashLen);
-                } else {
-                    if (key.length % hashLen == 0) {
-                        System.arraycopy(hash, 0, key, hashLen * (pos - 1), hashLen);
-                    } else {
-                        System.arraycopy(hash, 0, key, hashLen * (pos - 1), key.length % hashLen);
-                    }
-                }
-            }
-            return key;
-        } catch (Exception e) {
-            throw new RuntimeException(e.getMessage());
+        boolean wide = "SHA-384".equalsIgnoreCase(hashAlg) || "SHA384".equalsIgnoreCase(hashAlg);
+        if (!wide && !"SHA-256".equalsIgnoreCase(hashAlg) && !"SHA256".equalsIgnoreCase(hashAlg)) {
+            throw new IllegalArgumentException("Invalid KDF hash");
         }
+        final MessageDigest hash;
+        try {
+            hash = MessageDigest.getInstance(wide ? "SHA-384" : "SHA-256");
+        } catch (NoSuchAlgorithmException ex) {
+            throw new IllegalStateException(ex);
+        }
+        byte[] key = new byte[keyDataLen / 8];
+        byte[] input = new byte[4 + z.length + otherInfo.length];
+        System.arraycopy(z, 0, input, 4, z.length);
+        System.arraycopy(otherInfo, 0, input, 4 + z.length, otherInfo.length);
+        for (int offset = 0, counter = 1; offset < key.length; ++counter) {
+            getBytes(input, counter);
+            byte[] digest = hash.digest(input);
+            int size = Math.min(digest.length, key.length - offset);
+            System.arraycopy(digest, 0, key, offset, size);
+            offset += size;
+        }
+        return key;
     }
 
     /*
@@ -502,32 +467,10 @@ public final class GXSecure {
         byte[] epk = getEphemeralPublicKeyData(keyId, ephemeralKey);
 
         // Add ephemeral public key signature.
-        Signature instance;
-        if (fieldSize == 256) {
-            instance = Signature.getInstance("SHA256withECDSA");
-        } else if (fieldSize == 384) {
-            instance = Signature.getInstance("SHA384withECDSA");
-        } else {
+        if (fieldSize != 256 && fieldSize != 384) {
             throw new IllegalArgumentException("Not an ECDSA key");
         }
-        instance.initSign(signKey);
-        instance.update(epk);
-        byte[] sign = instance.sign();
-        GXAsn1Sequence tmp2 = (GXAsn1Sequence) GXAsn1Converter.fromByteArray(sign);
-        LOGGER.log(Level.FINEST, "{0}", GXCommon.toHex(sign));
-        GXByteBuffer data = new GXByteBuffer(64);
-        // Truncate to 64 bytes. Remove zeros from the begin.
-        byte[] arr = ((GXAsn1Integer) tmp2.get(0)).getByteArray();
-        if (arr.length < 32) {
-            GXByteBuffer bb = new GXByteBuffer();
-            bb.size(32 - arr.length);
-            bb.set(arr);
-            arr = bb.array();
-        }
-        data.set(arr, arr.length - 32, 32);
-        arr = ((GXAsn1Integer) tmp2.get(1)).getByteArray();
-        data.set(arr, arr.length - 32, 32);
-        return data.array();
+        return GXEcdsa.signRaw(signKey, fieldSize / 8, epk);
     }
 
     /**
@@ -543,16 +486,7 @@ public final class GXSecure {
     public static boolean validateEphemeralPublicKeySignature(final byte[] data, final byte[] sign,
             final PublicKey publicSigningKey) throws NoSuchAlgorithmException, InvalidKeyException, SignatureException {
 
-        GXAsn1Integer a = new GXAsn1Integer(sign, 0, 32);
-        GXAsn1Integer b = new GXAsn1Integer(sign, 32, 32);
-        GXAsn1Sequence s = new GXAsn1Sequence();
-        s.add(a);
-        s.add(b);
-        byte[] tmp = GXAsn1Converter.toByteArray(s);
-        Signature instance = Signature.getInstance("SHA256withECDSA");
-        instance.initVerify(publicSigningKey);
-        instance.update(data);
-        boolean v = instance.verify(tmp);
+        boolean v = sign != null && GXEcdsa.verifyRaw(publicSigningKey, sign.length / 2, data, sign);
         if (!v) {
             LOGGER.log(Level.FINEST, "Data: {0}", GXCommon.toHex(data));
             LOGGER.log(Level.FINEST, "Sign: {0}", GXCommon.toHex(sign));
@@ -560,24 +494,35 @@ public final class GXSecure {
         return v;
     }
 
-    private static Cipher getCipher(final AesGcmParameter p, final boolean encrypt) throws NoSuchAlgorithmException,
+    /**
+     * Build the GCM nonce from the system title and invocation counter.
+     * @param p DLMS cipher parameters and invocation counter
+     * @param encrypt true to encrypt, false to decrypt
+     * @return a cipher for a single DLMS protection operation
+     * @throws NoSuchAlgorithmException if the algorithm is unavailable
+     * @throws NoSuchPaddingException if the requested padding is unsupported
+     * @throws InvalidKeyException if a key or curve is incompatible
+     * @throws InvalidAlgorithmParameterException if the selected parameters are unsupported
+     */
+    private static GXGcm getCipher(final AesGcmParameter p, final boolean encrypt) throws NoSuchAlgorithmException,
             NoSuchPaddingException, InvalidKeyException, InvalidAlgorithmParameterException {
         GXByteBuffer iv = new GXByteBuffer();
         iv.set(p.getSystemTitle());
         iv.setUInt32(p.getInvocationCounter());
-        SecretKeySpec eks = new SecretKeySpec(p.getBlockCipherKey(), "AES");
-        Cipher c = Cipher.getInstance("AES/GCM/NoPadding");
-        int mode;
-        if (encrypt) {
-            mode = Cipher.ENCRYPT_MODE;
-        } else {
-            mode = Cipher.DECRYPT_MODE;
-        }
-        c.init(mode, eks, new GCMParameterSpec(12 * 8, iv.array()));
-        return c;
+        return new GXGcm(p.getBlockCipherKey(), iv.array(), encrypt);
     }
 
-    private static byte[] countTag(final Cipher c, final AesGcmParameter p, final int tag, final byte[] data)
+    /**
+     * Authenticate the DLMS security header and optional data.
+     * @param c configured GCM context
+     * @param p DLMS cipher parameters and invocation counter
+     * @param tag DLMS security control value
+     * @param data input bytes for this operation
+     * @return the 12-byte authentication tag
+     * @throws IllegalBlockSizeException if the input cannot be processed as cipher blocks
+     * @throws BadPaddingException if the cipher rejects the protected data
+     */
+    private static byte[] countTag(final GXGcm c, final AesGcmParameter p, final int tag, final byte[] data)
             throws IllegalBlockSizeException, BadPaddingException {
         GXByteBuffer data2 = new GXByteBuffer();
         data2.setUInt8(tag);
@@ -591,7 +536,15 @@ public final class GXSecure {
         return java.util.Arrays.copyOf(tmp, 12);
     }
 
-    private static byte[] encrypt(final Cipher c, final byte[] data)
+    /**
+     * Apply the encryption-only DLMS profile and discard the GCM tag.
+     * @param c configured GCM context
+     * @param data input bytes for this operation
+     * @return ciphertext of the same length as the input
+     * @throws IllegalBlockSizeException if the input cannot be processed as cipher blocks
+     * @throws BadPaddingException if the cipher rejects the protected data
+     */
+    private static byte[] encrypt(final GXGcm c, final byte[] data)
             throws IllegalBlockSizeException, BadPaddingException {
         byte[] es = c.doFinal(data);
         // Remove tag.
@@ -616,7 +569,7 @@ public final class GXSecure {
     public static byte[] encryptAesGcm(final boolean encrypt, final AesGcmParameter p, final byte[] data)
             throws IllegalBlockSizeException, BadPaddingException, InvalidKeyException, NoSuchAlgorithmException,
             NoSuchPaddingException, InvalidAlgorithmParameterException {
-        Cipher c = getCipher(p, encrypt || p.getSecurity() != Security.AUTHENTICATION_ENCRYPTION);
+        GXGcm c = getCipher(p, encrypt || p.getSecurity() != Security.AUTHENTICATION_ENCRYPTION);
         if (LOGGER.isLoggable(Level.FINEST)) {
             LOGGER.log(Level.FINEST, "Authentication key: {0}", GXCommon.toHex(p.getAuthenticationKey()));
             LOGGER.log(Level.FINEST, "Block cipher key key: {0}", GXCommon.toHex(p.getBlockCipherKey()));
@@ -1006,10 +959,7 @@ public final class GXSecure {
                 }
             } else if (value == KeyAgreementScheme.ONE_PASS_DIFFIE_HELLMAN.ordinal()) {
                 // Client generates shared secret.
-                KeyAgreement ka = KeyAgreement.getInstance("ECDH");
-                ka.init(kp.getPrivate());
-                ka.doPhase(kp.getPublic(), true);
-                byte[] z = ka.generateSecret();
+                byte[] z = GXEcdsa.agreement(kp.getPrivate(), kp.getPublic());
                 LOGGER.log(Level.FINEST, "Private agreement key {0}",
                         GXCommon.toHex(GXAsn1Converter.rawValue(key), true));
                 LOGGER.log(Level.FINEST, "Public ephemeral key: {0}",
@@ -1022,10 +972,7 @@ public final class GXSecure {
                 p.setBlockCipherKey(kdf.subArray(0, 16));
             } else if (value == KeyAgreementScheme.STATIC_UNIFIED_MODEL.ordinal()) {
                 // Client generates shared secret.
-                KeyAgreement ka = KeyAgreement.getInstance("ECDH");
-                ka.init(p.getSettings().getCipher().getKeyAgreementKeyPair().getPrivate());
-                ka.doPhase(kp.getPublic(), true);
-                byte[] z = ka.generateSecret();
+                byte[] z = GXEcdsa.agreement(p.getSettings().getCipher().getKeyAgreementKeyPair().getPrivate(), kp.getPublic());
                 LOGGER.log(Level.FINEST, "Private Agreement key: {0}", GXDLMSTranslator.toHex(
                         GXAsn1Converter.rawValue(p.getSettings().getCipher().getKeyAgreementKeyPair().getPrivate())));
                 LOGGER.log(Level.FINEST, "Public Agreement key: {0}",

@@ -24,6 +24,7 @@
 //
 // SPDX-License-Identifier: GPL-2.0-only OR LicenseRef-Gurux-Commercial
 // --------------------------------------------------------------------------
+
 package gurux.dlms;
 
 import java.math.BigInteger;
@@ -33,7 +34,6 @@ import java.security.KeyPair;
 import java.security.NoSuchAlgorithmException;
 import java.security.PrivateKey;
 import java.security.PublicKey;
-import java.security.Signature;
 import java.security.SignatureException;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -43,12 +43,9 @@ import java.util.logging.Logger;
 
 import javax.crypto.BadPaddingException;
 import javax.crypto.IllegalBlockSizeException;
-import javax.crypto.KeyAgreement;
 import javax.crypto.NoSuchPaddingException;
 
 import gurux.dlms.asn.GXAsn1Converter;
-import gurux.dlms.asn.GXAsn1Integer;
-import gurux.dlms.asn.GXAsn1Sequence;
 import gurux.dlms.asn.enums.Ecc;
 import gurux.dlms.compression.GXCompressionArgs;
 import gurux.dlms.compression.enums.CompressionOperation;
@@ -1386,10 +1383,7 @@ abstract class GXDLMS {
                 // Generate ephemeral key pair for each transaction.
                 KeyPair kp = GXEcdsa.generateKeyPair(Ecc.P256);
                 c.setEphemeralKeyPair(kp);
-                KeyAgreement ka = KeyAgreement.getInstance("ECDH");
-                ka.init(kp.getPrivate());
-                ka.doPhase(c.getKeyAgreementKeyPair().getPublic(), true);
-                z = ka.generateSecret();
+                z = GXEcdsa.agreement(kp.getPrivate(), c.getKeyAgreementKeyPair().getPublic());
                 Logger.getLogger(GXSecure.class.getName()).log(Level.FINEST, "Private ephemeral{0}",
                         GXCommon.toHex(GXAsn1Converter.rawValue(kp.getPrivate()), true));
                 Logger.getLogger(GXSecure.class.getName()).log(Level.FINEST, "Public ephemeral: {0}",
@@ -1401,10 +1395,7 @@ abstract class GXDLMS {
                         GXCommon.toHex(GXAsn1Converter.rawValue(key), true));
                 Logger.getLogger(GXSecure.class.getName()).log(Level.FINEST, "Public ephemeral key: {0}",
                         GXCommon.toHex(GXAsn1Converter.rawValue(pub), true));
-                KeyAgreement ka = KeyAgreement.getInstance("ECDH");
-                ka.init(c.getKeyAgreementKeyPair().getPrivate());
-                ka.doPhase(c.getKeyAgreementKeyPair().getPublic(), true);
-                z = ka.generateSecret();
+                z = GXEcdsa.agreement(c.getKeyAgreementKeyPair().getPrivate(), c.getKeyAgreementKeyPair().getPublic());
                 if (c.getTransactionId() == null) {
                     tmp2.setUInt8(0x0);
                 } else {
@@ -1559,30 +1550,11 @@ abstract class GXDLMS {
         signedData.set(tmp);
         if (sign) {
             // Signature
-            Signature sig;
-            if (p.getSettings().getCipher().getSecuritySuite() == SecuritySuite.SUITE_1) {
-                sig = Signature.getInstance("SHA256withECDSA");
-            } else if (p.getSettings().getCipher().getSecuritySuite() == SecuritySuite.SUITE_2) {
-                sig = Signature.getInstance("SHA384withECDSA");
-            } else {
-                throw new IllegalArgumentException("Invalid security suite.");
-            }
             if (c.getSigningKeyPair() == null) {
                 throw new IllegalArgumentException("SigningKeyPair is empty.");
             }
-            sig.initSign(key);
-            sig.update(signedData.array());
-            GXAsn1Sequence seq = (GXAsn1Sequence) GXAsn1Converter.fromByteArray(sig.sign());
-            GXByteBuffer bb = new GXByteBuffer();
-            bb.set(((GXAsn1Integer) seq.get(0)).getByteArray());
-            if (bb.size() != 32) {
-                bb.move(1, 0, 32);
-            }
-            bb.set(((GXAsn1Integer) seq.get(1)).getByteArray());
-            if (bb.size() != 64) {
-                bb.move(33, 32, 32);
-            }
-            byte[] signature = bb.array();
+            byte[] signature = GXEcdsa.signRaw(key,
+                    GXEcdsa.signatureWidth(p.getSettings().getCipher().getSecuritySuite()), signedData.array());
             GXCommon.setObjectCount(signature.length, reply);
             reply.set(signature);
         }

@@ -1,6 +1,30 @@
-//
 // --------------------------------------------------------------------------
-//  Gurux Ltd
+// Gurux Ltd
+//
+// Copyright (c) Gurux Ltd.
+//
+// This file is part of Gurux Device Framework.
+//
+// Commit: $Format:%H$
+// Date:   $Format:%cI$
+//
+// This software is available under either of the following licenses:
+//
+// 1. GNU General Public License, version 2 only (GPL-2.0-only).
+//    See the LICENSE file included with this distribution.
+//
+// 2. A commercial license granted by Gurux Ltd under a separate written
+//    agreement. Use under this option requires a valid commercial license
+//    and is governed by the terms of that agreement.
+//
+// If you have not obtained a commercial license from Gurux Ltd,
+// use of this software is governed by GPL-2.0-only.
+//
+// Commercial licensing: https://www.gurux.fi/
+//
+// SPDX-License-Identifier: GPL-2.0-only OR LicenseRef-Gurux-Commercial
+// --------------------------------------------------------------------------
+
 package gurux.dlms.asn;
 
 import java.io.ByteArrayInputStream;
@@ -15,7 +39,7 @@ import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 import java.security.KeyPair;
 import java.security.PublicKey;
-import java.security.Signature;
+import gurux.dlms.ecdsa.GXEcdsa;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.Map;
@@ -701,10 +725,7 @@ public class GXx509Certificate {
         signatureParameters = null;
         byte[] data = GXAsn1Converter.toByteArray(getdata());
         try {
-            Signature instance = Signature.getInstance(hashAlgorithm.getValue());
-            instance.initSign(kp.getPrivate());
-            instance.update(data);
-            signature = instance.sign();
+            signature = GXEcdsa.sign(kp.getPrivate(), GXEcdsa.signatureWidth(hashAlgorithm), data);
             rawData = null;
         } catch (Exception e) {
             throw new IllegalArgumentException(e.getMessage());
@@ -720,12 +741,8 @@ public class GXx509Certificate {
     public boolean isCertified(final PublicKey issuer) {
         try {
             java.security.cert.X509Certificate cert = parseCertificate(getEncoded());
-            int width = signatureAlgorithm == HashAlgorithm.SHA_256_WITH_ECDSA ? 32 : 48;
-            if (!GXAsn1Converter.isEcdsaSignature(cert.getSignature(), width)) {
-                return false;
-            }
-            cert.verify(issuer);
-            return true;
+            return GXEcdsa.verify(issuer, GXEcdsa.signatureWidth(signatureAlgorithm),
+                    cert.getTBSCertificate(), cert.getSignature());
         } catch (GeneralSecurityException ex) {
             return false;
         }

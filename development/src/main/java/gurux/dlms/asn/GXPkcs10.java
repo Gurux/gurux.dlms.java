@@ -42,7 +42,7 @@ import java.security.KeyFactory;
 import java.security.KeyPair;
 import java.security.NoSuchAlgorithmException;
 import java.security.PublicKey;
-import java.security.Signature;
+import gurux.dlms.ecdsa.GXEcdsa;
 import java.security.spec.InvalidKeySpecException;
 import java.security.spec.X509EncodedKeySpec;
 import java.util.ArrayList;
@@ -448,23 +448,13 @@ public class GXPkcs10 {
 
     private boolean verify(final byte[] data, final byte[] sign) {
         try {
-            Signature instance;
-            if (signatureAlgorithm == HashAlgorithm.SHA_256_WITH_ECDSA) {
-                instance = Signature.getInstance("SHA256withECDSA");
-            } else if (signatureAlgorithm == HashAlgorithm.SHA_384_WITH_ECDSA) {
-                instance = Signature.getInstance("SHA384withECDSA");
-            } else if (signatureAlgorithm == HashAlgorithm.SHA_256_RSA) {
-                instance = Signature.getInstance("SHA256withRSA");
-            } else {
-                throw new IllegalArgumentException("Invalid Signature: " + signatureAlgorithm.toString());
+            if (signatureAlgorithm == HashAlgorithm.SHA_256_RSA) {
+                java.security.Signature rsa = java.security.Signature.getInstance("SHA256withRSA");
+                rsa.initVerify(publicKey);
+                rsa.update(data);
+                return rsa.verify(sign);
             }
-            if (signatureAlgorithm != HashAlgorithm.SHA_256_RSA && !GXAsn1Converter.isEcdsaSignature(sign,
-                    signatureAlgorithm == HashAlgorithm.SHA_256_WITH_ECDSA ? 32 : 48)) {
-                return false;
-            }
-            instance.initVerify(publicKey);
-            instance.update(data);
-            return instance.verify(sign);
+            return GXEcdsa.verify(publicKey, GXEcdsa.signatureWidth(signatureAlgorithm), data, sign);
         } catch (Exception e) {
             throw new IllegalArgumentException(e.getMessage());
         }
@@ -518,11 +508,17 @@ public class GXPkcs10 {
     public void sign(final KeyPair kp, final HashAlgorithm hashAlgorithm) {
         byte[] data = GXAsn1Converter.toByteArray(getData());
         try {
-            Signature instance = Signature.getInstance(hashAlgorithm.getValue());
-            instance.initSign(kp.getPrivate());
-            instance.update(data);
+            if (hashAlgorithm == HashAlgorithm.SHA_256_RSA) {
+                java.security.Signature rsa = java.security.Signature.getInstance("SHA256withRSA");
+                rsa.initSign(kp.getPrivate());
+                rsa.update(data);
+                signatureAlgorithm = hashAlgorithm;
+                signature = rsa.sign();
+                rawData = null;
+                return;
+            }
+            signature = GXEcdsa.sign(kp.getPrivate(), GXEcdsa.signatureWidth(hashAlgorithm), data);
             signatureAlgorithm = hashAlgorithm;
-            signature = instance.sign();
             rawData = null;
         } catch (Exception e) {
             throw new RuntimeException(e.getMessage());

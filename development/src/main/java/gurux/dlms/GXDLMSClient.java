@@ -27,15 +27,13 @@
 
 package gurux.dlms;
 
-import java.io.ByteArrayOutputStream;
-import java.math.BigInteger;
 import java.security.InvalidAlgorithmParameterException;
 import java.security.InvalidKeyException;
 import java.security.KeyPair;
 import java.security.NoSuchAlgorithmException;
 import java.security.PrivateKey;
 import java.security.PublicKey;
-import java.security.Signature;
+import gurux.dlms.ecdsa.GXEcdsa;
 import java.security.SignatureException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -85,7 +83,6 @@ import gurux.dlms.objects.GXDLMSObjectCollection;
 import gurux.dlms.objects.GXDLMSProfileGeneric;
 import gurux.dlms.objects.IGXDLMSBase;
 import gurux.dlms.objects.enums.CertificateType;
-import gurux.dlms.objects.enums.SecuritySuite;
 import gurux.dlms.secure.GXSecure;
 
 /**
@@ -1124,34 +1121,6 @@ public class GXDLMSClient extends GXDLMSNotifierBase {
     }
 
     /**
-     * Converts a P1363 signature into a DER sequence of positive integers.
-     *
-     * @param sig Signature engine associated with the signature.
-     * @param signature Concatenated fixed-width r and s values.
-     * @return Newly allocated DER representation.
-     */
-    private static byte[] p1363ToDer(final Signature sig, final byte[] signature) {
-        int partLength = signature.length / 2;
-
-        byte[] rBytes = Arrays.copyOfRange(signature, 0, partLength);
-        byte[] sBytes = Arrays.copyOfRange(signature, partLength, signature.length);
-
-        byte[] r = new BigInteger(1, rBytes).toByteArray();
-        byte[] s = new BigInteger(1, sBytes).toByteArray();
-        int sequenceLength = 2 + r.length + 2 + s.length;
-        ByteArrayOutputStream out = new ByteArrayOutputStream();
-        out.write(0x30);
-        out.write(sequenceLength);
-        out.write(0x02);
-        out.write(r.length);
-        out.write(r, 0, r.length);
-        out.write(0x02);
-        out.write(s.length);
-        out.write(s, 0, s.length);
-        return out.toByteArray();
-    }
-
-    /**
      * Parse server's challenge if HLS authentication is used.
      * 
      * @param reply
@@ -1186,23 +1155,14 @@ public class GXDLMSClient extends GXDLMSNotifierBase {
             if (value != null) {
                 if (settings.getAuthentication() == Authentication.HIGH_ECDSA) {
                     try {
-                        Signature ver;
-                        if (settings.getCipher().getSecuritySuite() == SecuritySuite.SUITE_1) {
-                            ver = Signature.getInstance("SHA256withECDSA");
-                        } else if (settings.getCipher().getSecuritySuite() == SecuritySuite.SUITE_2) {
-                            ver = Signature.getInstance("SHA384withECDSA");
-                        } else {
-                            throw new IllegalArgumentException("Invalid security suite.");
-                        }
-                        ver.initVerify(settings.getCipher().getSigningKeyPair().getPublic());
                         GXByteBuffer bb = new GXByteBuffer();
                         bb.set(settings.getSourceSystemTitle());
                         bb.set(settings.getCipher().getSystemTitle());
                         bb.set(settings.getCtoSChallenge());
                         bb.set(settings.getStoCChallenge());
-                        ver.update(bb.array());
-                        value = p1363ToDer(ver, value);
-                        equals = ver.verify(value);
+                        equals = GXEcdsa.verifyRaw(settings.getCipher().getSigningKeyPair().getPublic(),
+                                GXEcdsa.signatureWidth(settings.getCipher().getSecuritySuite()), bb.array(),
+                                value);
                     } catch (Exception ex) {
                         throw new RuntimeException(ex.getMessage());
                     }

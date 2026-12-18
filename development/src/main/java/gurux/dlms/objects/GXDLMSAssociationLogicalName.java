@@ -1,36 +1,29 @@
-//
 // --------------------------------------------------------------------------
-//  Gurux Ltd
-// 
+// Gurux Ltd
 //
+// Copyright (c) Gurux Ltd.
 //
-// Filename:        $HeadURL$
+// This file is part of Gurux Device Framework.
 //
-// Version:         $Revision$,
-//                  $Date$
-//                  $Author$
+// Commit: $Format:%H$
+// Date:   $Format:%cI$
 //
-// Copyright (c) Gurux Ltd
+// This software is available under either of the following licenses:
 //
-//---------------------------------------------------------------------------
+// 1. GNU General Public License, version 2 only (GPL-2.0-only).
+//    See the LICENSE file included with this distribution.
 //
-//  DESCRIPTION
+// 2. A commercial license granted by Gurux Ltd under a separate written
+//    agreement. Use under this option requires a valid commercial license
+//    and is governed by the terms of that agreement.
 //
-// This file is a part of Gurux Device Framework.
+// If you have not obtained a commercial license from Gurux Ltd,
+// use of this software is governed by GPL-2.0-only.
 //
-// Gurux Device Framework is Open Source software; you can redistribute it
-// and/or modify it under the terms of the GNU General Public License 
-// as published by the Free Software Foundation; version 2 of the License.
-// Gurux Device Framework is distributed in the hope that it will be useful,
-// but WITHOUT ANY WARRANTY; without even the implied warranty of 
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. 
-// See the GNU General Public License for more details.
+// Commercial licensing: https://www.gurux.fi/
 //
-// More information of Gurux products: https://www.gurux.org
-//
-// This code is licensed under the GNU General Public License v2. 
-// Full text may be retrieved at http://www.gnu.org/licenses/gpl-2.0.txt
-//---------------------------------------------------------------------------
+// SPDX-License-Identifier: GPL-2.0-only OR LicenseRef-Gurux-Commercial
+// --------------------------------------------------------------------------
 
 package gurux.dlms.objects;
 
@@ -40,7 +33,7 @@ import java.security.KeyPair;
 import java.security.NoSuchAlgorithmException;
 import java.security.PrivateKey;
 import java.security.PublicKey;
-import java.security.Signature;
+import gurux.dlms.ecdsa.GXEcdsa;
 import java.security.SignatureException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -66,8 +59,6 @@ import gurux.dlms.GXDLMSTranslator;
 import gurux.dlms.GXSimpleEntry;
 import gurux.dlms.IGXKeyNotifier;
 import gurux.dlms.ValueEventArgs;
-import gurux.dlms.asn.GXAsn1Converter;
-import gurux.dlms.asn.GXAsn1Integer;
 import gurux.dlms.enums.AccessMode;
 import gurux.dlms.enums.AccessMode3;
 import gurux.dlms.enums.Authentication;
@@ -441,30 +432,15 @@ public class GXDLMSAssociationLogicalName extends GXDLMSObject implements IGXDLM
                     settings.getCipher().setKeyAgreementKeyPair(new KeyPair(pub, key));
                 }
                 GXByteBuffer signature = new GXByteBuffer((byte[]) e.getParameters());
-                byte[] tmp;
-                Signature ver;
-                if (settings.getCipher().getSecuritySuite() == SecuritySuite.SUITE_1) {
-                    ver = Signature.getInstance("SHA256withECDSA");
-                    tmp = GXAsn1Converter.toByteArray(new Object[] { new GXAsn1Integer(signature.subArray(0, 32)),
-                            new GXAsn1Integer(signature.subArray(32, 32)) });
-                } else if (settings.getCipher().getSecuritySuite() == SecuritySuite.SUITE_2) {
-                    ver = Signature.getInstance("SHA384withECDSA");
-                    tmp = GXAsn1Converter.toByteArray(new Object[] { new GXAsn1Integer(signature.subArray(0, 48)),
-                            new GXAsn1Integer(signature.subArray(48, 48)) });
-                } else {
-                    throw new IllegalArgumentException("Invalid security suite.");
-                }
-                signature.size(0);
-                signature.set(tmp);
-                ver.initVerify(settings.getCipher().getSigningKeyPair().getPublic());
                 GXByteBuffer bb = new GXByteBuffer();
                 bb.set(settings.getSourceSystemTitle());
                 bb.set(settings.getCipher().getSystemTitle());
                 bb.set(settings.getStoCChallenge());
                 bb.set(settings.getCtoSChallenge());
-                ver.update(bb.array());
                 LOGGER.log(Level.INFO, "StoC " + bb.toHex(true, 0));
-                accept = ver.verify(signature.array());
+                accept = GXEcdsa.verifyRaw(settings.getCipher().getSigningKeyPair().getPublic(),
+                        GXEcdsa.signatureWidth(settings.getCipher().getSecuritySuite()), bb.array(),
+                        signature.array());
 
             } catch (Exception ex) {
                 throw new RuntimeException(ex.getMessage());

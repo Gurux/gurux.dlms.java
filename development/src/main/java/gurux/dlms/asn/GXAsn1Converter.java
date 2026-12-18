@@ -1117,35 +1117,4 @@ public final class GXAsn1Converter {
     public static PkcsType GetCertificateType(final String der) {
         return getCertificateType(der);
     }
-
-    // Some JCA providers interpret negative INTEGERs as unsigned. Require
-    // canonical DER before passing a P-256 or P-384 signature to a provider.
-    static boolean isEcdsaSignature(final byte[] der, final int width) {
-        if (der == null || der.length < 8 || der.length > 2 * width + 8
-                || der[0] != 0x30 || der[1] != der.length - 2) {
-            return false;
-        }
-        int offset = 2;
-        for (int i = 0; i < 2; ++i) {
-            if (offset + 3 > der.length || der[offset++] != 2) {
-                return false;
-            }
-            int length = der[offset++];
-            if (length < 1 || offset + length > der.length || der[offset] < 0) {
-                return false;
-            }
-            if (der[offset] == 0) {
-                if (length == 1 || der[offset + 1] >= 0) {
-                    return false;
-                }
-                ++offset;
-                --length;
-            }
-            if (length > width) {
-                return false;
-            }
-            offset += length;
-        }
-        return offset == der.length;
-    }
 }

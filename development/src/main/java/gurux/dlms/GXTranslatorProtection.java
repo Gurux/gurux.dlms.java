@@ -24,6 +24,7 @@
 //
 // SPDX-License-Identifier: GPL-2.0-only OR LicenseRef-Gurux-Commercial
 // --------------------------------------------------------------------------
+
 package gurux.dlms;
 
 import java.io.ByteArrayOutputStream;
@@ -34,17 +35,12 @@ import java.security.KeyPair;
 import java.security.MessageDigest;
 import java.security.PrivateKey;
 import java.security.PublicKey;
-import java.security.Signature;
+import gurux.dlms.ecdsa.GXEcdsa;
 import java.security.interfaces.ECPrivateKey;
 import java.security.interfaces.ECPublicKey;
 import java.security.spec.ECPoint;
 import java.security.spec.ECPublicKeySpec;
 import java.util.Arrays;
-import javax.crypto.Cipher;
-import javax.crypto.KeyAgreement;
-import javax.crypto.spec.GCMParameterSpec;
-import javax.crypto.spec.IvParameterSpec;
-import javax.crypto.spec.SecretKeySpec;
 import gurux.dlms.enums.Command;
 import gurux.dlms.internal.GXCommon;
 import gurux.dlms.objects.enums.CertificateType;
@@ -82,7 +78,9 @@ final class GXTranslatorProtection {
      */
     private static byte[] read(final GXByteBuffer data) {
         int count = GXCommon.getObjectCount(data);
-        if (count < 0 || count > data.available()) { throw new IllegalArgumentException("Truncated protection field."); }
+        if (count < 0 || count > data.available()) {
+            throw new IllegalArgumentException("Truncated protection field.");
+        }
         byte[] value = new byte[count];data.get(value);return value;
     }
 
@@ -144,9 +142,9 @@ if (result==null && translator.getCryptoNotifier()!=null) {
         if (!(key instanceof ECPublicKey)) {throw new GeneralSecurityException("Missing signing public key.");}
         int width=(((ECPublicKey)key).getParams().getCurve().getField().getFieldSize()+7)/8;
         if (signature.length!=width*2 || (width!=32 && width!=48)) {throw new GeneralSecurityException("Signature curve mismatch.");}
-        byte[] r=new BigInteger(1,Arrays.copyOfRange(signature,0,width)).toByteArray();byte[] s=new BigInteger(1,Arrays.copyOfRange(signature,width,signature.length)).toByteArray();
-        byte[] der=join(new byte[]{0x30,(byte)(r.length+s.length+4),2,(byte)r.length},r,new byte[]{2,(byte)s.length},s);
-        Signature verifier=Signature.getInstance(width==32?"SHA256withECDSA":"SHA384withECDSA");verifier.initVerify(key);verifier.update(message);if (!verifier.verify(der)) {throw new GeneralSecurityException("Invalid protection signature.");}
+        if (!GXEcdsa.verifyRaw(key, width, message, signature)) {
+            throw new GeneralSecurityException("Invalid protection signature.");
+        }
     }
 
     /** Decrypts a symmetric content field, authenticating the supplied header.
@@ -162,9 +160,11 @@ if (result==null && translator.getCryptoNotifier()!=null) {
     private static byte[] symmetric(final byte[] body,final byte[] header,final byte[] title,final byte[] blockKey,final byte[] authKey,final int suite,final GXDLMSTranslator translator) throws GeneralSecurityException {
 byte[] effectiveBlock=blockKey,effectiveAuth=authKey;if (translator.getCryptoNotifier()!=null) {for (int index=0;index<2;++index) {if ((index==0?effectiveBlock:effectiveAuth)!=null) {continue;}GXCryptoKeyParameter args=new GXCryptoKeyParameter();args.setSecuritySuite(translator.getSecuritySuite());args.setSystemTitle(title);args.setKeyType(index==0?gurux.dlms.enums.CryptoKeyType.BLOCK_CIPHER:gurux.dlms.enums.CryptoKeyType.AUTHENTICATION);translator.getCryptoNotifier().onKey(translator,args);if (index==0) {effectiveBlock=args.getBlockCipherKey();}else {effectiveAuth=args.getAuthenticationKey();}}}if (effectiveBlock==null || effectiveAuth==null || effectiveBlock.length!=(suite==2?32:16) || effectiveAuth.length!=(suite==2?32:16)) {throw new GeneralSecurityException("Invalid symmetric key length.");}
         if (body.length<5 || title==null || title.length!=8 || (body[0]&15)!=suite || (body[0]&0xC0)!=0) {throw new GeneralSecurityException("Invalid protected content.");}
-        byte[] nonce=join(title,Arrays.copyOfRange(body,1,5));byte[] content=Arrays.copyOfRange(body,5,body.length);byte[] aad=join(new byte[]{body[0]},effectiveAuth,header);Cipher cipher;
-        if ((body[0]&0x30)==0x20) {cipher=Cipher.getInstance("AES/CTR/NoPadding");cipher.init(Cipher.DECRYPT_MODE,new SecretKeySpec(effectiveBlock,"AES"),new IvParameterSpec(join(nonce,new byte[]{0,0,0,2})));return cipher.doFinal(content);}
-        cipher=Cipher.getInstance("AES/GCM/NoPadding");cipher.init(Cipher.DECRYPT_MODE,new SecretKeySpec(effectiveBlock,"AES"),new GCMParameterSpec(96,nonce));
+        byte[] nonce=join(title,Arrays.copyOfRange(body,1,5));byte[] content=Arrays.copyOfRange(body,5,body.length);byte[] aad=join(new byte[]{body[0]},effectiveAuth,header);
+        gurux.dlms.secure.GXGcm cipher = new gurux.dlms.secure.GXGcm(effectiveBlock, nonce, false);
+        if ((body[0] & 0x30) == 0x20) {
+            return cipher.counter(content);
+        }
         if ((body[0]&0x30)==0x10) {if (content.length<12) {throw new GeneralSecurityException("Missing authentication tag.");}byte[] plain=Arrays.copyOf(content,content.length-12);cipher.updateAAD(join(aad,plain));cipher.doFinal(Arrays.copyOfRange(content,content.length-12,content.length));return plain;}
         if ((body[0]&0x30)!=0x30) {throw new GeneralSecurityException("Missing content protection.");}cipher.updateAAD(aad);return cipher.doFinal(content);
     }
@@ -202,9 +202,10 @@ if (translator.getCryptoNotifier()!=null) {GXCryptoKeyParameter args=new GXCrypt
                 verify((PublicKey)key(translator,false,false,e.fields[1]),Arrays.copyOfRange(e.keyData,width*2,e.keyData.length),join(new byte[]{1},Arrays.copyOf(e.keyData,width*2)));
                 ECPoint point=new ECPoint(new BigInteger(1,Arrays.copyOf(e.keyData,width)),new BigInteger(1,Arrays.copyOfRange(e.keyData,width,width*2)));publicKey=KeyFactory.getInstance("EC").generatePublic(new ECPublicKeySpec(point,((ECPrivateKey)privateKey).getParams()));
             } else {if (e.keyData.length!=0) {throw new GeneralSecurityException("Unexpected static key data.");}publicKey=(PublicKey)key(translator,true,false,e.fields[1]);}
-            KeyAgreement agreement=KeyAgreement.getInstance("ECDH");agreement.init(privateKey);agreement.doPhase(publicKey,true);byte[] secret=agreement.generateSecret();
+            byte[] secret=GXEcdsa.agreement(privateKey,publicKey);
             byte[] transaction=e.scheme==2?join(new byte[]{(byte)e.fields[0].length},e.fields[0]):new byte[0];byte[] context=join(new byte[]{0,0,0,1},secret,new byte[]{0x60,(byte)0x85,0x74,5,8,3,(byte)(suite==2?1:0)},e.fields[1],transaction,e.fields[2]);
-            blockKey=Arrays.copyOf(MessageDigest.getInstance(suite==2?"SHA-384":"SHA-256").digest(context),suite==2?32:16);
+            MessageDigest digest = MessageDigest.getInstance(suite == 2 ? "SHA-384" : "SHA-256");
+            blockKey = Arrays.copyOf(digest.digest(context), suite == 2 ? 32 : 16);
         }
         return symmetric(e.content,e.header,e.fields[1],blockKey,translator.getAuthenticationKey(),suite,translator);
     }
