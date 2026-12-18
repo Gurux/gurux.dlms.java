@@ -78,6 +78,16 @@ public class GXDLMSAssociationShortName extends GXDLMSObject implements IGXDLMSB
     }
 
     /**
+     * Creates a short-name association with a short address of zero.
+     *
+     * @param ln
+     *            Six-part OBIS logical name of the association.
+     */
+    public GXDLMSAssociationShortName(final String ln) {
+        this(ln, 0xFA00);
+    }
+
+    /**
      * Constructor.
      * 
      * @param ln
