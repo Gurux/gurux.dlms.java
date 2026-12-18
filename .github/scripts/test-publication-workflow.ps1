@@ -46,6 +46,21 @@ if ($IsWindows) {
 }
 $checks = 0
 
+function Start-Sleep {
+    # Record retry delays without delaying local or CI tests.
+    param([int] $Seconds)
+    $retryDelays.Add($Seconds)
+}
+
+function Invoke-RestMethod {
+    # Never contact Central in a fixture.
+    param($Method, $TimeoutSec, $MaximumRedirection, $Uri, $Headers)
+    if ($Method -ne 'Post' -or $Uri -cne "https://central.sonatype.com/api/v1/publisher/status?id=$fixtureId") {
+        throw 'Unexpected status request.'
+    }
+    return $fixtureDeployment
+}
+
 function Invoke-TestGit {
     <# Runs Git in a fixture and returns output without exposing real credentials. #>
     param([string] $At, [string[]] $GitArgs, [switch] $AllowFailure)
@@ -71,14 +86,15 @@ function New-TestPush {
 
 function Invoke-TestRelease {
     <# Starts from a fresh exact-SHA checkout, matching a GitHub Actions rerun. #>
-    param([string] $Sha, [string] $Name, [switch] $ExpectFailure, [switch] $Build)
+    param([string] $Sha, [string] $Name, [switch] $ExpectFailure, [switch] $Build,
+        [hashtable] $Recovery = @{})
     $checkout = Join-Path $fixture $Name
     Invoke-TestGit $fixture @('clone','--quiet','--branch',$branch,$remote,$checkout) | Out-Null
     Invoke-TestGit $checkout @('checkout','--detach',$Sha) | Out-Null
     $failed = $false
     $result = $null
     try {
-        $result = & $prepareScript -Branch $branch -SourceSha $Sha -RepositoryPath $checkout -CentralProbe $probe -TempRoot $fixture -Build:$Build
+        $result = & $prepareScript -Branch $branch -SourceSha $Sha -RepositoryPath $checkout -CentralProbe $probe -TempRoot $fixture -Build:$Build @Recovery
     } catch {
         $failed = $true
         $failureMessage = $_.Exception.Message
@@ -97,6 +113,9 @@ function Invoke-TestRelease {
             throw "A failed preparation did not restore its source checkout: $failureMessage; HEAD=$actualHead; expected=$Sha; status=$actualStatus"
         }
         return
+    }
+    if ($Recovery.ResumeTag) {
+        $Sha = (Invoke-TestGit $remote @('rev-parse',"refs/tags/$($Recovery.ResumeTag)^"))
     }
     if ($result.Source -cne $Sha -or $result.Tag -cne "v$($result.Version)") {
         throw 'Release output does not match the push.'
@@ -157,8 +176,13 @@ try {
         $first = Invoke-TestGit $seed @('rev-parse','HEAD')
         $second = New-TestPush 'newer-code'
         $state = @{ Published = [Collections.Generic.HashSet[string]]::new(); Status = 0; RaceAction = $null }
+        $retryDelays = [Collections.Generic.List[int]]::new()
+        $responses = [Collections.Generic.Queue[object]]::new()
         $probe = {
             param($Uri)
+            if ($responses.Count) {
+                return $responses.Dequeue()
+            }
             if ($state.Status) {
                 return $state.Status
             }
@@ -174,7 +198,13 @@ try {
             }
             return 404
         }.GetNewClosure()
+        $responses.Enqueue([pscustomobject]@{ StatusCode = 429; Headers = @{ 'Retry-After' = @('17') } })
+        $responses.Enqueue([pscustomobject]@{ StatusCode = 429; Headers = @{ 'Retry-After' = 'invalid' } })
         $one = Invoke-TestRelease $first 'first-job'
+        if (($retryDelays -join ',') -ne '17,30') {
+            throw "Unexpected Central retry delays: $retryDelays"
+        }
+        $retryDelays.Clear()
         if ($one.Version -cne '2.0.1' -or $one.Published) {
             throw 'Unexpected first release.'
         }
@@ -273,6 +303,31 @@ if ($IsWindows) { & $env:COMSPEC /d /c 'exit 0' } else { & sh -c 'exit 0' }
             if ([IO.File]::ReadAllText($env:GURUX_TEST_BUILD_MARKER) -cne $built.Version) {
                 throw 'Maven did not build the recorded release version.'
             }
+            $fixtureId = [guid]::NewGuid().ToString()
+            $fixtureDeployment = @{ deploymentId = $fixtureId; deploymentState = 'PUBLISHING'
+                deploymentName = "$env:GITHUB_REPOSITORY-$($built.Tag)" }
+            $resume = @{ ResumeTag = $built.Tag; DeploymentId = $fixtureId }
+            $tipSha = Invoke-TestGit $remote @('rev-parse',$branch)
+            Invoke-TestRelease $buildSource 'unknown-upload' -Build -ExpectFailure
+            Invoke-TestRelease $tipSha 'in-progress' -Build -Recovery $resume -ExpectFailure
+            $fixtureDeployment.deploymentState = 'PUBLISHED'
+            $done = Invoke-TestRelease $tipSha 'portal-published' -Build -Recovery $resume
+            if (!$done.Published -or $done.Commit -cne $built.Commit) {
+                throw 'An already published deployment would be uploaded twice.'
+            }
+            $fixtureDeployment.deploymentState = 'FAILED'
+            $failedUpload = Invoke-TestRelease $tipSha 'retry-failed' -Build -Recovery $resume
+            if ($failedUpload.Published -or $failedUpload.Commit -cne $built.Commit) {
+                throw 'Failed deployment did not reuse the original release.'
+            }
+            $fixtureDeployment.deploymentName = 'unrelated'
+            Invoke-TestRelease $tipSha 'wrong-deployment' -Build -Recovery $resume -ExpectFailure
+            $notSent = Invoke-TestRelease $tipSha 'not-sent' -Build -Recovery @{ResumeTag=$built.Tag; NoUpload=$true}
+            if ($notSent.Published -or $notSent.Commit -cne $built.Commit -or
+                    (Invoke-TestGit $remote @('rev-parse',$branch)) -cne $tipSha) {
+                throw 'Recovery unexpectedly changed the release.'
+            }
+            $checks += 6
         } finally {
             $env:GURUX_TEST_BUILD_MARKER = $oldMarker
             if ($oldAlias) {
@@ -285,6 +340,13 @@ if ($IsWindows) { & $env:COMSPEC /d /c 'exit 0' } else { & sh -c 'exit 0' }
         $fourth = New-TestPush 'fourth-code'
         $head = Invoke-TestGit $remote @('rev-parse',$branch)
         $tags = Invoke-TestGit $remote @('tag','--list')
+        $state.Status = 429
+        Invoke-TestRelease $fourth 'rate-limited-job' -ExpectFailure
+        if (($retryDelays -join ',') -ne '10,30,60,120') {
+            throw "Unexpected retry limit or delays: $retryDelays"
+        }
+        $retryDelays.Clear()
+        $checks++
         $state.Status = 503
         Invoke-TestRelease $fourth 'unavailable-job' -ExpectFailure
         if ((Invoke-TestGit $remote @('rev-parse',$branch)) -cne $head -or

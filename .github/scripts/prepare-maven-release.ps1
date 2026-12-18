@@ -43,8 +43,14 @@ Isolated checkout to operate on; defaults to the current directory.
 Repository-relative library POM, using forward slashes; defaults to development/pom.xml.
 The path must stay inside the checkout. Examples are not part of the release.
 .PARAMETER CentralProbe
-Optional test seam returning an HTTP status for a URI. Production uses an HTTPS
+Optional test seam returning a status code or a response with StatusCode and Headers. Production uses an HTTPS
 HEAD request; only 200 and 404 are accepted. No publishing is performed here.
+.PARAMETER ResumeTag
+Resume an existing, recorded release without allocating a new version.
+.PARAMETER DeploymentId
+Central Portal deployment UUID to check before resuming the recorded release.
+.PARAMETER NoUpload
+The operator verified that the recorded release has no upload in Central Portal.
 .PARAMETER Build
 Builds and signs with Maven before pushing new refs, or when resuming an upload.
 Tests are skipped; publishing is performed by a separate workflow step.
@@ -61,6 +67,9 @@ param(
     [ValidatePattern('^(?:[A-Za-z0-9_.-]+/)*pom\.xml$')]
     [string] $PomPath = 'development/pom.xml',
     [scriptblock] $CentralProbe,
+    [ValidatePattern('^$|^v[0-9]+\.[0-9]+\.[0-9]+$')] [string] $ResumeTag,
+    [string] $DeploymentId,
+    [switch] $NoUpload,
     [switch] $Build,
     [string] $TempRoot = [IO.Path]::GetTempPath()
 )
@@ -146,15 +155,63 @@ function Get-CentralReleaseStatus {
     param($Pom, [string] $Version)
     $path = "$($Pom.Group.Replace('.', '/'))/$($Pom.Artifact)/$Version/$($Pom.Artifact)-$Version.pom"
     $uri = "https://repo.maven.apache.org/maven2/$path"
-    if ($CentralProbe) {
-        $status = [int] (& $CentralProbe $uri)
-    } else {
-        $status = [int] (Invoke-WebRequest -Method Head -Uri $uri -SkipHttpErrorCheck -TimeoutSec 30).StatusCode
+    $delays = @(10, 30, 60, 120)
+    for ($attempt = 0; ; $attempt++) {
+        if ($CentralProbe) {
+            $response = & $CentralProbe $uri
+        } else {
+            $response = Invoke-WebRequest -Method Head -Uri $uri -SkipHttpErrorCheck -TimeoutSec 30
+        }
+        $status = if ($response -is [int]) { $response } else { [int] $response.StatusCode }
+        if ($status -in @(200, 404)) {
+            return $status
+        }
+        if ($status -ne 429 -or $attempt -ge $delays.Count) {
+            throw "Unable to check Maven Central (HTTP $status) after $($attempt + 1) attempt(s)."
+        }
+
+        $seconds = $delays[$attempt]
+        if ($response.Headers) {
+            $header = [string] (@($response.Headers['Retry-After'])[0])
+            $retry = $null
+            if ([Net.Http.Headers.RetryConditionHeaderValue]::TryParse($header, [ref] $retry)) {
+                $wait = if ($null -ne $retry.Delta) { $retry.Delta } else { $retry.Date - [DateTimeOffset]::UtcNow }
+                # Never retry sooner than Central requests or wait indefinitely on a CI runner.
+                if ($wait.TotalSeconds -gt 300) {
+                    throw "Maven Central HTTP 429: Retry-After exceeds 300 seconds. Rerun after $header."
+                }
+                $seconds = [Math]::Max([double] $seconds, [Math]::Ceiling($wait.TotalSeconds))
+            }
+        }
+        Write-Warning "Maven Central HTTP 429. Retrying in $seconds seconds (retry $($attempt + 1)/$($delays.Count))."
+        Start-Sleep -Seconds $seconds
     }
-    if ($status -notin @(200, 404)) {
-        throw "Unable to check Maven Central (HTTP $status)."
+}
+
+function Test-CentralDeployment {
+    <# Only a failed deployment permits another upload. A missing public POM is inconclusive. #>
+    param([string] $Tag)
+    if ($NoUpload) {
+        return $false
     }
-    return $status
+    if (!$DeploymentId) {
+        throw "Release $Tag already exists. Run the workflow manually with this tag and its Central deployment ID, or confirm that no upload exists."
+    }
+    $id = [guid]::ParseExact($DeploymentId, 'D')
+    $pair = "$($env:MAVEN_CENTRAL_USERNAME):$($env:MAVEN_CENTRAL_PASSWORD)"
+    $token = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($pair))
+    $deployment = Invoke-RestMethod -Method Post -TimeoutSec 30 -MaximumRedirection 0 `
+        -Uri "https://central.sonatype.com/api/v1/publisher/status?id=$id" `
+        -Headers @{ Authorization = "Bearer $token" }
+    if ($deployment.deploymentId -ne $id.ToString() -or
+            $deployment.deploymentName -cne "$env:GITHUB_REPOSITORY-$Tag") {
+        throw "Central deployment $id does not match $Tag."
+    }
+    switch ($deployment.deploymentState) {
+        'PUBLISHED' { return $true }
+        'FAILED' { return $false }
+        default { throw "Central deployment $id is '$($deployment.deploymentState)'. No upload attempted. Check Central Portal before retrying." }
+    }
 }
 
 function Invoke-ReleaseBuild {
@@ -214,6 +271,13 @@ try {
             (Invoke-ReleaseGit -Arguments @('status','--porcelain','--untracked-files=no')).Text) {
         throw 'Start from a clean checkout of the exact source SHA.'
     }
+    if (($DeploymentId -or $NoUpload) -and !$ResumeTag) {
+        throw 'A deployment check or a no-upload confirmation requires a release tag.'
+    }
+    if ($DeploymentId -and $NoUpload) {
+        throw 'Cannot skip the deployment check when an ID is supplied.'
+    }
+    $initialSha = $SourceSha
     $ownedCheckout = $true
     $sourcePom = Get-ReleasePom (Join-Path $repository $PomPath)
     Invoke-ReleaseGit -Arguments @('config','user.name','github-actions[bot]') | Out-Null
@@ -222,6 +286,10 @@ try {
     Invoke-ReleaseGit -Arguments @('fetch','--tags','origin',"refs/heads/$Branch") | Out-Null
     Invoke-ReleaseGit -Arguments @('worktree','add','--detach',$counter,'FETCH_HEAD') | Out-Null
     $worktreeAdded = $true
+    if ($ResumeTag) {
+        $SourceSha = (Invoke-ReleaseGit -Arguments @('rev-parse',"refs/tags/$ResumeTag^")).Text
+        $marker = "Maven-Release-For: $Branch@$SourceSha"
+    }
     for ($attempt = 1; $attempt -le 5; $attempt++) {
         Invoke-ReleaseGit -Arguments @('fetch','--tags','origin',"refs/heads/$Branch") | Out-Null
         $tip = (Invoke-ReleaseGit -Arguments @('rev-parse','FETCH_HEAD')).Text
@@ -237,11 +305,20 @@ try {
             # Older workflows stored a separate release SHA on the branch.
             $releaseCommit = if ($commit.Success) { $commit.Groups[1].Value } else { $record }
             $result = Get-PreparedRelease $releaseCommit $version.Groups[1].Value $sourcePom
+            if ($ResumeTag -and $result.Tag -cne $ResumeTag) {
+                throw 'The requested release tag does not match the recorded version.'
+            }
+            if (!$result.Published -and $Build) {
+                $result.Published = Test-CentralDeployment $result.Tag
+            }
             if (-not $result.Published) {
                 Invoke-ReleaseBuild
             }
             $prepared = $true
             return $result
+        }
+        if ($ResumeTag) {
+            throw "No release record for $ResumeTag on $Branch. No new version was created."
         }
         $counterPom = Get-ReleasePom (Join-Path $counter $PomPath)
         if ($counterPom.Line -cne $sourcePom.Line -or $counterPom.Group -cne $sourcePom.Group -or
@@ -302,7 +379,7 @@ try {
             Invoke-ReleaseGit -Arguments @('tag','-d',$createdTag) -AllowFailure | Out-Null
         }
         Invoke-ReleaseGit -Arguments @('restore','--source=HEAD','--staged','--worktree','--',$PomPath) -AllowFailure | Out-Null
-        Invoke-ReleaseGit -Arguments @('checkout','--detach',$SourceSha) -AllowFailure | Out-Null
+        Invoke-ReleaseGit -Arguments @('checkout','--detach',$initialSha) -AllowFailure | Out-Null
     }
 
     $resolvedState = [IO.Path]::GetFullPath($state)
